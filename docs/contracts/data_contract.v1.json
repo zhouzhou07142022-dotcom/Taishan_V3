@@ -1,0 +1,53 @@
+{
+  "version": "1.0.0-draft",
+  "status": "pending_abc_review",
+  "primary_key": "source_id",
+  "nullable_identity": "inscription_id",
+  "site_foreign_key": "site_id",
+  "default_scope": "central",
+  "scopes": [
+    "full",
+    "central",
+    "extant_candidates"
+  ],
+  "baseline": {
+    "catalog_total": 1214,
+    "central_total": 913,
+    "central_extant_candidates": 859,
+    "permanent_ids": 1115,
+    "catalog_without_permanent_id": 99,
+    "central_without_permanent_id": 49,
+    "spatial_links": 1214,
+    "gazetteer_sites": 116,
+    "geojson_features": 105,
+    "central_spatial_eligible": 883,
+    "central_spatial_reliable_elevation": 664,
+    "proposed_central_stone_mapped": 882,
+    "proposed_central_stone_unmapped": 31,
+    "proposed_central_stone_reliable_elevation": 663,
+    "central_spatial_mapped_sites": 61,
+    "central_spatial_coordinate_groups": 44,
+    "central_spatial_reliable_sites": 40
+  },
+  "policy": {
+    "central_scope_value": "included",
+    "excluded_stone_map_object_types": [
+      "非石质对象"
+    ],
+    "preserve_excluded_catalog_records": true,
+    "allow_synthetic_permanent_ids": false,
+    "recalculate_filtered_aggregations": true,
+    "elevation_requires_map_eligibility": true,
+    "elevation_is_site_reference": true
+  },
+  "coordinate_system": {
+    "horizontal": "WGS84",
+    "coordinate_order": [
+      "longitude",
+      "latitude"
+    ],
+    "coordinate_unit": "degree",
+    "elevation_unit": "metre",
+    "vertical_datum": "preserve_source_value"
+  }
+}

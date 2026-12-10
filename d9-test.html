@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>泰山印记 V3 · D9 联调控制台</title>
+  <link rel="stylesheet" href="./src/d9-test.css">
+</head>
+<body>
+  <header>
+    <div class="eyebrow">TAISHAN · CULTURAL HERITAGE</div>
+    <h1>石刻千年 · 泰山印记</h1>
+    <p>V3 / D9 真实数据联调控制台</p>
+  </header>
+
+  <main>
+    <div id="status">正在读取真实数据...</div>
+
+    <section class="metrics">
+      <article><small>目录记录</small><strong id="total">—</strong></article>
+      <article><small>地图资格</small><strong id="mapped">—</strong></article>
+      <article><small>可靠高程</small><strong id="elevation">—</strong></article>
+      <article><small>参照景点</small><strong id="sites">—</strong></article>
+    </section>
+
+    <div class="layout">
+      <aside class="panel">
+        <h2>目录筛选</h2>
+
+        <label for="scope">数据范围</label>
+        <select id="scope">
+          <option value="central">专题目录</option>
+          <option value="full">全域样本</option>
+          <option value="extant_candidates">原刻候选</option>
+        </select>
+
+        <label for="search">关键词</label>
+        <input id="search" placeholder="输入碑刻名称或编号">
+
+        <label for="period">朝代</label>
+        <select id="period">
+          <option value="">全部朝代</option>
+        </select>
+
+        <button id="reset">重置筛选</button>
+
+        <h2>目录记录</h2>
+        <div id="list"></div>
+      </aside>
+
+      <section class="panel">
+        <h2>碑刻详情</h2>
+        <div id="detail">请选择一条目录记录。</div>
+
+        <h2>视图状态测试</h2>
+        <div class="switch">
+          <button id="mode2d">二维模式</button>
+          <button id="mode3d">三维模式</button>
+        </div>
+        <p class="muted">当前仅验证视图状态，不代表真实地图已经接入。</p>
+
+        <h2>共享状态监控</h2>
+        <pre id="state"></pre>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>真实数据测试案例</h2>
+      <div id="cases"></div>
+    </section>
+
+    <footer>
+      D8 真实样本 · D9 本地测试 · 非正式发布版本
+    </footer>
+  </main>
+
+  <script type="module" src="./src/d9-test.js"></script>
+</body>
+</html>

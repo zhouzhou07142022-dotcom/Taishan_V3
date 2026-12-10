@@ -1,0 +1,303 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Taishan V3 Resource Manifest",
+  "type": "object",
+  "required": [
+    "version",
+    "resources"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/resource"
+      }
+    }
+  },
+  "$defs": {
+    "resource": {
+      "type": "object",
+      "properties": {
+        "resource_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resource_type": {
+          "enum": [
+            "dem",
+            "terrain_tiles",
+            "geojson",
+            "thematic_layer",
+            "photo",
+            "rubbing",
+            "data",
+            "other"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "relative_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "license": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rights_status": {
+          "enum": [
+            "verified",
+            "restricted",
+            "unknown"
+          ]
+        },
+        "credit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "owner": {
+          "enum": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        "processing": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "bounds": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "number"
+          }
+        },
+        "crs": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resolution": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "resolution_unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "vertical_datum": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "encoding": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minzoom": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxzoom": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "layer_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "units": {
+          "type": "string",
+          "minLength": 1
+        },
+        "legend": {
+          "type": [
+            "array",
+            "object"
+          ]
+        },
+        "parameters": {
+          "type": "object"
+        },
+        "limitations": {
+          "type": "string",
+          "minLength": 1
+        },
+        "media_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inscription_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "media_type": {
+          "enum": [
+            "photo",
+            "rubbing"
+          ]
+        },
+        "evidence_source_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "resource_id",
+        "resource_type",
+        "version",
+        "relative_path",
+        "url",
+        "bytes",
+        "sha256",
+        "source",
+        "license",
+        "rights_status",
+        "credit",
+        "owner"
+      ],
+      "anyOf": [
+        {
+          "properties": {
+            "relative_path": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "url": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "resource_type"
+            ],
+            "properties": {
+              "resource_type": {
+                "enum": [
+                  "dem",
+                  "terrain_tiles"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "bounds",
+              "crs",
+              "resolution",
+              "resolution_unit",
+              "vertical_datum",
+              "encoding",
+              "minzoom",
+              "maxzoom"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "resource_type"
+            ],
+            "properties": {
+              "resource_type": {
+                "enum": [
+                  "thematic_layer"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "layer_id",
+              "type",
+              "units",
+              "legend",
+              "parameters",
+              "bounds",
+              "crs",
+              "limitations"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "resource_type"
+            ],
+            "properties": {
+              "resource_type": {
+                "enum": [
+                  "photo",
+                  "rubbing"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "media_id",
+              "source_id",
+              "inscription_id",
+              "media_type",
+              "evidence_source_id",
+              "credit"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

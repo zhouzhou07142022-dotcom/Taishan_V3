@@ -36,3 +36,13 @@ __pycache__/
 # Local temporary files
 tmp/
 .cache/
+
+# V3 external resources
+local_resources/
+*.tif
+*.tiff
+*.mbtiles
+*.pmtiles
+*.gpkg
+*.p12
+*.pfx
