@@ -1,0 +1,70 @@
+{
+  "project": "Taishan_V3",
+  "stage": "D9",
+  "member": "C",
+  "version": "0.1.0",
+  "recorded_at": "2026-12-11T13:46:22+08:00",
+  "branch": "dev-c-web",
+  "verified_code_commit": "c7e147de4c9164f8c2c849e1018f8e289192b95a",
+  "contract_version": "1.0.0-draft",
+  "status": "local_technical_acceptance_passed",
+  "tests": {
+    "unit_total": 22,
+    "unit_passed": 22,
+    "unit_failed": 0,
+    "javascript_syntax_passed": 8,
+    "json_parse_passed": 5,
+    "fixture_integrity": "passed",
+    "production_build": "passed",
+    "browser_interaction": "user_reported_passed"
+  },
+  "fixture": {
+    "path": "local_resources/d9-fixtures.json",
+    "sha256": "7e84e3ab5afd19ebbe7eb1943219f0786222206e749e9733baab0085aa0d5708",
+    "records": 9,
+    "sites": 8,
+    "extant_candidates": 5,
+    "interaction_cases": 11,
+    "expected": {
+      "records": 9,
+      "sites": 8,
+      "central": 7,
+      "stone_map": 4,
+      "reliable_elevation": 1
+    },
+    "source_files": {
+      "official_inscriptions_clean.csv": {
+        "package": "D8_A_EXPANSION_2026-12-05_v1.zip",
+        "sha256": "33ba2402f40bf51b2695f15852d1d013e737b499e74f12729f1f93eedcc5188d"
+      },
+      "central_route_inscriptions.csv": {
+        "package": "D8_A_EXPANSION_2026-12-05_v1.zip",
+        "sha256": "2967faae77c15235540dd13df9b49df21999ae4384f3625bf7e755aa52221fb6"
+      },
+      "central_route_extant_candidates.csv": {
+        "package": "D8_A_EXPANSION_2026-12-05_v1.zip",
+        "sha256": "af36cdac5ea9508829cb875e989746771c131c76b819f9691163c5ed920157fd"
+      },
+      "expanded_location_links.csv": {
+        "package": "D8_B_EXPANSION.zip",
+        "sha256": "80df2b6f4ee0ef8995ff6ed37349792d2e72241ab91d6329e5b649b057f9593b"
+      },
+      "gazetteer.csv": {
+        "package": "D8_B_EXPANSION.zip",
+        "sha256": "f83ec74256d97e123e07ae9f7ae56a5e2b84e7be1993e48dce817e76565d1711"
+      },
+      "site_elevation_expanded.csv": {
+        "package": "D8_B_EXPANSION.zip",
+        "sha256": "aa961810c0c2c68482b739f1a08bf6cd1053e0bd8e0f12e9f6233b16ebfe2e76"
+      }
+    }
+  },
+  "pending_team_acceptance": [
+    "contract_confirmation",
+    "independent_clone_and_run",
+    "pull_request_review",
+    "branch_protection_confirmation",
+    "independent_source_data_verification"
+  ],
+  "next_stage": "D10"
+}
