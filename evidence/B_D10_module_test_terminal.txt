@@ -1,0 +1,24 @@
+[D10B terrain] 缺少 MapLibre GL JS。请在页面中先加载 maplibre-gl.js，或通过 context.maplibregl 注入。
+[D10B terrain] context.data.sitesGeojson 缺失
+[D10B terrain] context.resources.terrainManifest（地形 manifest）缺失
+✔ T01 模块常量与契约版本 (5.3263ms)
+✔ T02 terrain-RGB 编解码符合 Mapbox 公式 (2.2801ms)
+✔ T03 地形 manifest 通过资源清单必填字段检查 (1.1747ms)
+✔ T04 getTerrainResource 对缺字段/缺数组抛错 (1.9606ms)
+✔ T05 瓦片 URL 模板拼接与 raster-dem 源 (1.6639ms)
+✔ T06 站点 GeoJSON：111 点、[lon, lat] 顺序、全部在研究区内 (0.9309ms)
+✔ T07 坐标写反/越界会被校验拦截 (2.4257ms)
+✔ T08 聚合点：同参照坐标合并、计数按 source_id 去重求和守恒 (43.908ms)
+✔ T09 汇总与 D10 质量报告一致 (3.6307ms)
+✔ T10 样式包含真实站点、聚合点与山体阴影层，不依赖在线 glyphs (2.0096ms)
+✔ T11 mount 缺少 MapLibre 时给出明确错误且可安全销毁 (2.3154ms)
+✔ T12 mount 缺数据或无效容器时报错 (1.5734ms)
+✔ T13 地形 manifest 瓦片文件与校验和抽样核对 (0.6529ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 329.8183

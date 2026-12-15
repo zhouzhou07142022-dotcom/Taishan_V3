@@ -1,0 +1,131 @@
+{
+  "release": "B_D10_terrain_validation",
+  "date": "2026-12-15",
+  "package": "D10_B",
+  "validator": "scripts/spatial/check_terrain_fit.py",
+  "inputs": {
+    "data/spatial/terrain/manifest.json": "2322ff158540e6c7b0dc01aaca3c40bb126676e7b2b7878e239e467359ddfe39",
+    "data/spatial/sites.csv": "20e9674394da735f86b0460f5d0bb5596a7fb8d5161a040d6a32370ad20b9b5a",
+    "data/spatial/sites.geojson": "750d9d6866d30fa3732bb81f7ec630eaeeaa018c25ccee5f6f472575d14a5ee6",
+    "evidence/terrain_site_fit.csv": "959540542d046a652ef59705e987c716efcca2b8943b59d611165d9ae71812d3",
+    "evidence/browser_prototype_check.json": "6f3789f4d35ed0f875488c1cb2bafe6c14970674e15826c6dc885dfabdd9802d"
+  },
+  "summary": {
+    "total": 12,
+    "pass": 12,
+    "fail": 0
+  },
+  "checks": [
+    {
+      "id": "V01",
+      "name": "manifest 核心字段与资源清单 schema",
+      "expected": "version=B_D10_terrain_v1.0, tile_size 256, zoom 11–14, bounds 研究区, crs EPSG:4326, EGM2008, terrain-rgb; resources 通过 D9 resource_manifest.schema.json",
+      "actual": "core_ok=True resources=4 schema_errors=none",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "V02",
+      "name": "WGS84 裁剪 DEM：范围、字节/哈希、Float32、无 NoData",
+      "expected": "361×433 Float32 EPSG:4326；423592 B 且 sha 一致；valid 156313, nodata 0；min/max/mean 与 manifest 一致；覆盖研究区",
+      "actual": "size=361×433 dtype=Float32 valid=156313 nodata=0 min=121.759 max=1531.931 mean=470.525 bytes=423592 sha=6a943f310ad9",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "V03",
+      "name": "UTM50N 30 m DEM：分辨率、字节/哈希、有效/NoData 像素",
+      "expected": "301×445 EPSG:32650 30 m；364656 B 且 sha 一致；valid 133659, nodata 286；min/max 一致",
+      "actual": "size=301×445 crs_utm=True res=30 valid=133659 nodata=286 min=124.382 max=1529.274 bytes=364656",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "V04",
+      "name": "81 张瓦片磁盘清单、字节/SHA-256 与资源包摘要",
+      "expected": "81 PNG=manifest 清单；总字节 4126421；package_sha256 复算一致；z11–z14=4/9/20/48",
+      "actual": "tiles=81 on_disk=81 bad=0 total_bytes=4126421 digest=44c320208b0dd6bf zoom_counts={11: 4, 12: 9, 13: 20, 14: 48} summary_ok=True",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "V05",
+      "name": "逐张解码 PNG（8-bit RGBA/CRC/filter 0）与 terrain-RGB 统计",
+      "expected": "81 张 256×256 RGBA；alpha=0→RGB=0 且为唯一 NoData；解码 valid/min/max 与 manifest 逐张一致；全局 122.22–1531.29 m",
+      "actual": "decoded=81 bad=0 total_valid_px=2697336 min=122.20 max=1531.30 (manifest 122.22–1531.29) encoding_range=[-10000,1667722]",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "V06",
+      "name": "原始 DEM 与处理记录留存（不随包再分发）",
+      "expected": "raw_source 名称/字节/SHA-256 记录与缓存原件一致；processing 含软件/5 步/nodata/保留说明；包内不含原始 46 MB DEM",
+      "actual": "raw_record_ok=True raw_cache_match=True raw_not_packaged=True big_files_in_pkg=none steps=5 proc_ok=True",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "V07",
+      "name": "z14 瓦片解码 vs Float32 DEM 双线性 @111 站点（复算并核对证据 CSV）",
+      "expected": "111 站点全部有效；max|Δ|≤2.0 m 且与 manifest 0.4/0.046 一致；CSV 111 行逐行一致；samples=前 10 行",
+      "actual": "sites=111 csv_rows=111 csv_mismatch=0 max=0.40 mean=0.046 within2=111 within3=111 report=(0.40,0.046)",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "V08",
+      "name": "z14 瓦片解码 vs sites.csv elevation_m @111 站点（与浏览器证据互证）",
+      "expected": "111/111 有值；max|Δ|≤2.0 m（离线≈0.4–0.5 m，平均≈0.18）；≤2 m 111；与浏览器 tile_fit 数值一致",
+      "actual": "sites=111 missing=0 max=0.497 mean=0.182 within2=111 within3=111 browser=(0.5,0.182,111) match=True",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "V09",
+      "name": "坐标顺序 [longitude, latitude] 与统一研究区范围",
+      "expected": "GeoJSON 111 条坐标均为 [lon,lat] 且在 117–118E/36–37N 与研究区内；CSV 111 条一致；manifest 标记 PASS",
+      "actual": "geojson_order=111/111 inside=111 csv_order=111 report=(111,111,111,PASS)",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "V10",
+      "name": "manifest.validation 高度范围、贴合汇总与证据引用",
+      "expected": "height_range_check PASS 且 DEM/tiles 极值一致（瓦片为编码前 float 极值，容差 0.06 m）；encoding_range [-10000, 1677721.5]；site_fit_all_ref 文件存在",
+      "actual": "dem=[121.759,1531.931] tiles=[122.20,1531.30] manifest=(121.759,1531.931,122.22,1531.29) status=PASS all_ref=evidence/terrain_site_fit.csv",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "V11",
+      "name": "manifest.resources 与磁盘资产绑定（DEM/瓦片/GeoJSON）",
+      "expected": "4 个资源 relative_path 存在且 bytes/sha 一致；瓦片资源 url/zoom/摘要一致；sites.geojson 一致；owner=B 且 rights 合法",
+      "actual": "resources=4 bad=none tiles_bytes=4126421 sites_sha=750d9d6866d3",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "V12",
+      "name": "独立三维原型浏览器证据",
+      "expected": "ready.ok、111 站点/74 聚合点、fit.ok（tile_fit 111/111≤2 m；MapLibre 查询 111/111 与瓦片一致）；控制台 0 报错；2D/3D/夸张/列表点击/4 张截图齐全",
+      "actual": "ready=True/111/74 fit=True tile_fit=111/111 mq=111/111 console_errors=0 pageErrors=0 non200=0 tiles=100 shots=4(True) layers=background,terrain-hillshade,site-dots,aggregation-bubbles,selected-site-halo",
+      "status": "PASS",
+      "note": ""
+    }
+  ],
+  "headline": {
+    "tile_count": 81,
+    "tile_total_bytes": 4126421,
+    "tile_package_sha256": "44c320208b0dd6bf8492974a53b9f8a90ac9737f9b2b0dfcd5e28ee5c870d6fc",
+    "tile_valid_pixels": 2697336,
+    "tile_height_range_m": [
+      122.2,
+      1531.3
+    ],
+    "dem_vs_tile_max_abs_diff_m": 0.4,
+    "dem_vs_tile_mean_abs_diff_m": 0.046,
+    "tile_vs_site_elev_max_abs_diff_m": 0.497,
+    "tile_vs_site_elev_mean_abs_diff_m": 0.182,
+    "sites_checked": 111
+  }
+}

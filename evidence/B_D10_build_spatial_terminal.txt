@@ -1,0 +1,5 @@
+built spatial tables -> C:\Users\12592\Desktop\泰山可视化\D10_B\data\spatial
+central d8 : {'C': 883, 'D': 30} mapped 883 stone 882 rel 664 stone_rel 663 review 153
+central d10: {'C': 891, 'D': 22} mapped 891 stone 890 rel 672 stone_rel 671 review 145
+sites mapped/reliable: 63 42 geo features 111 G044-G045 200.9 m
+checks: OrderedDict([('total', 17), ('pass', 17), ('info', 0), ('fail', 0)])

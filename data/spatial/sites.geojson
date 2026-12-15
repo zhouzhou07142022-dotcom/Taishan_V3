@@ -1,0 +1,4360 @@
+{
+  "type": "FeatureCollection",
+  "name": "taishan_d10_sites",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "bbox": [
+    117.073533,
+    36.1826051,
+    117.1275933,
+    36.275453
+  ],
+  "metadata": {
+    "release": "B_D10_v1.0",
+    "date": "2026-12-15",
+    "owner": "B (dev-b-spatial)",
+    "coordinate_order": "[longitude, latitude]",
+    "horizontal_crs": "WGS84 (EPSG:4326)",
+    "feature_count": 111,
+    "source_tables": [
+      "data/spatial/sites.csv",
+      "data/spatial/location_links.csv"
+    ],
+    "note": "站点为参照点坐标，非碑刻单体实测坐标；aggregation_count 为 D10 中路石刻主题可制图记录数（按 source_id 去重）；linked_central_mapped 等为 D10 重算值。"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "S001",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.125082,
+          36.194706
+        ]
+      },
+      "properties": {
+        "site_id": "S001",
+        "name": "岱庙",
+        "aliases": "岱宗庙|岱庙景区|岱庙广场|岱庙坊",
+        "zone": "岱庙",
+        "parent_site_id": "",
+        "site_type": "祠庙",
+        "coord_grade": "B",
+        "coord_quality": "reference",
+        "coord_accuracy_m": 20,
+        "proxy_point": false,
+        "coord_source": "D7 sites.csv; OSM way/300632066",
+        "map_eligible": true,
+        "elevation_m": 153.4,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 32,
+        "linked_central": 32,
+        "linked_central_mapped": 32,
+        "linked_central_stone_mapped": 32,
+        "linked_central_reliable_elevation": 32,
+        "aggregation_count": 32,
+        "aggregation_class": "cluster",
+        "coord_group_size": 5,
+        "shared_coord_sites": "G003|G004|G006|G007",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "S002",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1084,
+          36.205817
+        ]
+      },
+      "properties": {
+        "site_id": "S002",
+        "name": "普照寺",
+        "aliases": "普照禅寺|普照寺景区",
+        "zone": "岱麓南麓相关点位",
+        "parent_site_id": "",
+        "site_type": "寺",
+        "coord_grade": "B",
+        "coord_quality": "reference",
+        "coord_accuracy_m": 20,
+        "proxy_point": false,
+        "coord_source": "D7 sites.csv; OSM relation/14473504",
+        "map_eligible": true,
+        "elevation_m": 193.0,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 52,
+        "linked_central": 52,
+        "linked_central_mapped": 52,
+        "linked_central_stone_mapped": 52,
+        "linked_central_reliable_elevation": 52,
+        "aggregation_count": 52,
+        "aggregation_class": "cluster",
+        "coord_group_size": 3,
+        "shared_coord_sites": "G056|G090",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "S003",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.096037,
+          36.224359
+        ]
+      },
+      "properties": {
+        "site_id": "S003",
+        "name": "竹林寺",
+        "aliases": "竹林寺景区",
+        "zone": "西溪竹林寺扇子崖支线",
+        "parent_site_id": "",
+        "site_type": "寺",
+        "coord_grade": "B",
+        "coord_quality": "reference",
+        "coord_accuracy_m": 20,
+        "proxy_point": false,
+        "coord_source": "D7 sites.csv; OSM way/530831932",
+        "map_eligible": true,
+        "elevation_m": 408.7,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 0,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "S004",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.122181,
+          36.209237
+        ]
+      },
+      "properties": {
+        "site_id": "S004",
+        "name": "关帝庙",
+        "aliases": "红门关帝庙|关帝庙东山门|关帝庙东大门|山西会馆",
+        "zone": "红门至中天门段",
+        "parent_site_id": "",
+        "site_type": "祠庙",
+        "coord_grade": "B",
+        "coord_quality": "reference",
+        "coord_accuracy_m": 15,
+        "proxy_point": false,
+        "coord_source": "D7 sites.csv; OSM node/3796386212",
+        "map_eligible": true,
+        "elevation_m": 232.1,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 22,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 2,
+        "shared_coord_sites": "G089",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "S005",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.120237,
+          36.207215
+        ]
+      },
+      "properties": {
+        "site_id": "S005",
+        "name": "红门",
+        "aliases": "红门宫|红门景区|红门游客中心",
+        "zone": "红门至中天门段",
+        "parent_site_id": "",
+        "site_type": "门",
+        "coord_grade": "B",
+        "coord_quality": "reference",
+        "coord_accuracy_m": 15,
+        "proxy_point": false,
+        "coord_source": "D7 sites.csv; OSM node/465615818",
+        "map_eligible": true,
+        "elevation_m": 212.4,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 17,
+        "linked_central": 17,
+        "linked_central_mapped": 17,
+        "linked_central_stone_mapped": 16,
+        "linked_central_reliable_elevation": 16,
+        "aggregation_count": 16,
+        "aggregation_class": "cluster",
+        "coord_group_size": 6,
+        "shared_coord_sites": "G012|G015|G016|G017|G018",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "S006",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.120141,
+          36.214011
+        ]
+      },
+      "properties": {
+        "site_id": "S006",
+        "name": "万仙楼",
+        "aliases": "望仙楼",
+        "zone": "红门至中天门段",
+        "parent_site_id": "",
+        "site_type": "楼阁",
+        "coord_grade": "B",
+        "coord_quality": "reference",
+        "coord_accuracy_m": 15,
+        "proxy_point": false,
+        "coord_source": "D7 sites.csv; OSM way/231869937",
+        "map_eligible": true,
+        "elevation_m": 285.4,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 18,
+        "linked_central": 18,
+        "linked_central_mapped": 18,
+        "linked_central_stone_mapped": 18,
+        "linked_central_reliable_elevation": 18,
+        "aggregation_count": 18,
+        "aggregation_class": "cluster",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "S007",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.116472,
+          36.221
+        ]
+      },
+      "properties": {
+        "site_id": "S007",
+        "name": "斗母宫",
+        "aliases": "斗姥宫|斗姆宫",
+        "zone": "红门至中天门段",
+        "parent_site_id": "",
+        "site_type": "宫观",
+        "coord_grade": "B",
+        "coord_quality": "reference",
+        "coord_accuracy_m": 20,
+        "proxy_point": false,
+        "coord_source": "D7 sites.csv; OSM way/231869930",
+        "map_eligible": true,
+        "elevation_m": 379.2,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 24,
+        "linked_central": 24,
+        "linked_central_mapped": 24,
+        "linked_central_stone_mapped": 24,
+        "linked_central_reliable_elevation": 24,
+        "aggregation_count": 24,
+        "aggregation_class": "cluster",
+        "coord_group_size": 2,
+        "shared_coord_sites": "G022",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "S008",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.117432,
+          36.225132
+        ]
+      },
+      "properties": {
+        "site_id": "S008",
+        "name": "经石峪",
+        "aliases": "晒经石|经石峪石刻群|经石峪景区",
+        "zone": "红门至中天门段",
+        "parent_site_id": "S007",
+        "site_type": "石刻群",
+        "coord_grade": "B",
+        "coord_quality": "reference",
+        "coord_accuracy_m": 15,
+        "proxy_point": false,
+        "coord_source": "D7 sites.csv; OSM node/13297147408",
+        "map_eligible": true,
+        "elevation_m": 461.5,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 30,
+        "linked_central": 30,
+        "linked_central_mapped": 30,
+        "linked_central_stone_mapped": 30,
+        "linked_central_reliable_elevation": 30,
+        "aggregation_count": 30,
+        "aggregation_class": "cluster",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "S009",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.108673,
+          36.234831
+        ]
+      },
+      "properties": {
+        "site_id": "S009",
+        "name": "壶天阁",
+        "aliases": "壶天阁坊|壶天阁南门",
+        "zone": "中天门沿线",
+        "parent_site_id": "S010",
+        "site_type": "楼阁",
+        "coord_grade": "B",
+        "coord_quality": "reference",
+        "coord_accuracy_m": 20,
+        "proxy_point": false,
+        "coord_source": "D7 sites.csv; OSM way/1449650446",
+        "map_eligible": true,
+        "elevation_m": 672.5,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 7,
+        "linked_central": 7,
+        "linked_central_mapped": 7,
+        "linked_central_stone_mapped": 7,
+        "linked_central_reliable_elevation": 7,
+        "aggregation_count": 7,
+        "aggregation_class": "cluster",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "S010",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.108326,
+          36.241042
+        ]
+      },
+      "properties": {
+        "site_id": "S010",
+        "name": "中天门",
+        "aliases": "二天门|中天门牌坊|中天门景区",
+        "zone": "中天门沿线",
+        "parent_site_id": "",
+        "site_type": "门",
+        "coord_grade": "B",
+        "coord_quality": "reference",
+        "coord_accuracy_m": 15,
+        "proxy_point": false,
+        "coord_source": "D7 sites.csv; OSM node/2898514408",
+        "map_eligible": true,
+        "elevation_m": 819.3,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 51,
+        "linked_central": 51,
+        "linked_central_mapped": 51,
+        "linked_central_stone_mapped": 51,
+        "linked_central_reliable_elevation": 51,
+        "aggregation_count": 51,
+        "aggregation_class": "cluster",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "S011",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.106763,
+          36.245854
+        ]
+      },
+      "properties": {
+        "site_id": "S011",
+        "name": "云步桥",
+        "aliases": "雲步橋|云步桥亭|云步桥瀑布",
+        "zone": "中天门沿线",
+        "parent_site_id": "S010",
+        "site_type": "桥",
+        "coord_grade": "B",
+        "coord_quality": "reference",
+        "coord_accuracy_m": 20,
+        "proxy_point": false,
+        "coord_source": "D7 sites.csv; OSM way/169049696",
+        "map_eligible": true,
+        "elevation_m": 923.6,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 84,
+        "linked_central": 84,
+        "linked_central_mapped": 84,
+        "linked_central_stone_mapped": 84,
+        "linked_central_reliable_elevation": 84,
+        "aggregation_count": 84,
+        "aggregation_class": "cluster",
+        "coord_group_size": 2,
+        "shared_coord_sites": "G095",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "S012",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.105054,
+          36.246449
+        ]
+      },
+      "properties": {
+        "site_id": "S012",
+        "name": "朝阳洞",
+        "aliases": "朝阳洞北",
+        "zone": "中天门沿线",
+        "parent_site_id": "S010",
+        "site_type": "洞",
+        "coord_grade": "B",
+        "coord_quality": "reference",
+        "coord_accuracy_m": 15,
+        "proxy_point": false,
+        "coord_source": "D7 sites.csv; OSM node/3796386255",
+        "map_eligible": true,
+        "elevation_m": 998.6,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 36,
+        "linked_central": 36,
+        "linked_central_mapped": 36,
+        "linked_central_stone_mapped": 36,
+        "linked_central_reliable_elevation": 36,
+        "aggregation_count": 36,
+        "aggregation_class": "cluster",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "S013",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.100724,
+          36.25223
+        ]
+      },
+      "properties": {
+        "site_id": "S013",
+        "name": "十八盘",
+        "aliases": "十八盘盘道|十八盘起点",
+        "zone": "中天门至南天门段",
+        "parent_site_id": "S010",
+        "site_type": "路段",
+        "coord_grade": "B",
+        "coord_quality": "reference",
+        "coord_accuracy_m": 30,
+        "proxy_point": false,
+        "coord_source": "D7 sites.csv; OSM way/169049691",
+        "map_eligible": true,
+        "elevation_m": 1225.5,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 3,
+        "linked_central": 3,
+        "linked_central_mapped": 3,
+        "linked_central_stone_mapped": 3,
+        "linked_central_reliable_elevation": 3,
+        "aggregation_count": 3,
+        "aggregation_class": "cluster",
+        "coord_group_size": 2,
+        "shared_coord_sites": "G026",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "S014",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.098369,
+          36.255489
+        ]
+      },
+      "properties": {
+        "site_id": "S014",
+        "name": "南天门",
+        "aliases": "南天门坊|南天门景区",
+        "zone": "岱顶及南天门",
+        "parent_site_id": "",
+        "site_type": "门",
+        "coord_grade": "B",
+        "coord_quality": "reference",
+        "coord_accuracy_m": 20,
+        "proxy_point": false,
+        "coord_source": "D7 sites.csv; OSM way/169049697",
+        "map_eligible": true,
+        "elevation_m": 1425.5,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 13,
+        "linked_central": 13,
+        "linked_central_mapped": 13,
+        "linked_central_stone_mapped": 13,
+        "linked_central_reliable_elevation": 13,
+        "aggregation_count": 13,
+        "aggregation_class": "cluster",
+        "coord_group_size": 8,
+        "shared_coord_sites": "G031|G033|G034|G039|G040|G092|G093",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "S015",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.100394,
+          36.255147
+        ]
+      },
+      "properties": {
+        "site_id": "S015",
+        "name": "天街",
+        "aliases": "天街北街|天街牌坊",
+        "zone": "岱顶及南天门",
+        "parent_site_id": "",
+        "site_type": "街",
+        "coord_grade": "B",
+        "coord_quality": "reference",
+        "coord_accuracy_m": 30,
+        "proxy_point": false,
+        "coord_source": "D7 sites.csv; OSM way/225011524",
+        "map_eligible": true,
+        "elevation_m": 1440.7,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 1,
+        "linked_central": 1,
+        "linked_central_mapped": 1,
+        "linked_central_stone_mapped": 1,
+        "linked_central_reliable_elevation": 1,
+        "aggregation_count": 1,
+        "aggregation_class": "single",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "S016",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.103182,
+          36.255495
+        ]
+      },
+      "properties": {
+        "site_id": "S016",
+        "name": "碧霞祠",
+        "aliases": "碧霞元君祠|碧霞祠南广场",
+        "zone": "岱顶及南天门",
+        "parent_site_id": "",
+        "site_type": "祠庙",
+        "coord_grade": "B",
+        "coord_quality": "reference",
+        "coord_accuracy_m": 20,
+        "proxy_point": false,
+        "coord_source": "D7 sites.csv; OSM relation/19918251",
+        "map_eligible": true,
+        "elevation_m": 1474.1,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 11,
+        "linked_central": 11,
+        "linked_central_mapped": 11,
+        "linked_central_stone_mapped": 11,
+        "linked_central_reliable_elevation": 11,
+        "aggregation_count": 11,
+        "aggregation_class": "cluster",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "S017",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.103494,
+          36.256173
+        ]
+      },
+      "properties": {
+        "site_id": "S017",
+        "name": "大观峰",
+        "aliases": "唐摩崖|大观峰摩崖|天下大观",
+        "zone": "岱顶及南天门",
+        "parent_site_id": "",
+        "site_type": "摩崖",
+        "coord_grade": "B",
+        "coord_quality": "reference",
+        "coord_accuracy_m": 15,
+        "proxy_point": false,
+        "coord_source": "D7 sites.csv; OSM node/3779053372",
+        "map_eligible": true,
+        "elevation_m": 1501.6,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 62,
+        "linked_central": 61,
+        "linked_central_mapped": 61,
+        "linked_central_stone_mapped": 61,
+        "linked_central_reliable_elevation": 61,
+        "aggregation_count": 61,
+        "aggregation_class": "cluster",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "S018",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.103265,
+          36.257004
+        ]
+      },
+      "properties": {
+        "site_id": "S018",
+        "name": "玉皇顶",
+        "aliases": "太平顶|玉皇顶景区",
+        "zone": "岱顶及南天门",
+        "parent_site_id": "",
+        "site_type": "峰",
+        "coord_grade": "B",
+        "coord_quality": "reference",
+        "coord_accuracy_m": 15,
+        "proxy_point": false,
+        "coord_source": "D7 sites.csv; OSM node/2338427466",
+        "map_eligible": true,
+        "elevation_m": 1527.8,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 9,
+        "linked_central": 8,
+        "linked_central_mapped": 8,
+        "linked_central_stone_mapped": 8,
+        "linked_central_reliable_elevation": 8,
+        "aggregation_count": 8,
+        "aggregation_class": "cluster",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "S019",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.105444,
+          36.255882
+        ]
+      },
+      "properties": {
+        "site_id": "S019",
+        "name": "日观峰",
+        "aliases": "日观峰观景台|探海石",
+        "zone": "岱顶及南天门",
+        "parent_site_id": "",
+        "site_type": "峰",
+        "coord_grade": "B",
+        "coord_quality": "reference",
+        "coord_accuracy_m": 15,
+        "proxy_point": false,
+        "coord_source": "D7 sites.csv; OSM node/6707653371",
+        "map_eligible": true,
+        "elevation_m": 1527.8,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 1,
+        "linked_central": 1,
+        "linked_central_mapped": 1,
+        "linked_central_stone_mapped": 1,
+        "linked_central_reliable_elevation": 1,
+        "aggregation_count": 1,
+        "aggregation_class": "single",
+        "coord_group_size": 2,
+        "shared_coord_sites": "G035",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "S020",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.106413,
+          36.246356
+        ]
+      },
+      "properties": {
+        "site_id": "S020",
+        "name": "五松亭",
+        "aliases": "五大夫松|五大夫松坊|五松亭",
+        "zone": "中天门沿线",
+        "parent_site_id": "S010",
+        "site_type": "楼阁",
+        "coord_grade": "B",
+        "coord_quality": "reference",
+        "coord_accuracy_m": 20,
+        "proxy_point": false,
+        "coord_source": "D7 sites.csv; OSM way/169049675",
+        "map_eligible": true,
+        "elevation_m": 937.8,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 11,
+        "linked_central": 11,
+        "linked_central_mapped": 11,
+        "linked_central_stone_mapped": 11,
+        "linked_central_reliable_elevation": 11,
+        "aggregation_count": 11,
+        "aggregation_class": "cluster",
+        "coord_group_size": 2,
+        "shared_coord_sites": "G094",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "S021",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.104941,
+          36.247146
+        ]
+      },
+      "properties": {
+        "site_id": "S021",
+        "name": "对松山",
+        "aliases": "对松山牌坊",
+        "zone": "中天门至南天门段",
+        "parent_site_id": "S010",
+        "site_type": "峰",
+        "coord_grade": "B",
+        "coord_quality": "reference",
+        "coord_accuracy_m": 15,
+        "proxy_point": false,
+        "coord_source": "D7 sites.csv; OSM node/13298430820",
+        "map_eligible": true,
+        "elevation_m": 1014.6,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 6,
+        "linked_central": 6,
+        "linked_central_mapped": 6,
+        "linked_central_stone_mapped": 6,
+        "linked_central_reliable_elevation": 6,
+        "aggregation_count": 6,
+        "aggregation_class": "cluster",
+        "coord_group_size": 3,
+        "shared_coord_sites": "G029|G030",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G001",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1253367,
+          36.1932775
+        ]
+      },
+      "properties": {
+        "site_id": "G001",
+        "name": "配天门",
+        "aliases": "配天门东侧|配天门西侧",
+        "zone": "岱庙",
+        "parent_site_id": "S001",
+        "site_type": "门",
+        "coord_grade": "B",
+        "coord_quality": "osm_way_center",
+        "coord_accuracy_m": 15,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 way/338315984",
+        "map_eligible": true,
+        "elevation_m": 151.9,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 20,
+        "linked_central": 20,
+        "linked_central_mapped": 20,
+        "linked_central_stone_mapped": 20,
+        "linked_central_reliable_elevation": 20,
+        "aggregation_count": 20,
+        "aggregation_class": "cluster",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G002",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1250923,
+          36.1948751
+        ]
+      },
+      "properties": {
+        "site_id": "G002",
+        "name": "天贶殿",
+        "aliases": "天贶殿东|天贶殿西",
+        "zone": "岱庙",
+        "parent_site_id": "S001",
+        "site_type": "殿",
+        "coord_grade": "B",
+        "coord_quality": "osm_way_center",
+        "coord_accuracy_m": 20,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 way/338316025",
+        "map_eligible": true,
+        "elevation_m": 155.5,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 22,
+        "linked_central": 22,
+        "linked_central_mapped": 22,
+        "linked_central_stone_mapped": 22,
+        "linked_central_reliable_elevation": 22,
+        "aggregation_count": 22,
+        "aggregation_class": "cluster",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G003",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.125082,
+          36.194706
+        ]
+      },
+      "properties": {
+        "site_id": "G003",
+        "name": "汉柏院",
+        "aliases": "汉柏亭|汉柏第一",
+        "zone": "岱庙",
+        "parent_site_id": "S001",
+        "site_type": "院落",
+        "coord_grade": "C",
+        "coord_quality": "parent_within",
+        "coord_accuracy_m": 100,
+        "proxy_point": true,
+        "coord_source": "父景点 S001（岱庙）坐标",
+        "map_eligible": true,
+        "elevation_m": 153.4,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 84,
+        "linked_central": 84,
+        "linked_central_mapped": 84,
+        "linked_central_stone_mapped": 84,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 84,
+        "aggregation_class": "cluster",
+        "coord_group_size": 5,
+        "shared_coord_sites": "G004|G006|G007|S001",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G004",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.125082,
+          36.194706
+        ]
+      },
+      "properties": {
+        "site_id": "G004",
+        "name": "东御座",
+        "aliases": "",
+        "zone": "岱庙",
+        "parent_site_id": "S001",
+        "site_type": "院落",
+        "coord_grade": "C",
+        "coord_quality": "parent_within",
+        "coord_accuracy_m": 100,
+        "proxy_point": true,
+        "coord_source": "父景点 S001（岱庙）坐标",
+        "map_eligible": true,
+        "elevation_m": 153.4,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 3,
+        "linked_central": 3,
+        "linked_central_mapped": 3,
+        "linked_central_stone_mapped": 3,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 3,
+        "aggregation_class": "cluster",
+        "coord_group_size": 5,
+        "shared_coord_sites": "G003|G006|G007|S001",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G005",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1242042,
+          36.1940509
+        ]
+      },
+      "properties": {
+        "site_id": "G005",
+        "name": "雨花道院",
+        "aliases": "",
+        "zone": "岱庙",
+        "parent_site_id": "S001",
+        "site_type": "道院",
+        "coord_grade": "B",
+        "coord_quality": "osm_way_center",
+        "coord_accuracy_m": 20,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 way/376480945",
+        "map_eligible": true,
+        "elevation_m": 151.2,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 5,
+        "linked_central": 5,
+        "linked_central_mapped": 5,
+        "linked_central_stone_mapped": 5,
+        "linked_central_reliable_elevation": 5,
+        "aggregation_count": 5,
+        "aggregation_class": "cluster",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G006",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.125082,
+          36.194706
+        ]
+      },
+      "properties": {
+        "site_id": "G006",
+        "name": "遥参亭",
+        "aliases": "",
+        "zone": "岱庙",
+        "parent_site_id": "S001",
+        "site_type": "亭",
+        "coord_grade": "C",
+        "coord_quality": "parent_within",
+        "coord_accuracy_m": 120,
+        "proxy_point": true,
+        "coord_source": "父景点 S001（岱庙）坐标",
+        "map_eligible": true,
+        "elevation_m": 153.4,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 4,
+        "linked_central": 4,
+        "linked_central_mapped": 4,
+        "linked_central_stone_mapped": 4,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 4,
+        "aggregation_class": "cluster",
+        "coord_group_size": 5,
+        "shared_coord_sites": "G003|G004|G007|S001",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G007",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.125082,
+          36.194706
+        ]
+      },
+      "properties": {
+        "site_id": "G007",
+        "name": "正阳门",
+        "aliases": "",
+        "zone": "岱庙",
+        "parent_site_id": "S001",
+        "site_type": "门",
+        "coord_grade": "C",
+        "coord_quality": "parent_within",
+        "coord_accuracy_m": 100,
+        "proxy_point": true,
+        "coord_source": "父景点 S001（岱庙）坐标",
+        "map_eligible": true,
+        "elevation_m": 153.4,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 0,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 5,
+        "shared_coord_sites": "G003|G004|G006|S001",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G008",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1249348,
+          36.1958673
+        ]
+      },
+      "properties": {
+        "site_id": "G008",
+        "name": "厚载门",
+        "aliases": "",
+        "zone": "岱庙",
+        "parent_site_id": "S001",
+        "site_type": "门",
+        "coord_grade": "B",
+        "coord_quality": "osm_way_center",
+        "coord_accuracy_m": 20,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 way/338316027",
+        "map_eligible": true,
+        "elevation_m": 155.1,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 0,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G009",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1244946,
+          36.2002122
+        ]
+      },
+      "properties": {
+        "site_id": "G009",
+        "name": "岱宗坊",
+        "aliases": "",
+        "zone": "岱庙",
+        "parent_site_id": "",
+        "site_type": "坊",
+        "coord_grade": "B",
+        "coord_quality": "osm_node",
+        "coord_accuracy_m": 15,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 node/2338544266",
+        "map_eligible": true,
+        "elevation_m": 167.9,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 0,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G010",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1219964,
+          36.2101984
+        ]
+      },
+      "properties": {
+        "site_id": "G010",
+        "name": "一天门",
+        "aliases": "一天门坊",
+        "zone": "红门至中天门段",
+        "parent_site_id": "S005",
+        "site_type": "坊",
+        "coord_grade": "B",
+        "coord_quality": "osm_node",
+        "coord_accuracy_m": 15,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 node/13298401198",
+        "map_eligible": true,
+        "elevation_m": 249.1,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 4,
+        "linked_central": 4,
+        "linked_central_mapped": 4,
+        "linked_central_stone_mapped": 4,
+        "linked_central_reliable_elevation": 4,
+        "aggregation_count": 4,
+        "aggregation_class": "cluster",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G011",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.121842,
+          36.2105243
+        ]
+      },
+      "properties": {
+        "site_id": "G011",
+        "name": "孔子登临处",
+        "aliases": "孔子登临处坊",
+        "zone": "红门至中天门段",
+        "parent_site_id": "S005",
+        "site_type": "坊",
+        "coord_grade": "B",
+        "coord_quality": "osm_node",
+        "coord_accuracy_m": 15,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 node/13298401197",
+        "map_eligible": true,
+        "elevation_m": 255.9,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 6,
+        "linked_central": 6,
+        "linked_central_mapped": 6,
+        "linked_central_stone_mapped": 6,
+        "linked_central_reliable_elevation": 6,
+        "aggregation_count": 6,
+        "aggregation_class": "cluster",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G012",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.120237,
+          36.207215
+        ]
+      },
+      "properties": {
+        "site_id": "G012",
+        "name": "小泰山庙",
+        "aliases": "小泰山",
+        "zone": "红门至中天门段",
+        "parent_site_id": "S005",
+        "site_type": "庙",
+        "coord_grade": "C",
+        "coord_quality": "parent_proxy",
+        "coord_accuracy_m": 265,
+        "proxy_point": true,
+        "coord_source": "父景点 S005（红门）坐标",
+        "map_eligible": true,
+        "elevation_m": 212.4,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 33,
+        "linked_central": 29,
+        "linked_central_mapped": 29,
+        "linked_central_stone_mapped": 29,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 29,
+        "aggregation_class": "cluster",
+        "coord_group_size": 6,
+        "shared_coord_sites": "G015|G016|G017|G018|S005",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G014",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1121725,
+          36.2306642
+        ]
+      },
+      "properties": {
+        "site_id": "G014",
+        "name": "总理奉安纪念碑",
+        "aliases": "总理纪念碑|奉安纪念碑",
+        "zone": "红门至中天门段",
+        "parent_site_id": "S007",
+        "site_type": "纪念碑",
+        "coord_grade": "B",
+        "coord_quality": "osm_node",
+        "coord_accuracy_m": 15,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 node/13300412627",
+        "map_eligible": true,
+        "elevation_m": 575.0,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 4,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G015",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.120237,
+          36.207215
+        ]
+      },
+      "properties": {
+        "site_id": "G015",
+        "name": "高老桥",
+        "aliases": "老高桥",
+        "zone": "红门至中天门段",
+        "parent_site_id": "S005",
+        "site_type": "桥",
+        "coord_grade": "C",
+        "coord_quality": "parent_proxy",
+        "coord_accuracy_m": 300,
+        "proxy_point": true,
+        "coord_source": "父景点 S005（红门）坐标",
+        "map_eligible": true,
+        "elevation_m": 212.4,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 4,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 6,
+        "shared_coord_sites": "G012|G016|G017|G018|S005",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G016",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.120237,
+          36.207215
+        ]
+      },
+      "properties": {
+        "site_id": "G016",
+        "name": "且止亭",
+        "aliases": "",
+        "zone": "红门至中天门段",
+        "parent_site_id": "S005",
+        "site_type": "亭",
+        "coord_grade": "C",
+        "coord_quality": "parent_proxy",
+        "coord_accuracy_m": 300,
+        "proxy_point": true,
+        "coord_source": "父景点 S005（红门）坐标",
+        "map_eligible": true,
+        "elevation_m": 212.4,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 2,
+        "linked_central": 1,
+        "linked_central_mapped": 1,
+        "linked_central_stone_mapped": 1,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 1,
+        "aggregation_class": "single",
+        "coord_group_size": 6,
+        "shared_coord_sites": "G012|G015|G017|G018|S005",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G017",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.120237,
+          36.207215
+        ]
+      },
+      "properties": {
+        "site_id": "G017",
+        "name": "泮黄岭",
+        "aliases": "",
+        "zone": "红门至中天门段",
+        "parent_site_id": "S005",
+        "site_type": "岭",
+        "coord_grade": "C",
+        "coord_quality": "parent_proxy",
+        "coord_accuracy_m": 400,
+        "proxy_point": true,
+        "coord_source": "父景点 S005（红门）坐标",
+        "map_eligible": true,
+        "elevation_m": 212.4,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 2,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 6,
+        "shared_coord_sites": "G012|G015|G016|G018|S005",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G018",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.120237,
+          36.207215
+        ]
+      },
+      "properties": {
+        "site_id": "G018",
+        "name": "歇马崖",
+        "aliases": "",
+        "zone": "红门至中天门段",
+        "parent_site_id": "S005",
+        "site_type": "崖",
+        "coord_grade": "C",
+        "coord_quality": "parent_proxy",
+        "coord_accuracy_m": 400,
+        "proxy_point": true,
+        "coord_source": "父景点 S005（红门）坐标",
+        "map_eligible": true,
+        "elevation_m": 212.4,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 1,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 6,
+        "shared_coord_sites": "G012|G015|G016|G017|S005",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G019",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1158298,
+          36.2218273
+        ]
+      },
+      "properties": {
+        "site_id": "G019",
+        "name": "三官庙",
+        "aliases": "",
+        "zone": "红门至中天门段",
+        "parent_site_id": "S007",
+        "site_type": "庙",
+        "coord_grade": "B",
+        "coord_quality": "osm_node",
+        "coord_accuracy_m": 15,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 node/4267413989",
+        "map_eligible": true,
+        "elevation_m": 399.7,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 10,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G020",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.114405,
+          36.2260001
+        ]
+      },
+      "properties": {
+        "site_id": "G020",
+        "name": "碧霞灵应宫",
+        "aliases": "碧霞灵应宫东|碧霞灵应宫西",
+        "zone": "红门至中天门段",
+        "parent_site_id": "G088",
+        "site_type": "宫观",
+        "coord_grade": "B",
+        "coord_quality": "osm_node",
+        "coord_accuracy_m": 15,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 node/4267416593",
+        "map_eligible": true,
+        "elevation_m": 479.1,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 3,
+        "linked_central": 3,
+        "linked_central_mapped": 3,
+        "linked_central_stone_mapped": 3,
+        "linked_central_reliable_elevation": 3,
+        "aggregation_count": 3,
+        "aggregation_class": "cluster",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G021",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1145626,
+          36.2257356
+        ]
+      },
+      "properties": {
+        "site_id": "G021",
+        "name": "水帘洞",
+        "aliases": "水帘洞坊",
+        "zone": "红门至中天门段",
+        "parent_site_id": "G088",
+        "site_type": "洞",
+        "coord_grade": "B",
+        "coord_quality": "osm_node",
+        "coord_accuracy_m": 15,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 node/13298401195",
+        "map_eligible": true,
+        "elevation_m": 473.9,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 2,
+        "linked_central": 1,
+        "linked_central_mapped": 1,
+        "linked_central_stone_mapped": 1,
+        "linked_central_reliable_elevation": 1,
+        "aggregation_count": 1,
+        "aggregation_class": "single",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G022",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.116472,
+          36.221
+        ]
+      },
+      "properties": {
+        "site_id": "G022",
+        "name": "漱玉桥",
+        "aliases": "",
+        "zone": "红门至中天门段",
+        "parent_site_id": "S007",
+        "site_type": "桥",
+        "coord_grade": "C",
+        "coord_quality": "parent_proxy",
+        "coord_accuracy_m": 270,
+        "proxy_point": true,
+        "coord_source": "父景点 S007（斗母宫）坐标",
+        "map_eligible": true,
+        "elevation_m": 379.2,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 1,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 2,
+        "shared_coord_sites": "S007",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G023",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1140031,
+          36.2275719
+        ]
+      },
+      "properties": {
+        "site_id": "G023",
+        "name": "东西桥",
+        "aliases": "",
+        "zone": "红门至中天门段",
+        "parent_site_id": "S007",
+        "site_type": "桥",
+        "coord_grade": "B",
+        "coord_quality": "osm_node",
+        "coord_accuracy_m": 15,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 node/13299584431",
+        "map_eligible": true,
+        "elevation_m": 495.1,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 7,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G024",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.119865,
+          36.2206472
+        ]
+      },
+      "properties": {
+        "site_id": "G024",
+        "name": "罗汉崖",
+        "aliases": "",
+        "zone": "红门至中天门段",
+        "parent_site_id": "S007",
+        "site_type": "崖",
+        "coord_grade": "B",
+        "coord_quality": "osm_node",
+        "coord_accuracy_m": 15,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 node/3796386238",
+        "map_eligible": true,
+        "elevation_m": 383.7,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 4,
+        "linked_central": 4,
+        "linked_central_mapped": 4,
+        "linked_central_stone_mapped": 4,
+        "linked_central_reliable_elevation": 4,
+        "aggregation_count": 4,
+        "aggregation_class": "cluster",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G026",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.100724,
+          36.25223
+        ]
+      },
+      "properties": {
+        "site_id": "G026",
+        "name": "开山",
+        "aliases": "",
+        "zone": "中天门至南天门段",
+        "parent_site_id": "S013",
+        "site_type": "山",
+        "coord_grade": "C",
+        "coord_quality": "parent_proxy",
+        "coord_accuracy_m": 300,
+        "proxy_point": true,
+        "coord_source": "父景点 S013（十八盘）坐标",
+        "map_eligible": true,
+        "elevation_m": 1225.5,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 4,
+        "linked_central": 4,
+        "linked_central_mapped": 4,
+        "linked_central_stone_mapped": 4,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 4,
+        "aggregation_class": "cluster",
+        "coord_group_size": 2,
+        "shared_coord_sites": "S013",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G027",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1005043,
+          36.2526215
+        ]
+      },
+      "properties": {
+        "site_id": "G027",
+        "name": "龙门坊",
+        "aliases": "龙门牌坊",
+        "zone": "中天门至南天门段",
+        "parent_site_id": "S013",
+        "site_type": "坊",
+        "coord_grade": "B",
+        "coord_quality": "osm_node",
+        "coord_accuracy_m": 15,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 node/13298430822",
+        "map_eligible": true,
+        "elevation_m": 1233.8,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 3,
+        "linked_central": 3,
+        "linked_central_mapped": 3,
+        "linked_central_stone_mapped": 3,
+        "linked_central_reliable_elevation": 3,
+        "aggregation_count": 3,
+        "aggregation_class": "cluster",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G028",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.0994148,
+          36.2546169
+        ]
+      },
+      "properties": {
+        "site_id": "G028",
+        "name": "升仙坊",
+        "aliases": "升仙房",
+        "zone": "中天门至南天门段",
+        "parent_site_id": "S013",
+        "site_type": "坊",
+        "coord_grade": "B",
+        "coord_quality": "osm_node",
+        "coord_accuracy_m": 15,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 node/3444365415",
+        "map_eligible": true,
+        "elevation_m": 1374.8,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 21,
+        "linked_central": 21,
+        "linked_central_mapped": 21,
+        "linked_central_stone_mapped": 21,
+        "linked_central_reliable_elevation": 21,
+        "aggregation_count": 21,
+        "aggregation_class": "cluster",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G029",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.104941,
+          36.247146
+        ]
+      },
+      "properties": {
+        "site_id": "G029",
+        "name": "对松亭",
+        "aliases": "",
+        "zone": "中天门至南天门段",
+        "parent_site_id": "S021",
+        "site_type": "亭",
+        "coord_grade": "C",
+        "coord_quality": "parent_within",
+        "coord_accuracy_m": 150,
+        "proxy_point": true,
+        "coord_source": "父景点 S021（对松山）坐标",
+        "map_eligible": true,
+        "elevation_m": 1014.6,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 2,
+        "linked_central": 2,
+        "linked_central_mapped": 2,
+        "linked_central_stone_mapped": 2,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 2,
+        "aggregation_class": "cluster",
+        "coord_group_size": 3,
+        "shared_coord_sites": "G030|S021",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G030",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.104941,
+          36.247146
+        ]
+      },
+      "properties": {
+        "site_id": "G030",
+        "name": "梦仙龛",
+        "aliases": "",
+        "zone": "中天门至南天门段",
+        "parent_site_id": "S021",
+        "site_type": "龛",
+        "coord_grade": "C",
+        "coord_quality": "parent_proxy",
+        "coord_accuracy_m": 300,
+        "proxy_point": true,
+        "coord_source": "父景点 S021（对松山）坐标",
+        "map_eligible": true,
+        "elevation_m": 1014.6,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 12,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 3,
+        "shared_coord_sites": "G029|S021",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G031",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.098369,
+          36.255489
+        ]
+      },
+      "properties": {
+        "site_id": "G031",
+        "name": "摩空阁",
+        "aliases": "",
+        "zone": "岱顶及南天门",
+        "parent_site_id": "S014",
+        "site_type": "阁",
+        "coord_grade": "C",
+        "coord_quality": "parent_within",
+        "coord_accuracy_m": 100,
+        "proxy_point": true,
+        "coord_source": "父景点 S014（南天门）坐标",
+        "map_eligible": true,
+        "elevation_m": 1425.5,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 1,
+        "linked_central": 1,
+        "linked_central_mapped": 1,
+        "linked_central_stone_mapped": 1,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 1,
+        "aggregation_class": "single",
+        "coord_group_size": 8,
+        "shared_coord_sites": "G033|G034|G039|G040|G092|G093|S014",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G032",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.0996908,
+          36.2549725
+        ]
+      },
+      "properties": {
+        "site_id": "G032",
+        "name": "白云亭",
+        "aliases": "",
+        "zone": "岱顶及南天门",
+        "parent_site_id": "S014",
+        "site_type": "亭",
+        "coord_grade": "B",
+        "coord_quality": "osm_node",
+        "coord_accuracy_m": 15,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 node/2338418536",
+        "map_eligible": true,
+        "elevation_m": 1430.9,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 2,
+        "linked_central": 2,
+        "linked_central_mapped": 2,
+        "linked_central_stone_mapped": 2,
+        "linked_central_reliable_elevation": 2,
+        "aggregation_count": 2,
+        "aggregation_class": "cluster",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G033",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.098369,
+          36.255489
+        ]
+      },
+      "properties": {
+        "site_id": "G033",
+        "name": "白云居",
+        "aliases": "",
+        "zone": "岱顶及南天门",
+        "parent_site_id": "S014",
+        "site_type": "建筑",
+        "coord_grade": "C",
+        "coord_quality": "parent_within",
+        "coord_accuracy_m": 150,
+        "proxy_point": true,
+        "coord_source": "父景点 S014（南天门）坐标",
+        "map_eligible": true,
+        "elevation_m": 1425.5,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 3,
+        "linked_central": 3,
+        "linked_central_mapped": 3,
+        "linked_central_stone_mapped": 3,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 3,
+        "aggregation_class": "cluster",
+        "coord_group_size": 8,
+        "shared_coord_sites": "G031|G034|G039|G040|G092|G093|S014",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G034",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.098369,
+          36.255489
+        ]
+      },
+      "properties": {
+        "site_id": "G034",
+        "name": "西天门",
+        "aliases": "",
+        "zone": "岱顶及南天门",
+        "parent_site_id": "S014",
+        "site_type": "门",
+        "coord_grade": "C",
+        "coord_quality": "parent_proxy",
+        "coord_accuracy_m": 400,
+        "proxy_point": true,
+        "coord_source": "父景点 S014（南天门）坐标",
+        "map_eligible": true,
+        "elevation_m": 1425.5,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 1,
+        "linked_central": 1,
+        "linked_central_mapped": 1,
+        "linked_central_stone_mapped": 1,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 1,
+        "aggregation_class": "single",
+        "coord_group_size": 8,
+        "shared_coord_sites": "G031|G033|G039|G040|G092|G093|S014",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G035",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.105444,
+          36.255882
+        ]
+      },
+      "properties": {
+        "site_id": "G035",
+        "name": "月观亭",
+        "aliases": "",
+        "zone": "岱顶及南天门",
+        "parent_site_id": "S019",
+        "site_type": "亭",
+        "coord_grade": "C",
+        "coord_quality": "parent_proxy",
+        "coord_accuracy_m": 300,
+        "proxy_point": true,
+        "coord_source": "父景点 S019（日观峰）坐标",
+        "map_eligible": true,
+        "elevation_m": 1527.8,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 2,
+        "linked_central": 2,
+        "linked_central_mapped": 2,
+        "linked_central_stone_mapped": 2,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 2,
+        "aggregation_class": "cluster",
+        "coord_group_size": 2,
+        "shared_coord_sites": "S019",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G036",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1000601,
+          36.255478
+        ]
+      },
+      "properties": {
+        "site_id": "G036",
+        "name": "凤凰山",
+        "aliases": "凤凰山顶",
+        "zone": "岱顶及南天门",
+        "parent_site_id": "S015",
+        "site_type": "山",
+        "coord_grade": "C",
+        "coord_quality": "osm_adjacent",
+        "coord_accuracy_m": 30,
+        "proxy_point": true,
+        "coord_source": "OSM Overpass 2026-12-06 node/13339543232（凤凰山崖刻）",
+        "map_eligible": true,
+        "elevation_m": 1458.8,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 4,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G037",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.0996755,
+          36.2549019
+        ]
+      },
+      "properties": {
+        "site_id": "G037",
+        "name": "白云洞",
+        "aliases": "白雲洞",
+        "zone": "岱顶及南天门",
+        "parent_site_id": "S014",
+        "site_type": "洞",
+        "coord_grade": "B",
+        "coord_quality": "osm_node",
+        "coord_accuracy_m": 15,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 node/13356418527",
+        "map_eligible": true,
+        "elevation_m": 1421.5,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 9,
+        "linked_central": 3,
+        "linked_central_mapped": 3,
+        "linked_central_stone_mapped": 3,
+        "linked_central_reliable_elevation": 3,
+        "aggregation_count": 3,
+        "aggregation_class": "cluster",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G038",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1003419,
+          36.2550219
+        ]
+      },
+      "properties": {
+        "site_id": "G038",
+        "name": "青云洞",
+        "aliases": "",
+        "zone": "岱顶及南天门",
+        "parent_site_id": "S014",
+        "site_type": "洞",
+        "coord_grade": "B",
+        "coord_quality": "osm_node",
+        "coord_accuracy_m": 15,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 node/13356418536",
+        "map_eligible": true,
+        "elevation_m": 1433.7,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 2,
+        "linked_central": 1,
+        "linked_central_mapped": 1,
+        "linked_central_stone_mapped": 1,
+        "linked_central_reliable_elevation": 1,
+        "aggregation_count": 1,
+        "aggregation_class": "single",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G039",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.098369,
+          36.255489
+        ]
+      },
+      "properties": {
+        "site_id": "G039",
+        "name": "锁云岩",
+        "aliases": "",
+        "zone": "岱顶及南天门",
+        "parent_site_id": "S014",
+        "site_type": "岩",
+        "coord_grade": "C",
+        "coord_quality": "parent_proxy",
+        "coord_accuracy_m": 300,
+        "proxy_point": true,
+        "coord_source": "父景点 S014（南天门）坐标",
+        "map_eligible": true,
+        "elevation_m": 1425.5,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 2,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 8,
+        "shared_coord_sites": "G031|G033|G034|G040|G092|G093|S014",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G040",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.098369,
+          36.255489
+        ]
+      },
+      "properties": {
+        "site_id": "G040",
+        "name": "莲花峰",
+        "aliases": "",
+        "zone": "岱顶及南天门",
+        "parent_site_id": "S014",
+        "site_type": "峰",
+        "coord_grade": "C",
+        "coord_quality": "parent_proxy",
+        "coord_accuracy_m": 400,
+        "proxy_point": true,
+        "coord_source": "父景点 S014（南天门）坐标",
+        "map_eligible": true,
+        "elevation_m": 1425.5,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 1,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 8,
+        "shared_coord_sites": "G031|G033|G034|G039|G092|G093|S014",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G041",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1021136,
+          36.2560343
+        ]
+      },
+      "properties": {
+        "site_id": "G041",
+        "name": "孔子庙",
+        "aliases": "",
+        "zone": "岱顶及南天门",
+        "parent_site_id": "S018",
+        "site_type": "庙",
+        "coord_grade": "B",
+        "coord_quality": "osm_way_center",
+        "coord_accuracy_m": 20,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 way/231867528",
+        "map_eligible": true,
+        "elevation_m": 1480.1,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 16,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G042",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1029359,
+          36.2563272
+        ]
+      },
+      "properties": {
+        "site_id": "G042",
+        "name": "青帝宫",
+        "aliases": "",
+        "zone": "岱顶及南天门",
+        "parent_site_id": "S018",
+        "site_type": "宫观",
+        "coord_grade": "B",
+        "coord_quality": "osm_way_center",
+        "coord_accuracy_m": 20,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 way/231867580",
+        "map_eligible": true,
+        "elevation_m": 1501.0,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 4,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G043",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1032308,
+          36.2568516
+        ]
+      },
+      "properties": {
+        "site_id": "G043",
+        "name": "无字碑",
+        "aliases": "",
+        "zone": "岱顶及南天门",
+        "parent_site_id": "S018",
+        "site_type": "碑",
+        "coord_grade": "B",
+        "coord_quality": "osm_node",
+        "coord_accuracy_m": 15,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 node/3779053388",
+        "map_eligible": true,
+        "elevation_m": 1524.6,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 2,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G044",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1032728,
+          36.2570912
+        ]
+      },
+      "properties": {
+        "site_id": "G044",
+        "name": "玉皇庙",
+        "aliases": "",
+        "zone": "岱顶及南天门",
+        "parent_site_id": "S018",
+        "site_type": "庙",
+        "coord_grade": "B",
+        "coord_quality": "osm_way_center",
+        "coord_accuracy_m": 20,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 way/1309402840",
+        "map_eligible": true,
+        "elevation_m": 1525.9,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 47,
+        "linked_central": 47,
+        "linked_central_mapped": 44,
+        "linked_central_stone_mapped": 44,
+        "linked_central_reliable_elevation": 44,
+        "aggregation_count": 44,
+        "aggregation_class": "cluster",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G045",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1014194,
+          36.2581064
+        ]
+      },
+      "properties": {
+        "site_id": "G045",
+        "name": "丈人峰",
+        "aliases": "",
+        "zone": "岱顶及南天门",
+        "parent_site_id": "S018",
+        "site_type": "峰",
+        "coord_grade": "C",
+        "coord_quality": "osm_adjacent",
+        "coord_accuracy_m": 30,
+        "proxy_point": true,
+        "coord_source": "OSM Overpass 2026-12-06 node/6707653369（丈人峰石刻）",
+        "map_eligible": true,
+        "elevation_m": 1508.4,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 3,
+        "linked_central": 3,
+        "linked_central_mapped": 3,
+        "linked_central_stone_mapped": 3,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 3,
+        "aggregation_class": "cluster",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": "I10"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G046",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1059727,
+          36.2543417
+        ]
+      },
+      "properties": {
+        "site_id": "G046",
+        "name": "瞻鲁台",
+        "aliases": "",
+        "zone": "岱顶及南天门",
+        "parent_site_id": "S019",
+        "site_type": "台",
+        "coord_grade": "B",
+        "coord_quality": "osm_node",
+        "coord_accuracy_m": 15,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 node/3777927153",
+        "map_eligible": true,
+        "elevation_m": 1464.4,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 14,
+        "linked_central": 14,
+        "linked_central_mapped": 14,
+        "linked_central_stone_mapped": 14,
+        "linked_central_reliable_elevation": 14,
+        "aggregation_count": 14,
+        "aggregation_class": "cluster",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G047",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1052892,
+          36.2549106
+        ]
+      },
+      "properties": {
+        "site_id": "G047",
+        "name": "仙人桥",
+        "aliases": "",
+        "zone": "岱顶及南天门",
+        "parent_site_id": "S019",
+        "site_type": "桥",
+        "coord_grade": "B",
+        "coord_quality": "osm_node",
+        "coord_accuracy_m": 15,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 node/3779053385",
+        "map_eligible": true,
+        "elevation_m": 1497.9,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 7,
+        "linked_central": 7,
+        "linked_central_mapped": 7,
+        "linked_central_stone_mapped": 7,
+        "linked_central_reliable_elevation": 7,
+        "aggregation_count": 7,
+        "aggregation_class": "cluster",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G048",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1057283,
+          36.2562432
+        ]
+      },
+      "properties": {
+        "site_id": "G048",
+        "name": "拱北石",
+        "aliases": "",
+        "zone": "岱顶及南天门",
+        "parent_site_id": "S019",
+        "site_type": "石",
+        "coord_grade": "B",
+        "coord_quality": "osm_node",
+        "coord_accuracy_m": 15,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 node/3779053333",
+        "map_eligible": true,
+        "elevation_m": 1524.0,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 6,
+        "linked_central": 6,
+        "linked_central_mapped": 6,
+        "linked_central_stone_mapped": 6,
+        "linked_central_reliable_elevation": 6,
+        "aggregation_count": 6,
+        "aggregation_class": "cluster",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G049",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1055431,
+          36.2557725
+        ]
+      },
+      "properties": {
+        "site_id": "G049",
+        "name": "岱顶气象台",
+        "aliases": "气象台",
+        "zone": "岱顶及南天门",
+        "parent_site_id": "S019",
+        "site_type": "台站",
+        "coord_grade": "B",
+        "coord_quality": "osm_way_center",
+        "coord_accuracy_m": 20,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 way/374403798（日观峰气象站）",
+        "map_eligible": true,
+        "elevation_m": 1527.0,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 11,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G050",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1154644,
+          36.1826051
+        ]
+      },
+      "properties": {
+        "site_id": "G050",
+        "name": "灵应宫",
+        "aliases": "靈應宮",
+        "zone": "灵应宫待定",
+        "parent_site_id": "",
+        "site_type": "宫观",
+        "coord_grade": "B",
+        "coord_quality": "osm_way_center",
+        "coord_accuracy_m": 20,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 way/529967189",
+        "map_eligible": true,
+        "elevation_m": 139.5,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 27,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G051",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1253892,
+          36.2068292
+        ]
+      },
+      "properties": {
+        "site_id": "G051",
+        "name": "王母池",
+        "aliases": "王母桥",
+        "zone": "岱麓南麓相关点位",
+        "parent_site_id": "",
+        "site_type": "宫观",
+        "coord_grade": "B",
+        "coord_quality": "osm_way_center",
+        "coord_accuracy_m": 20,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 way/374511464",
+        "map_eligible": true,
+        "elevation_m": 208.7,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 12,
+        "linked_central": 12,
+        "linked_central_mapped": 12,
+        "linked_central_stone_mapped": 12,
+        "linked_central_reliable_elevation": 12,
+        "aggregation_count": 12,
+        "aggregation_class": "cluster",
+        "coord_group_size": 3,
+        "shared_coord_sites": "G052|G053",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G052",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1253892,
+          36.2068292
+        ]
+      },
+      "properties": {
+        "site_id": "G052",
+        "name": "吕祖洞",
+        "aliases": "",
+        "zone": "岱麓南麓相关点位",
+        "parent_site_id": "G051",
+        "site_type": "洞",
+        "coord_grade": "C",
+        "coord_quality": "parent_within",
+        "coord_accuracy_m": 150,
+        "proxy_point": true,
+        "coord_source": "父景点 G051（王母池）坐标",
+        "map_eligible": true,
+        "elevation_m": 208.7,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 10,
+        "linked_central": 10,
+        "linked_central_mapped": 10,
+        "linked_central_stone_mapped": 10,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 10,
+        "aggregation_class": "cluster",
+        "coord_group_size": 3,
+        "shared_coord_sites": "G051|G053",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G053",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1253892,
+          36.2068292
+        ]
+      },
+      "properties": {
+        "site_id": "G053",
+        "name": "八仙桥",
+        "aliases": "",
+        "zone": "岱麓南麓相关点位",
+        "parent_site_id": "G051",
+        "site_type": "桥",
+        "coord_grade": "C",
+        "coord_quality": "parent_proxy",
+        "coord_accuracy_m": 270,
+        "proxy_point": true,
+        "coord_source": "父景点 G051（王母池）坐标",
+        "map_eligible": true,
+        "elevation_m": 208.7,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 11,
+        "linked_central": 1,
+        "linked_central_mapped": 1,
+        "linked_central_stone_mapped": 1,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 1,
+        "aggregation_class": "single",
+        "coord_group_size": 3,
+        "shared_coord_sites": "G051|G052",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G054",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1275933,
+          36.2070325
+        ]
+      },
+      "properties": {
+        "site_id": "G054",
+        "name": "虎山",
+        "aliases": "虎山公园|虎山水库",
+        "zone": "岱麓南麓相关点位",
+        "parent_site_id": "",
+        "site_type": "山",
+        "coord_grade": "B",
+        "coord_quality": "osm_node",
+        "coord_accuracy_m": 20,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 node/4002310073",
+        "map_eligible": true,
+        "elevation_m": 209.7,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 5,
+        "linked_central": 5,
+        "linked_central_mapped": 5,
+        "linked_central_stone_mapped": 5,
+        "linked_central_reliable_elevation": 5,
+        "aggregation_count": 5,
+        "aggregation_class": "cluster",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G055",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.106006,
+          36.2154546
+        ]
+      },
+      "properties": {
+        "site_id": "G055",
+        "name": "三阳观",
+        "aliases": "",
+        "zone": "岱麓南麓相关点位",
+        "parent_site_id": "",
+        "site_type": "宫观",
+        "coord_grade": "B",
+        "coord_quality": "osm_way_center",
+        "coord_accuracy_m": 20,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 way/1452949819",
+        "map_eligible": true,
+        "elevation_m": 455.4,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 19,
+        "linked_central": 19,
+        "linked_central_mapped": 19,
+        "linked_central_stone_mapped": 19,
+        "linked_central_reliable_elevation": 19,
+        "aggregation_count": 19,
+        "aggregation_class": "cluster",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G056",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1084,
+          36.205817
+        ]
+      },
+      "properties": {
+        "site_id": "G056",
+        "name": "五贤祠",
+        "aliases": "洗心亭",
+        "zone": "岱麓南麓相关点位",
+        "parent_site_id": "S002",
+        "site_type": "祠",
+        "coord_grade": "C",
+        "coord_quality": "parent_proxy",
+        "coord_accuracy_m": 270,
+        "proxy_point": true,
+        "coord_source": "父景点 S002（普照寺）坐标",
+        "map_eligible": true,
+        "elevation_m": 193.0,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 25,
+        "linked_central": 25,
+        "linked_central_mapped": 25,
+        "linked_central_stone_mapped": 25,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 25,
+        "aggregation_class": "cluster",
+        "coord_group_size": 3,
+        "shared_coord_sites": "G090|S002",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G057",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1109933,
+          36.2068066
+        ]
+      },
+      "properties": {
+        "site_id": "G057",
+        "name": "烈士祠",
+        "aliases": "泰山烈士祠|革命烈士祠|辛亥滦州起义烈士祠",
+        "zone": "岱麓南麓相关点位",
+        "parent_site_id": "",
+        "site_type": "祠",
+        "coord_grade": "C",
+        "coord_quality": "osm_adjacent",
+        "coord_accuracy_m": 50,
+        "proxy_point": true,
+        "coord_source": "OSM Overpass 2026-12-06 node/3454121663（辛亥革命滦州起义纪念碑，紧邻烈士祠）",
+        "map_eligible": true,
+        "elevation_m": 216.9,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 35,
+        "linked_central": 35,
+        "linked_central_mapped": 35,
+        "linked_central_stone_mapped": 35,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 35,
+        "aggregation_class": "cluster",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G058",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.102197,
+          36.2071367
+        ]
+      },
+      "properties": {
+        "site_id": "G058",
+        "name": "冯玉祥墓",
+        "aliases": "",
+        "zone": "岱麓南麓相关点位",
+        "parent_site_id": "",
+        "site_type": "墓",
+        "coord_grade": "B",
+        "coord_quality": "osm_node",
+        "coord_accuracy_m": 15,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 node/3454115521",
+        "map_eligible": true,
+        "elevation_m": 226.4,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 2,
+        "linked_central": 2,
+        "linked_central_mapped": 2,
+        "linked_central_stone_mapped": 2,
+        "linked_central_reliable_elevation": 2,
+        "aggregation_count": 2,
+        "aggregation_class": "cluster",
+        "coord_group_size": 2,
+        "shared_coord_sites": "G059",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G059",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.102197,
+          36.2071367
+        ]
+      },
+      "properties": {
+        "site_id": "G059",
+        "name": "冯玉祥纪念馆",
+        "aliases": "",
+        "zone": "岱麓南麓相关点位",
+        "parent_site_id": "G058",
+        "site_type": "纪念馆",
+        "coord_grade": "C",
+        "coord_quality": "parent_proxy",
+        "coord_accuracy_m": 265,
+        "proxy_point": true,
+        "coord_source": "父景点 G058（冯玉祥墓）坐标",
+        "map_eligible": true,
+        "elevation_m": 226.4,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 1,
+        "linked_central": 1,
+        "linked_central_mapped": 1,
+        "linked_central_stone_mapped": 1,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 1,
+        "aggregation_class": "single",
+        "coord_group_size": 2,
+        "shared_coord_sites": "G058",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G060",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1102276,
+          36.2062553
+        ]
+      },
+      "properties": {
+        "site_id": "G060",
+        "name": "范明枢墓",
+        "aliases": "范老墓|范明枢墓园",
+        "zone": "岱麓南麓相关点位",
+        "parent_site_id": "",
+        "site_type": "墓",
+        "coord_grade": "B",
+        "coord_quality": "osm_way_center",
+        "coord_accuracy_m": 20,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 way/362337842",
+        "map_eligible": true,
+        "elevation_m": 204.6,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 5,
+        "linked_central": 1,
+        "linked_central_mapped": 1,
+        "linked_central_stone_mapped": 1,
+        "linked_central_reliable_elevation": 1,
+        "aggregation_count": 1,
+        "aggregation_class": "single",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G061",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1005499,
+          36.2068775
+        ]
+      },
+      "properties": {
+        "site_id": "G061",
+        "name": "天外村",
+        "aliases": "",
+        "zone": "岱麓南麓相关点位",
+        "parent_site_id": "",
+        "site_type": "村/广场",
+        "coord_grade": "B",
+        "coord_quality": "osm_node",
+        "coord_accuracy_m": 20,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 node/3794279315",
+        "map_eligible": true,
+        "elevation_m": 218.5,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 1,
+        "linked_central": 1,
+        "linked_central_mapped": 1,
+        "linked_central_stone_mapped": 1,
+        "linked_central_reliable_elevation": 1,
+        "aggregation_count": 1,
+        "aggregation_class": "single",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G062",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1034395,
+          36.2052138
+        ]
+      },
+      "properties": {
+        "site_id": "G062",
+        "name": "天地广场",
+        "aliases": "天外村广场",
+        "zone": "岱麓南麓相关点位",
+        "parent_site_id": "G061",
+        "site_type": "广场",
+        "coord_grade": "C",
+        "coord_quality": "osm_adjacent",
+        "coord_accuracy_m": 80,
+        "proxy_point": true,
+        "coord_source": "OSM Overpass 2026-12-06 node/6440336250（天外村广场）",
+        "map_eligible": true,
+        "elevation_m": 201.3,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 1,
+        "linked_central": 1,
+        "linked_central_mapped": 1,
+        "linked_central_stone_mapped": 1,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 1,
+        "aggregation_class": "single",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G063",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1097644,
+          36.2059233
+        ]
+      },
+      "properties": {
+        "site_id": "G063",
+        "name": "冯玉祥小学",
+        "aliases": "",
+        "zone": "岱麓南麓相关点位",
+        "parent_site_id": "",
+        "site_type": "学校",
+        "coord_grade": "B",
+        "coord_quality": "osm_node",
+        "coord_accuracy_m": 20,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 node/3779053268",
+        "map_eligible": true,
+        "elevation_m": 196.3,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 1,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G064",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1088949,
+          36.2198952
+        ]
+      },
+      "properties": {
+        "site_id": "G064",
+        "name": "凌汉峰",
+        "aliases": "",
+        "zone": "岱麓南麓相关点位",
+        "parent_site_id": "",
+        "site_type": "峰",
+        "coord_grade": "B",
+        "coord_quality": "osm_node",
+        "coord_accuracy_m": 20,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 node/13335377166",
+        "map_eligible": true,
+        "elevation_m": 633.8,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 0,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 3,
+        "shared_coord_sites": "G065|G066",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G065",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1088949,
+          36.2198952
+        ]
+      },
+      "properties": {
+        "site_id": "G065",
+        "name": "陵汉寨",
+        "aliases": "凌汉寨",
+        "zone": "岱麓南麓相关点位",
+        "parent_site_id": "G064",
+        "site_type": "寨",
+        "coord_grade": "C",
+        "coord_quality": "parent_proxy",
+        "coord_accuracy_m": 270,
+        "proxy_point": true,
+        "coord_source": "父景点 G064（凌汉峰）坐标",
+        "map_eligible": true,
+        "elevation_m": 633.8,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 1,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 3,
+        "shared_coord_sites": "G064|G066",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G066",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1088949,
+          36.2198952
+        ]
+      },
+      "properties": {
+        "site_id": "G066",
+        "name": "三尖山",
+        "aliases": "",
+        "zone": "岱麓南麓相关点位",
+        "parent_site_id": "G064",
+        "site_type": "峰",
+        "coord_grade": "C",
+        "coord_quality": "parent_proxy",
+        "coord_accuracy_m": 300,
+        "proxy_point": true,
+        "coord_source": "父景点 G064（凌汉峰）坐标",
+        "map_eligible": true,
+        "elevation_m": 633.8,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 1,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 3,
+        "shared_coord_sites": "G064|G065",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G067",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.0966198,
+          36.2126458
+        ]
+      },
+      "properties": {
+        "site_id": "G067",
+        "name": "龙潭水库",
+        "aliases": "",
+        "zone": "西溪竹林寺扇子崖支线",
+        "parent_site_id": "",
+        "site_type": "水库",
+        "coord_grade": "B",
+        "coord_quality": "osm_way_center",
+        "coord_accuracy_m": 20,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 way/330186510",
+        "map_eligible": true,
+        "elevation_m": 264.5,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 2,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G068",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.0957384,
+          36.2196439
+        ]
+      },
+      "properties": {
+        "site_id": "G068",
+        "name": "黑龙潭",
+        "aliases": "",
+        "zone": "西溪竹林寺扇子崖支线",
+        "parent_site_id": "",
+        "site_type": "潭",
+        "coord_grade": "B",
+        "coord_quality": "osm_way_center",
+        "coord_accuracy_m": 20,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 way/1452915917",
+        "map_eligible": true,
+        "elevation_m": 342.8,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 3,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G069",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.0960502,
+          36.2201226
+        ]
+      },
+      "properties": {
+        "site_id": "G069",
+        "name": "长寿桥",
+        "aliases": "",
+        "zone": "西溪竹林寺扇子崖支线",
+        "parent_site_id": "",
+        "site_type": "桥",
+        "coord_grade": "B",
+        "coord_quality": "osm_way_center",
+        "coord_accuracy_m": 20,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 way/1323156441",
+        "map_eligible": true,
+        "elevation_m": 362.3,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 7,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G070",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.0939983,
+          36.2231247
+        ]
+      },
+      "properties": {
+        "site_id": "G070",
+        "name": "无极庙",
+        "aliases": "",
+        "zone": "西溪竹林寺扇子崖支线",
+        "parent_site_id": "",
+        "site_type": "庙",
+        "coord_grade": "B",
+        "coord_quality": "osm_way_center",
+        "coord_accuracy_m": 20,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 way/530831934",
+        "map_eligible": true,
+        "elevation_m": 426.1,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 4,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G071",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.0859201,
+          36.2238875
+        ]
+      },
+      "properties": {
+        "site_id": "G071",
+        "name": "扇子崖",
+        "aliases": "",
+        "zone": "西溪竹林寺扇子崖支线",
+        "parent_site_id": "",
+        "site_type": "崖",
+        "coord_grade": "B",
+        "coord_quality": "osm_node",
+        "coord_accuracy_m": 20,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 node/5153770601",
+        "map_eligible": true,
+        "elevation_m": 735.2,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 4,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 2,
+        "shared_coord_sites": "G073",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G072",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.0861939,
+          36.2229452
+        ]
+      },
+      "properties": {
+        "site_id": "G072",
+        "name": "元始天尊庙",
+        "aliases": "",
+        "zone": "西溪竹林寺扇子崖支线",
+        "parent_site_id": "G071",
+        "site_type": "庙",
+        "coord_grade": "B",
+        "coord_quality": "osm_way_center",
+        "coord_accuracy_m": 20,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 way/530831936",
+        "map_eligible": true,
+        "elevation_m": 688.2,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 8,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G073",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.0859201,
+          36.2238875
+        ]
+      },
+      "properties": {
+        "site_id": "G073",
+        "name": "天胜寨",
+        "aliases": "",
+        "zone": "西溪竹林寺扇子崖支线",
+        "parent_site_id": "G071",
+        "site_type": "寨",
+        "coord_grade": "C",
+        "coord_quality": "parent_proxy",
+        "coord_accuracy_m": 400,
+        "proxy_point": true,
+        "coord_source": "父景点 G071（扇子崖）坐标",
+        "map_eligible": true,
+        "elevation_m": 735.2,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 1,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 2,
+        "shared_coord_sites": "G071",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G074",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.0963684,
+          36.2156447
+        ]
+      },
+      "properties": {
+        "site_id": "G074",
+        "name": "白龙池",
+        "aliases": "",
+        "zone": "西溪竹林寺扇子崖支线",
+        "parent_site_id": "",
+        "site_type": "池",
+        "coord_grade": "B",
+        "coord_quality": "osm_way_center",
+        "coord_accuracy_m": 20,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 way/1454548951",
+        "map_eligible": true,
+        "elevation_m": 284.9,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 7,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G075",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.0969899,
+          36.2148004
+        ]
+      },
+      "properties": {
+        "site_id": "G075",
+        "name": "建岱桥",
+        "aliases": "",
+        "zone": "西溪竹林寺扇子崖支线",
+        "parent_site_id": "",
+        "site_type": "桥",
+        "coord_grade": "B",
+        "coord_quality": "osm_way_center",
+        "coord_accuracy_m": 20,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 way/1020400502",
+        "map_eligible": true,
+        "elevation_m": 281.7,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 2,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G076",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.0963182,
+          36.2158159
+        ]
+      },
+      "properties": {
+        "site_id": "G076",
+        "name": "玄圭石",
+        "aliases": "",
+        "zone": "西溪竹林寺扇子崖支线",
+        "parent_site_id": "G074",
+        "site_type": "石",
+        "coord_grade": "B",
+        "coord_quality": "osm_node",
+        "coord_accuracy_m": 15,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 node/13339455491",
+        "map_eligible": true,
+        "elevation_m": 284.8,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 28,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G078",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1084894,
+          36.2623405
+        ]
+      },
+      "properties": {
+        "site_id": "G078",
+        "name": "后石坞",
+        "aliases": "后石塢",
+        "zone": "后石坞支线",
+        "parent_site_id": "",
+        "site_type": "区域",
+        "coord_grade": "B",
+        "coord_quality": "osm_node",
+        "coord_accuracy_m": 20,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 node/3599502165",
+        "map_eligible": true,
+        "elevation_m": 1276.8,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 8,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 5,
+        "shared_coord_sites": "G080|G081|G083|G091",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G079",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.108719,
+          36.26308
+        ]
+      },
+      "properties": {
+        "site_id": "G079",
+        "name": "后石坞元君庙",
+        "aliases": "元君庙|元君廟",
+        "zone": "后石坞支线",
+        "parent_site_id": "G078",
+        "site_type": "庙",
+        "coord_grade": "B",
+        "coord_quality": "osm_way_center",
+        "coord_accuracy_m": 20,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 way/1454587154",
+        "map_eligible": true,
+        "elevation_m": 1301.9,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 30,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 2,
+        "shared_coord_sites": "G082",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G080",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1084894,
+          36.2623405
+        ]
+      },
+      "properties": {
+        "site_id": "G080",
+        "name": "天空山",
+        "aliases": "",
+        "zone": "后石坞支线",
+        "parent_site_id": "G078",
+        "site_type": "山",
+        "coord_grade": "C",
+        "coord_quality": "parent_proxy",
+        "coord_accuracy_m": 300,
+        "proxy_point": true,
+        "coord_source": "父景点 G078（后石坞）坐标",
+        "map_eligible": true,
+        "elevation_m": 1276.8,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 0,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 5,
+        "shared_coord_sites": "G078|G081|G083|G091",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G081",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1084894,
+          36.2623405
+        ]
+      },
+      "properties": {
+        "site_id": "G081",
+        "name": "黄花洞",
+        "aliases": "",
+        "zone": "后石坞支线",
+        "parent_site_id": "G080",
+        "site_type": "洞",
+        "coord_grade": "C",
+        "coord_quality": "parent_proxy",
+        "coord_accuracy_m": 550,
+        "proxy_point": true,
+        "coord_source": "父景点 G080（天空山）坐标",
+        "map_eligible": true,
+        "elevation_m": 1276.8,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 1,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 5,
+        "shared_coord_sites": "G078|G080|G083|G091",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G082",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.108719,
+          36.26308
+        ]
+      },
+      "properties": {
+        "site_id": "G082",
+        "name": "黄花栈",
+        "aliases": "",
+        "zone": "后石坞支线",
+        "parent_site_id": "G079",
+        "site_type": "栈道",
+        "coord_grade": "C",
+        "coord_quality": "parent_proxy",
+        "coord_accuracy_m": 270,
+        "proxy_point": true,
+        "coord_source": "父景点 G079（后石坞元君庙）坐标",
+        "map_eligible": true,
+        "elevation_m": 1301.9,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 1,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 2,
+        "shared_coord_sites": "G079",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G083",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1084894,
+          36.2623405
+        ]
+      },
+      "properties": {
+        "site_id": "G083",
+        "name": "莲花洞",
+        "aliases": "",
+        "zone": "后石坞支线",
+        "parent_site_id": "G078",
+        "site_type": "洞",
+        "coord_grade": "C",
+        "coord_quality": "parent_proxy",
+        "coord_accuracy_m": 300,
+        "proxy_point": true,
+        "coord_source": "父景点 G078（后石坞）坐标",
+        "map_eligible": true,
+        "elevation_m": 1276.8,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 2,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 5,
+        "shared_coord_sites": "G078|G080|G081|G091",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G084",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.073533,
+          36.275453
+        ]
+      },
+      "properties": {
+        "site_id": "G084",
+        "name": "玉泉寺",
+        "aliases": "玉泉寺景区",
+        "zone": "玉泉寺北麓",
+        "parent_site_id": "",
+        "site_type": "寺",
+        "coord_grade": "C",
+        "coord_quality": "osm_adjacent",
+        "coord_accuracy_m": 300,
+        "proxy_point": true,
+        "coord_source": "OSM Overpass 2026-12-06 way/377573008（玉泉寺-桃花峪索道站徒步线中心，近似）",
+        "map_eligible": true,
+        "elevation_m": 751.2,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 7,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G085",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.0743935,
+          36.2550106
+        ]
+      },
+      "properties": {
+        "site_id": "G085",
+        "name": "桃花源",
+        "aliases": "桃花峪",
+        "zone": "桃花峪桃花源天烛峰支线",
+        "parent_site_id": "",
+        "site_type": "区域",
+        "coord_grade": "B",
+        "coord_quality": "osm_node",
+        "coord_accuracy_m": 20,
+        "proxy_point": false,
+        "coord_source": "OSM Overpass 2026-12-06 node/3779053453",
+        "map_eligible": true,
+        "elevation_m": 734.3,
+        "reliable_for_elevation": true,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 1,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G088",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1144,
+          36.226
+        ]
+      },
+      "properties": {
+        "site_id": "G088",
+        "name": "红沙岭",
+        "aliases": "",
+        "zone": "红门至中天门段",
+        "parent_site_id": "S007",
+        "site_type": "岭",
+        "coord_grade": "C",
+        "coord_quality": "osm_adjacent",
+        "coord_accuracy_m": 80,
+        "proxy_point": true,
+        "coord_source": "OSM 碧霞灵应宫 node/4267416593 邻近（约 10 m）",
+        "map_eligible": true,
+        "elevation_m": 479.2,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 1,
+        "linked_central": 1,
+        "linked_central_mapped": 1,
+        "linked_central_stone_mapped": 1,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 1,
+        "aggregation_class": "single",
+        "coord_group_size": 1,
+        "shared_coord_sites": "",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G089",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.122181,
+          36.209237
+        ]
+      },
+      "properties": {
+        "site_id": "G089",
+        "name": "文培中心",
+        "aliases": "",
+        "zone": "红门至中天门段",
+        "parent_site_id": "S004",
+        "site_type": "建筑",
+        "coord_grade": "C",
+        "coord_quality": "parent_within",
+        "coord_accuracy_m": 150,
+        "proxy_point": true,
+        "coord_source": "父景点 S004（关帝庙）坐标",
+        "map_eligible": true,
+        "elevation_m": 232.1,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 1,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 2,
+        "shared_coord_sites": "S004",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G090",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1084,
+          36.205817
+        ]
+      },
+      "properties": {
+        "site_id": "G090",
+        "name": "筛月亭",
+        "aliases": "",
+        "zone": "岱麓南麓相关点位",
+        "parent_site_id": "S002",
+        "site_type": "亭",
+        "coord_grade": "C",
+        "coord_quality": "parent_within",
+        "coord_accuracy_m": 150,
+        "proxy_point": true,
+        "coord_source": "父景点 S002（普照寺）坐标",
+        "map_eligible": true,
+        "elevation_m": 193.0,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 6,
+        "linked_central": 2,
+        "linked_central_mapped": 2,
+        "linked_central_stone_mapped": 2,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 2,
+        "aggregation_class": "cluster",
+        "coord_group_size": 3,
+        "shared_coord_sites": "G056|S002",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G091",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.1084894,
+          36.2623405
+        ]
+      },
+      "properties": {
+        "site_id": "G091",
+        "name": "大龙峪",
+        "aliases": "",
+        "zone": "后石坞支线",
+        "parent_site_id": "G078",
+        "site_type": "峪",
+        "coord_grade": "C",
+        "coord_quality": "parent_proxy",
+        "coord_accuracy_m": 400,
+        "proxy_point": true,
+        "coord_source": "父景点 G078（后石坞）坐标",
+        "map_eligible": true,
+        "elevation_m": 1276.8,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 1,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 5,
+        "shared_coord_sites": "G078|G080|G081|G083",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G092",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.098369,
+          36.255489
+        ]
+      },
+      "properties": {
+        "site_id": "G092",
+        "name": "蓬元坊",
+        "aliases": "",
+        "zone": "岱顶及南天门",
+        "parent_site_id": "S014",
+        "site_type": "坊",
+        "coord_grade": "C",
+        "coord_quality": "parent_proxy",
+        "coord_accuracy_m": 270,
+        "proxy_point": true,
+        "coord_source": "父景点 S014（南天门）坐标",
+        "map_eligible": true,
+        "elevation_m": 1425.5,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 2,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 8,
+        "shared_coord_sites": "G031|G033|G034|G039|G040|G093|S014",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G093",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.098369,
+          36.255489
+        ]
+      },
+      "properties": {
+        "site_id": "G093",
+        "name": "王家泉子",
+        "aliases": "",
+        "zone": "岱顶及南天门",
+        "parent_site_id": "S014",
+        "site_type": "泉",
+        "coord_grade": "C",
+        "coord_quality": "parent_proxy",
+        "coord_accuracy_m": 400,
+        "proxy_point": true,
+        "coord_source": "父景点 S014（南天门）坐标",
+        "map_eligible": true,
+        "elevation_m": 1425.5,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 1,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 8,
+        "shared_coord_sites": "G031|G033|G034|G039|G040|G092|S014",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G094",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.106413,
+          36.246356
+        ]
+      },
+      "properties": {
+        "site_id": "G094",
+        "name": "独立大夫",
+        "aliases": "",
+        "zone": "中天门沿线",
+        "parent_site_id": "S020",
+        "site_type": "松",
+        "coord_grade": "C",
+        "coord_quality": "parent_proxy",
+        "coord_accuracy_m": 270,
+        "proxy_point": true,
+        "coord_source": "父景点 S020（五松亭）坐标",
+        "map_eligible": true,
+        "elevation_m": 937.8,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 1,
+        "linked_central": 0,
+        "linked_central_mapped": 0,
+        "linked_central_stone_mapped": 0,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 0,
+        "aggregation_class": "none",
+        "coord_group_size": 2,
+        "shared_coord_sites": "S020",
+        "open_issue": ""
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "G095",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          117.106763,
+          36.245854
+        ]
+      },
+      "properties": {
+        "site_id": "G095",
+        "name": "观瀑亭",
+        "aliases": "",
+        "zone": "中天门沿线",
+        "parent_site_id": "S011",
+        "site_type": "亭",
+        "coord_grade": "C",
+        "coord_quality": "parent_within",
+        "coord_accuracy_m": 150,
+        "proxy_point": true,
+        "coord_source": "父景点 S011（云步桥）坐标",
+        "map_eligible": true,
+        "elevation_m": 923.6,
+        "reliable_for_elevation": false,
+        "elevation_source": "Copernicus GLO-30 DSM, bilinear sample",
+        "vertical_datum": "EGM2008",
+        "linked_total": 6,
+        "linked_central": 6,
+        "linked_central_mapped": 6,
+        "linked_central_stone_mapped": 6,
+        "linked_central_reliable_elevation": 0,
+        "aggregation_count": 6,
+        "aggregation_class": "cluster",
+        "coord_group_size": 2,
+        "shared_coord_sites": "S011",
+        "open_issue": ""
+      }
+    }
+  ]
+}

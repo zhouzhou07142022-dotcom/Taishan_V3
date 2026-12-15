@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>D10-B 泰山中路三维地形原型（独立验证）</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./vendor/maplibre-gl.css" />
+  <style>
+    :root {
+      --bg: #0b1620;
+      --panel: #101f2b;
+      --panel-2: #162a38;
+      --line: #28414f;
+      --ink: #e9e2d2;
+      --muted: #9db0ba;
+      --gold: #e2b45a;
+      --blue: #5fb0c9;
+      --coral: #e0704f;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 13px/1.55 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; }
+    #app { display: grid; grid-template-columns: 340px 1fr; height: 100vh; }
+    #panel { background: linear-gradient(180deg, #101f2b 0%, #0d1923 100%); border-right: 1px solid var(--line); overflow: auto; padding: 16px 16px 20px; }
+    #panel h1 { margin: 0 0 2px; font-size: 17px; letter-spacing: 0.5px; color: #f4ead4; }
+    #panel .sub { color: var(--muted); font-size: 11.5px; margin-bottom: 12px; }
+    .badge { display: inline-block; padding: 1px 7px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 11px; margin-right: 4px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+    .chip { background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; font-size: 11.5px; color: #cfdbe0; }
+    .chip b { color: #f4ead4; font-weight: 600; }
+    .section { margin-top: 14px; }
+    .section h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); margin: 0 0 6px; font-weight: 600; }
+    .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    button { background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; font: inherit; font-size: 12px; cursor: pointer; }
+    button:hover { border-color: var(--gold); color: #fff3d6; }
+    button.active { background: #2a3d2f; border-color: #7fbf8a; color: #e3f3df; }
+    .range-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+    input[type=range] { flex: 1; accent-color: var(--gold); }
+    .legend-row { display: flex; align-items: center; gap: 8px; margin: 4px 0; color: #cfdbe0; font-size: 12px; }
+    .dot { display: inline-block; border-radius: 50%; flex: none; }
+    .dot.real { width: 7px; height: 7px; background: #f6e7c8; margin: 0 5px; }
+    .dot.s { width: 13px; height: 13px; background: rgba(95,176,201,.65); border: 1.5px solid #f6efe0; }
+    .dot.m { width: 18px; height: 18px; background: rgba(226,180,90,.65); border: 1.5px solid #f6efe0; }
+    .dot.l { width: 24px; height: 24px; background: rgba(224,112,79,.65); border: 1.5px solid #f6efe0; }
+    .list { display: flex; flex-direction: column; gap: 5px; }
+    .item { background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; cursor: pointer; }
+    .item:hover { border-color: var(--gold); }
+    .item.sel { border-color: #fff; box-shadow: 0 0 0 1px rgba(255,255,255,.35) inset; }
+    .item .name { color: #f1e8d4; font-weight: 600; }
+    .item .meta { color: var(--muted); font-size: 11px; }
+    .fit { background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 8px; font-size: 12px; }
+    .fit .ok { color: #8fd3a0; font-weight: 600; }
+    .fit .bad { color: #f19a7b; font-weight: 600; }
+    .muted { color: var(--muted); }
+    .note { margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--line); color: var(--muted); font-size: 11px; line-height: 1.6; }
+    #map-wrap { position: relative; }
+    #map { position: absolute; inset: 0; }
+    #hud { position: absolute; left: 12px; top: 12px; z-index: 2; background: rgba(10,20,28,.78); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font-size: 12px; color: #dfe8e8; max-width: 62%; backdrop-filter: blur(4px); }
+    #hud b { color: #f4ead4; }
+    #event-log { position: absolute; left: 12px; bottom: 34px; z-index: 2; background: rgba(10,20,28,.78); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 11.5px; color: #cfdbe0; max-width: 70%; display: none; }
+    .maplibregl-popup-content { border-radius: 8px; padding: 10px 12px; background: #fbf6ea; color: #1d2b33; }
+    .maplibregl-ctrl-attrib { font-size: 10px; }
+    @media (max-width: 820px) {
+      #app { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+      #panel { max-height: 44vh; border-right: 0; border-bottom: 1px solid var(--line); }
+    }
+  </style>
+</head>
+<body>
+<div id="app">
+  <aside id="panel">
+    <h1>泰山中路 · 三维地形原型</h1>
+    <div class="sub"><span class="badge">D10-B</span><span class="badge">dev-b-spatial</span> 独立验证页，不替代 C 端集成</div>
+    <div class="chips" id="chips"></div>
+
+    <div class="section">
+      <h2>视图控制</h2>
+      <div class="controls">
+        <button id="btn-3d" class="active" type="button">三维视角</button>
+        <button id="btn-2d" type="button">二维视角</button>
+        <button id="btn-reset" type="button">重置视图</button>
+      </div>
+      <div class="range-row">
+        <label for="exag">地形夸张</label>
+        <input id="exag" type="range" min="0.5" max="2" step="0.05" value="1.25" />
+        <span id="exag-val">1.25×</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>图例</h2>
+      <div class="legend-row"><span class="dot real"></span>真实站点参照点（111 个，非碑刻单体实测坐标）</div>
+      <div class="legend-row"><span class="dot s"></span>聚合点：1–4 条可制图中路记录</div>
+      <div class="legend-row"><span class="dot m"></span>聚合点：5–14 条</div>
+      <div class="legend-row"><span class="dot l"></span>聚合点：≥15 条</div>
+      <div class="legend-row muted">相同参照坐标合并为一个聚合点，计数按 source_id 去重后求和。</div>
+    </div>
+
+    <div class="section">
+      <h2>地形贴合校验</h2>
+      <div class="fit" id="fit-box"><span class="muted">等待地形瓦片加载…</span></div>
+    </div>
+
+    <div class="section">
+      <h2>记录最多的聚合点</h2>
+      <div class="list" id="agg-list"></div>
+    </div>
+
+    <div class="note">
+      地形：Copernicus GLO-30 DEM（裁剪 Float32，30 m）→ Mapbox terrain-RGB 瓦片 z11–z14（EPSG:3857），垂直基准 EGM2008；高程为站点参照点参考值，不是碑刻单体实测海拔。<br />
+      数据：D10-B <code>data/spatial/sites.geojson</code> + <code>data/spatial/terrain/manifest.json</code>；组件：<code>modules/spatial/terrain/index.js</code>。<br />
+      本页只验证视图状态与地形贴合，不代表真实底图、三维地形或 C 端集成已验收。
+    </div>
+  </aside>
+
+  <main id="map-wrap">
+    <div id="map"></div>
+    <div id="hud">正在加载站点、地形清单与瓦片…</div>
+    <div id="event-log"></div>
+  </main>
+</div>
+
+<script src="./vendor/maplibre-gl.js"></script>
+<script type="module">
+import {
+  mount, buildAggregationPoints, summarizeSites, validateSitesFeatureCollection,
+  decodeTerrainRgb, encodeTerrainRgb, resolveTileUrlTemplate,
+} from './index.js';
+
+const hud = document.getElementById('hud');
+const chipsEl = document.getElementById('chips');
+const fitBox = document.getElementById('fit-box');
+const aggListEl = document.getElementById('agg-list');
+const exagInput = document.getElementById('exag');
+const exagVal = document.getElementById('exag-val');
+const eventLog = document.getElementById('event-log');
+const btn3d = document.getElementById('btn-3d');
+const btn2d = document.getElementById('btn-2d');
+const btnReset = document.getElementById('btn-reset');
+
+const state = {
+  datasetScope: 'central',
+  selectedSiteId: null,
+  selectedSourceId: null,
+  view: '3d',
+  exaggeration: 1.25,
+  lastEvent: null,
+};
+const events = [];
+let controller = null;
+
+function setHud(html) { hud.innerHTML = html; }
+function logEvent(action) {
+  events.push(action);
+  state.lastEvent = action;
+  eventLog.style.display = 'block';
+  eventLog.textContent = `dispatch → ${action.type} · siteId=${action.siteId || '—'} · origin=${action.origin || 'demo'}`;
+}
+function dispatch(action) {
+  logEvent(action);
+  if (action.type === 'SITE_SELECTED') {
+    state.selectedSiteId = action.siteId || null;
+    if (controller) controller.update({ state });
+    renderList();
+  }
+}
+
+function makeChips(summary, manifest) {
+  const tiles = manifest.files ? manifest.files.tile_count : (manifest.tiles || []).length;
+  const items = [
+    ['站点', `${summary.site_count}`],
+    ['聚合点', `${summary.aggregation_point_count}`],
+    ['中路可制图记录', `${summary.record_count}`],
+    ['地形瓦片', `${tiles}（z${manifest.minzoom}–${manifest.maxzoom}）`],
+    ['垂直基准', manifest.vertical_datum],
+  ];
+  chipsEl.innerHTML = items.map(([k, v]) => `<span class="chip">${k} <b>${v}</b></span>`).join('');
+}
+
+function renderList() {
+  const s = window.__D10_TERRAIN;
+  if (!s || !s.aggregation) return;
+  const top = [...s.aggregation.features].sort((a, b) => b.properties.record_count - a.properties.record_count || a.properties.site_id.localeCompare(b.properties.site_id)).slice(0, 14);
+  aggListEl.innerHTML = top.map((f) => {
+    const p = f.properties;
+    const sel = state.selectedSiteId && String(p.site_ids).split('|').includes(state.selectedSiteId) ? ' sel' : '';
+    return `<div class="item${sel}" data-site="${p.site_id}" title="点击定位">
+      <div class="name">${escapeHtml(p.site_names)}</div>
+      <div class="meta">${p.record_count} 条可制图记录 · ${p.site_count} 站点 · ${p.elevation_m == null ? '—' : p.elevation_m + ' m'} · ${escapeHtml(p.zone)}</div>
+    </div>`;
+  }).join('');
+  for (const el of aggListEl.querySelectorAll('.item')) {
+    el.addEventListener('click', () => {
+      const siteId = el.dataset.site;
+      dispatch({ type: 'SITE_SELECTED', siteId, siteIds: [siteId], origin: 'demo-list' });
+      const f = s.aggregation.features.find((x) => x.properties.site_id === siteId);
+      if (f && controller && controller.map) {
+        controller.map.flyTo({ center: f.geometry.coordinates, zoom: 15.2, pitch: state.view === '3d' ? 55 : 0, bearing: state.view === '3d' ? -18 : 0, speed: 0.8 });
+      }
+    });
+  }
+}
+function escapeHtml(s) { return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+function setView(mode) {
+  if (!controller || !controller.map) return;
+  const map = controller.map;
+  state.view = mode;
+  btn3d.classList.toggle('active', mode === '3d');
+  btn2d.classList.toggle('active', mode === '2d');
+  if (mode === '3d') {
+    map.setTerrain({ source: 'd10bTerrain', exaggeration: state.exaggeration });
+    map.easeTo({ pitch: 55, bearing: -18, zoom: Math.max(map.getZoom(), 12.8), duration: 600 });
+  } else {
+    map.setTerrain(null);
+    map.easeTo({ pitch: 0, bearing: 0, duration: 600 });
+  }
+  window.__D10_TERRAIN.views.push({ mode, pitch: mode === '3d' ? 55 : 0, terrain: mode === '3d' });
+}
+
+function waitForIdle(map, timeoutMs = 20000) {
+  return new Promise((resolve) => {
+    let done = false;
+    const finish = () => { if (!done) { done = true; resolve(true); } };
+    if (map.loaded() && map.areTilesLoaded()) { setTimeout(finish, 300); return; }
+    map.once('idle', finish);
+    setTimeout(finish, timeoutMs);
+  });
+}
+
+const fitTileCache = new Map();
+const BASE_URL = new URL('../../../', import.meta.url).href;
+function tileX(lon, z) { return (lon + 180) / 360 * Math.pow(2, z); }
+function tileY(lat, z) { const r = lat * Math.PI / 180; return (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * Math.pow(2, z); }
+
+async function loadFitTile(template, z, x, y) {
+  const key = `${z}/${x}/${y}`;
+  if (fitTileCache.has(key)) return fitTileCache.get(key);
+  const p = (async () => {
+    const url = template.replace('{z}', z).replace('{x}', x).replace('{y}', y);
+    const resp = await fetch(url);
+    if (!resp.ok) throw new Error(`瓦片 ${key} HTTP ${resp.status}`);
+    const bmp = await createImageBitmap(await resp.blob());
+    const w = bmp.width, h = bmp.height;
+    const cv = typeof OffscreenCanvas !== 'undefined'
+      ? new OffscreenCanvas(w, h)
+      : Object.assign(document.createElement('canvas'), { width: w, height: h });
+    const ctx = cv.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(bmp, 0, 0);
+    const img = ctx.getImageData(0, 0, w, h);
+    const heights = new Float64Array(w * h);
+    const alpha = new Uint8Array(w * h);
+    for (let i = 0; i < w * h; i++) {
+      heights[i] = decodeTerrainRgb(img.data[i * 4], img.data[i * 4 + 1], img.data[i * 4 + 2]);
+      alpha[i] = img.data[i * 4 + 3];
+    }
+    return { w, h, heights, alpha };
+  })();
+  fitTileCache.set(key, p);
+  return p;
+}
+
+// px/py 为连续像素坐标（像素 i 的中心在 i+0.5）。像素中心双线性：直接传瓦片像素坐标 fx,fy；
+// MapLibre CPU 查询按像素角点取整（h = fx 直接参与 floor 插值），对应传 fx+0.5, fy+0.5。
+function sampleFitTile(tile, px, py) {
+  const fx = px - 0.5, fy = py - 0.5;
+  let c0 = Math.floor(fx), r0 = Math.floor(fy);
+  const tx = fx - c0, ty = fy - r0;
+  c0 = Math.max(0, Math.min(tile.w - 1, c0));
+  r0 = Math.max(0, Math.min(tile.h - 1, r0));
+  const c1 = Math.min(tile.w - 1, c0 + 1), r1 = Math.min(tile.h - 1, r0 + 1);
+  const H = tile.heights, w = tile.w;
+  return H[r0 * w + c0] * (1 - tx) * (1 - ty) + H[r0 * w + c1] * tx * (1 - ty) +
+         H[r1 * w + c0] * (1 - tx) * ty + H[r1 * w + c1] * tx * ty;
+}
+
+function fitStats(diffs) {
+  const abs = diffs.filter((d) => d !== null).map((d) => Math.abs(d));
+  return {
+    count: abs.length,
+    max: abs.length ? Number(Math.max(...abs).toFixed(2)) : null,
+    mean: abs.length ? Number((abs.reduce((a, b) => a + b, 0) / abs.length).toFixed(3)) : null,
+    within2: abs.filter((d) => d <= 2).length,
+    within3: abs.filter((d) => d <= 3).length,
+  };
+}
+
+async function runFitCheck() {
+  const s = window.__D10_TERRAIN;
+  const map = controller && controller.map;
+  if (!map) return { ok: false, error: 'map not ready' };
+  await waitForIdle(map);
+  for (let i = 0; i < 40; i++) {
+    const h = map.queryTerrainElevation([117.125082, 36.194706]);
+    if (h !== null && h !== undefined && Number.isFinite(h)) break;
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  const manifest = s.manifest;
+  const minZoom = Number(manifest.minzoom) || 11;
+  const maxZoom = Number(manifest.maxzoom) || 14;
+  const template = resolveTileUrlTemplate(manifest, BASE_URL);
+  const terrainSpec = map.getTerrain ? map.getTerrain() : (map.terrain || null);
+  const queryExag = (terrainSpec && Number.isFinite(Number(terrainSpec.exaggeration))) ? Number(terrainSpec.exaggeration) : 1;
+
+  // 1) 瓦片高程贴合：浏览器内取 z14 瓦片 PNG → 解码 terrain-RGB → 像素中心双线性 vs 站点 elevation_m
+  const zTile = maxZoom;
+  const tileRows = [];
+  for (const f of s.sites.features) {
+    const [lon, lat] = f.geometry.coordinates;
+    const expected = f.properties.elevation_m;
+    const gx = tileX(lon, zTile), gy = tileY(lat, zTile);
+    const tx = Math.floor(gx), ty = Math.floor(gy);
+    let value = null, err = null;
+    try {
+      const tile = await loadFitTile(template, zTile, tx, ty);
+      const fx = (gx - tx) * tile.w, fy = (gy - ty) * tile.h;
+      const v = sampleFitTile(tile, fx, fy);
+      value = Number(v.toFixed(2));
+      err = Number((v - expected).toFixed(2));
+    } catch (e) { err = null; value = null; }
+    tileRows.push({ site_id: f.properties.site_id, name: f.properties.name, lon, lat, expected_m: expected, tile_z: zTile, tile: `${tx}/${ty}`, tile_m: value, diff_m: err });
+  }
+  const tDiffs = tileRows.map((r) => r.diff_m);
+  const tStat = fitStats(tDiffs);
+  const tileMissing = tDiffs.filter((d) => d === null).length;
+
+  // 2) MapLibre queryTerrainElevation 一致性：MapLibre 5.x 返回「绝对高程 × exaggeration」；
+  //    当前视口 zoom 下其内部查询采样 zoom = clamp(floor(zoom) - 1, minzoom, maxzoom) 的瓦片，且按像素角点插值。
+  const viewZoom = map.getZoom();
+  const expectedQZoom = Math.max(minZoom, Math.min(maxZoom, Math.floor(viewZoom) - 1));
+  const rawQueries = [];
+  for (const f of s.sites.features) {
+    const [lon, lat] = f.geometry.coordinates;
+    let raw = null;
+    for (let i = 0; i < 12 && (raw === null || raw === undefined); i++) {
+      raw = map.queryTerrainElevation([lon, lat]);
+      if (raw === null || raw === undefined) await new Promise((r) => setTimeout(r, 150));
+    }
+    rawQueries.push({ f, raw: (raw === null || raw === undefined || !Number.isFinite(raw)) ? null : raw });
+  }
+  const queried = rawQueries.filter((x) => x.raw !== null).length;
+  let bestZoom = expectedQZoom, bestMatched = -1, bestCornerDiffs = [], bestVDiffs = [];
+  for (const z of [expectedQZoom, expectedQZoom - 1, expectedQZoom + 1, maxZoom, minZoom]) {
+    if (z < minZoom || z > maxZoom) continue;
+    const cornerDiffs = [], vDiffs = [], matches = [];
+    for (const { f, raw } of rawQueries) {
+      const [lon, lat] = f.geometry.coordinates;
+      const expected = f.properties.elevation_m;
+      if (raw === null) { cornerDiffs.push(null); vDiffs.push(null); continue; }
+      const q = raw / queryExag;
+      const gx = tileX(lon, z), gy = tileY(lat, z);
+      const tx = Math.floor(gx), ty = Math.floor(gy);
+      let cv = null;
+      try {
+        const tile = await loadFitTile(template, z, tx, ty);
+        cv = sampleFitTile(tile, (gx - tx) * tile.w + 0.5, (gy - ty) * tile.h + 0.5);
+      } catch (e) { cv = null; }
+      const cd = cv === null ? null : q - cv;
+      cornerDiffs.push(cd); vDiffs.push(q - expected);
+      matches.push(cd !== null && Math.abs(cd) <= 0.2);
+    }
+    const mc = matches.filter(Boolean).length;
+    if (mc > bestMatched) { bestMatched = mc; bestZoom = z; bestCornerDiffs = cornerDiffs; bestVDiffs = vDiffs; }
+    if (mc === queried && queried === rawQueries.length) break;
+  }
+  const qCorner = fitStats(bestCornerDiffs);
+  const qVsDem = fitStats(bestVDiffs);
+  const queryMatched = bestCornerDiffs.filter((d) => d !== null && Math.abs(d) <= 0.2).length;
+  const qRows = rawQueries.map(({ f, raw }, i) => ({
+    site_id: f.properties.site_id, name: f.properties.name,
+    lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1],
+    expected_m: f.properties.elevation_m,
+    queried_m: raw === null ? null : Number((raw / queryExag).toFixed(2)),
+    tile_corner_m: bestCornerDiffs[i] === null ? null : Number((raw / queryExag - bestCornerDiffs[i]).toFixed(2)),
+    diff_vs_tile_m: bestCornerDiffs[i] === null ? null : Number(bestCornerDiffs[i].toFixed(3)),
+    diff_vs_dem_m: bestVDiffs[i] === null ? null : Number(bestVDiffs[i].toFixed(2)),
+  }));
+
+  const tileOk = tileRows.length === 111 && tileMissing === 0 && tStat.max !== null && tStat.max <= 2.0;
+  const queryOk = queried === rawQueries.length && bestMatched === queried && qCorner.max !== null && qCorner.max <= 0.2;
+  const res = {
+    ok: tileOk && queryOk,
+    method: '① 浏览器内读取 z14 terrain-RGB 瓦片并用模块 decodeTerrainRgb 解码、像素中心双线性，与站点 elevation_m（DEM 双线性采样，0.1 m 取整）比较；② MapLibre 5.x queryTerrainElevation / terrain.exaggeration 与同一瓦片按 MapLibre 像素角点插值口径解码值比较',
+    exaggeration: queryExag,
+    zoom: Number(viewZoom.toFixed(3)),
+    pitch: Number(map.getPitch().toFixed(1)),
+    terrain_enabled: Boolean(map.getTerrain ? map.getTerrain() : map.terrain),
+    // 顶层字段 = 瓦片高程贴合（权威口径）
+    sites_checked: tileRows.length,
+    sites_queried: queried,
+    sites_missing: tileMissing,
+    max_abs_diff_m: tStat.max,
+    mean_abs_diff_m: tStat.mean,
+    within_2m: tStat.within2,
+    within_3m: tStat.within3,
+    tile_fit: {
+      zoom: zTile, sites_checked: tileRows.length, sites_decoded: tStat.count, sites_missing: tileMissing,
+      max_abs_diff_m: tStat.max, mean_abs_diff_m: tStat.mean, within_2m: tStat.within2, within_3m: tStat.within3,
+      tolerance_m: 2.0, pass: tileOk,
+      samples: tileRows.slice(0, 5),
+    },
+    maplibre_query: {
+      map_zoom: Number(viewZoom.toFixed(3)), sampled_zoom_matched: bestZoom, sampled_zoom_expected: expectedQZoom,
+      sites_queried: queried, sites_total: rawQueries.length, matched_within_0_2m: queryMatched,
+      max_abs_diff_vs_tile_m: qCorner.max, mean_abs_diff_vs_tile_m: qCorner.mean,
+      max_abs_diff_vs_dem_m: qVsDem.max, mean_abs_diff_vs_dem_m: qVsDem.mean, within_2m_vs_dem: qVsDem.within2,
+      pass: queryOk,
+      note: 'MapLibre 5.x 在当前视口 zoom 下按 floor(zoom)-1 级瓦片（低倍视图为粗网格）做像素角点双线性查询；与瓦片解码值逐点一致说明查询正确读取了本地地形瓦片；与 30 m DEM 双线性值的差异随视口放大而收敛',
+      samples: qRows.slice(0, 5),
+    },
+    samples: tileRows.slice(0, 5),
+    tile_rows: tileRows,
+    query_rows: qRows,
+  };
+  s.fitCheck = res;
+  renderFit(res);
+  return res;
+}
+
+function renderFit(res) {
+  if (!res) { fitBox.innerHTML = '<span class="muted">尚未校验</span>'; return; }
+  if (!res.tile_fit) {
+    fitBox.innerHTML = `<div class="${res.ok ? 'ok' : 'bad'}">${res.ok ? 'PASS' : 'CHECK'} · 贴合校验</div><div class="muted">${escapeHtml(res.error || '')}</div>`;
+    return;
+  }
+  const tf = res.tile_fit, mq = res.maplibre_query;
+  const ok = res.ok;
+  fitBox.innerHTML = `
+    <div class="${ok ? 'ok' : 'bad'}">${ok ? 'PASS' : 'CHECK'} · 三维地形贴合校验</div>
+    <div>瓦片高程（z${tf.zoom} PNG → terrain-RGB 解码 → 双线性）vs 站点 elevation_m：${tf.sites_decoded}/${tf.sites_checked}，缺失 ${tf.sites_missing}</div>
+    <div>最大 |Δ|：<b>${tf.max_abs_diff_m == null ? '—' : tf.max_abs_diff_m + ' m'}</b>（容差 ${tf.tolerance_m} m）· 平均 |Δ| ${tf.mean_abs_diff_m == null ? '—' : tf.mean_abs_diff_m + ' m'} · ≤2 m ${tf.within_2m} 个</div>
+    <div>MapLibre queryTerrainElevation（zoom ${res.zoom} → z${mq.sampled_zoom_matched} 瓦片像素角点）：与瓦片解码一致 ${mq.matched_within_0_2m}/${mq.sites_queried}，最大差 ${mq.max_abs_diff_vs_tile_m == null ? '—' : mq.max_abs_diff_vs_tile_m + ' m'}</div>
+    <div class="muted">地形开启：${res.terrain_enabled ? '是' : '否'} · pitch ${res.pitch}° · 夸张 ${res.exaggeration}×；低倍视图查询取 z${mq.sampled_zoom_matched} 粗网格，与 30 m DEM 双线性最大差 ${mq.max_abs_diff_vs_dem_m == null ? '—' : mq.max_abs_diff_vs_dem_m + ' m'}（陡坡采样口径差异，随放大收敛；瓦片编码本身误差见第一行）。</div>`;
+}
+
+async function init() {
+  const sitesUrl = new URL('../../../data/spatial/sites.geojson', import.meta.url);
+  const manifestUrl = new URL('../../../data/spatial/terrain/manifest.json', import.meta.url);
+  const baseUrl = new URL('../../../', import.meta.url).href;
+  const [sites, manifest] = await Promise.all([
+    fetch(sitesUrl).then((r) => { if (!r.ok) throw new Error(`sites.geojson HTTP ${r.status}`); return r.json(); }),
+    fetch(manifestUrl).then((r) => { if (!r.ok) throw new Error(`manifest.json HTTP ${r.status}`); return r.json(); }),
+  ]);
+  const validation = validateSitesFeatureCollection(sites, { bounds: manifest.bounds || [117.06, 36.165, 117.16, 36.285] });
+  const aggregation = buildAggregationPoints(sites);
+  const summary = summarizeSites(sites, aggregation);
+  makeChips(summary, manifest);
+
+  let resolveReady;
+  const readyPromise = new Promise((resolve) => { resolveReady = resolve; });
+  window.__D10_TERRAIN = {
+    state, events, dispatch, sites, manifest, aggregation, summary, validation, fitCheck: null, views: [],
+    ready: readyPromise,
+    _resolveReady: resolveReady,
+    runFitCheck,
+    setView3D: () => setView('3d'),
+    setView2D: () => setView('2d'),
+    setExaggeration(v) { state.exaggeration = Number(v); if (controller && controller.map && state.view === '3d') controller.map.setTerrain({ source: 'd10bTerrain', exaggeration: state.exaggeration }); },
+    get controller() { return controller; },
+    get map() { return controller && controller.map; },
+  };
+
+  if (typeof maplibregl === 'undefined') {
+    setHud('<b>无法加载 MapLibre GL JS</b>：请检查 vendor/maplibre-gl.js');
+    fitBox.innerHTML = '<span class="bad">缺少 maplibregl</span>';
+    resolveReady({ ok: false, error: 'maplibregl missing' });
+    return;
+  }
+
+  controller = mount(document.getElementById('map'), {
+    data: { sitesGeojson: sites, terrainManifest: manifest },
+    state,
+    dispatch,
+    resources: { terrainManifest: manifest, terrainBaseUrl: baseUrl },
+    contractVersion: '1.0.0-draft',
+    options: { exaggeration: state.exaggeration },
+    maplibregl,
+  });
+
+  const mountReady = await controller.ready;
+  resolveReady(mountReady);
+  if (!mountReady.ok) {
+    setHud(`<b>地形模块初始化失败</b>：${escapeHtml(mountReady.error || '未知错误')}`);
+    return;
+  }
+  setHud(`<b>三维地形已挂载</b> · 站点 ${summary.site_count} · 聚合点 ${summary.aggregation_point_count} · 可制图记录 ${summary.record_count} 条 · 拖动旋转/点击气泡查看站点`);
+  renderList();
+  renderFit(null);
+
+  const seed = sites.features.find((f) => f.properties.site_id === 'S001') || sites.features[0];
+  if (seed) dispatch({ type: 'SITE_SELECTED', siteId: seed.properties.site_id, siteIds: [seed.properties.site_id], origin: 'demo-init' });
+
+  exagInput.addEventListener('input', () => {
+    const v = Number(exagInput.value);
+    exagVal.textContent = `${v.toFixed(2)}×`;
+    window.__D10_TERRAIN.setExaggeration(v);
+  });
+  btn3d.addEventListener('click', () => setView('3d'));
+  btn2d.addEventListener('click', () => setView('2d'));
+  btnReset.addEventListener('click', () => {
+    if (!controller.map) return;
+    controller.map.flyTo({ center: [117.105, 36.234], zoom: 13.15, pitch: state.view === '3d' ? 55 : 0, bearing: state.view === '3d' ? -18 : 0, speed: 0.8 });
+  });
+
+  // Auto-run the fit check once tiles are idle (does not block init).
+  window.__D10_TERRAIN.fitCheckPromise = runFitCheck().catch((err) => {
+    fitBox.innerHTML = `<span class="bad">校验失败</span> ${escapeHtml(err.message || err)}`;
+    return { ok: false, error: String(err.message || err) };
+  });
+}
+
+init().catch((err) => {
+  console.error(err);
+  setHud(`<b>初始化失败</b>：${escapeHtml(err.message || err)}`);
+  fitBox.innerHTML = `<span class="bad">初始化失败</span> ${escapeHtml(err.message || err)}`;
+  if (window.__D10_TERRAIN && window.__D10_TERRAIN._resolveReady) window.__D10_TERRAIN._resolveReady({ ok: false, error: String(err.message || err) });
+});
+</script>
+</body>
+</html>

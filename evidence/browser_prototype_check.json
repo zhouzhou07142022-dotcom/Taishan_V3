@@ -1,0 +1,517 @@
+{
+  "url": "http://127.0.0.1:8765/modules/spatial/terrain/demo.html",
+  "startedAt": "2026-12-15T08:38:22.700Z",
+  "ready": {
+    "ok": true,
+    "loaded": true,
+    "siteCount": 111,
+    "aggregationPoints": 74,
+    "error": null,
+    "validationOk": true,
+    "terrainSource": {
+      "type": "raster-dem",
+      "tiles": [
+        "http://127.0.0.1:8765/assets/terrain/web_terrain_rgb/{z}/{x}/{y}.png"
+      ],
+      "tileSize": 256,
+      "minzoom": 11,
+      "maxzoom": 14,
+      "encoding": "mapbox",
+      "attribution": "© ESA / Airbus — Copernicus DEM GLO-30; © OpenStreetMap contributors (ODbL) for site reference coordinates",
+      "bounds": [
+        117.06,
+        36.165,
+        117.16,
+        36.285
+      ]
+    }
+  },
+  "fit": {
+    "ok": true,
+    "timeout": false,
+    "method": "① 浏览器内读取 z14 terrain-RGB 瓦片并用模块 decodeTerrainRgb 解码、像素中心双线性，与站点 elevation_m（DEM 双线性采样，0.1 m 取整）比较；② MapLibre 5.x queryTerrainElevation / terrain.exaggeration 与同一瓦片按 MapLibre 像素角点插值口径解码值比较",
+    "exaggeration": 1.25,
+    "zoom": 13.15,
+    "pitch": 55,
+    "terrain_enabled": true,
+    "sites_checked": 111,
+    "sites_queried": 111,
+    "sites_missing": 0,
+    "max_abs_diff_m": 0.5,
+    "mean_abs_diff_m": 0.182,
+    "within_2m": 111,
+    "within_3m": 111,
+    "tile_fit": {
+      "zoom": 14,
+      "sites_checked": 111,
+      "sites_decoded": 111,
+      "sites_missing": 0,
+      "max_abs_diff_m": 0.5,
+      "mean_abs_diff_m": 0.182,
+      "within_2m": 111,
+      "within_3m": 111,
+      "tolerance_m": 2,
+      "pass": true,
+      "samples": [
+        {
+          "site_id": "S001",
+          "name": "岱庙",
+          "lon": 117.125082,
+          "lat": 36.194706,
+          "expected_m": 153.4,
+          "tile_z": 14,
+          "tile": "13522/6422",
+          "tile_m": 153.09,
+          "diff_m": -0.31
+        },
+        {
+          "site_id": "S002",
+          "name": "普照寺",
+          "lon": 117.1084,
+          "lat": 36.205817,
+          "expected_m": 193,
+          "tile_z": 14,
+          "tile": "13521/6422",
+          "tile_m": 192.78,
+          "diff_m": -0.22
+        },
+        {
+          "site_id": "S003",
+          "name": "竹林寺",
+          "lon": 117.096037,
+          "lat": 36.224359,
+          "expected_m": 408.7,
+          "tile_z": 14,
+          "tile": "13521/6421",
+          "tile_m": 408.7,
+          "diff_m": 0
+        },
+        {
+          "site_id": "S004",
+          "name": "关帝庙",
+          "lon": 117.122181,
+          "lat": 36.209237,
+          "expected_m": 232.1,
+          "tile_z": 14,
+          "tile": "13522/6421",
+          "tile_m": 232.16,
+          "diff_m": 0.06
+        },
+        {
+          "site_id": "S005",
+          "name": "红门",
+          "lon": 117.120237,
+          "lat": 36.207215,
+          "expected_m": 212.4,
+          "tile_z": 14,
+          "tile": "13522/6422",
+          "tile_m": 212.77,
+          "diff_m": 0.37
+        }
+      ]
+    },
+    "maplibre_query": {
+      "map_zoom": 13.15,
+      "sampled_zoom_matched": 12,
+      "sampled_zoom_expected": 12,
+      "sites_queried": 111,
+      "sites_total": 111,
+      "matched_within_0_2m": 111,
+      "max_abs_diff_vs_tile_m": 0,
+      "mean_abs_diff_vs_tile_m": 0,
+      "max_abs_diff_vs_dem_m": 20.2,
+      "mean_abs_diff_vs_dem_m": 4.66,
+      "within_2m_vs_dem": 37,
+      "pass": true,
+      "note": "MapLibre 5.x 在当前视口 zoom 下按 floor(zoom)-1 级瓦片（低倍视图为粗网格）做像素角点双线性查询；与瓦片解码值逐点一致说明查询正确读取了本地地形瓦片；与 30 m DEM 双线性值的差异随视口放大而收敛",
+      "samples": [
+        {
+          "site_id": "S001",
+          "name": "岱庙",
+          "lon": 117.125082,
+          "lat": 36.194706,
+          "expected_m": 153.4,
+          "queried_m": 154.76,
+          "tile_corner_m": 154.76,
+          "diff_vs_tile_m": 0,
+          "diff_vs_dem_m": 1.36
+        },
+        {
+          "site_id": "S002",
+          "name": "普照寺",
+          "lon": 117.1084,
+          "lat": 36.205817,
+          "expected_m": 193,
+          "queried_m": 192.91,
+          "tile_corner_m": 192.91,
+          "diff_vs_tile_m": 0,
+          "diff_vs_dem_m": -0.09
+        },
+        {
+          "site_id": "S003",
+          "name": "竹林寺",
+          "lon": 117.096037,
+          "lat": 36.224359,
+          "expected_m": 408.7,
+          "queried_m": 409.94,
+          "tile_corner_m": 409.94,
+          "diff_vs_tile_m": 0,
+          "diff_vs_dem_m": 1.24
+        },
+        {
+          "site_id": "S004",
+          "name": "关帝庙",
+          "lon": 117.122181,
+          "lat": 36.209237,
+          "expected_m": 232.1,
+          "queried_m": 229.67,
+          "tile_corner_m": 229.67,
+          "diff_vs_tile_m": 0,
+          "diff_vs_dem_m": -2.43
+        },
+        {
+          "site_id": "S005",
+          "name": "红门",
+          "lon": 117.120237,
+          "lat": 36.207215,
+          "expected_m": 212.4,
+          "queried_m": 212.42,
+          "tile_corner_m": 212.42,
+          "diff_vs_tile_m": 0,
+          "diff_vs_dem_m": 0.02
+        }
+      ]
+    },
+    "samples": [
+      {
+        "site_id": "S001",
+        "name": "岱庙",
+        "lon": 117.125082,
+        "lat": 36.194706,
+        "expected_m": 153.4,
+        "tile_z": 14,
+        "tile": "13522/6422",
+        "tile_m": 153.09,
+        "diff_m": -0.31
+      },
+      {
+        "site_id": "S002",
+        "name": "普照寺",
+        "lon": 117.1084,
+        "lat": 36.205817,
+        "expected_m": 193,
+        "tile_z": 14,
+        "tile": "13521/6422",
+        "tile_m": 192.78,
+        "diff_m": -0.22
+      },
+      {
+        "site_id": "S003",
+        "name": "竹林寺",
+        "lon": 117.096037,
+        "lat": 36.224359,
+        "expected_m": 408.7,
+        "tile_z": 14,
+        "tile": "13521/6421",
+        "tile_m": 408.7,
+        "diff_m": 0
+      },
+      {
+        "site_id": "S004",
+        "name": "关帝庙",
+        "lon": 117.122181,
+        "lat": 36.209237,
+        "expected_m": 232.1,
+        "tile_z": 14,
+        "tile": "13522/6421",
+        "tile_m": 232.16,
+        "diff_m": 0.06
+      },
+      {
+        "site_id": "S005",
+        "name": "红门",
+        "lon": 117.120237,
+        "lat": 36.207215,
+        "expected_m": 212.4,
+        "tile_z": 14,
+        "tile": "13522/6422",
+        "tile_m": 212.77,
+        "diff_m": 0.37
+      }
+    ]
+  },
+  "initial": {
+    "viewport": [
+      1600,
+      1000
+    ],
+    "hud": "三维地形已挂载 · 站点 111 · 聚合点 74 · 可制图记录 890 条 · 拖动旋转/点击气泡查看站点",
+    "chips": "站点 111 | 聚合点 74 | 中路可制图记录 890 | 地形瓦片 81（z11–14） | 垂直基准 EGM2008",
+    "fitBox": "PASS · 三维地形贴合校验 | 瓦片高程（z14 PNG → terrain-RGB 解码 → 双线性）vs 站点 elevation_m：111/111，缺失 0 | 最大 |Δ|：0.5 m（容差 2 m）· 平均 |Δ| 0.182 m · ≤2 m 111 个 | MapLibre queryTerrainElevation（zoom 13.15 → z12 瓦片像素角点）：与瓦片解码一致 111/111，最大差 0 m | 地形开启：是 · pitch 55° · 夸张 1.25×；低倍视图查询取 z12 粗网格，与 30 m DEM 双线性最大差 20.2 m（陡坡采样口径差异，随放大收敛；瓦片编码本身误差见第一行）。",
+    "listCount": 14,
+    "listFirst": "岱庙 / 汉柏院 / 东御座 / 遥参亭 / 正阳门 | 123 条可制图记录 · 5 站点 · 153.4 m · 岱庙",
+    "state": {
+      "datasetScope": "central",
+      "selectedSiteId": "S001",
+      "selectedSourceId": null,
+      "view": "3d",
+      "exaggeration": 1.25,
+      "lastEvent": {
+        "type": "SITE_SELECTED",
+        "siteId": "S001",
+        "siteIds": [
+          "S001"
+        ],
+        "origin": "demo-init"
+      }
+    },
+    "events": [
+      "SITE_SELECTED:S001:demo-init"
+    ],
+    "summary": {
+      "site_count": 111,
+      "aggregation_point_count": 74,
+      "cluster_points": 17,
+      "record_count": 890,
+      "mapped_record_count": 891,
+      "reliable_elevation_record_count": 671,
+      "reliable_site_count": 68,
+      "elevation_min": 139.5,
+      "elevation_max": 1527.8
+    },
+    "validation": {
+      "ok": true,
+      "featureCount": 111,
+      "bounds": [
+        117.073533,
+        36.1826051,
+        117.1275933,
+        36.275453
+      ],
+      "insideBounds": 111
+    },
+    "map": {
+      "loaded": true,
+      "styleLoaded": true,
+      "zoom": 13.15,
+      "pitch": 55,
+      "bearing": -18,
+      "center": {
+        "lng": 117.105,
+        "lat": 36.234
+      },
+      "terrain": {
+        "source": "d10bTerrain",
+        "exaggeration": 1.25
+      },
+      "layers": [
+        "background",
+        "terrain-hillshade",
+        "site-dots",
+        "aggregation-bubbles",
+        "selected-site-halo"
+      ],
+      "sources": [
+        "d10bTerrain",
+        "d10bTerrainHillshade",
+        "d10bSites",
+        "d10bAggregation"
+      ]
+    },
+    "canvas": [
+      1260,
+      1000
+    ]
+  },
+  "view2d": {
+    "view": "2d",
+    "pitch": 0,
+    "bearing": 0,
+    "terrain": null,
+    "active2d": true,
+    "views": [
+      {
+        "mode": "2d",
+        "pitch": 0,
+        "terrain": false
+      }
+    ]
+  },
+  "view3d": {
+    "view": "3d",
+    "pitch": 55,
+    "bearing": -18,
+    "terrain": {
+      "source": "d10bTerrain",
+      "exaggeration": 1.25
+    },
+    "active3d": true
+  },
+  "exaggeration": {
+    "label": "1.60×",
+    "terrain": {
+      "source": "d10bTerrain",
+      "exaggeration": 1.6
+    }
+  },
+  "itemClick": {
+    "selectedSiteId": "G003",
+    "events": [
+      "SITE_SELECTED:S001:demo-init",
+      "SITE_SELECTED:G003:demo-list"
+    ],
+    "zoom": 14.87,
+    "pitch": 55,
+    "center": {
+      "lng": 117.12475939749527,
+      "lat": 36.19533738504683
+    },
+    "log": "dispatch → SITE_SELECTED · siteId=G003 · origin=demo-list"
+  },
+  "afterReset": {
+    "zoom": 13.15,
+    "pitch": 55,
+    "center": {
+      "lng": 117.10500000000002,
+      "lat": 36.233999999999995
+    }
+  },
+  "responses": {
+    "total": 106,
+    "tiles": 100,
+    "tile_zoom_counts": {
+      "11": 5,
+      "12": 17,
+      "13": 26,
+      "14": 52
+    },
+    "non200": [],
+    "key": [
+      {
+        "url": "/modules/spatial/terrain/demo.html",
+        "status": 200
+      },
+      {
+        "url": "/modules/spatial/terrain/vendor/maplibre-gl.css",
+        "status": 200
+      },
+      {
+        "url": "/modules/spatial/terrain/vendor/maplibre-gl.js",
+        "status": 200
+      },
+      {
+        "url": "/modules/spatial/terrain/index.js",
+        "status": 200
+      },
+      {
+        "url": "/data/spatial/sites.geojson",
+        "status": 200
+      },
+      {
+        "url": "/data/spatial/terrain/manifest.json",
+        "status": 200
+      }
+    ]
+  },
+  "console": {
+    "total": 4,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "warn",
+        "text": "[.WebGL-0x66fc003e2800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+      },
+      {
+        "type": "warn",
+        "text": "[.WebGL-0x66fc003e2800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+      },
+      {
+        "type": "warn",
+        "text": "[.WebGL-0x66fc003e2800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+      },
+      {
+        "type": "warn",
+        "text": "[.WebGL-0x66fc003e2800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+      }
+    ],
+    "other": []
+  },
+  "pageErrors": [],
+  "failedRequests": [
+    {
+      "url": "http://127.0.0.1:8765/assets/terrain/web_terrain_rgb/14/13521/6423.png",
+      "err": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:8765/assets/terrain/web_terrain_rgb/14/13521/6417.png",
+      "err": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:8765/assets/terrain/web_terrain_rgb/14/13522/6417.png",
+      "err": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:8765/assets/terrain/web_terrain_rgb/14/13520/6417.png",
+      "err": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:8765/assets/terrain/web_terrain_rgb/14/13523/6417.png",
+      "err": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:8765/assets/terrain/web_terrain_rgb/14/13519/6417.png",
+      "err": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:8765/assets/terrain/web_terrain_rgb/13/6760/3209.png",
+      "err": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:8765/assets/terrain/web_terrain_rgb/13/6761/3209.png",
+      "err": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:8765/assets/terrain/web_terrain_rgb/13/6759/3209.png",
+      "err": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:8765/assets/terrain/web_terrain_rgb/14/13523/6422.png",
+      "err": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:8765/assets/terrain/web_terrain_rgb/14/13521/6423.png",
+      "err": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:8765/assets/terrain/web_terrain_rgb/14/13523/6423.png",
+      "err": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:8765/assets/terrain/web_terrain_rgb/14/13523/6423.png",
+      "err": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:8765/assets/terrain/web_terrain_rgb/13/6760/3212.png",
+      "err": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:8765/assets/terrain/web_terrain_rgb/12/3380/1606.png",
+      "err": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:8765/assets/terrain/web_terrain_rgb/11/1690/803.png",
+      "err": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://127.0.0.1:8765/assets/terrain/web_terrain_rgb/14/13523/6423.png",
+      "err": "net::ERR_ABORTED"
+    }
+  ],
+  "screenshots": [
+    "evidence/screenshots/01_demo_3d_overview.png",
+    "evidence/screenshots/02_demo_2d_view.png",
+    "evidence/screenshots/03_demo_3d_site_focus.png",
+    "evidence/screenshots/04_demo_3d_reset.png"
+  ],
+  "finishedAt": "2026-12-15T08:40:12.012Z"
+}

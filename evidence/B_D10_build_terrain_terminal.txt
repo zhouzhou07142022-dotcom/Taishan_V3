@@ -1,0 +1,7 @@
+raw sha256 ok: 33bed0881c0f065a3e82c699ab72872f0a8b97cc341c055eb8e19dbb11323e31
+wgs84: 361 x 433 bytes 423592 range 121.759 1531.931
+utm50n: 301 x 445 bounds [505380.0, 4002240.0, 514410.0, 4015590.0] bytes 364656 range 124.382 1529.274
+tiles: 81 zooms {'11': 4, '12': 9, '13': 20, '14': 48} bytes 4126421 digest 44c320208b0dd6bf
+site fit: OrderedDict({'method': '在 z14 瓦片上按经纬度定位像素并双线性解码 Mapbox terrain-RGB，与裁剪后 Float32 DEM 双线性采样值比较', 'zoom_used': 14, 'sites_tested': 111, 'sites_with_diff': 111, 'sites_invalid_or_missing': 0, 'max_abs_diff_m': np.float64(0.4), 'mean_abs_diff_m': np.float64(0.046), 'within_2m': 111, 'within_3m': 111, 'note': '差异来自 z14 瓦片像素约 8–10 m 双线性重采样与 terrain-RGB 0.1 m 编码取整；站点为参照点坐标，非碑刻单体坐标。'})
+coord order: PASS height range: PASS
+manifest: C:\Users\12592\Desktop\泰山可视化\D10_B\data\spatial\terrain\manifest.json 48331 bytes
