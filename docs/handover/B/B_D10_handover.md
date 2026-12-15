@@ -321,6 +321,7 @@ NoData 处理：原始瓦片无 NoData，裁剪窗口完全落在有效像元内
 - 基点：`c7e147de4c9164f8c2c849e1018f8e289192b95a`；在本地新建并切换到 `dev-b-spatial` 分支；提交作者沿用仓库既有身份 `zhouzhou07142022-dotcom <zhouzhou07142022@gmail.com>`（仅仓库本地配置）。
 - 交付提交：`D10-B: complete spatial revisions, terrain resources, module and 3D prototype`（SHA 见本节末尾“交付提交”）。
 - 文档补记提交：记录交付提交 SHA 与最终校验结果。
+- 字节一致性提交：`D10-B: preserve exact package bytes for manifest, scripts and logs`（仓库本地设 `core.autocrlf=false`，按资源包原字节重放 10 个含 CRLF 的文本文件：manifest、2 个地形校验/构建脚本与 7 个证据日志/JSON，使仓库 blob SHA-256 与本回执/资源包所列一致）。
 - 未推送：按协作约定不擅自推送远端。经确认后的推送命令：
 
 ```bash
@@ -331,7 +332,8 @@ git push -u origin dev-b-spatial
 推送后由 C 协调发起 PR（base `main`，compare `dev-b-spatial`）。
 
 **交付提交**：`928b4b5c248e6c6592a4a2dc773e34f667b7b5ca`（`D10-B: complete spatial revisions, terrain resources, module and 3D prototype`，分支 `dev-b-spatial`，32 个文件，未推送）。
-**文档补记提交**：`D10-B: record delivery commit sha in handover`（紧随交付提交，仅补记本 SHA 与说明；其自身 SHA 见仓库 `git log -2`）。
+**文档补记提交**：`D10-B: record delivery commit sha in handover`（紧随交付提交，仅补记本 SHA 与说明；其自身 SHA 见仓库 `git log`）。
+**字节一致性提交**：`D10-B: preserve exact package bytes for manifest, scripts and logs`（位于文档补记提交之后；提交后 32 个交付文件与资源包逐字节一致，SHA-256 可直接对照；其 SHA 见 `git log`）。
 
 ---
 
