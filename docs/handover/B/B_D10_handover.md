@@ -4,7 +4,7 @@
 **阶段**：D10 空间数据修订与三维地形（成员 B / `dev-b-spatial`，指南 §5.2 D10 / B01·B02）
 **日期**：2026-12-15
 **版本**：`B_D10_v1.0`（契约 `1.0.0-draft`）
-**状态**：**B 侧 D10 完成（构建 17/17、空间校验 16/16、地形校验 12/12、模块测试 13/13、浏览器三维原型通过）；本地提交完成，推送待确认**
+**状态**：**B 侧 D10 完成（构建 17/17、空间校验 16/16、地形校验 12/12、模块测试 13/13、浏览器三维原型通过）；已推送 `origin/dev-b-spatial`（交付提交 `928b4b5`）**
 
 ---
 
@@ -322,18 +322,19 @@ NoData 处理：原始瓦片无 NoData，裁剪窗口完全落在有效像元内
 - 交付提交：`D10-B: complete spatial revisions, terrain resources, module and 3D prototype`（SHA 见本节末尾“交付提交”）。
 - 文档补记提交：记录交付提交 SHA 与最终校验结果。
 - 字节一致性提交：`D10-B: preserve exact package bytes for manifest, scripts and logs`（仓库本地设 `core.autocrlf=false`，按资源包原字节重放 10 个含 CRLF 的文本文件：manifest、2 个地形校验/构建脚本与 7 个证据日志/JSON，使仓库 blob SHA-256 与本回执/资源包所列一致）。
-- 未推送：按协作约定不擅自推送远端。经确认后的推送命令：
+- 推送状态：经用户确认后已执行 `git push -u origin dev-b-spatial`（本机经代理 `127.0.0.1:7890` 连接 GitHub），结果为 `e0eb1ba..8609d2b  dev-b-spatial -> dev-b-spatial`，`origin/dev-b-spatial` 现指向 `8609d2bb9ee57ac9af494d75bfcb42cec8859100`（`git ls-remote` 复核），已设置 upstream；`main` 未改动（仍为 `e0eb1ba`）。推送命令：
 
 ```bash
 cd "C:/Users/12592/Desktop/泰山可视化/Taishan_V3_D10_test"
-git push -u origin dev-b-spatial
+git push -u origin dev-b-spatial    # 直连超时时加 -c http.proxy=http://127.0.0.1:7890 -c https.proxy=http://127.0.0.1:7890
 ```
 
 推送后由 C 协调发起 PR（base `main`，compare `dev-b-spatial`）。
 
-**交付提交**：`928b4b5c248e6c6592a4a2dc773e34f667b7b5ca`（`D10-B: complete spatial revisions, terrain resources, module and 3D prototype`，分支 `dev-b-spatial`，32 个文件，未推送）。
+**交付提交**：`928b4b5c248e6c6592a4a2dc773e34f667b7b5ca`（`D10-B: complete spatial revisions, terrain resources, module and 3D prototype`，分支 `dev-b-spatial`，32 个文件，已推送）。
 **文档补记提交**：`D10-B: record delivery commit sha in handover`（紧随交付提交，仅补记本 SHA 与说明；其自身 SHA 见仓库 `git log`）。
-**字节一致性提交**：`D10-B: preserve exact package bytes for manifest, scripts and logs`（位于文档补记提交之后；提交后 32 个交付文件与资源包逐字节一致，SHA-256 可直接对照；其 SHA 见 `git log`）。
+**字节一致性提交**：`8609d2bb9ee57ac9af494d75bfcb42cec8859100`（`D10-B: preserve exact package bytes for manifest, scripts and logs`，位于文档补记提交之后；提交后 32 个交付文件与资源包逐字节一致，SHA-256 可直接对照；已推送）。
+**推送状态补记提交**：`D10-B: record push status in handover`（更新回执、README 与结果表 K03 为已推送状态；其 SHA 见 `git log`）。
 
 ---
 

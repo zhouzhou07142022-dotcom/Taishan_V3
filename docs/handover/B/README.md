@@ -107,4 +107,4 @@ controller.destroy();
 
 - 仓库副本：`Taishan_V3_D10_test`，分支 `dev-b-spatial`（基点 `c7e147de4c9164f8c2c849e1018f8e289192b95a`）。
 - 交付提交与文档补记提交 SHA 见 `docs/B_D10_handover.md` 第 10 节。仓库本地设 `core.autocrlf=false`，已提交的 32 个交付文本文件与资源包逐字节一致（SHA-256 可直接对照）。
-- **未推送远端**；推送命令（需用户确认）：`git push -u origin dev-b-spatial`。
+- **已推送**：经用户确认后 `git push -u origin dev-b-spatial`，`e0eb1ba..8609d2b`，`origin/dev-b-spatial` 指向 `8609d2b`（本机经代理 `127.0.0.1:7890` 连接 GitHub；`main` 仍为 `e0eb1ba`）。推送状态补记提交见 `git log`，PR 由 C 协调发起。
