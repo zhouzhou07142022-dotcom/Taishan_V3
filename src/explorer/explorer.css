@@ -1,0 +1,1460 @@
+:root {
+
+  --ink: #263c32;
+  --pine: #20382e;
+  --pine-light: #315746;
+  --paper: #f3f0e7;
+  --surface: #fffdf7;
+  --line: #deded2;
+  --muted: #6a786d;
+  --gold: #b29a6d;
+
+  font-family: -apple-system, BlinkMacSystemFont,
+    "PingFang SC", "Microsoft YaHei", sans-serif;
+
+  font-size: 14px;
+
+  color: var(--ink);
+  background: var(--paper);
+
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.shell {
+
+  width: min(1480px, 94%);
+  margin-inline: auto;
+
+}
+
+.site-header {
+
+  background: var(--pine);
+  color: var(--surface);
+  padding: 28px 0;
+
+}
+
+.header-inner {
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+
+}
+
+.brand {
+
+  display: flex;
+  gap: 18px;
+  align-items: center;
+
+}
+
+.brand-mark {
+
+  display: grid;
+  place-items: center;
+
+  width: 60px;
+  height: 60px;
+
+  border: 1px solid #c2ad81;
+  border-radius: 4px;
+
+  color: #e0c99a;
+
+  font-family: "Songti SC", serif;
+  font-size: 34px;
+
+  flex-shrink: 0;
+
+}
+
+.eyebrow {
+
+  font-size: 10px;
+  letter-spacing: 2px;
+  line-height: 1.6;
+
+}
+
+.site-header .eyebrow {
+  color: #b8c8bb;
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+.brand h1 {
+
+  margin: 8px 0;
+  font-family: "Songti SC", Georgia, serif;
+  font-size: 30px;
+
+}
+
+.brand p {
+
+  margin: 0;
+  color: #bccbbe;
+  font-size: 12px;
+
+}
+
+.navigation {
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+
+}
+
+.navigation a,
+.navigation button {
+
+  background: transparent;
+  border: none;
+  text-decoration: none;
+
+  font: inherit;
+  color: #c7d4c9;
+  padding: 8px 0;
+
+}
+
+.navigation a.current {
+
+  color: #e0c99a;
+  border-bottom: 1px solid #c2ad81;
+
+}
+
+.navigation button:disabled {
+
+  opacity: .45;
+  cursor: default;
+
+}
+
+.intro {
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 32px 0 20px;
+
+}
+
+.intro h2 {
+
+  font-family: "Songti SC", Georgia, serif;
+  font-size: 27px;
+  margin: 10px 0;
+
+}
+
+.intro p,
+.intro .eyebrow {
+
+  color: var(--muted);
+  margin-bottom: 0;
+
+}
+
+.version {
+
+  font-size: 11px;
+  color: var(--muted);
+
+}
+
+.app-status {
+
+  padding: 13px 16px;
+  background: #e3ebdf;
+  border: 1px solid #d5e0d0;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  line-height: 1.6;
+
+}
+
+.app-status.error {
+
+  color: #8c382f;
+  background: #f4e1da;
+  border-color: #ebc9bf;
+
+}
+
+.retry-button {
+  margin-left: 12px;
+}
+
+.statistics {
+
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+
+}
+
+.stat-card,
+.panel {
+
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+
+}
+
+.stat-card {
+
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 18px;
+
+}
+
+.stat-label {
+
+  color: var(--muted);
+  font-size: 12px;
+
+}
+
+.stat-value {
+
+  color: var(--pine-light);
+  font-size: 29px;
+  font-variant-numeric: tabular-nums;
+
+}
+
+.stat-card small {
+
+  color: var(--muted);
+  font-size: 10px;
+
+}
+
+.explorer-layout {
+
+  display: grid;
+  grid-template-columns: 310px minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+
+}
+
+.main-column {
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+
+}
+
+.panel {
+
+  padding: 20px;
+  min-width: 0;
+
+}
+
+.section-heading {
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+}
+
+.section-number {
+
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 13px;
+
+}
+
+.section-heading h2 {
+
+  font-size: 16px;
+  margin: 0;
+
+}
+
+label {
+
+  display: block;
+  margin: 20px 0 8px;
+  font-size: 12px;
+  color: var(--muted);
+
+}
+
+select,
+input,
+button {
+
+  font: inherit;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 5px;
+  padding: 10px;
+
+}
+
+select,
+input {
+  width: 100%;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+
+  cursor: default;
+  opacity: .45;
+
+}
+
+button.active {
+
+  color: white;
+  background: var(--pine-light);
+  border-color: var(--pine-light);
+
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+
+}
+
+.pending-section {
+
+  margin-top: 20px;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--line);
+
+}
+
+.pending-section h3 {
+  font-size: 14px;
+}
+
+.pending-section p {
+
+  color: var(--muted);
+  line-height: 1.8;
+
+}
+
+.pending-section small {
+
+  font-size: 11px;
+  color: var(--muted);
+
+}
+
+.panel-heading {
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+
+}
+
+.view-switch {
+  display: flex;
+  gap: 6px;
+}
+
+.view-switch button {
+
+  min-width: 65px;
+  padding: 7px 12px;
+
+}
+
+.map-placeholder {
+
+  min-height: 430px;
+  border: 1px solid #d5dbce;
+  border-radius: 6px;
+
+  background-color: #e7ebdf;
+
+  background-image:
+
+    linear-gradient(
+      #d5ddd088 1px,
+      transparent 1px
+    ),
+
+    linear-gradient(
+      90deg,
+      #d5ddd088 1px,
+      transparent 1px
+    );
+
+  background-size: 36px 36px;
+
+  display: grid;
+  place-items: center;
+  padding: 24px;
+
+}
+
+.map-message {
+
+  max-width: 330px;
+  text-align: center;
+  background: #f9faf3;
+  border: 1px solid #d5dbce;
+  border-radius: 8px;
+  padding: 28px;
+
+}
+
+.map-message h3 {
+
+  font-family: "Songti SC", serif;
+  margin: 16px 0;
+  font-size: 22px;
+
+}
+
+.map-message p {
+
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 7px;
+
+}
+
+.map-footer {
+
+  margin-top: 13px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted);
+
+}
+
+.analysis-panel {
+  margin-top: 16px;
+}
+
+.site-footer {
+
+  background: var(--pine);
+  color: #d9e2d8;
+  margin-top: 36px;
+  padding: 30px 0;
+
+}
+
+.site-footer p {
+
+  font-size: 11px;
+  color: #b8c8bb;
+  line-height: 1.8;
+  margin: 8px 0 0;
+
+}
+
+@media (max-width: 1100px) {
+
+  .statistics {
+
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+
+  }
+
+  .explorer-layout {
+
+    grid-template-columns:
+      260px minmax(0, 1fr);
+
+  }
+
+}
+
+@media (max-width: 720px) {
+
+  .brand h1 {
+    font-size: 23px;
+  }
+
+  .statistics {
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+  }
+
+  .explorer-layout {
+
+    grid-template-columns: 1fr;
+
+  }
+
+  .map-placeholder {
+    min-height: 300px;
+  }
+
+  .panel {
+    padding: 15px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+}
+
+/* D10-C STEP 10.5.2 SHARED FILTERS */
+
+.filter-component {
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+
+.filter-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.filter-heading h3 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.filter-reset {
+  padding: 5px 10px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.filter-groups {
+  margin-top: 16px;
+}
+
+.filter-group {
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+}
+
+.filter-group summary {
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.filter-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 12px;
+  max-height: 210px;
+  overflow: auto;
+}
+
+.filter-chip {
+  padding: 6px 9px;
+  font-size: 11px;
+  line-height: 1.5;
+  background: #f6f6ee;
+}
+
+.filter-chip.active {
+  background: var(--pine-light);
+  border-color: var(--pine-light);
+  color: white;
+}
+
+.filter-elevation {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.filter-elevation input {
+  min-width: 0;
+}
+
+.filter-apply {
+  width: 100%;
+  margin-top: 8px;
+  background: #e7ece2;
+}
+
+.filter-note {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin: 10px 0;
+}
+
+.filter-error {
+  color: #913d34;
+  background: #f5e4df;
+  padding: 9px;
+  font-size: 12px;
+  border-radius: 4px;
+}
+
+.filter-component h4 {
+  font-size: 12px;
+  margin: 16px 0 10px;
+}
+
+.active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.active-filter {
+  background: #e7ece2;
+  font-size: 11px;
+  text-align: left;
+  padding: 6px 9px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.active-filters small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.filter-result {
+  margin: 15px 0 0;
+  color: var(--pine-light);
+  font-size: 12px;
+  line-height: 1.7;
+  font-weight: 600;
+}
+
+/* D10-C STEP 10.5.3 CATALOG COMPONENT */
+
+.catalog-component {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.catalog-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.catalog-heading h3 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.catalog-count {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.catalog-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 92px;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.catalog-toolbar select {
+  min-width: 0;
+  font-size: 11px;
+  padding: 8px 5px;
+}
+
+.catalog-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 640px;
+  overflow-y: auto;
+  padding: 2px;
+  scrollbar-width: thin;
+}
+
+.catalog-record {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  text-align: left;
+  gap: 6px;
+  width: 100%;
+  padding: 11px;
+  border: 1px solid var(--line);
+  background: #fafaf3;
+  overflow-wrap: anywhere;
+}
+
+.catalog-record:hover {
+  border-color: var(--pine-light);
+}
+
+.catalog-record.active {
+  background: #e0e9dc;
+  border-color: var(--pine-light);
+  color: var(--ink);
+}
+
+.catalog-record-name {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.catalog-record-meta {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.catalog-record-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.catalog-tag {
+  background: #e8ece4;
+  color: #496150;
+  padding: 3px 5px;
+  border-radius: 3px;
+  font-size: 9px;
+}
+
+.catalog-tag.review {
+  background: #f1e7d6;
+  color: #81643b;
+}
+
+.catalog-summary {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 12px 0;
+  line-height: 1.7;
+}
+
+.catalog-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.catalog-pagination button {
+  padding: 6px 10px;
+  background: #e8ece4;
+  min-width: 28px;
+}
+
+.catalog-page-info {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.catalog-notice {
+  color: #81643b;
+  font-size: 11px;
+  background: #f1e7d6;
+  padding: 10px;
+  line-height: 1.7;
+  border-radius: 4px;
+}
+
+.catalog-empty {
+  padding: 25px 10px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.catalog-empty p {
+  margin-top: 10px;
+  line-height: 1.8;
+}
+
+/* D10-C STEP 10.5.4 CULTURAL ARCHIVE */
+
+.archive-component {
+  margin-top: 20px;
+}
+
+.archive-record-heading {
+  padding: 5px 0 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.archive-kicker {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.archive-title {
+  font-family: "Songti SC", Georgia, serif;
+  font-size: 28px;
+  line-height: 1.5;
+  margin: 10px 0 14px;
+}
+
+.archive-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.archive-tag {
+  background: #e5ece1;
+  color: var(--pine-light);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 11px;
+}
+
+.archive-subheading {
+  margin: 24px 0 12px;
+  font-size: 14px;
+  color: var(--pine-light);
+}
+
+.archive-fields {
+  display: grid;
+  grid-template-columns: 138px minmax(0, 1fr);
+  margin: 0 0 14px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.archive-fields dt,
+.archive-fields dd {
+  margin: 0;
+  padding: 9px 0;
+  border-bottom: 1px solid #eeeee5;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.archive-fields dt {
+  color: var(--muted);
+  padding-right: 12px;
+}
+
+.archive-fields dd {
+  white-space: pre-wrap;
+}
+
+.archive-text-section {
+  border-left: 2px solid #b8aa87;
+  padding: 4px 15px;
+  margin: 18px 0;
+}
+
+.archive-text-section h4 {
+  font-size: 13px;
+  margin: 0 0 8px;
+  color: var(--pine-light);
+}
+
+.archive-text-section p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 2;
+  margin-bottom: 0;
+}
+
+.archive-muted {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+.archive-notice,
+.archive-error {
+  padding: 12px;
+  font-size: 12px;
+  line-height: 1.8;
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+}
+
+.archive-notice {
+  background: #f1e8d7;
+  color: #81643b;
+}
+
+.archive-error {
+  background: #f5e4df;
+  color: #913d34;
+}
+
+.archive-site {
+  margin-top: 25px;
+  border-top: 1px solid var(--line);
+}
+
+.archive-site-name {
+  font-family: "Songti SC", Georgia, serif;
+  font-size: 21px;
+  margin: 12px 0;
+}
+
+.archive-related-count {
+  color: var(--pine-light);
+  font-size: 12px;
+}
+
+.archive-related-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 320px;
+  overflow: auto;
+  padding: 2px;
+}
+
+.archive-related-record {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 6px;
+  text-align: left;
+  padding: 10px;
+  background: #fafaf3;
+  overflow-wrap: anywhere;
+}
+
+.archive-related-record strong {
+  font-size: 12px;
+}
+
+.archive-related-record span {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.archive-related-record.active {
+  color: var(--ink);
+  background: #e0e9dc;
+  border-color: var(--pine-light);
+}
+
+.archive-retry {
+  background: #e7ece2;
+  font-size: 12px;
+}
+
+@media (max-width: 720px) {
+
+  .archive-title {
+    font-size: 22px;
+  }
+
+  .archive-fields {
+    grid-template-columns: 100px minmax(0, 1fr);
+  }
+
+}
+
+/* D10-C STEP 10.7.2 REAL MAP WORKSPACE */
+
+.map-workspace {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #d5dbce;
+  border-radius: 6px;
+  background: #e9ece2;
+}
+
+.map-local-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.map-local-status {
+  flex: 1;
+  min-width: 160px;
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--pine-light);
+}
+
+.map-local-status.error {
+  color: #913d34;
+}
+
+.map-local-toolbar button {
+  font-size: 11px;
+  padding: 6px 10px;
+  background: #e7ece2;
+}
+
+.map-canvas {
+  position: relative;
+  width: 100%;
+  height: clamp(380px, 56vh, 620px);
+  background: #e9ece2;
+}
+
+.map-local-legend {
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--pine-light);
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  padding: 10px 12px;
+}
+
+.terrain-pending {
+  min-height: 380px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  padding: 35px;
+}
+
+.terrain-pending h3 {
+  font-family: "Songti SC", Georgia, serif;
+  font-size: 23px;
+}
+
+.terrain-pending p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.map-workspace .maplibregl-ctrl-group button {
+  padding: 0;
+  border-radius: 0;
+  border: 0;
+}
+
+@media (max-width: 720px) {
+  .map-canvas {
+    height: 380px;
+  }
+}
+
+/* D10-C STEP 10.7.3 THEMATIC LAYER LEGEND */
+
+.map-local-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.thematic-legend,
+.reference-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.thematic-legend::before,
+.reference-legend::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.thematic-legend::before {
+  background: #315746;
+}
+
+.reference-legend::before {
+  background: #a4b3a5;
+}
+
+/* D10-C STEP 10.7.4 MAP VISIBILITY */
+
+.map-workspace [hidden] {
+  display: none !important;
+}
+
+/* D10-C STEP 10.8.2 AGGREGATE SYMBOL LEGEND */
+
+.map-symbol-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  width: 100%;
+  padding-top: 9px;
+  border-top: 1px solid #d5dbce;
+}
+
+.map-symbol-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.map-size-symbol {
+  display: inline-block;
+  flex-shrink: 0;
+  background: #315746;
+  opacity: 0.86;
+  border-radius: 50%;
+  border: 1px solid #fffdf7;
+  box-sizing: border-box;
+}
+
+.map-size-symbol.symbol-1 {
+  width: 10.0000px;
+  height: 10.0000px;
+}
+
+.map-size-symbol.symbol-10 {
+  width: 14.5465px;
+  height: 14.5465px;
+}
+
+.map-size-symbol.symbol-30 {
+  width: 25.1952px;
+  height: 25.1952px;
+}
+
+.map-size-symbol.symbol-60 {
+  width: 35.6314px;
+  height: 35.6314px;
+}
+
+.map-size-symbol.symbol-123 {
+  width: 51.0165px;
+  height: 51.0165px;
+}
+
+/* D10-C STEP 10.8.3 SPATIAL QUALITY */
+
+.map-quality-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  width: 100%;
+  padding-top: 9px;
+  border-top: 1px solid #d5dbce;
+}
+
+.map-quality-entry,
+.map-review-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.map-quality-symbol,
+.map-review-symbol {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.map-quality-symbol.quality-A {
+  background: #315746;
+}
+
+.map-quality-symbol.quality-B {
+  background: #568c83;
+}
+
+.map-quality-symbol.quality-C {
+  background: #b49a63;
+}
+
+.map-quality-symbol.quality-D {
+  background: #87918a;
+}
+
+.map-quality-symbol.quality-MIXED {
+  background: #826b9e;
+}
+
+.map-quality-symbol.quality-UNKNOWN {
+  background: #b8b9b2;
+}
+
+.map-review-symbol {
+  background: transparent;
+  border: 3px solid #a34e38;
+}
+
+.map-quality-status {
+  width: 100%;
+  line-height: 1.8;
+  font-size: 11px;
+  color: #596b60;
+}
+
+.map-size-symbol {
+  background: #87918a;
+}
+
+/* D10-C STEP 10.9.1 GROUP DETAIL */
+
+.map-group-detail {
+  width: 100%;
+  padding: 16px;
+  margin-top: 10px;
+  background: #fffdf7;
+  border: 1px solid #d5dbce;
+  border-radius: 8px;
+  box-sizing: border-box;
+  color: #263e32;
+  font-size: 13px;
+}
+
+.map-group-detail[hidden] {
+  display: none !important;
+}
+
+.group-detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.group-detail-header h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.group-detail-close {
+  padding: 5px 12px;
+  background: #e4e9df;
+  border: 1px solid #d5dbce;
+  border-radius: 5px;
+  color: #315746;
+  cursor: pointer;
+}
+
+.group-detail-coordinate,
+.group-detail-quality {
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+
+.group-detail-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.group-detail-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px;
+  border-radius: 6px;
+  background: #eef0e8;
+}
+
+.group-detail-metric span {
+  font-size: 11px;
+  color: #64766b;
+}
+
+.group-detail-metric strong {
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.group-detail-sites {
+  display: grid;
+  gap: 6px;
+}
+
+.group-detail-site {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px;
+  background: #f1f2eb;
+  border-radius: 5px;
+}
+
+.group-detail-site-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.group-detail-site-identity small {
+  color: #64766b;
+}
+
+.group-detail-site-count {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.group-detail-note {
+  font-size: 11px;
+  color: #64766b;
+  line-height: 1.8;
+}
+
+/* D10-C STEP 10.9.2 GROUP MEMBERS */
+
+.group-member-list {
+  display: grid;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.group-member-site-button,
+.group-member-record-button,
+.group-member-pagination button {
+  border: 1px solid #d5dbce;
+  border-radius: 5px;
+  padding: 7px 10px;
+  background: #edf0e8;
+  color: #315746;
+  cursor: pointer;
+  font: inherit;
+}
+
+.group-member-site-button {
+  align-self: flex-start;
+}
+
+.group-member-record-button {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.group-member-record-button small {
+  font-size: 10px;
+  opacity: .8;
+}
+
+.group-member-site-button[aria-pressed="true"],
+.group-member-record-button[aria-pressed="true"] {
+  background: #315746;
+  color: #fffdf7;
+}
+
+.group-member-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.group-member-pagination button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+.group-member-list button:focus-visible,
+.group-member-site-button:focus-visible {
+  outline: 2px solid #a34e38;
+  outline-offset: 2px;
+}
+
+/* D10-C STEP 10.9.3 REVERSE SELECTION */
+
+.map-selection-status {
+  width: 100%;
+  margin-top: 8px;
+  padding: 9px 12px;
+  border-left: 3px solid #315746;
+  border-radius: 3px;
+  background: #eef0e8;
+  color: #315746;
+  font-size: 12px;
+  line-height: 1.7;
+  box-sizing: border-box;
+}
+
+.map-selection-status[hidden] {
+  display: none !important;
+}

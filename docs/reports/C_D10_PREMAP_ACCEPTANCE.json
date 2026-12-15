@@ -1,0 +1,162 @@
+{
+  "project": "Taishan Cultural Explorer V3",
+  "stage": "D10-C-10.6",
+  "status": "premap_technical_validation_passed",
+  "git_base_commit": "0b981b1e06e15cf8aa5ba9afb0d27f0bf92eb6c9",
+  "branch": "dev-c-web",
+  "release_frozen": false,
+  "dataset_version": "C_D10_runtime_v1.0",
+  "normalized_manifest_sha256": "e4c9bd938376ebe8b05c7d331e4605ef05cd2ee24fd639db553856e503c58ddf",
+  "runtime_manifest_sha256": "fb5b39ce8577daf72d23861c2904b3bba6089366c270574c96d8a3d77046b086",
+  "tests": {
+    "d9_state": 22,
+    "explorer_integration": 20,
+    "dataset_loader": 15,
+    "dataset_integrity": 12,
+    "total": 69,
+    "passed": 69,
+    "failed": 0
+  },
+  "statistics": {
+    "full": {
+      "catalog_records": 1214,
+      "spatial_eligible": 1168,
+      "stone_mapped": 1167,
+      "stone_unmapped": 47,
+      "reliable_elevation": 882,
+      "mapped_sites": 103,
+      "coordinate_groups": 70,
+      "reliable_sites": 62,
+      "reliable_coordinate_groups": 62,
+      "review_required": 222
+    },
+    "central": {
+      "catalog_records": 913,
+      "spatial_eligible": 891,
+      "stone_mapped": 890,
+      "stone_unmapped": 23,
+      "reliable_elevation": 671,
+      "mapped_sites": 63,
+      "coordinate_groups": 46,
+      "reliable_sites": 42,
+      "reliable_coordinate_groups": 42,
+      "review_required": 145
+    },
+    "extant_candidates": {
+      "catalog_records": 859,
+      "spatial_eligible": 838,
+      "stone_mapped": 838,
+      "stone_unmapped": 21,
+      "reliable_elevation": 632,
+      "mapped_sites": 62,
+      "coordinate_groups": 45,
+      "reliable_sites": 41,
+      "reliable_coordinate_groups": 41,
+      "review_required": 138
+    }
+  },
+  "original_production_build": "passed",
+  "explorer_independent_build": "passed",
+  "resource_isolation": "passed",
+  "manual_uat": {
+    "previous_d10_console_passed": 15,
+    "explorer_pending": 48,
+    "explorer_passed": 0
+  },
+  "map_engine_integrated": false,
+  "public_release_approved": false,
+  "source_files": [
+    {
+      "path": "src/core/dataPolicy.js",
+      "sha256": "d8c96577812ace43d168da338d43c941b497dec251ccd46bdecd0661a3143c74"
+    },
+    {
+      "path": "src/state/store.js",
+      "sha256": "91d5628a5fa22789ab1f35c5975e52bda7a8d2ecccdc513e5b388e1b49d9e258"
+    },
+    {
+      "path": "src/state/stateContract.js",
+      "sha256": "4b6324dff57722ef432e819b58526ef16fb8db5f3765e0bd87b57c3fae1b9c7e"
+    },
+    {
+      "path": "src/data/datasetLoader.js",
+      "sha256": "5bbc673d53debe4b7e1a035fe0cee3b32acfcf631c5990c610324d8c7908b139"
+    },
+    {
+      "path": "src/data/dataContext.js",
+      "sha256": "c9337bbc2edeced8f9758c56d5bfea7e949cfafa88739a9594e817415ba64b97"
+    },
+    {
+      "path": "src/explorer/main.js",
+      "sha256": "b011e74e0fa5637464617b0fbfef735f8b64463a15d509cdb763cebcda562f38"
+    },
+    {
+      "path": "src/explorer/explorer.css",
+      "sha256": "e0cd3362590295f90444201ede57480df0a10d67f14d215296d285715e8565a3"
+    },
+    {
+      "path": "src/explorer/components/statistics.js",
+      "sha256": "e93e70c5c1d7c2d6e186c146fbb7bb15157881485d53f0f1f16d16d98411c6ad"
+    },
+    {
+      "path": "src/explorer/components/filters.js",
+      "sha256": "9380488b61af237b7119668f62a1d25128490432c90b3a2a9c81d1e53a592af3"
+    },
+    {
+      "path": "src/explorer/components/catalog.js",
+      "sha256": "b85cece798ebcde3cc9076bba78c53adfffbdeb39a2b26206c9dab6408c59792"
+    },
+    {
+      "path": "src/explorer/components/detail.js",
+      "sha256": "3a1212471236bb9a562c22359a2460edae6c3a75aa1173395ff56a4f84f8fbf4"
+    },
+    {
+      "path": "explore.html",
+      "sha256": "c32c21c7ba10db0577c9e6ecad380514c54f6a5f8c113f1307daee3501e1d5ee"
+    },
+    {
+      "path": "vite.config.mjs",
+      "sha256": "cc7be8e9f637dcaa62ab6bcd01a80356e0a89ecf828a2c37cf9b739725c8d11a"
+    },
+    {
+      "path": "package.json",
+      "sha256": "00a9b915af2fad1612dda3caf40b246f10d54c16ea91f8908230a4c231b45dfa"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "d1711168f2474586a6980bc793834e3cff047fa7f50deb6e3ec70f64df4730e5"
+    },
+    {
+      "path": "scripts/integration/build_d10_dataset.py",
+      "sha256": "77e997115a826c35707b5a40e29793eede0dba9f4b3dcf9d705a3cbb931bebcb"
+    },
+    {
+      "path": "scripts/integration/build_d10_runtime.py",
+      "sha256": "28ccd36bae99815ea4f9c18c5ea07b6447c14d19985d93271a99212aceb4b0cb"
+    },
+    {
+      "path": "scripts/validation/validate_d10.sh",
+      "sha256": "4a7a8ef684472ecda972ca4573cfe63f8b5452c9b2334788a4712cc02d476d8f"
+    },
+    {
+      "path": "tests/state.test.mjs",
+      "sha256": "75435e4339fab8633594a366b165720d7d497a55b5009131742398907961ff46"
+    },
+    {
+      "path": "tests/explorer.integration.test.mjs",
+      "sha256": "476394874bfa078239bd4dc063b8a2c6ee1171ee6245b057cb72dc45a22b3fec"
+    },
+    {
+      "path": "tests/datasetLoader.test.mjs",
+      "sha256": "94bb8b87b3d2d8cc97b1866e7dc50b35c442ce58a4c59f4173b3b698028e19a4"
+    },
+    {
+      "path": "tests/dataset.integrity.test.mjs",
+      "sha256": "655cc0ae1c3b64f3979c05b85fdd571a7307e649524d05cb05b8959e4d1fe4d2"
+    },
+    {
+      "path": "docs/handover/C/C_D10_UAT_CHECKLIST.md",
+      "sha256": "f15097645dbd113bac66e40470aeb578eb701ffb535defb72fbeb20ad66e5217"
+    }
+  ]
+}

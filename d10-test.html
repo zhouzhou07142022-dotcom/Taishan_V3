@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>泰山印记 V3 · D10 联调控制台</title>
+</head>
+
+<body>
+
+<header class="masthead">
+
+  <div class="container">
+
+    <div class="eyebrow">
+      TAISHAN CULTURAL EXPLORER / V3
+    </div>
+
+    <h1>石刻千年 · 泰山印记</h1>
+
+    <p>D10 全量数据库联调控制台</p>
+
+  </div>
+
+</header>
+
+<main class="container">
+
+  <div id="status" role="status" aria-live="polite">
+    正在加载并校验真实运行数据库……
+  </div>
+
+  <section id="stats" class="stats"></section>
+
+  <div id="workspace" class="workspace" hidden>
+
+    <aside class="panel">
+
+      <h2>共享筛选</h2>
+
+      <label for="scope">研究范围</label>
+
+      <select id="scope">
+        <option value="central">专题目录</option>
+        <option value="full">全域目录</option>
+        <option value="extant_candidates">
+          现存原刻候选
+        </option>
+      </select>
+
+      <label for="search">关键词</label>
+
+      <input id="search"
+             placeholder="名称、编号或关联景点">
+
+      <div id="filter-options"></div>
+
+      <label>可靠参照高程范围（米）</label>
+
+      <div class="range">
+
+        <input id="elevation-min"
+               type="number"
+               aria-label="最低高程"
+               placeholder="最低">
+
+        <input id="elevation-max"
+               type="number"
+               aria-label="最高高程"
+               placeholder="最高">
+
+      </div>
+
+      <button id="apply-elevation">
+        应用高程筛选
+      </button>
+
+      <button id="reset">
+        重置全部筛选
+      </button>
+
+      <hr>
+
+      <h2>目录记录</h2>
+
+      <div id="result-count" class="muted"></div>
+
+      <div id="records" class="records"></div>
+
+      <div class="pagination">
+
+        <button id="prev">上一页</button>
+
+        <span id="page-info"></span>
+
+        <button id="next">下一页</button>
+
+      </div>
+
+    </aside>
+
+    <section class="panel detail-panel">
+
+      <h2>碑刻档案</h2>
+
+      <div id="detail" aria-live="polite">
+        请选择一条目录记录。
+      </div>
+
+      <hr>
+
+      <h2>参照景点关联</h2>
+
+      <div id="site-detail">
+        尚未选择景点。
+      </div>
+
+      <hr>
+
+      <h2>视图状态测试</h2>
+
+      <div class="range">
+
+        <button id="view-2d">二维模式</button>
+
+        <button id="view-3d">三维模式</button>
+
+      </div>
+
+      <p class="muted">
+        当前仅验证共享视图状态，尚未接入地图引擎。
+      </p>
+
+      <hr>
+
+      <h2>资源加载测试</h2>
+
+      <button id="load-geojson">
+        校验并加载 GeoJSON
+      </button>
+
+      <p id="geojson-status" class="muted">
+        GeoJSON 尚未请求。
+      </p>
+
+      <hr>
+
+      <h2>共享状态监控</h2>
+
+      <pre id="state"></pre>
+
+    </section>
+
+  </div>
+
+  <section class="panel diagnostics">
+
+    <h2>浏览器资源请求记录</h2>
+
+    <pre id="requests"></pre>
+
+  </section>
+
+</main>
+
+<footer>
+
+  本地开发预览 · 非正式发布版本<br>
+  景点参照坐标与 DSM 高程不代表碑刻单体实测位置。
+
+</footer>
+
+<script type="module" src="/src/d10-test.js"></script>
+
+</body>
+</html>

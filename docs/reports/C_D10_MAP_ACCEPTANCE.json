@@ -1,0 +1,107 @@
+{
+  "stage": "D10-C-10.7.4",
+  "status": "map_technical_validation_passed",
+  "git_base_commit": "0b981b1e06e15cf8aa5ba9afb0d27f0bf92eb6c9",
+  "branch": "dev-c-web",
+  "maplibre_version": "6.22.0",
+  "tests": {
+    "previous": 110,
+    "lifecycle": 20,
+    "total": 130,
+    "passed": 130,
+    "failed": 0
+  },
+  "map_statistics": {
+    "reference_features": 111,
+    "reference_coordinate_groups": 74,
+    "full": {
+      "records": 1167,
+      "sites": 103,
+      "coordinate_groups": 70
+    },
+    "central": {
+      "records": 890,
+      "sites": 63,
+      "coordinate_groups": 46
+    },
+    "extant_candidates": {
+      "records": 838,
+      "sites": 62,
+      "coordinate_groups": 45
+    },
+    "qing_central": {
+      "records": 293,
+      "sites": 38,
+      "coordinate_groups": 29
+    }
+  },
+  "source_files": [
+    {
+      "path": "modules/visualization/map2d/engine.js",
+      "sha256": "7d33dd36fae7bdb6eabc211320e2b1eadbdc5c4a8105b6519e84aa6ea125f8fe"
+    },
+    {
+      "path": "modules/visualization/map2d/browser.js",
+      "sha256": "5938ad0bb7e059fbd1c133e0b28cc84140c0361d3758f2dcfa6e289526475b68"
+    },
+    {
+      "path": "modules/visualization/map2d/geometry.js",
+      "sha256": "348ae10f53811ce27c74d62ddbeafb077a78b4f1b0b322d65392c890e059af30"
+    },
+    {
+      "path": "modules/visualization/map2d/layers.js",
+      "sha256": "c7dbb3f4db296b6187fef652a3e286a2496c9a837745565b1c021e02fb04d9be"
+    },
+    {
+      "path": "modules/visualization/map2d/lifecycle.js",
+      "sha256": "79634bcfb3978abbc427abd711d01b7e6682377fd52e89e4634a8d9c554cc500"
+    },
+    {
+      "path": "modules/visualization/map2d/map.js",
+      "sha256": "34fa752d8c848eefc54907a9dd5a4f1bec462bb768af01336044da32ae76c541"
+    },
+    {
+      "path": "src/explorer/main.js",
+      "sha256": "5c36ab7e855dd006fab76e3d7ee37be347e39e2878b3fef0bae71f238460641f"
+    },
+    {
+      "path": "src/explorer/explorer.css",
+      "sha256": "4874d5131b63f4d898c1028e009702c0a5360689bc6a5ce907943802ef60766d"
+    },
+    {
+      "path": "explore.html",
+      "sha256": "d4fa1a0592152517aff7ed4d4b2bf39a907ebd277ba9855016c4ee0778a4c71f"
+    },
+    {
+      "path": "tests/map2d.engine.test.mjs",
+      "sha256": "624e8871bd3a9e3266649cc4a981c11c29a60844597f60cf87c0c1fedcaa2de0"
+    },
+    {
+      "path": "tests/map2d.geometry.test.mjs",
+      "sha256": "7865781455e20ac6ae86bd7dd5ddc205be46420bc840d2203730e5cfacc39b57"
+    },
+    {
+      "path": "tests/map2d.layers.test.mjs",
+      "sha256": "676f62c3c8fba5ceec5d69ff31afd50274f524a763b319f3fdf92200d54e0df5"
+    },
+    {
+      "path": "tests/map2d.lifecycle.test.mjs",
+      "sha256": "5edec1b1cfea359010904d71798ec322c9972f66d7f4dbcec00c2c5977ef1bb5"
+    },
+    {
+      "path": "package.json",
+      "sha256": "18c250c26b7c7842d751db4595b9b514e1d7d959261e6e14df55d17be40f17fd"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "41b1fcfe226bcb9d4131057534350f11cfa40de9f4325824a6f428767eb7a2cb"
+    }
+  ],
+  "runtime_manifest_sha256": "fb5b39ce8577daf72d23861c2904b3bba6089366c270574c96d8a3d77046b086",
+  "browser_webgl_validation": "pending",
+  "manual_uat_pending": 66,
+  "coordinate_aggregation": "pending",
+  "map_selection_integration": "pending",
+  "public_release_approved": false,
+  "release_frozen": false
+}

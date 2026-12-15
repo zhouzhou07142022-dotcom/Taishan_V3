@@ -1,0 +1,350 @@
+:root {
+
+  font-family: -apple-system, BlinkMacSystemFont,
+    "PingFang SC", "Microsoft YaHei", sans-serif;
+
+  color: #263a30;
+  background: #f2f0e9;
+  font-size: 14px;
+
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+}
+
+.container {
+
+  width: min(1380px, 94%);
+  margin-inline: auto;
+
+}
+
+.masthead {
+
+  padding: 36px 0 30px;
+  background: #20362d;
+  color: #faf7ed;
+
+}
+
+.eyebrow {
+
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #b5c6bb;
+
+}
+
+h1 {
+
+  font-family: "Songti SC", Georgia, serif;
+  font-size: 34px;
+  margin: 14px 0;
+
+}
+
+h2 {
+  font-size: 16px;
+  margin: 0 0 18px;
+}
+
+h3 {
+  font-size: 15px;
+}
+
+.masthead p {
+  color: #c4d2c8;
+  margin-bottom: 0;
+}
+
+#status {
+
+  background: #e0e9df;
+  margin: 24px 0 16px;
+  border-radius: 6px;
+  padding: 14px;
+
+}
+
+#status.error {
+
+  color: #8e3931;
+  background: #f3e0da;
+
+}
+
+.stats {
+
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+
+}
+
+.metric, .panel {
+
+  background: #fffefa;
+  border: 1px solid #dedfd5;
+  border-radius: 9px;
+
+}
+
+.metric {
+
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+
+}
+
+.metric strong {
+
+  font-size: 30px;
+  color: #315746;
+
+}
+
+.workspace {
+
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+
+}
+
+.panel {
+  padding: 22px;
+  min-width: 0;
+}
+
+label {
+
+  display: block;
+  font-size: 12px;
+  color: #52665a;
+  margin: 12px 0 6px;
+
+}
+
+button, input, select {
+
+  font: inherit;
+  color: inherit;
+  border: 1px solid #d5dcd2;
+  border-radius: 5px;
+  padding: 10px;
+
+}
+
+input, select {
+
+  display: block;
+  width: 100%;
+  min-width: 0;
+  background: white;
+
+}
+
+button {
+
+  background: #e5ebe2;
+  cursor: pointer;
+
+}
+
+button:hover {
+  background: #d6e2d5;
+}
+
+button:disabled {
+
+  opacity: .45;
+  cursor: default;
+
+}
+
+button.active {
+
+  color: white;
+  background: #315746;
+
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+
+  outline: 2px solid #748e7f;
+  outline-offset: 2px;
+
+}
+
+#reset, #apply-elevation {
+
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+
+}
+
+.range {
+
+  display: flex;
+  gap: 8px;
+
+}
+
+.range > * {
+
+  flex: 1;
+  min-width: 0;
+
+}
+
+.muted {
+
+  color: #728075;
+  font-size: 12px;
+  line-height: 1.7;
+
+}
+
+.records {
+
+  max-height: 490px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 14px;
+
+}
+
+.record {
+
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  line-height: 1.45;
+
+}
+
+.record span {
+  font-size: 11px;
+}
+
+.pagination {
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+
+}
+
+.fields {
+
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  font-size: 13px;
+
+}
+
+.fields dt, .fields dd {
+
+  padding: 10px 0;
+  margin: 0;
+  border-bottom: 1px solid #efefe7;
+  overflow-wrap: anywhere;
+
+}
+
+.fields dt {
+  color: #718074;
+}
+
+.record-title {
+
+  font-family: "Songti SC", Georgia, serif;
+  font-size: 24px;
+
+}
+
+.text-section p {
+
+  white-space: pre-wrap;
+  line-height: 1.9;
+
+}
+
+hr {
+
+  border: none;
+  border-top: 1px solid #e6e7df;
+  margin: 24px 0;
+
+}
+
+pre {
+
+  background: #20362d;
+  color: #e2ece0;
+  font-size: 12px;
+  line-height: 1.6;
+  padding: 16px;
+  border-radius: 6px;
+  overflow: auto;
+
+}
+
+.diagnostics {
+  margin-top: 16px;
+}
+
+footer {
+
+  padding: 28px 15px;
+  text-align: center;
+  color: #788479;
+  font-size: 12px;
+  line-height: 1.8;
+
+}
+
+@media (max-width: 1000px) {
+
+  .stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .workspace {
+    grid-template-columns: 290px minmax(0, 1fr);
+  }
+
+}
+
+@media (max-width: 700px) {
+
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}

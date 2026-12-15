@@ -1,0 +1,252 @@
+{
+  "project": "Taishan Cultural Explorer V3",
+  "project_zh": "石刻千年 · 泰山印记 V3",
+  "stage": "D10-C",
+  "report_version": "1.0",
+  "technical_status": "automated_acceptance_passed",
+  "git_branch": "dev-c-web",
+  "pre_release_git_head": "0b981b1e06e15cf8aa5ba9afb0d27f0bf92eb6c9",
+  "release_frozen": false,
+  "remote_push_verified": false,
+  "tests": {
+    "total": 304,
+    "passed": 304,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "repeated_chain_passes": 48,
+  "async_leak_check": "passed",
+  "source_files_verified": 61,
+  "dependencies": {
+    "maplibre-gl": "6.22.0",
+    "vite": "8.4.2"
+  },
+  "dataset_summary": {
+    "full_records": 1214,
+    "central_records": 913,
+    "extant_candidates": 859,
+    "sites": 116,
+    "geographic_features": 111,
+    "culture_records": 913,
+    "theme_relations": 612,
+    "approved_theme_relations": 0,
+    "media_references": 1050,
+    "public_media": 0,
+    "source_records": 913,
+    "quality_records": 1330,
+    "nullable_permanent_ids": 99,
+    "scope_counts": {
+      "included": 913,
+      "uncertain": 187,
+      "outside": 114
+    },
+    "date_changes": [
+      {
+        "source_id": "TSGW_322517_A2424",
+        "d8": "31168",
+        "d10": "中华民国三十年十一月十日（1941年11月10日，祝词落款）"
+      },
+      {
+        "source_id": "TSGW_322517_A1963",
+        "d8": "30834",
+        "d10": "一九八四年六月（1984年6月，题写）"
+      }
+    ]
+  },
+  "spatial_statistics": {
+    "full": {
+      "catalog_records": 1214,
+      "stone_mapped": 1167,
+      "stone_unmapped": 47,
+      "mapped_sites": 103,
+      "coordinate_groups": 70,
+      "reliable_reference_elevation": 882,
+      "review_required": 222,
+      "nullable_identity_mapped": 94,
+      "map_coverage_percent": 96.13
+    },
+    "central": {
+      "catalog_records": 913,
+      "stone_mapped": 890,
+      "stone_unmapped": 23,
+      "mapped_sites": 63,
+      "coordinate_groups": 46,
+      "reliable_reference_elevation": 671,
+      "review_required": 145,
+      "nullable_identity_mapped": 47,
+      "map_coverage_percent": 97.48
+    },
+    "extant_candidates": {
+      "catalog_records": 859,
+      "stone_mapped": 838,
+      "stone_unmapped": 21,
+      "mapped_sites": 62,
+      "coordinate_groups": 45,
+      "reliable_reference_elevation": 632,
+      "review_required": 138,
+      "nullable_identity_mapped": 0,
+      "map_coverage_percent": 97.56
+    }
+  },
+  "spatial_statistics_provenance": "Reverse lookup statistics verified against interaction baseline; coordinate groups, elevation and review totals carried forward from previously accepted D10 policy audit.",
+  "runtime_optimization": {
+    "normalized_files": 12,
+    "runtime_files": 6,
+    "normalized_bytes": 14038640,
+    "runtime_bytes": 1274583,
+    "size_reduction_percent": 90.92
+  },
+  "dataset_manifests": {
+    "normalized": "e4c9bd938376ebe8b05c7d331e4605ef05cd2ee24fd639db553856e503c58ddf",
+    "runtime": "fb5b39ce8577daf72d23861c2904b3bba6089366c270574c96d8a3d77046b086"
+  },
+  "d9_fixture_sha256": "7e84e3ab5afd19ebbe7eb1943219f0786222206e749e9733baab0085aa0d5708",
+  "technical_baselines": [
+    {
+      "path": "docs/reports/C_D10_PREMAP_ACCEPTANCE.json",
+      "bytes": 5238,
+      "sha256": "a9ec91bd183227f28d9f3aa3ed496b07fcb98ca537dccdf79e62e87f14d3d769"
+    },
+    {
+      "path": "docs/reports/C_D10_MAP_ACCEPTANCE.json",
+      "bytes": 3270,
+      "sha256": "c626b0745b5d3bb7d027fe35b569bd6187791113d979b53988de4031d8e413a5"
+    },
+    {
+      "path": "docs/reports/C_D10_AGGREGATION_ACCEPTANCE.json",
+      "bytes": 8624,
+      "sha256": "37a56650189a77bc374f8133f5b3b90034ca0dcd96d11b8d5b1d5dd379ebf2f2"
+    },
+    {
+      "path": "docs/reports/C_D10_INTERACTION_ACCEPTANCE.json",
+      "bytes": 14832,
+      "sha256": "0b0a8fb2c13a0e31d8d08e74426151e4e8bf418675436cfb0394bf390d952654"
+    }
+  ],
+  "final_engineering_evidence": {
+    "path": "local_resources/d10/validation/final-engineering-audit.json",
+    "bytes": 4747,
+    "sha256": "8fd5f56637151dd6f70d59568a9a824ff870777c4bd4e38deec81b0ce0ba0c40"
+  },
+  "test_evidence": {
+    "path": "local_resources/d10/validation/final-engineering-tests.tap",
+    "bytes": 48736,
+    "sha256": "8235157ae871e716c2e63cbd54e88b57546037bc1c24768646cd7313e4bffa6c"
+  },
+  "builds": {
+    "production": {
+      "file_count": 4,
+      "total_bytes": 7305,
+      "files": [
+        {
+          "path": "dist/.gitkeep",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "dist/assets/index-AiwpCOX4.css",
+          "bytes": 3486,
+          "sha256": "baa32bf10dd58016cb957e39d2fbb921a3013b28a0fb6c813081f03004a2155a"
+        },
+        {
+          "path": "dist/assets/index-Dd-ICVgo.js",
+          "bytes": 3329,
+          "sha256": "257de513f99c6ceb55beaef76125efab0a5bd340dc96d1e61797fd3e43fee1f0"
+        },
+        {
+          "path": "dist/index.html",
+          "bytes": 490,
+          "sha256": "4f53def57b300bac07f2039a1ac536bc4ae4bc2a6b7c150cab5f83a6612444dc"
+        }
+      ]
+    },
+    "explorer": {
+      "file_count": 5,
+      "total_bytes": 1803647,
+      "files": [
+        {
+          "path": "local_resources/d10/validation/final-explorer-build/.vite/manifest.json",
+          "bytes": 553,
+          "sha256": "b83c98771c714c9f452e3aae50cbc7020910f5ddda857a8533bc7b5757276b30"
+        },
+        {
+          "path": "local_resources/d10/validation/final-explorer-build/assets/explore-BnlJQlWY.css",
+          "bytes": 87238,
+          "sha256": "40e5251145cdca0cd377f9481e8651bacc4385e9eeaff5f8639c87029997f0b7"
+        },
+        {
+          "path": "local_resources/d10/validation/final-explorer-build/assets/explore-CH2k54b8.js",
+          "bytes": 1185809,
+          "sha256": "77c8196bc1e2fb0680f7a4854c815053063c6e67f0d4f8e3f49e7c4e06b5b5bd"
+        },
+        {
+          "path": "local_resources/d10/validation/final-explorer-build/assets/maplibre-gl-worker-C6xj8iGO.js",
+          "bytes": 524269,
+          "sha256": "9667b881477bd91862edfb0b83718d34dcc97fba9461b9f5db4d54412cfd81df"
+        },
+        {
+          "path": "local_resources/d10/validation/final-explorer-build/explore.html",
+          "bytes": 5778,
+          "sha256": "d13bf540e802260e624b073230226e9da5122f2ab09ebd06657b377e556d4809"
+        }
+      ]
+    }
+  },
+  "uat": {
+    "original_cases": 48,
+    "additional_cases": 48,
+    "planned_total": 96,
+    "status": "pending",
+    "assignment_status": "proposed",
+    "documents": [
+      {
+        "path": "docs/handover/C/C_D10_UAT_CHECKLIST.md",
+        "bytes": 11874,
+        "sha256": "241cd4ed3bbfd9d456e982ae358d9397b3d8899907b509314cd08cf9d440d541"
+      },
+      {
+        "path": "docs/handover/C/C_D10_UAT_MAP_CASES.json",
+        "bytes": 20413,
+        "sha256": "62c769c834d803cb68d04bd687077dbd32de698d2fb252558e7b83e3acb4adf9"
+      },
+      {
+        "path": "docs/handover/C/C_D10_UAT_EXECUTION_GUIDE.md",
+        "bytes": 3226,
+        "sha256": "a996897958e4e38c8b744cfee49e6e79c6f0932e31a2cd8924c921da58dc1024"
+      }
+    ]
+  },
+  "completed_modules": [
+    "Unified culture and spatial dataset",
+    "Reproducible dataset conversion",
+    "Runtime dataset projection",
+    "Dataset loader and integrity checking",
+    "Shared state and data context",
+    "Multidimensional filters",
+    "Catalog pagination and sorting",
+    "Lazy cultural archive",
+    "Dynamic statistical summary",
+    "MapLibre 2D reference map",
+    "Coordinate aggregation",
+    "Spatial quality encoding",
+    "Group detail and member selection",
+    "Reverse location and highlight",
+    "Bidirectional interaction lifecycle"
+  ],
+  "limitations": [
+    "Browser and WebGL UAT pending",
+    "Terrain integration pending",
+    "Final analytical charts pending",
+    "Performance optimization pending",
+    "Final tourist-facing design pending",
+    "Theme and media publication approval pending",
+    "Team integration and main branch merge pending"
+  ],
+  "coordinate_semantics": "reference_site",
+  "selection_identity": "source_id",
+  "manual_uat": "pending",
+  "publication_status": "local_preview_only",
+  "public_release_approved": false
+}

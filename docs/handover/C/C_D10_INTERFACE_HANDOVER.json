@@ -1,0 +1,258 @@
+{
+  "project": "Taishan Cultural Explorer V3",
+  "stage": "D10-C-10.10.4A",
+  "handover_version": "C_D10_handover_v1.0",
+  "git_branch": "dev-c-web",
+  "parent_baseline": "v0.1.0-d9-c-complete",
+  "proposed_release_tag": "v0.1.0-d10-c-complete",
+  "release_frozen": false,
+  "team_confirmation": "pending",
+  "interface_status": "implemented_in_c_pending_team_confirmation",
+  "upstream_archives": [
+    {
+      "owner": "A",
+      "role": "D8 cultural foundation",
+      "filename": "D8_A_EXPANSION_2026-12-05_v1.zip",
+      "sha256": "cf5c885e772c9d8f97e1e0dddacb55c962278a5eab33264e9841e10933d304b6",
+      "local_path": "local_resources/d10/incoming/A/archives/D8_A_EXPANSION_2026-12-05_v1.zip"
+    },
+    {
+      "owner": "A",
+      "role": "D10 cultural database",
+      "filename": "泰山V3_D10_A端文化数据库_v1.0.zip",
+      "sha256": "f84ea0fb228151bb35d86240eb6e2ca8c926c53e192aa6ccf18e1beca7a93963",
+      "local_path": "local_resources/d10/incoming/A/archives/泰山V3_D10_A端文化数据库_v1.0.zip"
+    },
+    {
+      "owner": "B",
+      "role": "D10 spatial and terrain resources",
+      "filename": "泰山V3_D10_B端空间与地形_v1.0.zip",
+      "sha256": "0eb5ef9bd92e32a37f7c2bba6256c5b68198857a87d45d5c1abcaf6510532197",
+      "local_path": "local_resources/d10/incoming/B/archives/泰山V3_D10_B端空间与地形_v1.0.zip"
+    }
+  ],
+  "b_spatial_snapshot_commit": "0f0953a7e267ababc317811d351c7899720293b4",
+  "dataset_summary": {
+    "full_records": 1214,
+    "central_records": 913,
+    "extant_candidates": 859,
+    "sites": 116,
+    "geographic_features": 111,
+    "culture_records": 913,
+    "theme_relations": 612,
+    "approved_theme_relations": 0,
+    "media_references": 1050,
+    "public_media": 0,
+    "source_records": 913,
+    "quality_records": 1330,
+    "nullable_permanent_ids": 99,
+    "scope_counts": {
+      "included": 913,
+      "uncertain": 187,
+      "outside": 114
+    },
+    "date_changes": [
+      {
+        "source_id": "TSGW_322517_A2424",
+        "d8": "31168",
+        "d10": "中华民国三十年十一月十日（1941年11月10日，祝词落款）"
+      },
+      {
+        "source_id": "TSGW_322517_A1963",
+        "d8": "30834",
+        "d10": "一九八四年六月（1984年6月，题写）"
+      }
+    ]
+  },
+  "spatial_statistics": {
+    "full": {
+      "catalog_records": 1214,
+      "stone_mapped": 1167,
+      "stone_unmapped": 47,
+      "mapped_sites": 103,
+      "coordinate_groups": 70,
+      "reliable_reference_elevation": 882,
+      "review_required": 222,
+      "nullable_identity_mapped": 94,
+      "map_coverage_percent": 96.13
+    },
+    "central": {
+      "catalog_records": 913,
+      "stone_mapped": 890,
+      "stone_unmapped": 23,
+      "mapped_sites": 63,
+      "coordinate_groups": 46,
+      "reliable_reference_elevation": 671,
+      "review_required": 145,
+      "nullable_identity_mapped": 47,
+      "map_coverage_percent": 97.48
+    },
+    "extant_candidates": {
+      "catalog_records": 859,
+      "stone_mapped": 838,
+      "stone_unmapped": 21,
+      "mapped_sites": 62,
+      "coordinate_groups": 45,
+      "reliable_reference_elevation": 632,
+      "review_required": 138,
+      "nullable_identity_mapped": 0,
+      "map_coverage_percent": 97.56
+    }
+  },
+  "identity_contract": {
+    "primary_record_key": "source_id",
+    "permanent_identity": {
+      "field": "inscription_id",
+      "nullable": true
+    },
+    "reference_site_key": "site_id",
+    "scopes": [
+      "full",
+      "central",
+      "extant_candidates"
+    ],
+    "default_scope": "central"
+  },
+  "spatial_contract": {
+    "coordinate_semantics": "reference_site",
+    "elevation_semantics": "reference_DSM",
+    "vertical_datum": "EGM2008",
+    "source_resolution_m": 30,
+    "synthetic_coordinate_displacement": false,
+    "terrain_integration": "pending"
+  },
+  "shared_state_fields": [
+    "datasetScope",
+    "selectedSourceId",
+    "selectedInscriptionId",
+    "selectedSiteId",
+    "viewMode",
+    "filters"
+  ],
+  "source_interfaces": [
+    {
+      "path": "docs/contracts/data_contract.v1.json",
+      "bytes": 1513,
+      "sha256": "6aab0b7ccfc53fd0c5a428084a307c9f503fc32c66707ccf28fbec92249f0a97"
+    },
+    {
+      "path": "docs/contracts/resource_manifest.schema.json",
+      "bytes": 6112,
+      "sha256": "fcf9363fa8704dc6e833e2a42eec49166a4011ef42b3eb13603587246044e973"
+    },
+    {
+      "path": "src/state/stateContract.js",
+      "bytes": 515,
+      "sha256": "4b6324dff57722ef432e819b58526ef16fb8db5f3765e0bd87b57c3fae1b9c7e"
+    },
+    {
+      "path": "src/state/store.js",
+      "bytes": 4961,
+      "sha256": "91d5628a5fa22789ab1f35c5975e52bda7a8d2ecccdc513e5b388e1b49d9e258"
+    },
+    {
+      "path": "src/core/dataPolicy.js",
+      "bytes": 1489,
+      "sha256": "d8c96577812ace43d168da338d43c941b497dec251ccd46bdecd0661a3143c74"
+    },
+    {
+      "path": "src/data/datasetLoader.js",
+      "bytes": 14517,
+      "sha256": "5bbc673d53debe4b7e1a035fe0cee3b32acfcf631c5990c610324d8c7908b139"
+    },
+    {
+      "path": "src/data/dataContext.js",
+      "bytes": 6980,
+      "sha256": "c9337bbc2edeced8f9758c56d5bfea7e949cfafa88739a9594e817415ba64b97"
+    },
+    {
+      "path": "scripts/integration/build_d10_dataset.py",
+      "bytes": 24210,
+      "sha256": "77e997115a826c35707b5a40e29793eede0dba9f4b3dcf9d705a3cbb931bebcb"
+    },
+    {
+      "path": "scripts/integration/build_d10_runtime.py",
+      "bytes": 9519,
+      "sha256": "28ccd36bae99815ea4f9c18c5ea07b6447c14d19985d93271a99212aceb4b0cb"
+    }
+  ],
+  "runtime_files": [
+    {
+      "path": "local_resources/d10/runtime/manifest.json",
+      "bytes": 1052,
+      "sha256": "fb5b39ce8577daf72d23861c2904b3bba6089366c270574c96d8a3d77046b086"
+    },
+    {
+      "path": "local_resources/d10/runtime/inscriptions.json",
+      "bytes": 729588,
+      "sha256": "21187431e1f21cd6d3f7e18aef3eb4ccc0435397a04c14457e0b32322ac650fa"
+    },
+    {
+      "path": "local_resources/d10/runtime/sites.json",
+      "bytes": 61428,
+      "sha256": "4329ede103eda5618a04780cace59f84599108bc2149db94ae1b848782742579"
+    },
+    {
+      "path": "local_resources/d10/runtime/extant_candidates.json",
+      "bytes": 17182,
+      "sha256": "7ba800be32528d29f3baa8ba695ee4d7175e4a7c15b61d82b7b9e5030204035b"
+    },
+    {
+      "path": "local_resources/d10/runtime/culture.json",
+      "bytes": 440333,
+      "sha256": "5dc19d28fa6ccad8fa1fb31dc52e0937c2ec7cf19df4f5fe7dbf3595dd10703d"
+    },
+    {
+      "path": "local_resources/d10/runtime/sites.geojson",
+      "bytes": 25000,
+      "sha256": "19a5e8dee6c02aaa5739bc6a2bac72a4a6f78db59b1d202b29e8ac9c3913a70b"
+    }
+  ],
+  "normalized_manifest_sha256": "e4c9bd938376ebe8b05c7d331e4605ef05cd2ee24fd639db553856e503c58ddf",
+  "runtime_manifest_sha256": "fb5b39ce8577daf72d23861c2904b3bba6089366c270574c96d8a3d77046b086",
+  "d9_fixture_sha256": "7e84e3ab5afd19ebbe7eb1943219f0786222206e749e9733baab0085aa0d5708",
+  "acceptance": {
+    "automated_tests_passed": 304,
+    "automated_tests_failed": 0,
+    "manual_uat_planned": 96,
+    "manual_uat_status": "pending",
+    "browser_webgl_status": "pending",
+    "final_report": {
+      "path": "docs/reports/C_D10_FINAL_ACCEPTANCE.json",
+      "bytes": 8226,
+      "sha256": "a024dab78c965d8d8821aaf1d093f1892b4f20e754777a76747b5d3c985ebcf6"
+    }
+  },
+  "responsibility_boundaries": {
+    "A": [
+      "Cultural database maintenance",
+      "Historical evidence and terminology",
+      "Theme and media approval",
+      "Culture UAT"
+    ],
+    "B": [
+      "Spatial reference maintenance",
+      "Coordinate quality and elevation",
+      "Terrain and spatial analysis",
+      "GIS UAT"
+    ],
+    "C": [
+      "Dataset integration",
+      "Shared state and frontend components",
+      "Visualization and interaction integration",
+      "Engineering validation and delivery"
+    ]
+  },
+  "pending_items": [
+    "ABC interface confirmation",
+    "Independent teammate setup and UAT",
+    "Real terrain integration",
+    "Formal analytical charts",
+    "Cultural theme exploration",
+    "Performance optimization",
+    "Main branch integration",
+    "Public release approval"
+  ],
+  "publication_status": "local_preview_only",
+  "public_release_approved": false
+}

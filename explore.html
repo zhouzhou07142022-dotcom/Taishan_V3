@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>石刻千年 · 泰山印记 V3</title>
+</head>
+
+<body>
+
+<header class="site-header">
+
+  <div class="shell header-inner">
+
+    <div class="brand">
+
+      <span class="brand-mark" aria-hidden="true">岱</span>
+
+      <div>
+
+        <div class="eyebrow">
+          TAISHAN CULTURAL EXPLORER
+        </div>
+
+        <h1>石刻千年 · 泰山印记</h1>
+
+        <p>循山而行，循石读史。</p>
+
+      </div>
+
+    </div>
+
+    <nav class="navigation" aria-label="探索导航">
+
+      <a href="#map-panel" class="current">
+        地图探索
+      </a>
+
+      <a href="#archive-panel">
+        文化档案
+      </a>
+
+      <button disabled title="后续阶段接入">
+        历史时间轴
+      </button>
+
+      <button disabled title="后续阶段接入">
+        我的景点
+      </button>
+
+    </nav>
+
+  </div>
+
+</header>
+
+<main class="shell">
+
+  <section class="intro">
+
+    <div>
+
+      <div class="eyebrow">EXPLORE THE MOUNTAIN</div>
+
+      <h2>山岳之间，千年石刻</h2>
+
+      <p>
+        从碑刻目录出发，探索泰山的历史文化与空间分布。
+      </p>
+
+    </div>
+
+    <div class="version">
+      V3 · 本地开发预览
+    </div>
+
+  </section>
+
+  <div id="app-status"
+       class="app-status"
+       role="status"
+       aria-live="polite">
+
+    正在校验文化与空间数据库……
+
+  </div>
+
+  <div id="application" hidden>
+
+    <section id="statistics"
+             class="statistics"
+             aria-label="当前筛选范围统计">
+
+    </section>
+
+    <div class="explorer-layout">
+
+      <aside class="panel sidebar">
+
+        <div class="section-heading">
+
+          <span class="section-number">01</span>
+
+          <h2>碑刻探索</h2>
+
+        </div>
+
+        <label for="dataset-scope">研究范围</label>
+
+        <select id="dataset-scope">
+
+          <option value="central">
+            专题目录
+          </option>
+
+          <option value="full">
+            全域目录
+          </option>
+
+          <option value="extant_candidates">
+            现存原刻候选
+          </option>
+
+        </select>
+
+        <div id="filters-panel"
+             class="pending-section">
+
+          <h3>多维共享筛选</h3>
+
+          <p>
+            朝代、书体、内容类别、坐标等级与高程条件。
+          </p>
+
+          <small>将在 10.5.2 接入</small>
+
+        </div>
+
+        <div id="catalog-panel"
+             class="pending-section">
+
+          <h3>碑刻目录</h3>
+
+          <p id="catalog-count"></p>
+
+          <small>将在 10.5.3 接入</small>
+
+        </div>
+
+      </aside>
+
+      <div class="main-column">
+
+        <section id="map-panel" class="panel map-panel">
+
+          <div class="panel-heading">
+
+            <div class="section-heading">
+
+              <span class="section-number">02</span>
+
+              <h2>泰山空间探索</h2>
+
+            </div>
+
+            <div class="view-switch">
+
+              <button id="mode-2d"
+                      type="button"
+                      aria-pressed="true">
+
+                二维
+
+              </button>
+
+              <button id="mode-3d"
+                      type="button"
+                      aria-pressed="false">
+
+                三维
+
+              </button>
+
+            </div>
+
+          </div>
+
+          <div id="map-container"
+               class="map-placeholder">
+
+            <div class="map-message">
+
+              <span class="eyebrow">
+                SPATIAL EXPLORER
+              </span>
+
+              <h3 id="view-label">二维地图工作区</h3>
+
+              <p>
+                地图引擎尚未接入。
+              </p>
+
+              <p>
+                当前仅验证共享视图状态。
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="map-footer">
+
+            <span id="map-summary"></span>
+
+            <span>
+              同坐标聚合层随共享筛选更新 · 圆点大小表示关联碑刻数量 · 非碑刻单体精确定位
+            </span>
+
+          </div>
+
+        </section>
+
+        <section id="archive-panel" class="panel archive">
+
+          <div class="section-heading">
+
+            <span class="section-number">03</span>
+
+            <h2>碑刻文化档案</h2>
+
+          </div>
+
+          <div id="detail-panel"
+               class="pending-section">
+
+            <h3>一石一故事</h3>
+
+            <p>
+              此处将展示碑刻基本属性、官网录文、
+              现代释读、历史背景及资料来源。
+            </p>
+
+            <small>将在 10.5.4 接入</small>
+
+          </div>
+
+        </section>
+
+      </div>
+
+    </div>
+
+    <section class="panel analysis-panel">
+
+      <div class="section-heading">
+
+        <span class="section-number">04</span>
+
+        <h2>历史与空间统计</h2>
+
+      </div>
+
+      <div class="pending-section">
+
+        <p>
+          为历史时间轴、文化主题及多维统计图表
+          保留统一的组件接入区域。
+        </p>
+
+        <small>后续开发阶段接入</small>
+
+      </div>
+
+    </section>
+
+  </div>
+
+</main>
+
+<footer class="site-footer">
+
+  <div class="shell">
+
+    <strong>石刻千年 · 泰山印记 V3</strong>
+
+    <p>
+      本地研究与开发预览 · 非正式发布版本
+    </p>
+
+    <p>
+      参照高程采用 DSM 数据，不代表碑刻单体实测高程。
+    </p>
+
+  </div>
+
+</footer>
+
+<script type="module"
+        src="/src/explorer/main.js"></script>
+
+</body>
+</html>

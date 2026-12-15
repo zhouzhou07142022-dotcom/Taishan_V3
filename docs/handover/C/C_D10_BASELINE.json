@@ -1,0 +1,408 @@
+{
+  "project": "Taishan Cultural Explorer V3",
+  "stage": "D10-C",
+  "baseline_version": "C_D10_final_v1.0",
+  "git_branch": "dev-c-web",
+  "pre_release_git_head": "0b981b1e06e15cf8aa5ba9afb0d27f0bf92eb6c9",
+  "proposed_release_tag": "v0.1.0-d10-c-complete",
+  "technical_status": "automated_acceptance_passed",
+  "persistent_tests_passed": 304,
+  "isolated_recovery_tests_passed": 304,
+  "fresh_npm_ci": "passed",
+  "manual_uat_planned": 96,
+  "manual_uat_status": "pending",
+  "independent_teammate_recovery": "pending",
+  "team_interface_confirmation": "pending",
+  "terrain_integration": "pending",
+  "release_frozen": false,
+  "remote_push_verified": false,
+  "source_files": [
+    {
+      "path": ".gitignore",
+      "bytes": 400,
+      "sha256": "f2d6a50e55071104f7ef276edce6efdd62eb77286819b0ebff40f35199bdc5d5"
+    },
+    {
+      "path": "d10-test.html",
+      "bytes": 3379,
+      "sha256": "164fc442bc0ec2100fbe56d70744e02fdbc78faf2df24fa835e9b69293ecbd64"
+    },
+    {
+      "path": "d9-test.html",
+      "bytes": 2414,
+      "sha256": "318346e7b6f846f241540d1cc89558a0ae5c960e803916214ea7fd058f49a799"
+    },
+    {
+      "path": "docs/contracts/data_contract.v1.json",
+      "bytes": 1513,
+      "sha256": "6aab0b7ccfc53fd0c5a428084a307c9f503fc32c66707ccf28fbec92249f0a97"
+    },
+    {
+      "path": "docs/contracts/resource_manifest.schema.json",
+      "bytes": 6112,
+      "sha256": "fcf9363fa8704dc6e833e2a42eec49166a4011ef42b3eb13603587246044e973"
+    },
+    {
+      "path": "explore.html",
+      "bytes": 5692,
+      "sha256": "55e42bc2fa620c24e01e0f16f93e416c3dc964279f90d267e98a99f000c92a52"
+    },
+    {
+      "path": "index.html",
+      "bytes": 391,
+      "sha256": "0e567d69b0e1d1d0e17f936fe6d64340648b8f87251355fd85e408895f00a24b"
+    },
+    {
+      "path": "modules/visualization/map2d/aggregation.js",
+      "bytes": 7416,
+      "sha256": "b99975fe3f325250d06edf22b4affc5ecffdcfcebfdc26ce9ca2b46982bed747"
+    },
+    {
+      "path": "modules/visualization/map2d/aggregationLayer.js",
+      "bytes": 3242,
+      "sha256": "82aae406cc679eb72da16ce8554971d62cf234bd74be278d3e2bcb893a596ad4"
+    },
+    {
+      "path": "modules/visualization/map2d/browser.js",
+      "bytes": 388,
+      "sha256": "5938ad0bb7e059fbd1c133e0b28cc84140c0361d3758f2dcfa6e289526475b68"
+    },
+    {
+      "path": "modules/visualization/map2d/engine.js",
+      "bytes": 1345,
+      "sha256": "7d33dd36fae7bdb6eabc211320e2b1eadbdc5c4a8105b6519e84aa6ea125f8fe"
+    },
+    {
+      "path": "modules/visualization/map2d/geometry.js",
+      "bytes": 2580,
+      "sha256": "348ae10f53811ce27c74d62ddbeafb077a78b4f1b0b322d65392c890e059af30"
+    },
+    {
+      "path": "modules/visualization/map2d/groupDetail.js",
+      "bytes": 8269,
+      "sha256": "a6a58b021308c6981c7a4177be9d5ef7ba238172825f53f2ebea810792e65351"
+    },
+    {
+      "path": "modules/visualization/map2d/groupSelection.js",
+      "bytes": 1562,
+      "sha256": "af0146ca45eb0e0f9b52db7c8534be7ddfb13788a9047b48dff92e542a48c4f5"
+    },
+    {
+      "path": "modules/visualization/map2d/layers.js",
+      "bytes": 3653,
+      "sha256": "c7dbb3f4db296b6187fef652a3e286a2496c9a837745565b1c021e02fb04d9be"
+    },
+    {
+      "path": "modules/visualization/map2d/lifecycle.js",
+      "bytes": 23811,
+      "sha256": "d13b144c2b6d75f85b9f43465087244137254cd5131bcdc61c7d92dd75b26d74"
+    },
+    {
+      "path": "modules/visualization/map2d/map.js",
+      "bytes": 350,
+      "sha256": "34fa752d8c848eefc54907a9dd5a4f1bec462bb768af01336044da32ae76c541"
+    },
+    {
+      "path": "modules/visualization/map2d/quality.js",
+      "bytes": 4981,
+      "sha256": "9a31cdfce6b28c14ace1b935a67342dfbbce330703948bd328b7feeab1f385bb"
+    },
+    {
+      "path": "modules/visualization/map2d/selectionHighlight.js",
+      "bytes": 3869,
+      "sha256": "87d1fbd4eea0b5ec6ddac2311bc4d4cc50533a4928d4ebda31e99270fde9a42b"
+    },
+    {
+      "path": "modules/visualization/map2d/selectionSync.js",
+      "bytes": 3622,
+      "sha256": "d77ba0b887d4463e04651287c0fca45c9efe321954aa495a93604b296443ff47"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 36936,
+      "sha256": "41b1fcfe226bcb9d4131057534350f11cfa40de9f4325824a6f428767eb7a2cb"
+    },
+    {
+      "path": "package.json",
+      "bytes": 382,
+      "sha256": "18c250c26b7c7842d751db4595b9b514e1d7d959261e6e14df55d17be40f17fd"
+    },
+    {
+      "path": "scripts/integration/build_d10_dataset.py",
+      "bytes": 24210,
+      "sha256": "77e997115a826c35707b5a40e29793eede0dba9f4b3dcf9d705a3cbb931bebcb"
+    },
+    {
+      "path": "scripts/integration/build_d10_runtime.py",
+      "bytes": 9519,
+      "sha256": "28ccd36bae99815ea4f9c18c5ea07b6447c14d19985d93271a99212aceb4b0cb"
+    },
+    {
+      "path": "scripts/validation/validate_d10.sh",
+      "bytes": 2742,
+      "sha256": "4a7a8ef684472ecda972ca4573cfe63f8b5452c9b2334788a4712cc02d476d8f"
+    },
+    {
+      "path": "src/core/config.js",
+      "bytes": 865,
+      "sha256": "7735f8b0101e0d37987b9bbccff0ac7c0c5aa1073cb85a9b1e5317e1322714a2"
+    },
+    {
+      "path": "src/core/dataPolicy.js",
+      "bytes": 1489,
+      "sha256": "d8c96577812ace43d168da338d43c941b497dec251ccd46bdecd0661a3143c74"
+    },
+    {
+      "path": "src/core/events.js",
+      "bytes": 1678,
+      "sha256": "d3f00de9ba81d1bf4d90b847ddbafc304f6cc2bfc33257b8a3eec57cbafd9c63"
+    },
+    {
+      "path": "src/d10-test.css",
+      "bytes": 3787,
+      "sha256": "6bd91fa7eb859c47297b502d4912427c31e234ef8f1f7f0de536a7120db8b6be"
+    },
+    {
+      "path": "src/d10-test.js",
+      "bytes": 11858,
+      "sha256": "2622b422591100de3e56ed894d42bbc0c4b6fd15ffc1660533a8c12e75aa5258"
+    },
+    {
+      "path": "src/d9-test.css",
+      "bytes": 2583,
+      "sha256": "8ff920b3399a06e0eab9a244f777d25be8f8da276781764750584a1316b84f2f"
+    },
+    {
+      "path": "src/d9-test.js",
+      "bytes": 6884,
+      "sha256": "372b36c483c2040b897933eee5537705ce41084df38643512652b898918926fc"
+    },
+    {
+      "path": "src/data/dataContext.js",
+      "bytes": 6980,
+      "sha256": "c9337bbc2edeced8f9758c56d5bfea7e949cfafa88739a9594e817415ba64b97"
+    },
+    {
+      "path": "src/data/datasetLoader.js",
+      "bytes": 14517,
+      "sha256": "5bbc673d53debe4b7e1a035fe0cee3b32acfcf631c5990c610324d8c7908b139"
+    },
+    {
+      "path": "src/explorer/components/catalog.js",
+      "bytes": 10756,
+      "sha256": "b85cece798ebcde3cc9076bba78c53adfffbdeb39a2b26206c9dab6408c59792"
+    },
+    {
+      "path": "src/explorer/components/detail.js",
+      "bytes": 14002,
+      "sha256": "3a1212471236bb9a562c22359a2460edae6c3a75aa1173395ff56a4f84f8fbf4"
+    },
+    {
+      "path": "src/explorer/components/filters.js",
+      "bytes": 8752,
+      "sha256": "9380488b61af237b7119668f62a1d25128490432c90b3a2a9c81d1e53a592af3"
+    },
+    {
+      "path": "src/explorer/components/statistics.js",
+      "bytes": 1826,
+      "sha256": "e93e70c5c1d7c2d6e186c146fbb7bb15157881485d53f0f1f16d16d98411c6ad"
+    },
+    {
+      "path": "src/explorer/explorer.css",
+      "bytes": 20532,
+      "sha256": "c1c1d5256495aca13a58a290d473a997d9045abd3e985ac0e8782372f565aaa1"
+    },
+    {
+      "path": "src/explorer/main.js",
+      "bytes": 3848,
+      "sha256": "5c36ab7e855dd006fab76e3d7ee37be347e39e2878b3fef0bae71f238460641f"
+    },
+    {
+      "path": "src/main.js",
+      "bytes": 2267,
+      "sha256": "6e9ff5bc22a07d205c2a7a020896daf9ac445917c260ea98876222a3188d49c1"
+    },
+    {
+      "path": "src/state/stateContract.js",
+      "bytes": 515,
+      "sha256": "4b6324dff57722ef432e819b58526ef16fb8db5f3765e0bd87b57c3fae1b9c7e"
+    },
+    {
+      "path": "src/state/store.js",
+      "bytes": 4961,
+      "sha256": "91d5628a5fa22789ab1f35c5975e52bda7a8d2ecccdc513e5b388e1b49d9e258"
+    },
+    {
+      "path": "tests/dataset.integrity.test.mjs",
+      "bytes": 7105,
+      "sha256": "655cc0ae1c3b64f3979c05b85fdd571a7307e649524d05cb05b8959e4d1fe4d2"
+    },
+    {
+      "path": "tests/datasetLoader.test.mjs",
+      "bytes": 6291,
+      "sha256": "94bb8b87b3d2d8cc97b1866e7dc50b35c442ce58a4c59f4173b3b698028e19a4"
+    },
+    {
+      "path": "tests/explorer.integration.test.mjs",
+      "bytes": 19074,
+      "sha256": "476394874bfa078239bd4dc063b8a2c6ee1171ee6245b057cb72dc45a22b3fec"
+    },
+    {
+      "path": "tests/map2d.aggregation.test.mjs",
+      "bytes": 15052,
+      "sha256": "8c7405b54ba5a5384fb252b4b33e4f6856781b321aa4b9d7bd64e4f29ac24860"
+    },
+    {
+      "path": "tests/map2d.aggregationLayer.test.mjs",
+      "bytes": 8333,
+      "sha256": "6ea0931e339f3b9f84e74ca60a8e8af98f6cb253913900f540da9cb738aecc1a"
+    },
+    {
+      "path": "tests/map2d.engine.test.mjs",
+      "bytes": 2969,
+      "sha256": "624e8871bd3a9e3266649cc4a981c11c29a60844597f60cf87c0c1fedcaa2de0"
+    },
+    {
+      "path": "tests/map2d.explorerChain.test.mjs",
+      "bytes": 19371,
+      "sha256": "2d81b66bc5a8e8d09f6c719f57a99ec30b51372c5e3dcf025a7d2b2d93fa9172"
+    },
+    {
+      "path": "tests/map2d.geometry.test.mjs",
+      "bytes": 4548,
+      "sha256": "7865781455e20ac6ae86bd7dd5ddc205be46420bc840d2203730e5cfacc39b57"
+    },
+    {
+      "path": "tests/map2d.groupDetail.test.mjs",
+      "bytes": 12421,
+      "sha256": "0759a4196113879bfa5eaafc1aad940382121ae57086ca000560edaed9bcbea7"
+    },
+    {
+      "path": "tests/map2d.groupSelection.test.mjs",
+      "bytes": 7916,
+      "sha256": "c6ce1d934f35d8288f114ba142174788aa63da5e15488c5386b08ab445fc05bc"
+    },
+    {
+      "path": "tests/map2d.layers.test.mjs",
+      "bytes": 10891,
+      "sha256": "676f62c3c8fba5ceec5d69ff31afd50274f524a763b319f3fdf92200d54e0df5"
+    },
+    {
+      "path": "tests/map2d.lifecycle.test.mjs",
+      "bytes": 16429,
+      "sha256": "258029257804461bfb93b3c0b2c38d10be056705f5a001baa1c22d0f73e9c29c"
+    },
+    {
+      "path": "tests/map2d.quality.integration.test.mjs",
+      "bytes": 14096,
+      "sha256": "d0008256cc53f5e5c4c19719d2eacbd3d072e8add91aeb8c77be105910861348"
+    },
+    {
+      "path": "tests/map2d.quality.test.mjs",
+      "bytes": 10798,
+      "sha256": "ba62a47a3de744c72db59dd63352aa81869bd467e53a915024357a4a2b300f79"
+    },
+    {
+      "path": "tests/map2d.selectionHighlight.test.mjs",
+      "bytes": 10769,
+      "sha256": "bff0bfceeeb783a2d165e53e0005e921f24b012745626fce029d8db9f96f5260"
+    },
+    {
+      "path": "tests/map2d.selectionSync.test.mjs",
+      "bytes": 11605,
+      "sha256": "aafc508ff81cc1e6de1d03402bbc128b442868f2baf70745af4233457d924cc2"
+    },
+    {
+      "path": "tests/state.test.mjs",
+      "bytes": 5958,
+      "sha256": "75435e4339fab8633594a366b165720d7d497a55b5009131742398907961ff46"
+    },
+    {
+      "path": "vite.config.mjs",
+      "bytes": 2242,
+      "sha256": "cc7be8e9f637dcaa62ab6bcd01a80356e0a89ecf828a2c37cf9b739725c8d11a"
+    }
+  ],
+  "delivery_documents": [
+    {
+      "path": "docs/handover/C/C_D10_HANDOVER.md",
+      "bytes": 5661,
+      "sha256": "876cde3bd6a1d9b53a10fdf47455497b3f0998da22ab02a21549e60bee78216d"
+    },
+    {
+      "path": "docs/handover/C/C_D10_INTERFACE_HANDOVER.json",
+      "bytes": 8195,
+      "sha256": "59f3de24f22dc2e5e9fb4e08563de1a05453f0afbadfb56b5e35ee07eaa67821"
+    },
+    {
+      "path": "docs/handover/C/C_D10_RECOVERY_PLAN.json",
+      "bytes": 8174,
+      "sha256": "77bc8cf2aea65a6389bc8d2fe44a8d329a4acf10292783de20e37b88e6f7b4ef"
+    },
+    {
+      "path": "docs/handover/C/C_D10_RUNBOOK.md",
+      "bytes": 7375,
+      "sha256": "a3a46a99755b93dd52749683c0cb843f41c4236cbd464da5db571e964087e32f"
+    },
+    {
+      "path": "docs/handover/C/C_D10_UAT_CHECKLIST.md",
+      "bytes": 11874,
+      "sha256": "241cd4ed3bbfd9d456e982ae358d9397b3d8899907b509314cd08cf9d440d541"
+    },
+    {
+      "path": "docs/handover/C/C_D10_UAT_EXECUTION_GUIDE.md",
+      "bytes": 3226,
+      "sha256": "a996897958e4e38c8b744cfee49e6e79c6f0932e31a2cd8924c921da58dc1024"
+    },
+    {
+      "path": "docs/handover/C/C_D10_UAT_MAP_CASES.json",
+      "bytes": 20413,
+      "sha256": "62c769c834d803cb68d04bd687077dbd32de698d2fb252558e7b83e3acb4adf9"
+    },
+    {
+      "path": "docs/reports/C_D10_AGGREGATION_ACCEPTANCE.json",
+      "bytes": 8624,
+      "sha256": "37a56650189a77bc374f8133f5b3b90034ca0dcd96d11b8d5b1d5dd379ebf2f2"
+    },
+    {
+      "path": "docs/reports/C_D10_FINAL_ACCEPTANCE.json",
+      "bytes": 8226,
+      "sha256": "a024dab78c965d8d8821aaf1d093f1892b4f20e754777a76747b5d3c985ebcf6"
+    },
+    {
+      "path": "docs/reports/C_D10_FINAL_ACCEPTANCE.md",
+      "bytes": 6218,
+      "sha256": "9e2ae5251795e625f695e6f9c9780de7aafdd03acd7c7f55da9fdfb596b3174f"
+    },
+    {
+      "path": "docs/reports/C_D10_INTERACTION_ACCEPTANCE.json",
+      "bytes": 14832,
+      "sha256": "0b0a8fb2c13a0e31d8d08e74426151e4e8bf418675436cfb0394bf390d952654"
+    },
+    {
+      "path": "docs/reports/C_D10_MAP_ACCEPTANCE.json",
+      "bytes": 3270,
+      "sha256": "c626b0745b5d3bb7d027fe35b569bd6187791113d979b53988de4031d8e413a5"
+    },
+    {
+      "path": "docs/reports/C_D10_PREMAP_ACCEPTANCE.json",
+      "bytes": 5238,
+      "sha256": "a9ec91bd183227f28d9f3aa3ed496b07fcb98ca537dccdf79e62e87f14d3d769"
+    },
+    {
+      "path": "scripts/integration/restore_d10_resources.py",
+      "bytes": 3967,
+      "sha256": "1e4443f996bdbb1971303fa29cd49f5d74228343962848a9ac694f5dba3700eb"
+    }
+  ],
+  "resource_delivery": {
+    "path": "docs/handover/C/C_D10_RESOURCE_DELIVERY.json",
+    "bytes": 2023,
+    "sha256": "4ee95142503a78dd141620914587e15a71a7c4d1653f860c9d62d4e6a370bf47"
+  },
+  "normalized_manifest_sha256": "e4c9bd938376ebe8b05c7d331e4605ef05cd2ee24fd639db553856e503c58ddf",
+  "runtime_manifest_sha256": "fb5b39ce8577daf72d23861c2904b3bba6089366c270574c96d8a3d77046b086",
+  "d9_fixture_sha256": "7e84e3ab5afd19ebbe7eb1943219f0786222206e749e9733baab0085aa0d5708",
+  "publication_status": "local_preview_only",
+  "public_release_approved": false
+}

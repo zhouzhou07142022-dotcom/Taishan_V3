@@ -1,0 +1,211 @@
+{
+  "project": "Taishan Cultural Explorer V3",
+  "stage": "D10-C-10.10.4B",
+  "recovery_version": "C_D10_recovery_v1.0",
+  "source_branch": "dev-c-web",
+  "proposed_release_tag": "v0.1.0-d10-c-complete",
+  "release_frozen": false,
+  "environment": {
+    "node_major": 24,
+    "vite": "8.4.2",
+    "maplibre-gl": "6.22.0",
+    "python_tested_version": "3.13.11",
+    "package_install": "npm ci"
+  },
+  "development_server": {
+    "host": "127.0.0.1",
+    "port": 5174,
+    "strict_port": true,
+    "command": "npm run dev -- --host 127.0.0.1 --port 5174 --strictPort",
+    "explorer_url": "http://127.0.0.1:5174/explore.html",
+    "console_url": "http://127.0.0.1:5174/d10-test.html",
+    "runtime_manifest_url": "http://127.0.0.1:5174/__d10_runtime/manifest.json"
+  },
+  "resource_profiles": {
+    "R1": {
+      "purpose": "local_preview_and_manual_uat",
+      "file_count": 6,
+      "total_bytes": 1274583,
+      "files": [
+        {
+          "path": "local_resources/d10/runtime/manifest.json",
+          "bytes": 1052,
+          "sha256": "fb5b39ce8577daf72d23861c2904b3bba6089366c270574c96d8a3d77046b086"
+        },
+        {
+          "path": "local_resources/d10/runtime/inscriptions.json",
+          "bytes": 729588,
+          "sha256": "21187431e1f21cd6d3f7e18aef3eb4ccc0435397a04c14457e0b32322ac650fa"
+        },
+        {
+          "path": "local_resources/d10/runtime/sites.json",
+          "bytes": 61428,
+          "sha256": "4329ede103eda5618a04780cace59f84599108bc2149db94ae1b848782742579"
+        },
+        {
+          "path": "local_resources/d10/runtime/extant_candidates.json",
+          "bytes": 17182,
+          "sha256": "7ba800be32528d29f3baa8ba695ee4d7175e4a7c15b61d82b7b9e5030204035b"
+        },
+        {
+          "path": "local_resources/d10/runtime/culture.json",
+          "bytes": 440333,
+          "sha256": "5dc19d28fa6ccad8fa1fb31dc52e0937c2ec7cf19df4f5fe7dbf3595dd10703d"
+        },
+        {
+          "path": "local_resources/d10/runtime/sites.geojson",
+          "bytes": 25000,
+          "sha256": "19a5e8dee6c02aaa5739bc6a2bac72a4a6f78db59b1d202b29e8ac9c3913a70b"
+        }
+      ]
+    },
+    "R2": {
+      "purpose": "automated_regression_and_development",
+      "file_count": 20,
+      "total_bytes": 15324569,
+      "files": [
+        {
+          "path": "local_resources/d10/runtime/manifest.json",
+          "bytes": 1052,
+          "sha256": "fb5b39ce8577daf72d23861c2904b3bba6089366c270574c96d8a3d77046b086"
+        },
+        {
+          "path": "local_resources/d10/runtime/inscriptions.json",
+          "bytes": 729588,
+          "sha256": "21187431e1f21cd6d3f7e18aef3eb4ccc0435397a04c14457e0b32322ac650fa"
+        },
+        {
+          "path": "local_resources/d10/runtime/sites.json",
+          "bytes": 61428,
+          "sha256": "4329ede103eda5618a04780cace59f84599108bc2149db94ae1b848782742579"
+        },
+        {
+          "path": "local_resources/d10/runtime/extant_candidates.json",
+          "bytes": 17182,
+          "sha256": "7ba800be32528d29f3baa8ba695ee4d7175e4a7c15b61d82b7b9e5030204035b"
+        },
+        {
+          "path": "local_resources/d10/runtime/culture.json",
+          "bytes": 440333,
+          "sha256": "5dc19d28fa6ccad8fa1fb31dc52e0937c2ec7cf19df4f5fe7dbf3595dd10703d"
+        },
+        {
+          "path": "local_resources/d10/runtime/sites.geojson",
+          "bytes": 25000,
+          "sha256": "19a5e8dee6c02aaa5739bc6a2bac72a4a6f78db59b1d202b29e8ac9c3913a70b"
+        },
+        {
+          "path": "local_resources/d10/normalized/culture.json",
+          "bytes": 1335229,
+          "sha256": "7e86a7e70af93df43830efc775f0b8e7d53297e8bcde8ef7c15f578fe597c5b1"
+        },
+        {
+          "path": "local_resources/d10/normalized/extant_candidates.json",
+          "bytes": 19760,
+          "sha256": "9ecc6a03560cd91a39351e611b0d4f31c87fc275c358119a5c5c08da6f5457ec"
+        },
+        {
+          "path": "local_resources/d10/normalized/inscriptions.json",
+          "bytes": 8789940,
+          "sha256": "9686066c82caa51a3e10489d830a3cd64345064037621853d6198c9d5cc8c2cc"
+        },
+        {
+          "path": "local_resources/d10/normalized/location_quality.json",
+          "bytes": 1309664,
+          "sha256": "786d9931370152155910efa5702f0d33ba6ae0c597f7bc062cc6deed97538a53"
+        },
+        {
+          "path": "local_resources/d10/normalized/manifest.json",
+          "bytes": 4301,
+          "sha256": "e4c9bd938376ebe8b05c7d331e4605ef05cd2ee24fd639db553856e503c58ddf"
+        },
+        {
+          "path": "local_resources/d10/normalized/media_manifest.json",
+          "bytes": 1104744,
+          "sha256": "6748590da48870721d1bebe5e37ab49e2ac514648b6304cb5c2d6b1105dd1e1e"
+        },
+        {
+          "path": "local_resources/d10/normalized/public_media.json",
+          "bytes": 3,
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        {
+          "path": "local_resources/d10/normalized/sites.geojson",
+          "bytes": 130201,
+          "sha256": "750d9d6866d30fa3732bb81f7ec630eaeeaa018c25ccee5f6f472575d14a5ee6"
+        },
+        {
+          "path": "local_resources/d10/normalized/sites.json",
+          "bytes": 195759,
+          "sha256": "535e434369e44819c9a7f3bff814eb058d4c0c9fab6b522afec45b5b05e893f5"
+        },
+        {
+          "path": "local_resources/d10/normalized/sources.json",
+          "bytes": 885846,
+          "sha256": "ae4da6d671877d8235ed9720d2ec3fe12ce325d99ef1e2816396ea90a5b429b3"
+        },
+        {
+          "path": "local_resources/d10/normalized/summary.json",
+          "bytes": 757,
+          "sha256": "2d59f51119803e3b48068e4b763c6e074b8aa9cb1bad7eabbc98d7d223ffc58e"
+        },
+        {
+          "path": "local_resources/d10/normalized/themes.json",
+          "bytes": 262436,
+          "sha256": "55573bdc8549b176abb9c4ed21a91e0607af787f416e5e59e64fb97d88ffe41e"
+        },
+        {
+          "path": "local_resources/d9-fixtures.json",
+          "bytes": 9839,
+          "sha256": "7e84e3ab5afd19ebbe7eb1943219f0786222206e749e9733baab0085aa0d5708"
+        },
+        {
+          "path": "local_resources/d10/audit/C_D10_normalized_audit.json",
+          "bytes": 1507,
+          "sha256": "99b42a88dff65948bf693ce86f987c59058ad14dccefe339467bbe47bd8baf44"
+        }
+      ]
+    }
+  },
+  "upstream_archives": [
+    {
+      "owner": "A",
+      "role": "D8 cultural foundation",
+      "filename": "D8_A_EXPANSION_2026-12-05_v1.zip",
+      "sha256": "cf5c885e772c9d8f97e1e0dddacb55c962278a5eab33264e9841e10933d304b6",
+      "local_path": "local_resources/d10/incoming/A/archives/D8_A_EXPANSION_2026-12-05_v1.zip"
+    },
+    {
+      "owner": "A",
+      "role": "D10 cultural database",
+      "filename": "泰山V3_D10_A端文化数据库_v1.0.zip",
+      "sha256": "f84ea0fb228151bb35d86240eb6e2ca8c926c53e192aa6ccf18e1beca7a93963",
+      "local_path": "local_resources/d10/incoming/A/archives/泰山V3_D10_A端文化数据库_v1.0.zip"
+    },
+    {
+      "owner": "B",
+      "role": "D10 spatial and terrain resources",
+      "filename": "泰山V3_D10_B端空间与地形_v1.0.zip",
+      "sha256": "0eb5ef9bd92e32a37f7c2bba6256c5b68198857a87d45d5c1abcaf6510532197",
+      "local_path": "local_resources/d10/incoming/B/archives/泰山V3_D10_B端空间与地形_v1.0.zip"
+    }
+  ],
+  "rebuild_commands": [
+    "python3 scripts/integration/build_d10_dataset.py",
+    "python3 scripts/integration/build_d10_runtime.py"
+  ],
+  "regression_command": "node --test tests/*.test.mjs",
+  "expected_persistent_tests": 304,
+  "expected_failed_tests": 0,
+  "production_build_command": "npm run build",
+  "dataset_manifests": {
+    "normalized": "e4c9bd938376ebe8b05c7d331e4605ef05cd2ee24fd639db553856e503c58ddf",
+    "runtime": "fb5b39ce8577daf72d23861c2904b3bba6089366c270574c96d8a3d77046b086"
+  },
+  "historical_evidence_policy": "Historical acceptance logs and original source backups are retained separately; fresh test results must not overwrite historical evidence.",
+  "resource_bundle_status": "pending",
+  "independent_teammate_recovery": "pending",
+  "manual_uat": "pending",
+  "publication_status": "local_preview_only",
+  "public_release_approved": false
+}

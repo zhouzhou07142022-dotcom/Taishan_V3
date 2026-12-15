@@ -1,0 +1,62 @@
+{
+  "stage": "D10-C-10.10.4C",
+  "delivery_version": "C_D10_delivery_v1.0",
+  "packages": [
+    {
+      "profile": "R1",
+      "filename": "Taishan_V3_D10_C_R1_v1.0.zip",
+      "bytes": 192525,
+      "sha256": "f486a512379f46dd6621d0149c99782359dd4081d0f1def244d62ec47a656946",
+      "resource_files": 6,
+      "uncompressed_resource_bytes": 1274583
+    },
+    {
+      "profile": "R2",
+      "filename": "Taishan_V3_D10_C_R2_v1.0.zip",
+      "bytes": 1105874,
+      "sha256": "2db4bb02e8ff5cd9b75c49013e3190aec84c829590b47783e4e534d5fc80c783",
+      "resource_files": 20,
+      "uncompressed_resource_bytes": 15324569
+    }
+  ],
+  "restoration_tool": {
+    "path": "scripts/integration/restore_d10_resources.py",
+    "bytes": 3967,
+    "sha256": "1e4443f996bdbb1971303fa29cd49f5d74228343962848a9ac694f5dba3700eb"
+  },
+  "recovery_plan": {
+    "path": "docs/handover/C/C_D10_RECOVERY_PLAN.json",
+    "bytes": 8174,
+    "sha256": "77bc8cf2aea65a6389bc8d2fe44a8d329a4acf10292783de20e37b88e6f7b4ef"
+  },
+  "isolated_recovery": {
+    "stage": "D10-C-10.10.4C",
+    "r1_file_recovery": "passed",
+    "r2_file_recovery": "passed",
+    "r1_resource_files": 6,
+    "r2_resource_files": 20,
+    "persistent_tests": {
+      "total": 304,
+      "passed": 304,
+      "failed": 0
+    },
+    "isolated_production_build": "passed",
+    "dependencies": "fresh_locked_npm_ci",
+    "fresh_npm_ci": "passed",
+    "dependency_symlink_isolation": "passed",
+    "original_local_resources_copied": false,
+    "independent_teammate_recovery": "pending",
+    "browser_webgl_validation": "pending",
+    "manual_uat": "pending",
+    "test_evidence": {
+      "path": "local_resources/d10/validation/isolated-recovery-tests.tap",
+      "bytes": 48721,
+      "sha256": "7327c4f68b1a2b0da06933864bad2e8b8f753df0d4b682660b4961822d553207"
+    },
+    "public_release_approved": false
+  },
+  "authorized_internal_distribution_only": true,
+  "original_upstream_archives_included": false,
+  "terrain_tiles_included": false,
+  "public_release_approved": false
+}
