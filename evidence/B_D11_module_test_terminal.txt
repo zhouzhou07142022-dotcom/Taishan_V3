@@ -1,0 +1,26 @@
+[D11B layers] 图层模块初始化失败：缺少 MapLibre GL JS。请先加载 maplibre-gl.js 或通过 context.maplibregl 注入。
+[D11B layers] 图层模块初始化失败：context.manifest / resources.layersManifest 缺失
+[D11B layers] 图层模块初始化失败：context.data 需要 contours、hotspots、reliability 三项 GeoJSON（可用 fetchLayersData 加载）
+[D11B layers] 图层数据校验未通过：热点 HS01 等级与记录数不一致
+✔ T01 模块常量、任务编号与默认导出契约 (2.6328ms)
+✔ T02 manifest 校验（真实 manifest 通过，缺字段/错编号/错范围被拒） (10.1147ms)
+✔ T03 视点变体与瓦片模板解析（B07 五视点） (1.2386ms)
+✔ T04 默认状态与 normalizeState（默认全部隐藏、透明度夹取 0–1） (0.6462ms)
+✔ T05 buildLayersStyle（10 源 / 14 图层 / 过滤与配色 / 状态联动） (1.5318ms)
+✔ T06 validateContours（真实 410 条通过；非法高程/坐标/退化线被拒） (5.307ms)
+✔ T07 validateHotspots（真实 46 组通过；等级/排序/重复/越界被拒） (0.7479ms)
+✔ T08 validateReliability / summarizeReliability（111 点，B 68 / C 43） (0.8479ms)
+✔ T09 summarizeHotspots（46 组 / 890 条 / 890 对象 / 671 可靠高程 / 等级分布） (0.4785ms)
+✔ T10 computeHotspotCounts 从 location_links.csv 复算并与热点图层对账 (47.1713ms)
+✔ T11 fetchLayersData（URL 拼接、四项数据、HTTP 错误与无 fetch 环境） (0.9402ms)
+✔ T12 mount 失败路径（无容器/无 MapLibre/无 manifest/缺数据/脏数据） (8.0528ms)
+✔ T13 mount 成功路径：ready、状态更新、视点切换、点击派发与销毁 (6.2464ms)
+✔ T14 registerLayers（附加/更新/切换视点/选择高亮/卸载/非法输入） (13.2837ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 312.566

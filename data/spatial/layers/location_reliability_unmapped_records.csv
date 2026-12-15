@@ -1,0 +1,23 @@
+﻿source_id,inscription_id,name,dynasty,object_type,site_id,site_name,coord_quality,coord_grade,match_status,review_required,review_reason,d10_review_status,d10_open_issue,location_raw,not_plotted_reason,plotted
+TSGW_322517_A2271,,民国“行利他”题刻,民国,摩崖题刻,G013,泰山烈士纪念碑,none,D,specific_site,true,pending_coord,open,,泰山烈士纪念碑以东约130米石壁上，面西,site G013 has no coordinate (coord_quality=none); pending_coord,false
+TSGW_322517_A2269,TS0211,“聼泉”题刻,未详,摩崖题刻,G013,泰山烈士纪念碑,none,D,specific_site,true,pending_coord,open,,泰山烈士纪念碑西40米处，面东,site G013 has no coordinate (coord_quality=none); pending_coord,false
+TSGW_322517_A2268,TS0212,清光绪“拜石”题刻,清,摩崖题刻,G013,泰山烈士纪念碑,none,D,specific_site,true,pending_coord,open,,泰山烈士纪念碑西40米处石壁上，面东北,site G013 has no coordinate (coord_quality=none); pending_coord,false
+TSGW_322517_A2267,TS0213,”仰止“题刻,未详,摩崖题刻,G013,泰山烈士纪念碑,none,D,specific_site,true,pending_coord,open,,泰山烈士纪念碑东南10米处，面西,site G013 has no coordinate (coord_quality=none); pending_coord,false
+TSGW_322517_A2266,TS0214,民国”泰山高“诗题刻,民国,摩崖题刻,G013,泰山烈士纪念碑,none,D,specific_site,true,pending_coord,open,,位于泰山烈士纪念碑北侧盘路巨石上，西面南,site G013 has no coordinate (coord_quality=none); pending_coord,false
+TSGW_322517_A2265,TS0215,”不成功毋宁死“题刻,未详,摩崖题刻,G013,泰山烈士纪念碑,none,D,specific_site,true,pending_coord,open,,泰山烈士纪念碑北侧盘路西，面南,site G013 has no coordinate (coord_quality=none); pending_coord,false
+TSGW_322517_A2264,TS0216,恩施黄以瑚等题刻,未详,摩崖题刻,G013,泰山烈士纪念碑,none,D,specific_site,true,pending_coord,open,,泰山烈士纪念碑稍北巨石北面,site G013 has no coordinate (coord_quality=none); pending_coord,false
+TSGW_322517_A2263,TS0217,”深可饮“题刻,未详,摩崖题刻,G013,泰山烈士纪念碑,none,D,specific_site,true,pending_coord,open,,泰山烈士纪念碑东河道内桃花涧,site G013 has no coordinate (coord_quality=none); pending_coord,false
+TSGW_322517_A2262,TS0218,”为党牺牲“题刻,未详,摩崖题刻,G013,泰山烈士纪念碑,none,D,specific_site,true,pending_coord,open,,泰山烈士纪念碑北30米处盘路西侧，面东,site G013 has no coordinate (coord_quality=none); pending_coord,false
+TSGW_322517_A2261,TS0219,”唤起民众“题刻,未详,摩崖题刻,G013,泰山烈士纪念碑,none,D,specific_site,true,pending_coord,open,,泰山烈士纪念碑北32米处盘路西侧，面南,site G013 has no coordinate (coord_quality=none); pending_coord,false
+TSGW_322517_A2259,TS0221,民国”虎“题刻,民国,摩崖题刻,G013,泰山烈士纪念碑,none,D,specific_site,true,pending_coord,open,,位于泰山烈士纪念碑北90米处盘路西侧，面南,site G013 has no coordinate (coord_quality=none); pending_coord,false
+TSGW_322517_A2258,TS0222,”初步登高“题刻,未详,摩崖题刻,G013,泰山烈士纪念碑,none,D,specific_site,true,pending_coord,open,,泰山烈士纪念碑北侧120米处盘路西，面东,site G013 has no coordinate (coord_quality=none); pending_coord,false
+TSGW_322517_A2257,TS0223,清光绪”蔚然深秀“题刻,清,摩崖题刻,G013,泰山烈士纪念碑,none,D,specific_site,true,pending_coord,open,,泰山烈士纪念碑北150米处盘路西侧，面东,site G013 has no coordinate (coord_quality=none); pending_coord,false
+TSGW_322517_A2256,TS0224,清光绪”洞天福地“题刻,清,摩崖题刻,G013,泰山烈士纪念碑,none,D,specific_site,true,pending_coord,open,,泰山烈士纪念碑北侧盘路西侧，面南,site G013 has no coordinate (coord_quality=none); pending_coord,false
+TSGW_322517_A2255,TS0225,清光绪”步玉清“题刻,清,摩崖题刻,G013,泰山烈士纪念碑,none,D,specific_site,true,pending_coord,open,,泰山烈士纪念碑北180米处盘路西侧，面东南,site G013 has no coordinate (coord_quality=none); pending_coord,false
+TSGW_322517_A1968,TS0440,清乾隆题白云洞诗刻二首,清,摩崖题刻,G086,岱顶,region,D,region_only,true,region_only|multi_candidate|low_confidence,open,I12,在岱顶天街南侧象鼻峰崖壁上,region_only / multi_candidate / low_confidence (象鼻峰 not in gazetteer); coord_grade=D,false
+TSGW_322517_A1463,TS0886,柳田伊秀题“国泰民安”刻石,中华人民共和国,摩崖题刻,G044,玉皇庙,osm_way_center,D,multi_candidate,true,multi_candidate,open,I10,玉皇庙西北60米处，刻于丈人峰南巨石上,multi_candidate unresolved (G044 玉皇庙 vs G045 丈人峰); coord_grade=D,false
+TSGW_322517_A1462,TS0887,“峻极”题刻,未详,摩崖题刻,G044,玉皇庙,osm_way_center,D,multi_candidate,true,multi_candidate,open,I10,玉皇庙西北60米丈人峰石壁上,multi_candidate unresolved (G044 玉皇庙 vs G045 丈人峰); coord_grade=D,false
+TSGW_322517_A1459,TS0888,“天下第一山”题刻,未详,摩崖题刻,G044,玉皇庙,osm_way_center,D,multi_candidate,true,multi_candidate,open,I10,玉皇庙西北60米丈人峰石壁上,multi_candidate unresolved (G044 玉皇庙 vs G045 丈人峰); coord_grade=D,false
+TSGW_322517_A1220,TS1107,宋政和赵茂实等题名刻石,宋,摩崖题刻,G013,泰山烈士纪念碑,none,D,specific_site,true,pending_coord,open,,位于泰山烈士纪念碑东河道中,site G013 has no coordinate (coord_quality=none); pending_coord,false
+TSGW_322517_A1219,TS1108,张友之等题名刻石,未详,摩崖题刻,G013,泰山烈士纪念碑,none,D,specific_site,true,pending_coord,open,,位于泰山烈士纪念碑稍东河道中,site G013 has no coordinate (coord_quality=none); pending_coord,false
+TSGW_322517_A1218,TS1109,青丘李子庄等题名刻石,未详,摩崖题刻,G013,泰山烈士纪念碑,none,D,specific_site,true,pending_coord,open,,位于泰山烈士纪念碑稍东河道中石壁上,site G013 has no coordinate (coord_quality=none); pending_coord,false

@@ -1,0 +1,6 @@
+﻿site_id,name,site_type,zone,coord_grade,coord_quality,coord_status,map_eligible,elevation_m,linked_central,linked_central_stone_mapped,missing_reason,missing_rule,plotted
+G013,泰山烈士纪念碑,纪念碑,红门至中天门段,D,none,pending,false,,18,0,"no coordinate: coord_quality=none, coord_status=pending, coord_grade=D",no_coordinate_not_plotted,false
+G077,西溪,区域,西溪竹林寺扇子崖支线,D,region,region,false,,0,0,"no coordinate: coord_quality=region, coord_status=region, coord_grade=D",no_coordinate_not_plotted,false
+G086,岱顶,区域,岱顶及南天门,D,region,region,false,,1,0,"no coordinate: coord_quality=region, coord_status=region, coord_grade=D",no_coordinate_not_plotted,false
+G087,岱麓,区域,岱麓南麓相关点位,D,region,region,false,,0,0,"no coordinate: coord_quality=region, coord_status=region, coord_grade=D",no_coordinate_not_plotted,false
+G096,泰山中路,区域,位置待核,D,region,region,false,,0,0,"no coordinate: coord_quality=region, coord_status=region, coord_grade=D",no_coordinate_not_plotted,false

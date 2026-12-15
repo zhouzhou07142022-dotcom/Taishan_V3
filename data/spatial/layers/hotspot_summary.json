@@ -1,0 +1,260 @@
+{
+  "version": "B_D11_layers_v1.0",
+  "date": "2026-12-15",
+  "owner": "B",
+  "method": "聚合中路石刻主题可制图记录：按站点参照坐标（经纬度字符串完全相同）分 46 组，逐组统计记录数、唯一对象数、题刻号数与可靠高程记录数；等级阈值 ≥60 / 35–59 / 20–34 / 10–19 / <10。",
+  "record_scope": "a_central_route_status=included & stone_map_eligible=true",
+  "totals": {
+    "hotspot_groups": 46,
+    "sites_with_stone_records": 63,
+    "sites_in_coordinate_groups": 74,
+    "stone_mapped_records": 890,
+    "unique_objects": 890,
+    "unique_inscriptions": 843,
+    "records_without_inscription_id": 47,
+    "reliable_elevation_records": 671,
+    "multi_site_groups": 12,
+    "class_group_counts": {
+      "5": 4,
+      "4": 5,
+      "3": 6,
+      "2": 6,
+      "1": 25
+    }
+  },
+  "classes": [
+    {
+      "class": 5,
+      "label": "极高（≥60 条）",
+      "min_records": 60,
+      "max_records_inclusive": null,
+      "color": "#dc2626",
+      "rgb": [
+        220,
+        38,
+        38
+      ],
+      "radius_px": 18,
+      "group_count": 4
+    },
+    {
+      "class": 4,
+      "label": "高（35–59 条）",
+      "min_records": 35,
+      "max_records_inclusive": 59,
+      "color": "#f97316",
+      "rgb": [
+        249,
+        115,
+        22
+      ],
+      "radius_px": 15,
+      "group_count": 5
+    },
+    {
+      "class": 3,
+      "label": "中（20–34 条）",
+      "min_records": 20,
+      "max_records_inclusive": 34,
+      "color": "#f59e0b",
+      "rgb": [
+        245,
+        158,
+        11
+      ],
+      "radius_px": 12,
+      "group_count": 6
+    },
+    {
+      "class": 2,
+      "label": "较低（10–19 条）",
+      "min_records": 10,
+      "max_records_inclusive": 19,
+      "color": "#fbbf24",
+      "rgb": [
+        251,
+        191,
+        36
+      ],
+      "radius_px": 9,
+      "group_count": 6
+    },
+    {
+      "class": 1,
+      "label": "低（<10 条）",
+      "min_records": 1,
+      "max_records_inclusive": 9,
+      "color": "#fde68a",
+      "rgb": [
+        253,
+        230,
+        138
+      ],
+      "radius_px": 6,
+      "group_count": 25
+    }
+  ],
+  "top_hotspots": [
+    {
+      "hotspot_id": "HS01",
+      "primary_site_id": "S001",
+      "primary_site_name": "岱庙",
+      "site_ids": [
+        "G003",
+        "G004",
+        "G006",
+        "G007",
+        "S001"
+      ],
+      "lon": 117.125082,
+      "lat": 36.194706,
+      "stone_mapped_records": 123,
+      "unique_objects": 123,
+      "reliable_elevation_records": 32,
+      "class": 5
+    },
+    {
+      "hotspot_id": "HS02",
+      "primary_site_id": "S011",
+      "primary_site_name": "云步桥",
+      "site_ids": [
+        "G095",
+        "S011"
+      ],
+      "lon": 117.106763,
+      "lat": 36.245854,
+      "stone_mapped_records": 90,
+      "unique_objects": 90,
+      "reliable_elevation_records": 84,
+      "class": 5
+    },
+    {
+      "hotspot_id": "HS03",
+      "primary_site_id": "S002",
+      "primary_site_name": "普照寺",
+      "site_ids": [
+        "G056",
+        "G090",
+        "S002"
+      ],
+      "lon": 117.1084,
+      "lat": 36.205817,
+      "stone_mapped_records": 79,
+      "unique_objects": 79,
+      "reliable_elevation_records": 52,
+      "class": 5
+    },
+    {
+      "hotspot_id": "HS04",
+      "primary_site_id": "S017",
+      "primary_site_name": "大观峰",
+      "site_ids": [
+        "S017"
+      ],
+      "lon": 117.103494,
+      "lat": 36.256173,
+      "stone_mapped_records": 61,
+      "unique_objects": 61,
+      "reliable_elevation_records": 61,
+      "class": 5
+    },
+    {
+      "hotspot_id": "HS05",
+      "primary_site_id": "S010",
+      "primary_site_name": "中天门",
+      "site_ids": [
+        "S010"
+      ],
+      "lon": 117.108326,
+      "lat": 36.241042,
+      "stone_mapped_records": 51,
+      "unique_objects": 51,
+      "reliable_elevation_records": 51,
+      "class": 4
+    },
+    {
+      "hotspot_id": "HS06",
+      "primary_site_id": "S005",
+      "primary_site_name": "红门",
+      "site_ids": [
+        "G012",
+        "G015",
+        "G016",
+        "G017",
+        "G018",
+        "S005"
+      ],
+      "lon": 117.120237,
+      "lat": 36.207215,
+      "stone_mapped_records": 46,
+      "unique_objects": 46,
+      "reliable_elevation_records": 16,
+      "class": 4
+    },
+    {
+      "hotspot_id": "HS07",
+      "primary_site_id": "G044",
+      "primary_site_name": "玉皇庙",
+      "site_ids": [
+        "G044"
+      ],
+      "lon": 117.1032728,
+      "lat": 36.2570912,
+      "stone_mapped_records": 44,
+      "unique_objects": 44,
+      "reliable_elevation_records": 44,
+      "class": 4
+    },
+    {
+      "hotspot_id": "HS08",
+      "primary_site_id": "S012",
+      "primary_site_name": "朝阳洞",
+      "site_ids": [
+        "S012"
+      ],
+      "lon": 117.105054,
+      "lat": 36.246449,
+      "stone_mapped_records": 36,
+      "unique_objects": 36,
+      "reliable_elevation_records": 36,
+      "class": 4
+    },
+    {
+      "hotspot_id": "HS09",
+      "primary_site_id": "G057",
+      "primary_site_name": "烈士祠",
+      "site_ids": [
+        "G057"
+      ],
+      "lon": 117.1109933,
+      "lat": 36.2068066,
+      "stone_mapped_records": 35,
+      "unique_objects": 35,
+      "reliable_elevation_records": 0,
+      "class": 4
+    },
+    {
+      "hotspot_id": "HS10",
+      "primary_site_id": "S008",
+      "primary_site_name": "经石峪",
+      "site_ids": [
+        "S008"
+      ],
+      "lon": 117.117432,
+      "lat": 36.225132,
+      "stone_mapped_records": 30,
+      "unique_objects": 30,
+      "reliable_elevation_records": 30,
+      "class": 3
+    }
+  ],
+  "reconciliation": {
+    "location_links_stone_central": 890,
+    "hotspot_total_stone_mapped_records": 890,
+    "all_records_are_unique_objects": true,
+    "unique_inscription_ids_plus_null": 890,
+    "sites_csv_linked_central_stone_mapped_sum": 890,
+    "sites_csv_linked_central_reliable_sum": 671,
+    "agree": true
+  }
+}

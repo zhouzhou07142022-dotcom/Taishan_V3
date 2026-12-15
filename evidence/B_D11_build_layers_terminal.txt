@@ -1,0 +1,49 @@
+C01 PASS | expected=6/6 与 D10 交接记录一致 | actual=6/6 一致
+
+== B03 elevation ==
+C02 PASS | expected=361×433, 9 类, 有效 156313, 仅类值 1–9 与 255 | actual=361×433, 9 类, 有效 156313, 值域 [1, 2, 3, 4, 5, 6, 7, 8, 9] | 有效像元=156313；分层计数={"1": 57519, "2": 25971, "3": 19120, "4": 21318, "5": 18618, "6": 8905, "7": 3795, "8": 962, "9": 105}
+[tiles] B03 elevation                 81 tiles,    84656 bytes, digest 6674c2f18e57...
+C03 PASS | expected=81 张, 调色板键合法, alpha∈{0,255} | actual=81 张, 有效像素 2700173, 坏像素 0 | alpha 计数={"transparent": 2608243, "alpha_255": 2700173}
+
+== B04 slope ==
+C04 PASS | expected=301×445, 有效 132171, NoData 1774, 0≤slope≤90 | actual=301×445, 有效 132171, NoData 1774, 最小 0.000 / 最大 57.900 / 均值 16.476 / 中位 15.30 / p90 35.09 | 方法=Horn(1981) 3×3，8 邻域全部有效才计算；NoData 不填伪值，保留 -9999（Float32）与 255（分级）
+C05 PASS | expected=8 类计数合计 132171, 仅类值 1–8 与 255 | actual=合计 132171, 值域 [1, 2, 3, 4, 5, 6, 7, 8, 255] | 分级计数={"1": 45930, "2": 11434, "3": 8137, "4": 10340, "5": 13218, "6": 15505, "7": 23076, "8": 4531}
+[tiles] B04 slope                     81 tiles,   249346 bytes, digest ef6b38dc25ca...
+C06 PASS | expected=81 张, 调色板键合法, alpha∈{0,255} | actual=81 张, 有效像素 2672322, 坏像素 0 | alpha 计数={"transparent": 2636094, "alpha_255": 2672322}
+
+== B05 contours ==
+C07 PASS | expected=25 m 间隔, 每 100 m 计曲线, 高程级 125–1525 | actual=要素 410（计曲线 66 / 首曲线 344）, 高程级 57（125–1525）, 顶点 19348, simplify 10 m | 原始 ContourGenerate 435 线 / 68213 顶点，简化 10 m 后 410 线 / 19348 顶点
+C08 PASS | expected=全部顶点 [lon,lat] 位于研究区（±0.001°）, 无退化线 | actual=顶点 19348, lon 范围 117.0598–117.1601, lat 范围 36.1654–36.2853 | GeoJSON 坐标顺序 [longitude, latitude]，EPSG:4326，6 位小数
+
+== B07 viewshed ==
+[tiles] viewshed_S018                 81 tiles,    48711 bytes, digest fed358f78c9a...
+[viewshed] S018 玉皇顶 lon=117.103265 lat=36.257004 ground=1525.59 eye=1527.29 visible=6894/70738 (0.097) 6.1s
+[tiles] viewshed_G046                 81 tiles,    54273 bytes, digest 66c2544591e9...
+[viewshed] G046 瞻鲁台 lon=117.1059727 lat=36.2543417 ground=1461.06 eye=1462.76 visible=8788/74577 (0.118) 6.0s
+[tiles] viewshed_S014                 81 tiles,    43651 bytes, digest f4eef78b9612...
+[viewshed] S014 南天门 lon=117.098369 lat=36.255489 ground=1425.37 eye=1427.07 visible=537/68924 (0.008) 5.8s
+[tiles] viewshed_S010                 81 tiles,    48615 bytes, digest 5dac9456201b...
+[viewshed] S010 中天门 lon=117.108326 lat=36.241042 ground=820.22 eye=821.92 visible=1989/83763 (0.024) 7.0s
+[tiles] viewshed_S001                 81 tiles,    49144 bytes, digest 011be6b84d29...
+[viewshed] S001 岱庙 lon=117.125082 lat=36.194706 ground=153.17 eye=154.87 visible=6095/66651 (0.091) 5.4s
+C09 PASS | expected=5 视点, 半径 5000 m, 眼高/目标高 1.7 m, 步长 15 m, k=0.13 | actual=行数 5, 视点 S018,G046,S014,S010,S001 | 参数统一写入 data/spatial/viewshed_parameters.csv（3407 B）
+C10 PASS | expected=301×445, 值域 {0,1,255}, 统计与 CSV 一致, 瓦片调色板合法 | actual=S018 vis=6894 inv=63844 na=63207; G046 vis=8788 inv=65789 na=59368; S014 vis=537 inv=68387 na=65021; S010 vis=1989 inv=81774 na=50182; S001 vis=6095 inv=60556 na=67294 | 未分析（范围外/DEM NoData）记 255，不计入不可见
+C11 PASS | expected=405 张, 三色调色板（可见/不可见/透明） | actual=405 张, 244394 B, 坏像素 0 | alpha 集合=[['alpha_150', 'alpha_255', 'transparent'], ['alpha_150', 'alpha_255', 'transparent'], ['alpha_150', 'alpha_255', 'transparent'], ['alpha_150', 'alpha_255', 'transparent'], ['alpha_150', 'alpha_255', 'transparent']]
+
+== B06 hotspots ==
+C12 PASS | expected=46 组 / 63 站 / 890 石刻记录 = 890 唯一对象（843 题刻 + 47 无号）/ 671 可靠高程 | actual=组 46, 站 63, 记录 890, 对象 890, 题刻 843 + 无号 47, 可靠高程 671, 等级分布 {"5": 4, "4": 5, "3": 6, "2": 6, "1": 25} | 主站选择：优先 B 级坐标，其次记录多者，再按 site_id；HS01=S001(岱庙)
+C13 PASS | expected=与 location_links / sites.csv / hotspot_sites.csv 一致（890 / 671 / 63 站） | actual=links 石刻记录=890, sites.csv 石刻合计=890, sites.csv 可靠合计=671, hotspot_sites.csv 合计=890, 有记录站=63 | 热点点均位于研究区；hotspot_sites.csv 与 hotspot_summary.json 同步生成
+
+== B08 location reliability ==
+C14 PASS | expected=111 点位 = B_solid 68 + C_hollow 43；未落图 5 站；未落图中路记录 22 条；合计 116 站 | actual=点位 111（B 68 / C 43）, 未落图 5, 未落图记录 22 | 未落图站=G013,G077,G086,G087,G096；未落图记录分布={"G013": 18, "G086": 1, "G044": 3}
+
+== manifest ==
+C15 PASS | expected=6 图层（B03–B08）, 23 项资源, schema 0 错误 | actual=图层 6（B03,B04,B05,B06,B07,B08）, 资源 23, schema 错误 0 | schema=resource_manifest.schema.json
+C16 PASS | expected=23/23 资源一致 | actual=23/23 一致
+C17 PASS | expected=全部矢量坐标 lon∈[117.06,117.16], lat∈[36.165,36.285]（等高线容差 0.001°） | actual=contours lon 117.0598–117.1601 lat 36.1654–36.2853; hotspots lon 117.0984–117.1276 lat 36.1933–36.2581; reliability lon 117.0735–117.1276 lat 36.1826–36.2755 | 经度≈117、纬度≈36，未发现经纬度颠倒
+C18 PASS | expected=栅格仅含定义类值与 nodata=255/-9999；瓦片 alpha=0 处 RGB=0；可视域未分析=255 | actual=elevation 类值 [1, 2, 3, 4, 5, 6, 7, 8, 9]；slope 类值 [1, 2, 3, 4, 5, 6, 7, 8, 255]；Float32 slope NoData=1774；可视域 255 单列 | 坡度无效像元保留 NoData（不填 0）；可视域范围外/DEM NoData=255 且瓦片透明
+C19 PASS | expected=瓦片 567 + GeoTIFF 8 + 数据/矢量 7（+ viewshed_parameters.csv） | actual=文件 582（PNG 567 / TIF 8 / 其他 7）, 合计 1.63 MB | data/spatial/layers 目录内文件统计（不含 manifest.json）
+[manifest] manifest.json 288707 bytes sha256 2e346ea9daf2f86dcc119c520bf153294cc6134179a17d998ef01a897bb68a06 schema_errors=0
+[quality] B_D11_quality.json 25457 bytes
+
+SUMMARY: 19/19 build checks PASS, 0 FAIL | total 55.5 s | tiles 567 | layers_dir 1.63 MB

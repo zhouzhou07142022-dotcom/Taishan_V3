@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>D11-B 泰山中路空间专题图层原型（独立验证）</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./vendor/maplibre-gl.css" />
+  <style>
+    :root {
+      --bg: #0b1620;
+      --panel: #101f2b;
+      --panel-2: #162a38;
+      --line: #28414f;
+      --ink: #e9e2d2;
+      --muted: #9db0ba;
+      --gold: #e2b45a;
+      --blue: #5fb0c9;
+      --coral: #e0704f;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 13px/1.55 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; }
+    #app { display: grid; grid-template-columns: 376px 1fr; height: 100vh; }
+    #panel { background: linear-gradient(180deg, #101f2b 0%, #0d1923 100%); border-right: 1px solid var(--line); overflow: auto; padding: 16px 16px 22px; }
+    #panel h1 { margin: 0 0 2px; font-size: 17px; letter-spacing: 0.5px; color: #f4ead4; }
+    #panel .sub { color: var(--muted); font-size: 11.5px; margin-bottom: 10px; }
+    .badge { display: inline-block; padding: 1px 7px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 11px; margin-right: 4px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
+    .chip { background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; font-size: 11.5px; color: #cfdbe0; }
+    .chip b { color: #f4ead4; font-weight: 600; }
+    .section { margin-top: 14px; }
+    .section h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); margin: 0 0 6px; font-weight: 600; }
+    .layer-card { background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin-bottom: 7px; }
+    .layer-card.on { border-color: #4f6f62; box-shadow: 0 0 0 1px rgba(127, 191, 138, .22) inset; }
+    .layer-head { display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; }
+    .layer-head input[type=checkbox] { accent-color: #7fbf8a; width: 15px; height: 15px; margin: 0; flex: none; }
+    .layer-code { font-size: 10.5px; color: #0d1923; background: var(--gold); border-radius: 4px; padding: 1px 5px; font-weight: 700; flex: none; }
+    .layer-title { font-weight: 600; color: #f1e8d4; font-size: 12.5px; flex: 1; }
+    .layer-state { font-size: 10.5px; color: var(--muted); flex: none; }
+    .layer-body { margin-top: 6px; }
+    .opacity-row { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 11.5px; margin-bottom: 6px; }
+    input[type=range] { flex: 1; accent-color: var(--gold); }
+    .opacity-val { width: 34px; text-align: right; font-variant-numeric: tabular-nums; }
+    .legend { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: #cfdbe0; }
+    .swatch { width: 12px; height: 12px; border-radius: 3px; flex: none; border: 1px solid rgba(255,255,255,.18); }
+    .swatch.transparent { background: repeating-linear-gradient(45deg, #2b3d4a, #2b3d4a 3px, #1a2a36 3px, #1a2a36 6px); }
+    .line-swatch { width: 20px; height: 0; border-top-style: solid; border-top-color: #fff3dc; flex: none; }
+    .circle-swatch { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+    .circle-swatch.solid { background: #2dd4bf; border: 1.5px solid #0f766e; }
+    .circle-swatch.hollow { background: rgba(251, 191, 36, .12); border: 2px solid #fbbf24; }
+    .legend-note { color: var(--muted); font-size: 10.5px; margin-top: 4px; line-height: 1.5; }
+    .vp-list { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+    .vp { display: flex; align-items: center; gap: 7px; background: rgba(11, 22, 32, .55); border: 1px solid var(--line); border-radius: 6px; padding: 4px 7px; font-size: 11.5px; cursor: pointer; }
+    .vp.sel { border-color: #ffd166; background: rgba(255, 209, 102, .08); }
+    .vp input { accent-color: #ffd166; margin: 0; flex: none; }
+    .vp .vp-name { color: #f1e8d4; font-weight: 600; }
+    .vp .vp-meta { color: var(--muted); font-size: 10.5px; margin-left: auto; text-align: right; white-space: nowrap; }
+    .list { display: flex; flex-direction: column; gap: 5px; }
+    .item { background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; cursor: pointer; }
+    .item:hover { border-color: var(--gold); }
+    .item.sel { border-color: #fff; box-shadow: 0 0 0 1px rgba(255,255,255,.35) inset; }
+    .item .name { color: #f1e8d4; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+    .item .meta { color: var(--muted); font-size: 11px; }
+    .rank-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; border: 1px solid rgba(255,255,255,.35); }
+    .diag { background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 8px; font-size: 11.5px; line-height: 1.65; }
+    .diag .ok { color: #8fd3a0; font-weight: 600; }
+    .diag .bad { color: #f19a7b; font-weight: 600; }
+    .diag .row { display: flex; justify-content: space-between; gap: 10px; }
+    .diag .row span:last-child { color: #dfe8e8; text-align: right; }
+    .muted { color: var(--muted); }
+    .note { margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--line); color: var(--muted); font-size: 11px; line-height: 1.6; }
+    #map-wrap { position: relative; }
+    #map { position: absolute; inset: 0; }
+    #hud { position: absolute; left: 12px; top: 12px; z-index: 2; background: rgba(10,20,28,.80); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font-size: 12px; color: #dfe8e8; max-width: 66%; backdrop-filter: blur(4px); }
+    #hud b { color: #f4ead4; }
+    #event-log { position: absolute; left: 12px; bottom: 30px; z-index: 2; background: rgba(10,20,28,.80); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 11.5px; color: #cfdbe0; max-width: 72%; display: none; }
+    .maplibregl-popup-content { border-radius: 8px; padding: 10px 12px; background: #fbf6ea; color: #1d2b33; }
+    .maplibregl-ctrl-attrib { font-size: 10px; }
+    @media (max-width: 860px) {
+      #app { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+      #panel { max-height: 46vh; border-right: 0; border-bottom: 1px solid var(--line); }
+    }
+  </style>
+</head>
+<body>
+<div id="app">
+  <aside id="panel">
+    <h1>泰山中路 · 空间专题图层原型</h1>
+    <div class="sub"><span class="badge">D11-B</span><span class="badge">dev-b-spatial</span> 独立验证页，不替代 C 端集成</div>
+    <div class="chips" id="chips"></div>
+
+    <div class="section">
+      <h2>图层控制（六项专题图层）</h2>
+      <div id="layer-controls"><div class="muted" style="font-size:12px">正在加载图层清单…</div></div>
+    </div>
+
+    <div class="section">
+      <h2>热点排行（记录最多聚合点）</h2>
+      <div class="list" id="hotspot-list"></div>
+    </div>
+
+    <div class="section">
+      <h2>校验与统计</h2>
+      <div class="diag" id="diag"><span class="muted">等待图层数据校验…</span></div>
+    </div>
+
+    <div class="note">
+      图层：B03 高程分层着色 · B04 地形坡度可视化 · B05 等高线 · B06 碑刻聚合与文化热点 · B07 地形可视域 · B08 定位可靠性。<br />
+      数据：<code>data/spatial/layers/manifest.json</code> 与同目录栅格瓦片 / GeoJSON / CSV；组件：<code>modules/spatial/layers/index.js</code>（<code>mount</code> / <code>registerLayers</code>）。<br />
+      本页只验证六项图层可独立加载、状态切换与属性读取，不代表真实底图、视域精度或 C 端集成已验收。
+    </div>
+  </aside>
+
+  <main id="map-wrap">
+    <div id="map"></div>
+    <div id="hud">正在加载图层清单与矢量数据…</div>
+    <div id="event-log"></div>
+  </main>
+</div>
+
+<script src="./vendor/maplibre-gl.js"></script>
+<script type="module">
+import {
+  mount, fetchLayersData, validateLayersManifest, getViewshedVariants,
+  LAYER_IDS, TASK_CODES, DEFAULT_OPACITY,
+} from './index.js';
+
+const hud = document.getElementById('hud');
+const chipsEl = document.getElementById('chips');
+const layerControlsEl = document.getElementById('layer-controls');
+const hotspotListEl = document.getElementById('hotspot-list');
+const diagEl = document.getElementById('diag');
+const eventLog = document.getElementById('event-log');
+
+const BASE_URL = new URL('../../../', import.meta.url).href;
+const MANIFEST_URL = new URL('../../../data/spatial/layers/manifest.json', import.meta.url).href;
+
+const state = {
+  visible: { elevation: true, slope: false, contours: false, hotspots: false, viewshed: false, location_reliability: false },
+  opacity: { ...DEFAULT_OPACITY },
+  activeViewshed: 'S018',
+  selectedHotspotId: null,
+  selectedSiteId: null,
+  lastEvent: null,
+};
+const events = [];
+let controller = null;
+let manifest = null;
+let data = null;
+let hotspotSummary = null;
+
+window.__D11_LAYERS = {
+  controller: null, state, events, manifest: null, data: null, ready: null,
+  setLayerVisible, setActiveViewshed, selectHotspot: (id) => selectHotspotFromList(id),
+};
+
+function escapeHtml(s) { return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+function logEvent(action) {
+  events.push(action);
+  state.lastEvent = action;
+  eventLog.style.display = 'block';
+  const detail = action.hotspotId ? `hotspotId=${action.hotspotId}`
+    : action.siteId ? `siteId=${action.siteId}`
+    : action.layerId ? `layerId=${action.layerId}`
+    : action.viewpointId ? `viewpointId=${action.viewpointId}` : '—';
+  eventLog.textContent = `dispatch → ${action.type} · ${detail} · origin=${action.origin || 'demo'}`;
+}
+
+function dispatch(action) {
+  logEvent(action);
+  if (action.type === 'HOTSPOT_SELECTED') {
+    state.selectedHotspotId = action.hotspotId || null;
+    state.selectedSiteId = action.primarySiteId || null;
+    if (controller) controller.update({ state });
+    renderHotspotList();
+    updateHud();
+  } else if (action.type === 'SITE_SELECTED') {
+    state.selectedSiteId = action.siteId || null;
+    if (controller) controller.update({ state });
+    renderHotspotList();
+    updateHud();
+  }
+}
+
+function uiEvent(type, payload) {
+  const action = { type, ...payload, origin: 'demo-ui' };
+  logEvent(action);
+  return action;
+}
+
+/* ------------------------------------------------------------------ */
+/* 面板渲染                                                            */
+/* ------------------------------------------------------------------ */
+
+function renderChips() {
+  const ts = manifest.tile_scheme || {};
+  const vals = manifest.validation || {};
+  const items = [
+    ['图层', `${manifest.layers.length}`],
+    ['资源', `${manifest.resources.length}`],
+    ['瓦片', `${ts.tile_count_total}（z${ts.minzoom}–z${ts.maxzoom}）`],
+    ['等高线', `${manifest.layers.find((l) => l.layer_id === 'contours').capabilities.feature_count} 条`],
+    ['热点', `${manifest.hotspots.totals.hotspot_groups} 组 / ${manifest.hotspots.totals.stone_mapped_records} 条`],
+    ['视点', `${(manifest.viewshed.viewpoints || []).length}`],
+  ];
+  chipsEl.innerHTML = items.map(([k, v]) => `<span class="chip">${k} <b>${v}</b></span>`).join('');
+  if (vals && vals.build_checks) {
+    chipsEl.innerHTML += `<span class="chip">构建校验 <b>${vals.build_checks.passed}/${vals.build_checks.total}</b></span>`;
+  }
+}
+
+function legendHtml(layer) {
+  const id = layer.layer_id;
+  if (id === 'elevation' || id === 'slope') {
+    const items = layer.legend.map((e) => `<span class="legend-item"><span class="swatch" style="background:${e.color}"></span>${escapeHtml(e.label)}</span>`).join('');
+    const unit = id === 'elevation' ? '高程分层阈值：200–1500 m（EGM2008），共 9 级；mode 重采样，NoData 透明' : '坡度分级阈值：5–40°（Horn 1981，UTM 30 m），共 8 级；NoData 透明';
+    return `<div class="legend">${items}</div><div class="legend-note">${unit}</div>`;
+  }
+  if (id === 'contours') {
+    const items = layer.legend.map((e) => `<span class="legend-item"><span class="line-swatch" style="border-top-width:${e.line_width_px}px;border-top-color:${e.color};opacity:${e.opacity}"></span>${escapeHtml(e.label)}（${e.feature_count} 条）</span>`).join('');
+    return `<div class="legend">${items}</div><div class="legend-note">等高距 25 m，计曲线每 100 m；高程 ${layer.parameters.elevation_min_m}–${layer.parameters.elevation_max_m} m，共 ${layer.parameters.level_count} 级 ${layer.parameters.feature_count} 条。</div>`;
+  }
+  if (id === 'hotspots') {
+    const items = layer.legend.map((e) => `<span class="legend-item"><span class="rank-dot" style="background:${e.color};width:${Math.max(9, Math.round(e.radius_px * 0.62))}px;height:${Math.max(9, Math.round(e.radius_px * 0.62))}px"></span>${escapeHtml(e.label)}（${e.group_count} 组）</span>`).join('');
+    const t = manifest.hotspots.totals;
+    return `<div class="legend">${items}</div><div class="legend-note">口径：a_central_route_status=included 且 stone_map_eligible=true，同参照坐标合并；合计 ${t.stone_mapped_records} 条记录 / ${t.unique_objects} 个唯一对象 / ${t.sites_with_stone_records} 站点；圆点大小按记录数插值。</div>`;
+  }
+  if (id === 'viewshed') {
+    const items = layer.legend.map((e) => `<span class="legend-item"><span class="swatch ${e.color ? '' : 'transparent'}" style="${e.color ? `background:${e.color};${e.alpha < 255 ? 'opacity:.62' : ''}` : ''}"></span>${escapeHtml(e.label)}</span>`).join('');
+    const variants = getViewshedVariants(manifest);
+    const vps = variants.map((v) => {
+      const sel = state.activeViewshed === v.viewpoint_id ? ' sel' : '';
+      const pct = (v.visible_fraction_of_analyzed * 100).toFixed(1);
+      return `<label class="vp${sel}" data-vp="${escapeHtml(v.viewpoint_id)}" title="视点 ${escapeHtml(v.viewpoint_id)} ${escapeHtml(v.site_name)}（${v.lon}, ${v.lat}）">
+        <input type="radio" name="viewshed-vp" value="${escapeHtml(v.viewpoint_id)}" ${state.activeViewshed === v.viewpoint_id ? 'checked' : ''} />
+        <span class="vp-name">${escapeHtml(v.viewpoint_id)} ${escapeHtml(v.site_name)}</span>
+        <span class="vp-meta">${v.visible_cells.toLocaleString()} 可见单元格 · ${pct}%</span>
+      </label>`;
+    }).join('');
+    return `<div class="legend">${items}</div>
+      <div class="vp-list" id="vp-list">${vps}</div>
+      <div class="legend-note">半径 5000 m · 视点高/目标高 1.7 m · 射线步长 15 m · 地球曲率与折射 k=0.13；同一时刻只显示一个视点（单选），单元格 30 m。可见面积 = 可见单元格 × 900 m²。</div>`;
+  }
+  if (id === 'location_reliability') {
+    const lg = layer.legend || {};
+    const classes = (lg.classes || []).map((c) => {
+      const sw = c.key === 'B_solid' ? '<span class="circle-swatch solid"></span>' : '<span class="circle-swatch hollow"></span>';
+      return `<span class="legend-item">${sw}${escapeHtml(c.label)}（${c.key === 'B_solid' ? manifest.reliability.symbol_counts.B_solid : manifest.reliability.symbol_counts.C_hollow} 个）</span>`;
+    }).join('');
+    const miss = lg.missing_sites || {};
+    const unm = lg.unmapped_records || {};
+    return `<div class="legend">${classes}</div>
+      <div class="legend-note">无坐标站点（不落图）：${escapeHtml(miss.count)} 个（${escapeHtml((miss.site_ids || []).join('、'))}），清单见 location_reliability_unlocated.csv；未落图中路记录：${escapeHtml(unm.count)} 条（G013 18 / G044 3 / G086 1），清单见 location_reliability_unmapped_records.csv。空坐标保持为空，绝不填 0。</div>`;
+  }
+  return '';
+}
+
+function renderLayerControls() {
+  layerControlsEl.innerHTML = manifest.layers.map((layer) => {
+    const id = layer.layer_id;
+    const code = TASK_CODES[id] || layer.task_code;
+    const on = Boolean(state.visible[id]);
+    const op = Math.round((state.opacity[id] ?? DEFAULT_OPACITY[id]) * 100);
+    return `<div class="layer-card${on ? ' on' : ''}" data-layer="${id}">
+      <label class="layer-head">
+        <input type="checkbox" data-layer-toggle="${id}" ${on ? 'checked' : ''} />
+        <span class="layer-code">${code}</span>
+        <span class="layer-title">${escapeHtml(layer.title)}</span>
+        <span class="layer-state" data-state-label="${id}">${on ? '显示中' : '已关闭'}</span>
+      </label>
+      <div class="layer-body">
+        <div class="opacity-row">
+          <span>透明度</span>
+          <input type="range" min="0" max="100" step="1" value="${op}" data-layer-opacity="${id}" aria-label="${escapeHtml(layer.title)}透明度" />
+          <span class="opacity-val" data-opacity-val="${id}">${op}%</span>
+        </div>
+        ${legendHtml(layer)}
+      </div>
+    </div>`;
+  }).join('');
+
+  for (const cb of layerControlsEl.querySelectorAll('[data-layer-toggle]')) {
+    cb.addEventListener('change', () => setLayerVisible(cb.dataset.layerToggle, cb.checked));
+  }
+  for (const sl of layerControlsEl.querySelectorAll('[data-layer-opacity]')) {
+    sl.addEventListener('input', () => {
+      const id = sl.dataset.layerOpacity;
+      state.opacity[id] = Number(sl.value) / 100;
+      const v = layerControlsEl.querySelector(`[data-opacity-val="${id}"]`);
+      if (v) v.textContent = `${sl.value}%`;
+      if (controller) controller.update({ state });
+      uiEvent('LAYER_OPACITY_CHANGED', { layerId: id, opacity: state.opacity[id] });
+      updateHud();
+    });
+  }
+  for (const label of layerControlsEl.querySelectorAll('.vp')) {
+    label.addEventListener('click', () => {
+      const vp = label.dataset.vp;
+      if (!vp || vp === state.activeViewshed) return;
+      setActiveViewshed(vp);
+    });
+  }
+}
+
+function syncLayerCards() {
+  for (const id of LAYER_IDS) {
+    const card = layerControlsEl.querySelector(`.layer-card[data-layer="${id}"]`);
+    if (!card) continue;
+    const on = Boolean(state.visible[id]);
+    card.classList.toggle('on', on);
+    const cb = card.querySelector(`[data-layer-toggle="${id}"]`);
+    if (cb) cb.checked = on;
+    const lab = card.querySelector(`[data-state-label="${id}"]`);
+    if (lab) lab.textContent = on ? '显示中' : '已关闭';
+  }
+}
+
+function renderHotspotList() {
+  if (!hotspotSummary) return;
+  const top = hotspotSummary.top_hotspots || [];
+  const clsColor = {};
+  for (const e of manifest.layers.find((l) => l.layer_id === 'hotspots').legend) clsColor[e.class] = e.color;
+  hotspotListEl.innerHTML = top.slice(0, 10).map((h) => {
+    const sel = state.selectedHotspotId === h.hotspot_id ? ' sel' : '';
+    const color = clsColor[h.class] || '#fde68a';
+    return `<div class="item${sel}" data-hotspot="${escapeHtml(h.hotspot_id)}" title="点击选中并定位">
+      <div class="name"><span class="rank-dot" style="background:${color}"></span>${escapeHtml(h.hotspot_id)} · ${escapeHtml(h.primary_site_name)}</div>
+      <div class="meta">${h.stone_mapped_records} 条记录 · ${h.unique_objects} 个唯一对象 · 可靠高程 ${h.reliable_elevation_records} 条 · 等级 ${h.class} · 站点 ${escapeHtml((h.site_ids || []).join('、'))}</div>
+    </div>`;
+  }).join('');
+  for (const el of hotspotListEl.querySelectorAll('.item')) {
+    el.addEventListener('click', () => selectHotspotFromList(el.dataset.hotspot));
+  }
+}
+
+function renderDiag(extra) {
+  const ok = (b) => b ? '<span class="ok">通过</span>' : '<span class="bad">未通过</span>';
+  const c = (controller && controller.summaries && controller.summaries.contours) || {};
+  const hs = (controller && controller.summaries && controller.summaries.hotspot) || {};
+  const rs = (controller && controller.summaries && controller.summaries.reliability) || {};
+  const mv = validateLayersManifest(manifest);
+  const rows = [
+    ['清单校验（layers/resources）', `${mv.layerCount} 图层 / ${mv.resourceCount} 资源 · ${ok(mv.ok)}`],
+    ['矢量校验（等高线/热点/可靠性）', `${ok(controller && controller.validation && controller.validation.ok)}`],
+    ['等高线', `${c.featureCount ?? '—'} 条（计曲线 ${c.indexCount ?? '—'} / 首曲线 ${c.intermediateCount ?? '—'}）· ${c.levelCount ?? '—'} 级 · ${c.vertexCount ?? '—'} 顶点`],
+    ['热点统计', `${hs.featureCount ?? '—'} 组 · ${hs.totalStoneMappedRecords ?? '—'} 条记录 · ${hs.totalUniqueObjects ?? '—'} 唯一对象 · 可靠高程 ${hs.totalReliableElevationRecords ?? '—'}`],
+    ['定位可靠性', `${rs.featureCount ?? '—'} 站点（B 实心 ${rs.byClass?.B_solid ?? '—'} / C 空心 ${rs.byClass?.C_hollow ?? '—'}）`],
+    ['未落图站点 / 未落图记录', `${manifest.reliability.unlocated_sites} / ${manifest.reliability.unmapped_central_records}`],
+  ];
+  diagEl.innerHTML = rows.map(([k, v]) => `<div class="row"><span class="muted">${escapeHtml(k)}</span><span>${v}</span></div>`).join('')
+    + (extra ? `<div class="row"><span class="muted">${escapeHtml(extra.k)}</span><span>${escapeHtml(extra.v)}</span></div>` : '');
+}
+
+function visibleLayerIds() {
+  return LAYER_IDS.filter((id) => state.visible[id]);
+}
+
+function updateHud() {
+  const vis = visibleLayerIds();
+  const names = vis.length ? vis.map((id) => `${TASK_CODES[id]} ${id}`).join(' · ') : '无';
+  let extra = '';
+  if (state.visible.viewshed) extra += ` · 可视域视点 <b>${escapeHtml(state.activeViewshed)}</b>`;
+  if (state.selectedHotspotId) extra += ` · 选中热点 <b>${escapeHtml(state.selectedHotspotId)}</b>`;
+  if (state.selectedSiteId) extra += ` · 选中站点 <b>${escapeHtml(state.selectedSiteId)}</b>`;
+  hud.innerHTML = `已显示图层：<b>${escapeHtml(names)}</b>${extra}`;
+}
+
+/* ------------------------------------------------------------------ */
+/* 状态变更（统一走 controller.update）                                */
+/* ------------------------------------------------------------------ */
+
+function setLayerVisible(layerId, visible) {
+  if (!LAYER_IDS.includes(layerId)) return;
+  state.visible[layerId] = Boolean(visible);
+  if (controller) controller.update({ state });
+  syncLayerCards();
+  uiEvent('LAYER_VISIBILITY_CHANGED', { layerId, visible: Boolean(visible) });
+  updateHud();
+}
+
+function setActiveViewshed(viewpointId) {
+  const variants = getViewshedVariants(manifest);
+  if (!variants.some((v) => v.viewpoint_id === viewpointId)) return;
+  state.activeViewshed = viewpointId;
+  if (controller) controller.update({ state });
+  renderLayerControls();
+  uiEvent('VIEWSHED_VIEWPOINT_CHANGED', { viewpointId });
+  updateHud();
+}
+
+function selectHotspotFromList(hotspotId) {
+  if (!manifest || !controller) return;
+  if (!state.visible.hotspots) {
+    state.visible.hotspots = true;
+    controller.update({ state });
+    syncLayerCards();
+  }
+  const f = (data.hotspots.features || []).find((x) => x.properties && x.properties.hotspot_id === hotspotId);
+  if (!f) return;
+  controller.selectHotspot(hotspotId);
+  controller.flyToHotspot(hotspotId);
+}
+
+/* ------------------------------------------------------------------ */
+/* 启动                                                                */
+/* ------------------------------------------------------------------ */
+
+async function boot() {
+  try {
+    const resp = await fetch(MANIFEST_URL);
+    if (!resp.ok) throw new Error(`manifest HTTP ${resp.status}`);
+    manifest = await resp.json();
+    const mv = validateLayersManifest(manifest);
+    if (!mv.ok) throw new Error(`图层清单校验未通过：${mv.errors.slice(0, 3).join('; ')}`);
+    state.activeViewshed = (manifest.default_layer_state && manifest.default_layer_state.viewshed_viewpoint) || 'S018';
+    data = await fetchLayersData(manifest, { baseUrl: BASE_URL });
+    hotspotSummary = data.hotspotSummary;
+
+    renderChips();
+    renderLayerControls();
+    renderHotspotList();
+    updateHud();
+
+    window.__D11_LAYERS.manifest = manifest;
+    window.__D11_LAYERS.data = data;
+    window.__D11_LAYERS.hotspotSummary = hotspotSummary;
+
+    controller = mount(document.getElementById('map'), {
+      manifest,
+      data,
+      baseUrl: BASE_URL,
+      state,
+      maplibregl: window.maplibregl,
+      dispatch,
+      options: { center: [117.105, 36.234], zoom: 13.3, pitch: 0, bearing: 0 },
+    });
+    window.__D11_LAYERS.controller = controller;
+
+    const ready = await controller.ready;
+    window.__D11_LAYERS.ready = ready;
+    if (!ready.ok) throw new Error(ready.error || '图层挂载失败');
+
+    renderDiag();
+    updateHud();
+    window.__D11_LAYERS.isReady = true;
+  } catch (err) {
+    console.error('[D11B demo]', err);
+    hud.innerHTML = `<b>加载失败</b>：${escapeHtml(err.message || err)}`;
+    layerControlsEl.innerHTML = `<div class="bad" style="color:#f19a7b">${escapeHtml(err.message || err)}</div>`;
+    diagEl.innerHTML = `<span class="bad">初始化失败：${escapeHtml(err.message || err)}</span>`;
+    window.__D11_LAYERS.error = String(err.message || err);
+  }
+}
+
+boot();
+</script>
+</body>
+</html>

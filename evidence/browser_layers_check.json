@@ -1,0 +1,1085 @@
+{
+  "url": "http://127.0.0.1:8766/modules/spatial/layers/demo.html",
+  "startedAt": "2026-12-15T11:23:06.678Z",
+  "steps": {
+    "initial": {
+      "state": {
+        "visible": {
+          "elevation": true,
+          "slope": false,
+          "contours": false,
+          "hotspots": false,
+          "viewshed": false,
+          "location_reliability": false
+        },
+        "opacity": {
+          "elevation": 0.88,
+          "slope": 0.85,
+          "contours": 1,
+          "hotspots": 1,
+          "viewshed": 0.62,
+          "location_reliability": 1
+        },
+        "activeViewshed": "S018",
+        "selectedHotspotId": null,
+        "selectedSiteId": null
+      },
+      "visibility": {
+        "d11b-background": "visible",
+        "d11b-elevation": "visible",
+        "d11b-slope": "none",
+        "d11b-contours-intermediate": "none",
+        "d11b-contours-index": "none",
+        "d11b-viewshed-S018": "none",
+        "d11b-viewshed-G046": "none",
+        "d11b-viewshed-S014": "none",
+        "d11b-viewshed-S010": "none",
+        "d11b-viewshed-S001": "none",
+        "d11b-hotspots-halo": "none",
+        "d11b-hotspots-core": "none",
+        "d11b-reliability-halo": "none",
+        "d11b-reliability": "none"
+      },
+      "opacityPaint": {
+        "elevation": 0.88,
+        "slope": 0.85,
+        "viewshed": 0.62
+      },
+      "zoom": 13.3,
+      "center": {
+        "lng": 117.105,
+        "lat": 36.234
+      },
+      "loaded": true,
+      "tilesLoaded": true,
+      "hud": "已显示图层：B03 elevation",
+      "eventLog": "",
+      "popups": [],
+      "selectedInList": []
+    },
+    "slope": {
+      "state": {
+        "visible": {
+          "elevation": false,
+          "slope": true,
+          "contours": false,
+          "hotspots": false,
+          "viewshed": false,
+          "location_reliability": false
+        },
+        "opacity": {
+          "elevation": 0.88,
+          "slope": 0.85,
+          "contours": 1,
+          "hotspots": 1,
+          "viewshed": 0.62,
+          "location_reliability": 1
+        },
+        "activeViewshed": "S018",
+        "selectedHotspotId": null,
+        "selectedSiteId": null
+      },
+      "visibility": {
+        "d11b-background": "visible",
+        "d11b-elevation": "none",
+        "d11b-slope": "visible",
+        "d11b-contours-intermediate": "none",
+        "d11b-contours-index": "none",
+        "d11b-viewshed-S018": "none",
+        "d11b-viewshed-G046": "none",
+        "d11b-viewshed-S014": "none",
+        "d11b-viewshed-S010": "none",
+        "d11b-viewshed-S001": "none",
+        "d11b-hotspots-halo": "none",
+        "d11b-hotspots-core": "none",
+        "d11b-reliability-halo": "none",
+        "d11b-reliability": "none"
+      },
+      "opacityPaint": {
+        "elevation": 0.88,
+        "slope": 0.85,
+        "viewshed": 0.62
+      },
+      "zoom": 13.3,
+      "center": {
+        "lng": 117.105,
+        "lat": 36.234
+      },
+      "loaded": true,
+      "tilesLoaded": true,
+      "hud": "已显示图层：B04 slope",
+      "eventLog": "dispatch → LAYER_VISIBILITY_CHANGED · layerId=slope · origin=demo-ui",
+      "popups": [],
+      "selectedInList": []
+    },
+    "contours": {
+      "state": {
+        "visible": {
+          "elevation": false,
+          "slope": false,
+          "contours": true,
+          "hotspots": false,
+          "viewshed": false,
+          "location_reliability": false
+        },
+        "opacity": {
+          "elevation": 0.88,
+          "slope": 0.85,
+          "contours": 1,
+          "hotspots": 1,
+          "viewshed": 0.62,
+          "location_reliability": 1
+        },
+        "activeViewshed": "S018",
+        "selectedHotspotId": null,
+        "selectedSiteId": null
+      },
+      "visibility": {
+        "d11b-background": "visible",
+        "d11b-elevation": "none",
+        "d11b-slope": "none",
+        "d11b-contours-intermediate": "visible",
+        "d11b-contours-index": "visible",
+        "d11b-viewshed-S018": "none",
+        "d11b-viewshed-G046": "none",
+        "d11b-viewshed-S014": "none",
+        "d11b-viewshed-S010": "none",
+        "d11b-viewshed-S001": "none",
+        "d11b-hotspots-halo": "none",
+        "d11b-hotspots-core": "none",
+        "d11b-reliability-halo": "none",
+        "d11b-reliability": "none"
+      },
+      "opacityPaint": {
+        "elevation": 0.88,
+        "slope": 0.85,
+        "viewshed": 0.62
+      },
+      "zoom": 13.3,
+      "center": {
+        "lng": 117.105,
+        "lat": 36.234
+      },
+      "loaded": true,
+      "tilesLoaded": true,
+      "hud": "已显示图层：B05 contours",
+      "eventLog": "dispatch → LAYER_VISIBILITY_CHANGED · layerId=contours · origin=demo-ui",
+      "popups": [],
+      "selectedInList": []
+    },
+    "hotspots": {
+      "state": {
+        "visible": {
+          "elevation": false,
+          "slope": false,
+          "contours": false,
+          "hotspots": true,
+          "viewshed": false,
+          "location_reliability": false
+        },
+        "opacity": {
+          "elevation": 0.88,
+          "slope": 0.85,
+          "contours": 1,
+          "hotspots": 1,
+          "viewshed": 0.62,
+          "location_reliability": 1
+        },
+        "activeViewshed": "S018",
+        "selectedHotspotId": null,
+        "selectedSiteId": null
+      },
+      "visibility": {
+        "d11b-background": "visible",
+        "d11b-elevation": "none",
+        "d11b-slope": "none",
+        "d11b-contours-intermediate": "none",
+        "d11b-contours-index": "none",
+        "d11b-viewshed-S018": "none",
+        "d11b-viewshed-G046": "none",
+        "d11b-viewshed-S014": "none",
+        "d11b-viewshed-S010": "none",
+        "d11b-viewshed-S001": "none",
+        "d11b-hotspots-halo": "visible",
+        "d11b-hotspots-core": "visible",
+        "d11b-reliability-halo": "none",
+        "d11b-reliability": "none"
+      },
+      "opacityPaint": {
+        "elevation": 0.88,
+        "slope": 0.85,
+        "viewshed": 0.62
+      },
+      "zoom": 13.3,
+      "center": {
+        "lng": 117.105,
+        "lat": 36.234
+      },
+      "loaded": true,
+      "tilesLoaded": true,
+      "hud": "已显示图层：B06 hotspots",
+      "eventLog": "dispatch → LAYER_VISIBILITY_CHANGED · layerId=hotspots · origin=demo-ui",
+      "popups": [],
+      "selectedInList": []
+    },
+    "hotspotSelected": {
+      "state": {
+        "visible": {
+          "elevation": false,
+          "slope": false,
+          "contours": false,
+          "hotspots": true,
+          "viewshed": false,
+          "location_reliability": false
+        },
+        "opacity": {
+          "elevation": 0.88,
+          "slope": 0.85,
+          "contours": 1,
+          "hotspots": 1,
+          "viewshed": 0.62,
+          "location_reliability": 1
+        },
+        "activeViewshed": "S018",
+        "selectedHotspotId": "HS01",
+        "selectedSiteId": "S001"
+      },
+      "visibility": {
+        "d11b-background": "visible",
+        "d11b-elevation": "none",
+        "d11b-slope": "none",
+        "d11b-contours-intermediate": "none",
+        "d11b-contours-index": "none",
+        "d11b-viewshed-S018": "none",
+        "d11b-viewshed-G046": "none",
+        "d11b-viewshed-S014": "none",
+        "d11b-viewshed-S010": "none",
+        "d11b-viewshed-S001": "none",
+        "d11b-hotspots-halo": "visible",
+        "d11b-hotspots-core": "visible",
+        "d11b-reliability-halo": "none",
+        "d11b-reliability": "none"
+      },
+      "opacityPaint": {
+        "elevation": 0.88,
+        "slope": 0.85,
+        "viewshed": 0.62
+      },
+      "zoom": 15,
+      "center": {
+        "lng": 117.125082,
+        "lat": 36.194706
+      },
+      "loaded": true,
+      "tilesLoaded": true,
+      "hud": "已显示图层：B06 hotspots · 选中热点 HS01 · 选中站点 S001",
+      "eventLog": "dispatch → HOTSPOT_SELECTED · hotspotId=HS01 · origin=spatial-layers-module",
+      "popups": [],
+      "selectedInList": [
+        "HS01"
+      ]
+    },
+    "hotspotMapClick": {
+      "popups": [
+        "HS01 · 岱庙 | 石刻主题可制图记录：123 条（等级 5） | 唯一对象：123（题刻号 118 + 无题刻号 5） | 可靠高程记录：32 条 | 同坐标站点：5 个（G003、G004、G006、G007、S001） | 主站：S001 岱庙（B 级） | 聚合口径：相同参照坐标合并；热点等级为展示分级，不代表碑刻实际间距。 | ×"
+      ],
+      "newEvents": [
+        {
+          "type": "HOTSPOT_SELECTED",
+          "origin": "spatial-layers-module",
+          "hotspotId": "HS01",
+          "siteId": null,
+          "primarySiteId": "S001"
+        }
+      ]
+    },
+    "viewshedS018": {
+      "state": {
+        "visible": {
+          "elevation": false,
+          "slope": false,
+          "contours": false,
+          "hotspots": false,
+          "viewshed": true,
+          "location_reliability": false
+        },
+        "opacity": {
+          "elevation": 0.88,
+          "slope": 0.85,
+          "contours": 1,
+          "hotspots": 1,
+          "viewshed": 0.62,
+          "location_reliability": 1
+        },
+        "activeViewshed": "S018",
+        "selectedHotspotId": "HS01",
+        "selectedSiteId": "S001"
+      },
+      "visibility": {
+        "d11b-background": "visible",
+        "d11b-elevation": "none",
+        "d11b-slope": "none",
+        "d11b-contours-intermediate": "none",
+        "d11b-contours-index": "none",
+        "d11b-viewshed-S018": "visible",
+        "d11b-viewshed-G046": "none",
+        "d11b-viewshed-S014": "none",
+        "d11b-viewshed-S010": "none",
+        "d11b-viewshed-S001": "none",
+        "d11b-hotspots-halo": "none",
+        "d11b-hotspots-core": "none",
+        "d11b-reliability-halo": "none",
+        "d11b-reliability": "none"
+      },
+      "opacityPaint": {
+        "elevation": 0.88,
+        "slope": 0.85,
+        "viewshed": 0.62
+      },
+      "zoom": 13.3,
+      "center": {
+        "lng": 117.105,
+        "lat": 36.234
+      },
+      "loaded": true,
+      "tilesLoaded": true,
+      "hud": "已显示图层：B07 viewshed · 可视域视点 S018 · 选中热点 HS01 · 选中站点 S001",
+      "eventLog": "dispatch → LAYER_VISIBILITY_CHANGED · layerId=viewshed · origin=demo-ui",
+      "popups": [],
+      "selectedInList": [
+        "HS01"
+      ]
+    },
+    "viewshedG046": {
+      "state": {
+        "visible": {
+          "elevation": false,
+          "slope": false,
+          "contours": false,
+          "hotspots": false,
+          "viewshed": true,
+          "location_reliability": false
+        },
+        "opacity": {
+          "elevation": 0.88,
+          "slope": 0.85,
+          "contours": 1,
+          "hotspots": 1,
+          "viewshed": 0.62,
+          "location_reliability": 1
+        },
+        "activeViewshed": "G046",
+        "selectedHotspotId": "HS01",
+        "selectedSiteId": "S001"
+      },
+      "visibility": {
+        "d11b-background": "visible",
+        "d11b-elevation": "none",
+        "d11b-slope": "none",
+        "d11b-contours-intermediate": "none",
+        "d11b-contours-index": "none",
+        "d11b-viewshed-S018": "none",
+        "d11b-viewshed-G046": "visible",
+        "d11b-viewshed-S014": "none",
+        "d11b-viewshed-S010": "none",
+        "d11b-viewshed-S001": "none",
+        "d11b-hotspots-halo": "none",
+        "d11b-hotspots-core": "none",
+        "d11b-reliability-halo": "none",
+        "d11b-reliability": "none"
+      },
+      "opacityPaint": {
+        "elevation": 0.88,
+        "slope": 0.85,
+        "viewshed": 0.62
+      },
+      "zoom": 13.3,
+      "center": {
+        "lng": 117.105,
+        "lat": 36.234
+      },
+      "loaded": true,
+      "tilesLoaded": true,
+      "hud": "已显示图层：B07 viewshed · 可视域视点 G046 · 选中热点 HS01 · 选中站点 S001",
+      "eventLog": "dispatch → VIEWSHED_VIEWPOINT_CHANGED · viewpointId=G046 · origin=demo-ui",
+      "popups": [],
+      "selectedInList": [
+        "HS01"
+      ]
+    },
+    "reliability": {
+      "state": {
+        "visible": {
+          "elevation": false,
+          "slope": false,
+          "contours": false,
+          "hotspots": false,
+          "viewshed": false,
+          "location_reliability": true
+        },
+        "opacity": {
+          "elevation": 0.88,
+          "slope": 0.85,
+          "contours": 1,
+          "hotspots": 1,
+          "viewshed": 0.62,
+          "location_reliability": 1
+        },
+        "activeViewshed": "G046",
+        "selectedHotspotId": "HS01",
+        "selectedSiteId": "S001"
+      },
+      "visibility": {
+        "d11b-background": "visible",
+        "d11b-elevation": "none",
+        "d11b-slope": "none",
+        "d11b-contours-intermediate": "none",
+        "d11b-contours-index": "none",
+        "d11b-viewshed-S018": "none",
+        "d11b-viewshed-G046": "none",
+        "d11b-viewshed-S014": "none",
+        "d11b-viewshed-S010": "none",
+        "d11b-viewshed-S001": "none",
+        "d11b-hotspots-halo": "none",
+        "d11b-hotspots-core": "none",
+        "d11b-reliability-halo": "visible",
+        "d11b-reliability": "visible"
+      },
+      "opacityPaint": {
+        "elevation": 0.88,
+        "slope": 0.85,
+        "viewshed": 0.62
+      },
+      "zoom": 13.3,
+      "center": {
+        "lng": 117.105,
+        "lat": 36.234
+      },
+      "loaded": true,
+      "tilesLoaded": true,
+      "hud": "已显示图层：B08 location_reliability · 选中热点 HS01 · 选中站点 S001",
+      "eventLog": "dispatch → LAYER_VISIBILITY_CHANGED · layerId=location_reliability · origin=demo-ui",
+      "popups": [],
+      "selectedInList": [
+        "HS01"
+      ]
+    },
+    "reliabilityClick": {
+      "popups": [
+        "岱庙（S001） | 符号：B 级 · 实心圆（可靠定位点） | 坐标质量：reference；精度约 20 m | 参考高程：153.4 m（EGM2008） | 关联中路石刻可制图记录：32 条 | 坐标为站点参照点，不是碑刻单体实测坐标。 | ×"
+      ],
+      "lastEvent": {
+        "type": "SITE_SELECTED",
+        "siteId": "S001",
+        "origin": "spatial-layers-module"
+      }
+    },
+    "combo": {
+      "state": {
+        "visible": {
+          "elevation": true,
+          "slope": false,
+          "contours": false,
+          "hotspots": true,
+          "viewshed": false,
+          "location_reliability": true
+        },
+        "opacity": {
+          "elevation": 0.5,
+          "slope": 0.85,
+          "contours": 1,
+          "hotspots": 1,
+          "viewshed": 0.62,
+          "location_reliability": 1
+        },
+        "activeViewshed": "G046",
+        "selectedHotspotId": "HS01",
+        "selectedSiteId": "S001"
+      },
+      "visibility": {
+        "d11b-background": "visible",
+        "d11b-elevation": "visible",
+        "d11b-slope": "none",
+        "d11b-contours-intermediate": "none",
+        "d11b-contours-index": "none",
+        "d11b-viewshed-S018": "none",
+        "d11b-viewshed-G046": "none",
+        "d11b-viewshed-S014": "none",
+        "d11b-viewshed-S010": "none",
+        "d11b-viewshed-S001": "none",
+        "d11b-hotspots-halo": "visible",
+        "d11b-hotspots-core": "visible",
+        "d11b-reliability-halo": "visible",
+        "d11b-reliability": "visible"
+      },
+      "opacityPaint": {
+        "elevation": 0.5,
+        "slope": 0.85,
+        "viewshed": 0.62
+      },
+      "zoom": 13.3,
+      "center": {
+        "lng": 117.105,
+        "lat": 36.234
+      },
+      "loaded": true,
+      "tilesLoaded": true,
+      "hud": "已显示图层：B03 elevation · B06 hotspots · B08 location_reliability · 选中热点 HS01 · 选中站点 S001",
+      "eventLog": "dispatch → LAYER_OPACITY_CHANGED · layerId=elevation · origin=demo-ui",
+      "popups": [],
+      "selectedInList": [
+        "HS01"
+      ]
+    }
+  },
+  "screenshots": [
+    "evidence/screenshots/01_initial_elevation.png",
+    "evidence/screenshots/02_slope.png",
+    "evidence/screenshots/03_contours.png",
+    "evidence/screenshots/04_hotspots.png",
+    "evidence/screenshots/05_hotspot_selected.png",
+    "evidence/screenshots/06_hotspot_popup.png",
+    "evidence/screenshots/07_viewshed_S018.png",
+    "evidence/screenshots/08_viewshed_G046.png",
+    "evidence/screenshots/09_reliability.png",
+    "evidence/screenshots/10_reliability_popup.png",
+    "evidence/screenshots/11_combo_elevation_hotspots_opacity.png"
+  ],
+  "ready": {
+    "ok": true,
+    "loaded": true,
+    "layerCount": 6,
+    "resourceCount": 23,
+    "layerIds": [
+      "elevation",
+      "slope",
+      "contours",
+      "hotspots",
+      "viewshed",
+      "location_reliability"
+    ],
+    "taskCodes": [
+      "B03",
+      "B04",
+      "B05",
+      "B06",
+      "B07",
+      "B08"
+    ],
+    "viewshedVariants": [
+      "S018",
+      "G046",
+      "S014",
+      "S010",
+      "S001"
+    ],
+    "activeViewshed": "S018",
+    "hotspotSummary": {
+      "featureCount": 46,
+      "totalStoneMappedRecords": 890,
+      "totalUniqueObjects": 890,
+      "totalReliableElevationRecords": 671,
+      "classCounts": {
+        "1": 25,
+        "2": 6,
+        "3": 6,
+        "4": 5,
+        "5": 4
+      }
+    },
+    "reliabilitySummary": {
+      "ok": true,
+      "featureCount": 111,
+      "byClass": {
+        "B_solid": 68,
+        "C_hollow": 43
+      },
+      "byGrade": {
+        "B": 68,
+        "C": 43
+      },
+      "byQuality": {
+        "reference": 21,
+        "osm_way_center": 20,
+        "parent_within": 11,
+        "osm_node": 27,
+        "parent_proxy": 26,
+        "osm_adjacent": 6
+      },
+      "withElevation": 111
+    },
+    "contourSummary": {
+      "ok": true,
+      "errors": [],
+      "featureCount": 410,
+      "indexCount": 66,
+      "intermediateCount": 344,
+      "levelCount": 57,
+      "vertexCount": 19348,
+      "minElevation": 125,
+      "maxElevation": 1525,
+      "interval_m": 25
+    },
+    "validation": {
+      "ok": true,
+      "manifestOk": true,
+      "vectorsOk": true,
+      "errors": []
+    },
+    "mapLayerIds": [
+      "d11b-background",
+      "d11b-elevation",
+      "d11b-slope",
+      "d11b-contours-intermediate",
+      "d11b-contours-index",
+      "d11b-viewshed-S018",
+      "d11b-viewshed-G046",
+      "d11b-viewshed-S014",
+      "d11b-viewshed-S010",
+      "d11b-viewshed-S001",
+      "d11b-hotspots-halo",
+      "d11b-hotspots-core",
+      "d11b-reliability-halo",
+      "d11b-reliability"
+    ],
+    "sources": [
+      "d11b-elevation",
+      "d11b-slope",
+      "d11b-contours",
+      "d11b-hotspots",
+      "d11b-location-reliability",
+      "d11b-viewshed-S018",
+      "d11b-viewshed-G046",
+      "d11b-viewshed-S014",
+      "d11b-viewshed-S010",
+      "d11b-viewshed-S001"
+    ]
+  },
+  "dom": {
+    "viewport": [
+      1600,
+      1000
+    ],
+    "layerCards": [
+      {
+        "id": "elevation",
+        "code": "B03",
+        "title": "高程分层着色"
+      },
+      {
+        "id": "slope",
+        "code": "B04",
+        "title": "地形坡度可视化"
+      },
+      {
+        "id": "contours",
+        "code": "B05",
+        "title": "等高线图层"
+      },
+      {
+        "id": "hotspots",
+        "code": "B06",
+        "title": "碑刻聚合与文化热点地图"
+      },
+      {
+        "id": "viewshed",
+        "code": "B07",
+        "title": "地形可视域分析"
+      },
+      {
+        "id": "location_reliability",
+        "code": "B08",
+        "title": "定位可靠性可视化"
+      }
+    ],
+    "hotspotListCount": 10,
+    "hotspotListFirst": "HS01 · 岱庙 | 123 条记录 · 123 个唯一对象 · 可靠高程 32 条 · 等级 5 · 站点 G003、G004、G006、G007、S001",
+    "chips": "图层 6 | 资源 23 | 瓦片 567（z11–z14） | 等高线 410 条 | 热点 46 组 / 890 条 | 视点 5 | 构建校验 19/19",
+    "diag": "清单校验（layers/resources） | 6 图层 / 23 资源 · 通过 | 矢量校验（等高线/热点/可靠性） | 通过 | 等高线 | 410 条（计曲线 66 / 首曲线 344）· 57 级 · 19348 顶点 | 热点统计 | 46 组 · 890 条记录 · 890 唯一对象 · 可靠高程 671 | 定位可靠性 | 111 站点（B 实心 68 / C 空心 43） | 未落图站点 / 未落图记录 | 5 / 22",
+    "vpLabels": [
+      "S018",
+      "G046",
+      "S014",
+      "S010",
+      "S001"
+    ],
+    "hud": "已显示图层：B03 elevation",
+    "canvas": [
+      1224,
+      1000
+    ]
+  },
+  "viewpointSwitches": [
+    {
+      "requested": "G046",
+      "activeViewshed": "G046",
+      "visibleLayers": [
+        "d11b-viewshed-G046"
+      ],
+      "checkedRadio": "G046",
+      "lastEvent": {
+        "type": "VIEWSHED_VIEWPOINT_CHANGED",
+        "viewpointId": "G046",
+        "origin": "demo-ui"
+      }
+    },
+    {
+      "requested": "S014",
+      "activeViewshed": "S014",
+      "visibleLayers": [
+        "d11b-viewshed-S014"
+      ],
+      "checkedRadio": "S014",
+      "lastEvent": {
+        "type": "VIEWSHED_VIEWPOINT_CHANGED",
+        "viewpointId": "S014",
+        "origin": "demo-ui"
+      }
+    },
+    {
+      "requested": "S010",
+      "activeViewshed": "S010",
+      "visibleLayers": [
+        "d11b-viewshed-S010"
+      ],
+      "checkedRadio": "S010",
+      "lastEvent": {
+        "type": "VIEWSHED_VIEWPOINT_CHANGED",
+        "viewpointId": "S010",
+        "origin": "demo-ui"
+      }
+    },
+    {
+      "requested": "S001",
+      "activeViewshed": "S001",
+      "visibleLayers": [
+        "d11b-viewshed-S001"
+      ],
+      "checkedRadio": "S001",
+      "lastEvent": {
+        "type": "VIEWSHED_VIEWPOINT_CHANGED",
+        "viewpointId": "S001",
+        "origin": "demo-ui"
+      }
+    },
+    {
+      "requested": "G046",
+      "activeViewshed": "G046",
+      "visibleLayers": [
+        "d11b-viewshed-G046"
+      ],
+      "checkedRadio": "G046",
+      "lastEvent": {
+        "type": "VIEWSHED_VIEWPOINT_CHANGED",
+        "viewpointId": "G046",
+        "origin": "demo-ui"
+      }
+    }
+  ],
+  "reliabilitySelect": {
+    "selectedSiteId": "S001",
+    "selection": {
+      "hotspotId": "HS01",
+      "siteId": "S001"
+    },
+    "newEvents": [
+      {
+        "type": "SITE_SELECTED",
+        "origin": "spatial-layers-module",
+        "siteId": "S001",
+        "reliabilityClass": "B_solid"
+      }
+    ]
+  },
+  "opacityUi": {
+    "label": "50%",
+    "paint": 0.5,
+    "stateOpacity": 0.5,
+    "lastEvent": {
+      "type": "LAYER_OPACITY_CHANGED",
+      "layerId": "elevation",
+      "opacity": 0.5,
+      "origin": "demo-ui"
+    }
+  },
+  "responses": {
+    "total": 184,
+    "elevation_tiles": 25,
+    "slope_tiles": 25,
+    "viewshed_tiles": {
+      "S018": 25,
+      "G046": 25,
+      "S014": 25,
+      "S010": 25,
+      "S001": 25
+    },
+    "viewshed_tiles_total": 125,
+    "vectors": [
+      {
+        "url": "/data/spatial/layers/contours.geojson",
+        "status": 200
+      },
+      {
+        "url": "/data/spatial/layers/hotspots.geojson",
+        "status": 200
+      },
+      {
+        "url": "/data/spatial/layers/hotspot_summary.json",
+        "status": 200
+      },
+      {
+        "url": "/data/spatial/layers/location_reliability.geojson",
+        "status": 200
+      }
+    ],
+    "key": [
+      {
+        "url": "/modules/spatial/layers/demo.html",
+        "status": 200
+      },
+      {
+        "url": "/modules/spatial/layers/vendor/maplibre-gl.css",
+        "status": 200
+      },
+      {
+        "url": "/modules/spatial/layers/vendor/maplibre-gl.js",
+        "status": 200
+      },
+      {
+        "url": "/modules/spatial/layers/index.js",
+        "status": 200
+      },
+      {
+        "url": "/data/spatial/layers/manifest.json",
+        "status": 200
+      }
+    ],
+    "non200": []
+  },
+  "console": {
+    "total": 4,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "warn",
+        "text": "[.WebGL-0x28c003d2200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+      },
+      {
+        "type": "warn",
+        "text": "[.WebGL-0x28c003d2200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+      },
+      {
+        "type": "warn",
+        "text": "[.WebGL-0x28c003d2200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+      },
+      {
+        "type": "warn",
+        "text": "[.WebGL-0x28c003d2200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+      }
+    ],
+    "other": []
+  },
+  "pageErrors": [],
+  "failedRequests": [],
+  "eventsFinal": [
+    {
+      "type": "LAYER_VISIBILITY_CHANGED",
+      "origin": "demo-ui",
+      "layerId": "elevation",
+      "viewpointId": null,
+      "hotspotId": null,
+      "siteId": null,
+      "visible": false
+    },
+    {
+      "type": "LAYER_VISIBILITY_CHANGED",
+      "origin": "demo-ui",
+      "layerId": "slope",
+      "viewpointId": null,
+      "hotspotId": null,
+      "siteId": null,
+      "visible": true
+    },
+    {
+      "type": "LAYER_VISIBILITY_CHANGED",
+      "origin": "demo-ui",
+      "layerId": "slope",
+      "viewpointId": null,
+      "hotspotId": null,
+      "siteId": null,
+      "visible": false
+    },
+    {
+      "type": "LAYER_VISIBILITY_CHANGED",
+      "origin": "demo-ui",
+      "layerId": "contours",
+      "viewpointId": null,
+      "hotspotId": null,
+      "siteId": null,
+      "visible": true
+    },
+    {
+      "type": "LAYER_VISIBILITY_CHANGED",
+      "origin": "demo-ui",
+      "layerId": "contours",
+      "viewpointId": null,
+      "hotspotId": null,
+      "siteId": null,
+      "visible": false
+    },
+    {
+      "type": "LAYER_VISIBILITY_CHANGED",
+      "origin": "demo-ui",
+      "layerId": "hotspots",
+      "viewpointId": null,
+      "hotspotId": null,
+      "siteId": null,
+      "visible": true
+    },
+    {
+      "type": "HOTSPOT_SELECTED",
+      "origin": "spatial-layers-module",
+      "layerId": null,
+      "viewpointId": null,
+      "hotspotId": "HS01",
+      "siteId": null,
+      "visible": null
+    },
+    {
+      "type": "HOTSPOT_SELECTED",
+      "origin": "spatial-layers-module",
+      "layerId": null,
+      "viewpointId": null,
+      "hotspotId": "HS01",
+      "siteId": null,
+      "visible": null
+    },
+    {
+      "type": "LAYER_VISIBILITY_CHANGED",
+      "origin": "demo-ui",
+      "layerId": "hotspots",
+      "viewpointId": null,
+      "hotspotId": null,
+      "siteId": null,
+      "visible": false
+    },
+    {
+      "type": "LAYER_VISIBILITY_CHANGED",
+      "origin": "demo-ui",
+      "layerId": "viewshed",
+      "viewpointId": null,
+      "hotspotId": null,
+      "siteId": null,
+      "visible": true
+    },
+    {
+      "type": "VIEWSHED_VIEWPOINT_CHANGED",
+      "origin": "demo-ui",
+      "layerId": null,
+      "viewpointId": "G046",
+      "hotspotId": null,
+      "siteId": null,
+      "visible": null
+    },
+    {
+      "type": "VIEWSHED_VIEWPOINT_CHANGED",
+      "origin": "demo-ui",
+      "layerId": null,
+      "viewpointId": "S014",
+      "hotspotId": null,
+      "siteId": null,
+      "visible": null
+    },
+    {
+      "type": "VIEWSHED_VIEWPOINT_CHANGED",
+      "origin": "demo-ui",
+      "layerId": null,
+      "viewpointId": "S010",
+      "hotspotId": null,
+      "siteId": null,
+      "visible": null
+    },
+    {
+      "type": "VIEWSHED_VIEWPOINT_CHANGED",
+      "origin": "demo-ui",
+      "layerId": null,
+      "viewpointId": "S001",
+      "hotspotId": null,
+      "siteId": null,
+      "visible": null
+    },
+    {
+      "type": "VIEWSHED_VIEWPOINT_CHANGED",
+      "origin": "demo-ui",
+      "layerId": null,
+      "viewpointId": "G046",
+      "hotspotId": null,
+      "siteId": null,
+      "visible": null
+    },
+    {
+      "type": "LAYER_VISIBILITY_CHANGED",
+      "origin": "demo-ui",
+      "layerId": "viewshed",
+      "viewpointId": null,
+      "hotspotId": null,
+      "siteId": null,
+      "visible": false
+    },
+    {
+      "type": "LAYER_VISIBILITY_CHANGED",
+      "origin": "demo-ui",
+      "layerId": "location_reliability",
+      "viewpointId": null,
+      "hotspotId": null,
+      "siteId": null,
+      "visible": true
+    },
+    {
+      "type": "SITE_SELECTED",
+      "origin": "spatial-layers-module",
+      "layerId": null,
+      "viewpointId": null,
+      "hotspotId": null,
+      "siteId": "S001",
+      "visible": null
+    },
+    {
+      "type": "SITE_SELECTED",
+      "origin": "spatial-layers-module",
+      "layerId": null,
+      "viewpointId": null,
+      "hotspotId": null,
+      "siteId": "S001",
+      "visible": null
+    },
+    {
+      "type": "LAYER_VISIBILITY_CHANGED",
+      "origin": "demo-ui",
+      "layerId": "elevation",
+      "viewpointId": null,
+      "hotspotId": null,
+      "siteId": null,
+      "visible": true
+    },
+    {
+      "type": "LAYER_VISIBILITY_CHANGED",
+      "origin": "demo-ui",
+      "layerId": "hotspots",
+      "viewpointId": null,
+      "hotspotId": null,
+      "siteId": null,
+      "visible": true
+    },
+    {
+      "type": "LAYER_OPACITY_CHANGED",
+      "origin": "demo-ui",
+      "layerId": "elevation",
+      "viewpointId": null,
+      "hotspotId": null,
+      "siteId": null,
+      "visible": null
+    }
+  ],
+  "finishedAt": "2026-12-15T11:23:37.018Z"
+}

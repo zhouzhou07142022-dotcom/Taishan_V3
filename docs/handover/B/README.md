@@ -1,110 +1,103 @@
-# D10_B — 泰山中路空间数据修订与三维地形（成员 B）
+# D11_B — 六项空间专题图层（成员 B）
 
-版本 `B_D10_v1.0`（2026-12-15，契约 `1.0.0-draft`，分支 `dev-b-spatial`）。本目录是 D10 阶段成员 B 的完整工作包与交接包，按仓库相对路径组织，可直接合并到 `Taishan_V3` 工程根目录后使用。
+版本 `B_D11_v1.0`（图层清单 `B_D11_layers_v1.0`，2026-12-15，契约 `1.0.0-draft`，分支 `dev-b-spatial`）。本目录是 D11 阶段成员 B 的完整工作包与交接包，按仓库相对路径组织，可直接合并到 `Taishan_V3` 工程根目录后使用。
 
 ## 内容
 
 | 路径 | 说明 |
 |---|---|
-| `data/spatial/sites.csv` | 116 站点（29 列，UTF-8 BOM）；坐标分级 B68/C43/D5，其中 111 个有坐标 |
-| `data/spatial/location_links.csv` | 1214 条记录位置关联（79 列）；中路 913 条中 8 条有 D10 改判，原值在 `d8_*` 列 |
-| `data/spatial/location_quality.csv` | 1330 行质量台账（1214 链接行 + 116 站点行，27 列） |
-| `data/spatial/sites.geojson` | 111 个 WGS84 点要素，坐标顺序 `[longitude, latitude]` |
-| `data/spatial/terrain/manifest.json` | 地形资源清单（瓦片方案、zoom 11–14、bounds、terrain-RGB 编码、81 张瓦片逐张 SHA-256、DEM/资源条目） |
-| `assets/terrain/taishan_dem_30m_wgs84.tif` | 研究区裁剪 Float32 DEM，EPSG:4326，EGM2008（361×433） |
-| `assets/terrain/taishan_dem_30m_utm50n.tif` | 派生 30 m 米制 DEM，EPSG:32650（301×445） |
-| `assets/terrain/web_terrain_rgb/{z}/{x}/{y}.png` | z11–z14 共 81 张 256×256 terrain-RGB RGBA 瓦片（4.1 MB） |
-| `modules/spatial/terrain/index.js` | 三维地形模块：`mount(container, context)` 契约 + 编解码/校验/聚合/样式纯函数 |
-| `modules/spatial/terrain/demo.html` | 独立三维原型（真实 111 站点 + 74 聚合点，贴合自检面板） |
-| `modules/spatial/terrain/vendor/` | MapLibre GL JS 5.24.2 及许可（离线可用） |
-| `scripts/spatial/build_d10_spatial.py` | 空间表构建 + C01–C17 内建检查（Python 标准库） |
-| `scripts/spatial/build_terrain.py` | 地形裁剪/重投影/瓦片/清单构建（需 GDAL + numpy，QGIS Python 可用） |
-| `scripts/spatial/validate_d10_spatial.py` | S01–S16 空间独立校验（Python 标准库） |
-| `scripts/spatial/check_terrain_fit.py` | V01–V12 地形独立校验（自解码 PNG、schema 校验、贴合复算） |
-| `tests/B_D10_module_check.mjs` | T01–T13 模块测试（`node --test`） |
-| `tests/B_D10_results.csv` | 全部测试用例结果（C/S/V/T/P/K 共 70 条，全部 PASS） |
-| `docs/B_D10_quality.json` | 质量报告：输入/输出哈希、统计、8 条修订明细、站点统计、问题、限制、C01–C17 |
-| `docs/B_D10_handover.md` | 交接回执（口径、地形处理、模块契约、测试结论、提交、给 C 的接入说明） |
-| `docs/B_D10_issues.csv` | 问题台账 I10–I15 |
-| `evidence/` | 构建/校验/测试终端输出、结构化校验结果、贴合 CSV、浏览器证据、4 张截图 |
+| `data/spatial/layers/manifest.json` | 图层清单：6 图层（B03–B08）、23 项资源、参数/图例/阈值/限制与逐资源 SHA-256，通过 `resource_manifest.schema.json` |
+| `data/spatial/layers/elevation/` | B03 高程分层：`elevation_bands_4326.tif`（361×433，9 级）+ z11–z14 共 81 张 RGBA 瓦片 |
+| `data/spatial/layers/slope/` | B04 坡度：`slope_degrees_utm50n.tif`（Float32 度）、`slope_classes_utm50n.tif`（8 级）+ 81 张瓦片 |
+| `data/spatial/layers/contours.geojson` | B05 等高线 410 条（25 m 间距，每 100 m 计曲线 66 / 首曲线 344，57 级 125–1525 m，19348 顶点） |
+| `data/spatial/layers/viewshed/` | B07 可视域 5 视点：`<vp>/viewshed_<vp>_utm50n.tif` + 每视点 81 张瓦片（共 405 张） |
+| `data/spatial/viewshed_parameters.csv` | B07 视点参数与统计（5 行 × 35 列：半径 5000 m、眼高/目标高 1.7 m、步长 15 m、k=0.13 等） |
+| `data/spatial/layers/hotspots.geojson` / `hotspot_sites.csv` / `hotspot_summary.json` | B06 碑刻聚合与文化热点：46 组、74 站点、890 条记录 = 890 唯一对象、671 可靠高程 |
+| `data/spatial/layers/location_reliability.geojson` + 2 个清单 CSV | B08 定位可靠性：111 点（B 实心 68 / C 空心 43）；未落图 5 站、未落图中路记录 22 条 |
+| `modules/spatial/layers/index.js` | 图层模块：`mount(container, context)` + `registerLayers(map, context)` 契约 + 校验/样式/统计纯函数 |
+| `modules/spatial/layers/demo.html` | 独立原型（六图层卡片、图例、视点单选、Top-10 热点、诊断面板、事件日志） |
+| `modules/spatial/layers/vendor/` | MapLibre GL JS 5.24.2 及许可（离线可用） |
+| `scripts/spatial/build_layers.py` | 六图层构建 + manifest/quality 生成 + C01–C19 内建检查（QGIS Python / GDAL / numpy / shapely） |
+| `scripts/spatial/validate_layers.py` | V01–V16 独立复算校验（不导入构建脚本） |
+| `tests/B_D11_module_check.mjs` | T01–T14 模块测试（`node --test`） |
+| `tests/B_D11_cases.csv` | 63 条用例设计（C/V/T/P/K） |
+| `tests/B_D11_results.csv` | 全部用例结果（63 条，全部 PASS） |
+| `docs/B_D11_quality.json` | 质量报告：输入/输出哈希、图层统计、C01–C19 检查、可视域参数、限制 |
+| `docs/B_D11_handover.md` | 交接回执（口径与参数、模块契约、测试结论、提交、给 C 的接入说明） |
+| `docs/B_D11_issues.csv` | 问题台账 I16–I21 |
+| `evidence/` | 构建/校验/模块测试/浏览器终端输出、结构化校验结果、11 张截图 |
 
-## 关键数字（中路 913 条，central_913）
+## 关键数字
 
-| 指标 | D8 基线 | D10 | 说明 |
-|---|---:|---:|---|
-| 坐标 C / D 级 | 883 / 30 | **891 / 22** | 8 条 multi_candidate 改判为 specific_site |
-| 可制图记录 `map_eligible` | 883 | **891** | |
-| 石刻可制图 `stone_mapped` | 882 | **890** | 只排除 A2384 非石质对象 |
-| 可靠高程记录（全部 / 石刻） | 664 / 663 | **672 / 671** | `location_links.csv` 的 `reliable_elevation` 为石刻口径 671；`quality.json` 派生 672 含 A2384 |
-| 可制图站点 / 可靠高程站点 | 61 / 40 | **63 / 42** | 新增 G037 白云洞、G038 青云洞 |
-| 待复核 `review_required` | 153 | **145** | |
+| 图层 | 任务 | 关键数字 |
+|---|---|---|
+| 高程分层 | B03 | 阈值 `[200,400,600,800,1000,1200,1400,1500]` m，9 级；有效 156313 像元；81 瓦片 |
+| 地形坡度 | B04 | Horn 3×3 / UTM50N 30 m / 单位度；mean 16.48°、p90 35.09°、max 57.90°；有效 132171，NoData 1774 |
+| 等高线 | B05 | 间距 25 m、计曲线 100 m、简化 10 m；410 条（66/344）、57 级、19348 顶点 |
+| 热点 | B06 | 46 组 / 63 有记录站 / 74 同坐标站 / 890 记录 = 890 对象（843 + 47）/ 671 可靠高程；HS01 岱庙 123 条 |
+| 可视域 | B07 | 5 视点（S018 玉皇顶、G046 瞻鲁台、S014 南天门、S010 中天门、S001 岱庙）；半径 5000 m、15 m 步长、k=0.13；405 瓦片 |
+| 定位可靠性 | B08 | 111 点 = B 实心 68 (`#2dd4bf`) + C 空心 43 (`#fbbf24`，填充 0.12)；未落图 5 站 / 22 条中路记录 |
 
-站点：116 行，111 个有坐标（B 68 / C 43 / D 5），5 个无坐标（G013、G077、G086、G087、G096）；111 站点按同参照坐标合并为 74 个聚合点；站点外接范围 `[117.073533, 36.1826051, 117.1275933, 36.275453]`。
-
-地形：研究区 `[117.06, 36.165, 117.16, 36.285]`，原始数据 Copernicus GLO-30（`33bed0881c0f065a3e82c699ab72872f0a8b97cc341c055eb8e19dbb11323e31`，**不随包再分发**）；z14 瓦片解码 vs Float32 DEM 双线性 @111 站点：max 0.40 m，mean 0.046 m，≤2 m 111/111；瓦片解码 vs `sites.csv.elevation_m`：max 0.497 m，mean 0.182 m；坐标顺序 `[lon, lat]` 校验 111/111 PASS。
+图层资源目录共 583 文件（567 PNG 瓦片 578396 B + 8 GeoTIFF 515821 B + 8 CSV/GeoJSON/JSON）；manifest 288707 B。
 
 ## 运行步骤
 
-在完整工作区布局下（本包位于 `<工作区>/D10_B`，同级有 `D8_B_EXPANSION/`、`_d10_work/A_D10/`、`_cache_D8/terrain_raw/`、`Taishan_V3_D9_test/docs/contracts/`）：
+在完整工作区布局下（本包位于 `<工作区>/D11_B`，同级有只读的 `D10_B/`，仓库契约在 `Taishan_V3_D11_test/docs/contracts/`；可用环境变量 `D11_D10_ROOT` 指定 D10 根目录）：
 
 ```bash
-# 1) 重建空间表（只读输入：A D10 sources/inscription_texts + D8_B_EXPANSION）
-PYTHONIOENCODING=utf-8 python D10_B/scripts/spatial/build_d10_spatial.py
+# 1) 重建六图层（需 GDAL/numpy/shapely；下面是本机 QGIS Python 路径，约 56 s）
+"C:/Users/12592/AppData/Local/Programs/QGIS 3.44.16/apps/Python312/python.exe" D11_B/scripts/spatial/build_layers.py
 
-# 2) 独立校验空间表（S01–S16，写 evidence/B_D10_spatial_validation.json）
-PYTHONIOENCODING=utf-8 python D10_B/scripts/spatial/validate_d10_spatial.py
+# 2) 独立复算校验（V01–V16，写 evidence/B_D11_layers_validation.json）
+"C:/Users/12592/AppData/Local/Programs/QGIS 3.44.16/apps/Python312/python.exe" D11_B/scripts/spatial/validate_layers.py
 
-# 3) 重建地形资源（需 GDAL/numpy；下面是本机 QGIS Python 路径）
-"C:/Users/12592/AppData/Local/Programs/QGIS 3.44.16/apps/Python312/python.exe" D10_B/scripts/spatial/build_terrain.py
+# 3) 模块测试（T01–T14）
+cd D11_B && node --test tests/B_D11_module_check.mjs
 
-# 4) 独立校验地形（V01–V12）
-"C:/Users/12592/AppData/Local/Programs/QGIS 3.44.16/apps/Python312/python.exe" D10_B/scripts/spatial/check_terrain_fit.py
-
-# 5) 模块测试（T01–T13）
-cd D10_B && node --test tests/B_D10_module_check.mjs
-
-# 6) 本地查看独立三维原型（以包根为站点根，http://127.0.0.1:8765/modules/spatial/terrain/demo.html）
-cd D10_B && python -m http.server 8765 --bind 127.0.0.1
+# 4) 本地查看独立原型（以包根为站点根，http://127.0.0.1:8766/modules/spatial/layers/demo.html）
+cd D11_B && python -m http.server 8766 --bind 127.0.0.1
 ```
 
-浏览器证据（`evidence/browser_prototype_check.json` 与 4 张截图）由工作区辅助脚本 `_d10_work/browser_check/run.mjs`（Chrome headless + puppeteer-core，不随包）生成；无头软件渲染首屏约 30 s，真实 GPU 浏览器更快。
+浏览器证据（`evidence/browser_layers_check.json` 与 11 张截图）由工作区辅助脚本 `_d11_work/browser_check/run.mjs`（Chrome headless + puppeteer-core，不随包）生成；无头软件渲染首屏约 30 s，真实 GPU 浏览器更快。
 
 ## 模块调用（给 C）
 
 ```js
-import { mount } from './modules/spatial/terrain/index.js';
-// 页面先加载 MapLibre GL JS（可复用 modules/spatial/terrain/vendor/maplibre-gl.js 与 .css）
+import { mount, fetchLayersData } from './modules/spatial/layers/index.js';
+// 页面先加载 MapLibre GL JS（可复用 modules/spatial/layers/vendor/maplibre-gl.js 与 .css）
 
+const data = await fetchLayersData(manifest, { baseUrl: '/' });
 const controller = mount(document.getElementById('map'), {
-  data: { sitesGeojson, terrainManifest: manifest },   // data/spatial/sites.geojson + data/spatial/terrain/manifest.json
-  resources: { terrainManifest: manifest, terrainBaseUrl: '/' }, // 站点根：拼接瓦片相对路径 assets/terrain/web_terrain_rgb/...
-  state: { selectedSiteId: null },
-  dispatch,                       // 可选：站点选择事件回传宿主
-  options: { exaggeration: 1.25 },
-  maplibregl,                     // 可选：显式注入；缺省取 globalThis.maplibregl
+  manifest, data, baseUrl: '/',      // 站点根：拼接 data/spatial/layers/... 瓦片与矢量
+  state: { visible: { elevation: true }, activeViewshed: 'S018' },
+  dispatch,                          // 可选：HOTSPOT_SELECTED / SITE_SELECTED 回传宿主
+  maplibregl,                        // 可选：显式注入；缺省取 globalThis.maplibregl
+  options: { center: [117.105, 36.234], zoom: 13.3 },
 });
-const info = await controller.ready;  // { ok, loaded, siteCount: 111, aggregationPoints: 74, validation, style, terrainSource }
-controller.update({ state: { selectedSiteId: 'G003' } });
+const info = await controller.ready; // { ok, loaded, layerCount: 6, resourceCount: 23, validation, style, ... }
+controller.setLayerVisibility('slope', true);
+controller.setActiveViewshed('G046');
+controller.setOpacity('elevation', 0.5);
+controller.selectHotspot('HS01');
 controller.destroy();
 ```
 
-返回对象：`{ map, ready, update, destroy, aggregation, validation, getSelection, getMap }`。缺少 MapLibre、站点 GeoJSON 或 manifest 时不会抛未捕获异常，`ready` 解析为 `{ ok: false, error }` 且可安全 `destroy()`。模块不保存第二份全局状态，全部通过 `context.state / update() / dispatch` 与宿主同步；不依赖在线 glyphs 或字体。
+也可对宿主已有地图调用 `registerLayers(map, { manifest, data, baseUrl, dispatch })`，仅添加 10 个源 / 13 个图层（不含背景），返回 `{ attach, detach, isAttached, update, setLayerVisibility, setOpacity, setActiveViewshed, selectHotspot, selectSite, getState, getSelections, layerMapIds }`。缺少 MapLibre、manifest 或数据时 `mount` 不抛未捕获异常，`ready` 解析为 `{ ok:false, error }`；模块不保存第二份全局状态，不依赖在线 glyphs，底图由宿主提供。
 
 ## 问题与限制
 
-- 遗留问题 I10–I15 见 `docs/B_D10_issues.csv`：I10 玉皇庙/丈人峰 3 条未改判；I11 G013 无坐标 18 条保持 D 级；I12 象鼻峰未收录 1 条保持区域级；I13 地形资源入库/托管方式待 C 确认；I14 8 条改判待 A/C 复核；I15 高程为 DSM/EGM2008 站点参照点采样，非碑刻实测海拔。
-- 坐标为站点参照点，不是碑刻单体实测坐标；未套用 `offset_text` 偏移；高程为 Copernicus GLO-30 DSM 双线性采样（EGM2008）。
-- 非中路 301 条随表保留，D10 未复核、未改判。
+- 遗留问题 I16–I21 见 `docs/B_D11_issues.csv`：I16 热点为相同参照坐标合并的关联集中度（非实际间距）；I17 坐标均为站点参照点，C 级为近似/示意定位，未落图 5 站/22 条记录仅 CSV 清单；I18 可视域为 30 m DEM 径向视线（无植被/建筑遮挡，未分析 ≠ 不可见）；I19 高程/坡度/等高线由 30 m DSM 派生，仅作示意；I20 瓦片与 GeoTIFF 入库/托管方式沿用 D10 I13 待 C 确认；I21 接口为草案契约，D12 集成时反馈调整。
+- 无坐标站点与未落图记录绝不填 0；栅格 NoData 用 255/-9999，瓦片 `alpha=0` 且 RGB=0。
 - 原始 DEM 与 A 文化数据仅只读使用，不随本包再分发。
 
 ## 资源包与校验
 
-- 资源包：`泰山V3_D10_B端空间与地形_v1.0.zip`（工作区根目录，顶层目录 `D10_B/`，含本包全部文件，含 `assets/terrain/**` 与截图）。
-- 校验文件：同目录 `泰山V3_D10_B端空间与地形_v1.0.zip.sha256`（`sha256sum` 格式）。校验：`sha256sum -c "泰山V3_D10_B端空间与地形_v1.0.zip.sha256"`。
-- 仓库 Git 提交只包含代码、小型结构化数据、manifest、文档、测试与文本/JSON 证据；`assets/terrain/` 二进制与截图只随资源包交付（I13）。仅检出仓库分支时，`assets/terrain/` 为空，T13 与 demo 会因缺瓦片失败；先解压资源包放回 `assets/terrain/` 即可，校验脚本 `validate_d10_spatial.py` 无需瓦片。
+- 资源包：`泰山V3_D11_B端空间专题图层_v1.0.zip`（工作区根目录，顶层目录 `D11_B/`，含本包全部文件，含瓦片/GeoTIFF 与截图）。
+- 校验文件：同目录 `泰山V3_D11_B端空间专题图层_v1.0.zip.sha256`（`sha256sum` 格式）。校验：`sha256sum -c "泰山V3_D11_B端空间专题图层_v1.0.zip.sha256"`。
+- 仓库 Git 提交只包含代码、脚本、manifest、小型结构化数据（GeoJSON/CSV/JSON）、文档、测试与文本/JSON 证据；`data/spatial/layers/**` 下的 PNG/TIF 与截图只随资源包交付（I20）。仅检出仓库分支时，栅格图层会因缺瓦片/ TIF 无法离线显示（矢量三图层与模块测试 T01–T14 不受影响，T10 在缺少 D10 主表时跳过）；先解压资源包放回对应目录即可。
 
 ## 仓库提交
 
-- 仓库副本：`Taishan_V3_D10_test`，分支 `dev-b-spatial`（基点 `c7e147de4c9164f8c2c849e1018f8e289192b95a`）。
-- 交付提交与文档补记提交 SHA 见 `docs/B_D10_handover.md` 第 10 节。仓库本地设 `core.autocrlf=false`，已提交的 32 个交付文本文件与资源包逐字节一致（SHA-256 可直接对照）。
-- **已推送**：经用户确认后 `git push -u origin dev-b-spatial`，`e0eb1ba..8609d2b`，`origin/dev-b-spatial` 指向 `8609d2b`（本机经代理 `127.0.0.1:7890` 连接 GitHub；`main` 仍为 `e0eb1ba`）。推送状态补记提交见 `git log`，PR 由 C 协调发起。
+- 仓库副本：`Taishan_V3_D11_test`，分支 `dev-b-spatial`（承接 D10 提交 `928b4b5`）。
+- 交付提交与文档补记提交 SHA 见 `docs/B_D11_handover.md` 第 9 节。仓库本地设 `core.autocrlf=false`，已提交的文本文件与资源包逐字节一致（SHA-256 可直接对照）。
+- **未推送**：推送 `origin/dev-b-spatial` 需用户明确确认（本机经代理 `127.0.0.1:7890` 连接 GitHub；`main` 未改动）。PR 由 C 协调发起。
