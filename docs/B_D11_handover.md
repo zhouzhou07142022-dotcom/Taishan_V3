@@ -279,12 +279,12 @@
 
 - 仓库副本：`C:\Users\12592\Desktop\泰山可视化\Taishan_V3_D11_test`（从 `Taishan_V3_D10_test` 复制，不含 `node_modules`/`dist`/`local_resources`）。
 - 分支：`dev-b-spatial`（承接 D10 提交 `928b4b5` 与其后文档补记）；作者沿用 `zhouzhou07142022-dotcom <zhouzhou07142022@gmail.com>`（仅仓库本地配置），仓库本地 `core.autocrlf=false`。
-- 交付提交：`D11-B: add six spatial thematic layers, layer module and validation evidence`（SHA 见本节末尾“交付提交”）。
-- 文档补记提交：记录交付提交 SHA 与最终状态（本回执、README、结果表 K 项）。
+- 交付提交：`92d969e` — `D11-B: add six spatial thematic layers, layer module and validation evidence`（32 文件，+19788/−74；仓库共 125 个跟踪文件）。
+- 文档补记提交：`D11-B: record delivery commit sha in handover`（仅把交付提交 SHA 与最终状态补记到本回执、README 与 `docs/handover/B/` 副本，代码/数据/证据不变）。
 - 未推送：按阶段约定，推送 `origin/dev-b-spatial` 需用户明确确认；本机经代理 `127.0.0.1:7890` 访问 GitHub。推送后由 C 协调发起 PR（base `main`，compare `dev-b-spatial`）。
 
-**交付提交**：待提交后补记（见随后 `D11-B: record delivery commit sha in handover` 提交）。
-**文档补记提交**：`D11-B: record delivery commit sha in handover`（仅补记本 SHA 与说明；其自身 SHA 见仓库 `git log`）。
+**交付提交**：`92d969ebb5a291048eaca02a661fbfd69e0b5538`（简写 `92d969e`；分支 `dev-b-spatial`，本地未推送）。
+**文档补记提交**：`D11-B: record delivery commit sha in handover`（紧接交付提交之上，仅改本回执、README 与 `docs/handover/B/` 副本；其自身 SHA 见仓库 `git log -2`）。
 
 ---
 

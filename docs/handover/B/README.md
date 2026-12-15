@@ -99,5 +99,5 @@ controller.destroy();
 ## 仓库提交
 
 - 仓库副本：`Taishan_V3_D11_test`，分支 `dev-b-spatial`（承接 D10 提交 `928b4b5`）。
-- 交付提交与文档补记提交 SHA 见 `docs/B_D11_handover.md` 第 9 节。仓库本地设 `core.autocrlf=false`，已提交的文本文件与资源包逐字节一致（SHA-256 可直接对照）。
+- 交付提交：`92d969ebb5a291048eaca02a661fbfd69e0b5538`（简写 `92d969e`；`D11-B: add six spatial thematic layers, layer module and validation evidence`）；文档补记提交 `D11-B: record delivery commit sha in handover` 紧随其上（SHA 见 `git log -2`，说明见 `docs/B_D11_handover.md` 第 9 节）。仓库本地设 `core.autocrlf=false`，已提交的文本文件与资源包逐字节一致（SHA-256 可直接对照）。
 - **未推送**：推送 `origin/dev-b-spatial` 需用户明确确认（本机经代理 `127.0.0.1:7890` 连接 GitHub；`main` 未改动）。PR 由 C 协调发起。
