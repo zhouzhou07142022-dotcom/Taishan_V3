@@ -330,8 +330,8 @@ git push -u origin dev-b-spatial
 
 推送后由 C 协调发起 PR（base `main`，compare `dev-b-spatial`）。
 
-**交付提交**：待第一次提交后补记。
-**文档补记提交**：待第二次提交后补记。
+**交付提交**：`928b4b5c248e6c6592a4a2dc773e34f667b7b5ca`（`D10-B: complete spatial revisions, terrain resources, module and 3D prototype`，分支 `dev-b-spatial`，32 个文件，未推送）。
+**文档补记提交**：`D10-B: record delivery commit sha in handover`（紧随交付提交，仅补记本 SHA 与说明；其自身 SHA 见仓库 `git log -2`）。
 
 ---
 
