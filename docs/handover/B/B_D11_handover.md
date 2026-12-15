@@ -4,7 +4,7 @@
 **阶段**：D11 六项空间专题功能（成员 B / `dev-b-spatial`，指南 §5.3 D11 / B03–B08）
 **日期**：2026-12-15
 **版本**：`B_D11_v1.0`（图层清单 `B_D11_layers_v1.0`，契约 `1.0.0-draft`）
-**状态**：**B 侧 D11 完成（构建 19/19、独立校验 16/16、模块测试 14/14、浏览器原型 11/11 通过）；本地提交 `dev-b-spatial`（未推送）**
+**状态**：**B 侧 D11 完成（构建 19/19、独立校验 16/16、模块测试 14/14、浏览器原型 11/11 通过）；已推送 `origin/dev-b-spatial`（交付提交 `92d969e`）**
 
 ---
 
@@ -28,7 +28,7 @@
 | 项目 | 实际值 | 用途 |
 |---|---|---|
 | 操作系统 | Windows 11（10.0.26300） | — |
-| Git | 2.52.0.windows.1 | 本地提交（未推送） |
+| Git | 2.52.0.windows.1 | 本地提交并经用户确认后推送 `origin/dev-b-spatial` |
 | Node | v24.18.0 | 模块测试（`node --test`） |
 | Python（默认） | 3.8 32 位，仅标准库 | 本轮未用于计算（脚本可读文档） |
 | QGIS Python | 3.12.16，GDAL 3.13.3，numpy 2.5.4，shapely 2.2.0 | 构建（`build_layers.py`）与独立校验（`validate_layers.py`） |
@@ -275,16 +275,23 @@
 
 ---
 
-## 9 提交（本地，未推送）
+## 9 提交与推送
 
 - 仓库副本：`C:\Users\12592\Desktop\泰山可视化\Taishan_V3_D11_test`（从 `Taishan_V3_D10_test` 复制，不含 `node_modules`/`dist`/`local_resources`）。
 - 分支：`dev-b-spatial`（承接 D10 提交 `928b4b5` 与其后文档补记）；作者沿用 `zhouzhou07142022-dotcom <zhouzhou07142022@gmail.com>`（仅仓库本地配置），仓库本地 `core.autocrlf=false`。
 - 交付提交：`92d969e` — `D11-B: add six spatial thematic layers, layer module and validation evidence`（32 文件，+19788/−74；仓库共 125 个跟踪文件）。
 - 文档补记提交：`D11-B: record delivery commit sha in handover`（仅把交付提交 SHA 与最终状态补记到本回执、README 与 `docs/handover/B/` 副本，代码/数据/证据不变）。
-- 未推送：按阶段约定，推送 `origin/dev-b-spatial` 需用户明确确认；本机经代理 `127.0.0.1:7890` 访问 GitHub。推送后由 C 协调发起 PR（base `main`，compare `dev-b-spatial`）。
+- 推送状态：经用户明确确认后已执行 `git push origin dev-b-spatial`（本机经代理 `127.0.0.1:7890` 连接 GitHub），首次推送结果为 `0f0953a..840bebb  dev-b-spatial -> dev-b-spatial`；随后 `D11-B: record push status in handover` 提交再次推送，`origin/dev-b-spatial` 现指向该提交（`git log -1 origin/dev-b-spatial` 复核），已设置 upstream，`main` 未改动（仍为 `e0eb1ba`）。推送命令：
 
-**交付提交**：`92d969ebb5a291048eaca02a661fbfd69e0b5538`（简写 `92d969e`；分支 `dev-b-spatial`，本地未推送）。
-**文档补记提交**：`D11-B: record delivery commit sha in handover`（紧接交付提交之上，仅改本回执、README 与 `docs/handover/B/` 副本；其自身 SHA 见仓库 `git log -2`）。
+```bash
+git push origin dev-b-spatial    # 直连超时时加 -c http.proxy=http://127.0.0.1:7890 -c https.proxy=http://127.0.0.1:7890
+```
+
+  推送后由 C 协调发起 PR（base `main`，compare `dev-b-spatial`）。
+
+**交付提交**：`92d969ebb5a291048eaca02a661fbfd69e0b5538`（简写 `92d969e`；分支 `dev-b-spatial`，已推送）。
+**文档补记提交**：`840bebb`（`D11-B: record delivery commit sha in handover`，紧接交付提交之上，仅改本回执、README 与 `docs/handover/B/` 副本；已推送）。
+**推送状态补记提交**：`D11-B: record push status in handover`（更新本回执与 README 为已推送状态；其 SHA 见仓库 `git log -1`，已推送）。
 
 ---
 
