@@ -4,7 +4,7 @@
 **阶段**：D12 空间图层复核及性能优化（成员 B / `dev-b-spatial`，指南 §5.4，任务编码 B02–B08）
 **日期**：2026-12-17
 **版本**：`B_D12_v1.0`（图层清单 `B_D12_layers_v1.1`，修订自 `B_D11_layers_v1.0`，模块 `1.1.0-d12`，契约 `1.0.0-draft`）
-**状态**：**B 侧 D12 完成（独立校验 271 行：266 PASS / 0 FAIL / 5 INFO；模块测试 20/20；用例 63/63 PASS；浏览器接入正常路径 0 error、0 404）；已本地提交 `dev-b-spatial`（交付提交 `590e3a0`），未推送（待用户确认）**
+**状态**：**B 侧 D12 完成（独立校验 271 行：266 PASS / 0 FAIL / 5 INFO；模块测试 20/20；用例 63/63 PASS；浏览器接入正常路径 0 error、0 404）；已推送 `origin/dev-b-spatial`（交付提交 `590e3a0`，推送后 `origin/dev-b-spatial` 指向 `df48ea0` 及其后的推送状态补记提交）**
 
 ---
 
@@ -180,11 +180,11 @@
 - 分支：`dev-b-spatial`（承接 D11 文档补记 `294f248`）；仓库副本 `Taishan_V3_D12_test`；作者沿用 `zhouzhou07142022-dotcom <zhouzhou07142022@gmail.com>`（仅仓库本地配置），`core.autocrlf=false`。
 - **交付提交**：`590e3a0c4ef11113a64d9d0a22679d5c563d04dc`（简写 `590e3a0`）— `D12-B: layer validation, zoom-level LOD, host integration fixes and evidence`（31 文件：4 修改 + 27 新增，+17628/−9083）。
 - **文档补记提交**：`D12-B: record delivery commit sha in handover` 及其后两条仅文档的修正提交（`D12-B: correct file stats in handover`、`D12-B: update results.csv hash in handover`），仅更新本回执、README 与 `docs/handover/B/` 副本，不改代码/数据/证据；其 SHA 见仓库 `git log -1`。
-- **推送状态**：**未推送**。按约定推送需用户明确确认；确认后执行 `git push origin dev-b-spatial`（直连超时可加 `-c http.proxy=http://127.0.0.1:7890 -c https.proxy=http://127.0.0.1:7890`）。
-- 待用户确认的推送命令：
+- **推送状态**：经用户明确确认后已执行 `git push origin dev-b-spatial`（直连报 `Connection was reset`，经本机代理 `127.0.0.1:7890` 成功），推送结果 `294f248..df48ea0  dev-b-spatial -> dev-b-spatial`；随后推送补记提交 `D12-B: record push status in handover`（仅更新本回执状态），`origin/dev-b-spatial` 现指向该提交（`git log -1 origin/dev-b-spatial` 复核），并设置 upstream（`git push -u`）；`main` 未改动。
+- 推送命令：
 
 ```bash
-git -C "C:/Users/12592/Desktop/泰山可视化/Taishan_V3_D12_test" push origin dev-b-spatial
+git -C "C:/Users/12592/Desktop/泰山可视化/Taishan_V3_D12_test" push origin dev-b-spatial    # 直连超时时加 -c http.proxy=http://127.0.0.1:7890 -c https.proxy=http://127.0.0.1:7890
 ```
 
 ---
