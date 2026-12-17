@@ -178,7 +178,7 @@
 ## 9 提交与推送
 
 - 分支：`dev-b-spatial`（承接 D11 文档补记 `294f248`）；仓库副本 `Taishan_V3_D12_test`；作者沿用 `zhouzhou07142022-dotcom <zhouzhou07142022@gmail.com>`（仅仓库本地配置），`core.autocrlf=false`。
-- **交付提交**：`590e3a0c4ef11113a64d9d0a22679d5c563d04dc`（简写 `590e3a0`）— `D12-B: layer validation, zoom-level LOD, host integration fixes and evidence`（31 文件，+17628/−9083；仓库共 156 个跟踪文件）。
+- **交付提交**：`590e3a0c4ef11113a64d9d0a22679d5c563d04dc`（简写 `590e3a0`）— `D12-B: layer validation, zoom-level LOD, host integration fixes and evidence`（31 文件：4 修改 + 27 新增，+17628/−9083）。
 - **文档补记提交**：`D12-B: record delivery commit sha in handover`（紧接交付提交之上，仅把交付提交 SHA 与状态补记到本回执、README 与 `docs/handover/B/` 副本，不改代码/数据/证据；其 SHA 见仓库 `git log -1`）。
 - **推送状态**：**未推送**。按约定推送需用户明确确认；确认后执行 `git push origin dev-b-spatial`（直连超时可加 `-c http.proxy=http://127.0.0.1:7890 -c https.proxy=http://127.0.0.1:7890`）。
 - 待用户确认的推送命令：
