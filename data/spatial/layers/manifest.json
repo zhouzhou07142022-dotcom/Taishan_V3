@@ -1,11 +1,12 @@
 {
-  "version": "B_D11_layers_v1.0",
-  "release": "B_D11_v1.0",
-  "date": "2026-12-15",
+  "version": "B_D12_layers_v1.1",
+  "release": "B_D12_v1.0",
+  "date": "2026-12-17",
   "owner": "B",
-  "package": "D11_B",
-  "name": "泰山中路空间专题图层包（D11-B）",
-  "stage": "D11",
+  "package": "D12_B",
+  "name": "泰山中路空间专题图层包（D12-B 复核与性能优化版）",
+  "stage": "D12",
+  "revision_of": "B_D11_layers_v1.0",
   "contract_version": "1.0.0-draft",
   "study_area": {
     "name": "泰山中路研究区（与 D8/D10 一致）",
@@ -619,7 +620,20 @@
       "resource_ids": [
         "d11b-contours-geojson"
       ],
-      "limitations": "等高线由 30 m DEM 经 GDAL ContourGenerate 生成并保留 10 m 容差简化（UTM50N 米制平面），转 EPSG:4326 后坐标取 6 位小数；DEM 为 DSM 且 30 m 分辨率，等高线为地形示意，不能替代实测地形图；NoData 区域不生成等高线。"
+      "limitations": "等高线由 30 m DEM 经 GDAL ContourGenerate 生成并保留 10 m 容差简化（UTM50N 米制平面），转 EPSG:4326 后坐标取 6 位小数；DEM 为 DSM 且 30 m 分辨率，等高线为地形示意，不能替代实测地形图；NoData 区域不生成等高线。",
+      "zoom_behavior": {
+        "index": {
+          "minzoom": 11,
+          "maxzoom": 14,
+          "note": "计曲线（每 100 m，66 条）在 z11–z14 全部显示"
+        },
+        "intermediate": {
+          "minzoom": 13,
+          "maxzoom": 14,
+          "note": "首曲线（每 25 m，344 条）仅在 z13–z14 显示；z11–z12 隐藏以降低低缩放级别线密度"
+        },
+        "precision_note": "分级加载只改变 z11–z12 的显示层级，不改动数据：contours.geojson 仍为 410 条（66 计 + 344 首）、19348 顶点、25 m 间距、10 m 简化；z13 起恢复全部首曲线，弹窗高程与几何精度不变。"
+      }
     },
     {
       "layer_id": "hotspots",
@@ -796,7 +810,16 @@
         "d11b-hotspot-sites-csv",
         "d11b-hotspot-summary-json"
       ],
-      "limitations": "热点为中路 913 条中石刻主题可制图记录（stone_map_eligible=true，890 条）按 sites.csv 参照坐标完全相同的站点合并计数；坐标相同的站点共 46 组，不代表碑刻实际间距；共享参照坐标为 D10 既有口径，未做偏移校正；热点等级仅是本项目展示分级，不是文物价值或游客热度评价。"
+      "limitations": "热点为中路 913 条中石刻主题可制图记录（stone_map_eligible=true，890 条）按 sites.csv 参照坐标完全相同的站点合并计数；坐标相同的站点共 46 组，不代表碑刻实际间距；共享参照坐标为 D10 既有口径，未做偏移校正；热点等级仅是本项目展示分级，不是文物价值或游客热度评价。",
+      "zoom_behavior": {
+        "radius_scale": {
+          "11": 0.5,
+          "12": 0.65,
+          "13": 1.0
+        },
+        "interpolation": "circle-radius 以 zoom 11/12/13 三段线性插值缩放基础半径（基础半径仍按 stone_mapped_records 1→5、10→8、20→12、35→15、60→18、123→22 px 插值，外圈 halo 另加 4 px）",
+        "note": "仅在低缩放级别缩小圆圈半径以减轻 46 组热点的视觉重叠（z11 重叠对 280→140，z12 140→93）；不聚合、不隐藏任何热点，计数、等级与弹窗不变。"
+      }
     },
     {
       "layer_id": "viewshed",
@@ -8976,5 +8999,41 @@
     },
     "viewshed_site_fit": null,
     "schema_errors": []
+  },
+  "zoom_behavior": {
+    "raster_layers": {
+      "minzoom": 11,
+      "maxzoom": 14,
+      "note": "高程/坡度/可视域使用原生 z11–z14 256×256 RGBA 瓦片，不降采样、不改变重采样方式（elevation/slope=mode，viewshed=near）；瓦片 alpha=0 为 NoData。"
+    },
+    "contours": {
+      "index_minzoom": 11,
+      "intermediate_minzoom": 13,
+      "note": "见 layers[contours].zoom_behavior；z11–z12 仅 100 m 计曲线，z13+ 25 m 首曲线+计曲线。"
+    },
+    "hotspots": {
+      "radius_scale": {
+        "11": 0.5,
+        "12": 0.65,
+        "13": 1.0
+      },
+      "note": "见 layers[hotspots].zoom_behavior；全部 46 组始终渲染，仅缩放半径。"
+    },
+    "viewshed": {
+      "loaded_variants": "active_only",
+      "note": "一次只加载当前视点瓦片；浏览器实测隐藏视点 0 请求（仅活动视点请求瓦片）。"
+    },
+    "basemap": {
+      "note": "底图由宿主提供；模块不加载在线 glyphs 或字体。"
+    }
+  },
+  "d12_review": {
+    "date": "2026-12-17",
+    "status": "B 端 D12 复核与性能优化完成，接口兼容 D11 1.0.0-draft",
+    "layer_validation_csv": "docs/B_D12_layer_validation.csv",
+    "performance_report": "docs/B_D12_performance.md",
+    "integration_note": "docs/B_D12_integration.md",
+    "issues": "docs/B_D12_issues.csv",
+    "module_version": "1.1.0-d12"
   }
 }

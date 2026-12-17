@@ -1,0 +1,366 @@
+{
+  "version": "B_D12_perf_static",
+  "date": "2026-12-17",
+  "viewport": {
+    "width": 1280,
+    "height": 800,
+    "center": [
+      117.105,
+      36.234
+    ]
+  },
+  "zooms": {},
+  "contours": {
+    "features": 410,
+    "vertices": 19348,
+    "index": 66,
+    "intermediate": 344
+  },
+  "hotspots": {
+    "groups": 46,
+    "records_total": 890
+  },
+  "tile_inventory": {
+    "elevation": {
+      "11": {
+        "tiles": 4,
+        "bytes": 5011
+      },
+      "12": {
+        "tiles": 9,
+        "bytes": 10674
+      },
+      "13": {
+        "tiles": 20,
+        "bytes": 21326
+      },
+      "14": {
+        "tiles": 48,
+        "bytes": 47645
+      }
+    },
+    "slope": {
+      "11": {
+        "tiles": 4,
+        "bytes": 13473
+      },
+      "12": {
+        "tiles": 9,
+        "bytes": 39670
+      },
+      "13": {
+        "tiles": 20,
+        "bytes": 74916
+      },
+      "14": {
+        "tiles": 48,
+        "bytes": 121287
+      }
+    },
+    "viewshed_S018": {
+      "11": {
+        "tiles": 4,
+        "bytes": 2558
+      },
+      "12": {
+        "tiles": 9,
+        "bytes": 5687
+      },
+      "13": {
+        "tiles": 20,
+        "bytes": 11822
+      },
+      "14": {
+        "tiles": 48,
+        "bytes": 28644
+      }
+    },
+    "viewshed_G046": {
+      "11": {
+        "tiles": 4,
+        "bytes": 2963
+      },
+      "12": {
+        "tiles": 9,
+        "bytes": 6668
+      },
+      "13": {
+        "tiles": 20,
+        "bytes": 13242
+      },
+      "14": {
+        "tiles": 48,
+        "bytes": 31400
+      }
+    },
+    "viewshed_S014": {
+      "11": {
+        "tiles": 4,
+        "bytes": 2094
+      },
+      "12": {
+        "tiles": 9,
+        "bytes": 4582
+      },
+      "13": {
+        "tiles": 20,
+        "bytes": 10365
+      },
+      "14": {
+        "tiles": 48,
+        "bytes": 26610
+      }
+    },
+    "viewshed_S010": {
+      "11": {
+        "tiles": 4,
+        "bytes": 2320
+      },
+      "12": {
+        "tiles": 9,
+        "bytes": 5288
+      },
+      "13": {
+        "tiles": 20,
+        "bytes": 11750
+      },
+      "14": {
+        "tiles": 48,
+        "bytes": 29257
+      }
+    },
+    "viewshed_S001": {
+      "11": {
+        "tiles": 4,
+        "bytes": 2512
+      },
+      "12": {
+        "tiles": 9,
+        "bytes": 5659
+      },
+      "13": {
+        "tiles": 20,
+        "bytes": 12027
+      },
+      "14": {
+        "tiles": 48,
+        "bytes": 28946
+      }
+    }
+  },
+  "contour_density": {
+    "11": {
+      "viewport_lon": [
+        116.665547,
+        117.544453
+      ],
+      "viewport_lat": [
+        36.012144,
+        36.455228
+      ],
+      "features_index": 66,
+      "vertices_index": 4568,
+      "features_intermediate": 344,
+      "vertices_intermediate": 14780,
+      "intermediate_shown": false,
+      "baseline": {
+        "features": 410,
+        "vertices": 19348
+      },
+      "d12": {
+        "features": 66,
+        "vertices": 4568,
+        "vertex_reduction_pct": 76.4
+      }
+    },
+    "12": {
+      "viewport_lon": [
+        116.885273,
+        117.324727
+      ],
+      "viewport_lat": [
+        36.123151,
+        36.344692
+      ],
+      "features_index": 66,
+      "vertices_index": 4568,
+      "features_intermediate": 344,
+      "vertices_intermediate": 14780,
+      "intermediate_shown": false,
+      "baseline": {
+        "features": 410,
+        "vertices": 19348
+      },
+      "d12": {
+        "features": 66,
+        "vertices": 4568,
+        "vertex_reduction_pct": 76.4
+      }
+    },
+    "13": {
+      "viewport_lon": [
+        116.995137,
+        117.214863
+      ],
+      "viewport_lat": [
+        36.178595,
+        36.289366
+      ],
+      "features_index": 66,
+      "vertices_index": 4568,
+      "features_intermediate": 341,
+      "vertices_intermediate": 14743,
+      "intermediate_shown": true,
+      "baseline": {
+        "features": 407,
+        "vertices": 19311
+      },
+      "d12": {
+        "features": 407,
+        "vertices": 19311,
+        "vertex_reduction_pct": 0.0
+      }
+    },
+    "14": {
+      "viewport_lon": [
+        117.050068,
+        117.159932
+      ],
+      "viewport_lat": [
+        36.206302,
+        36.261688
+      ],
+      "features_index": 42,
+      "vertices_index": 3003,
+      "features_intermediate": 151,
+      "vertices_intermediate": 8976,
+      "intermediate_shown": true,
+      "baseline": {
+        "features": 193,
+        "vertices": 11979
+      },
+      "d12": {
+        "features": 193,
+        "vertices": 11979,
+        "vertex_reduction_pct": 0.0
+      }
+    }
+  },
+  "hotspot_overlap": {
+    "11": {
+      "groups": 46,
+      "radius_scale_baseline": 1.0,
+      "radius_scale_d12": 0.5,
+      "center_bbox_px": [
+        42.6,
+        117.0
+      ],
+      "overlap_pairs_core_baseline": 280,
+      "overlap_pairs_core_d12": 140,
+      "overlap_pairs_with_halo_baseline": 375,
+      "overlap_pairs_with_halo_d12": 261,
+      "sample_overlap_pairs_d12": [
+        "HS01-HS13",
+        "HS01-HS15",
+        "HS01-HS29",
+        "HS02-HS05",
+        "HS02-HS08"
+      ]
+    },
+    "12": {
+      "groups": 46,
+      "radius_scale_baseline": 1.0,
+      "radius_scale_d12": 0.65,
+      "center_bbox_px": [
+        85.1,
+        234.1
+      ],
+      "overlap_pairs_core_baseline": 140,
+      "overlap_pairs_core_d12": 93,
+      "overlap_pairs_with_halo_baseline": 209,
+      "overlap_pairs_with_halo_d12": 160,
+      "sample_overlap_pairs_d12": [
+        "HS01-HS13",
+        "HS01-HS15",
+        "HS01-HS29",
+        "HS02-HS05",
+        "HS02-HS08"
+      ]
+    },
+    "13": {
+      "groups": 46,
+      "radius_scale_baseline": 1.0,
+      "radius_scale_d12": 1.0,
+      "center_bbox_px": [
+        170.2,
+        468.2
+      ],
+      "overlap_pairs_core_baseline": 70,
+      "overlap_pairs_core_d12": 70,
+      "overlap_pairs_with_halo_baseline": 107,
+      "overlap_pairs_with_halo_d12": 107,
+      "sample_overlap_pairs_d12": [
+        "HS01-HS13",
+        "HS01-HS15",
+        "HS01-HS29",
+        "HS02-HS05",
+        "HS02-HS08"
+      ]
+    },
+    "14": {
+      "groups": 46,
+      "radius_scale_baseline": 1.0,
+      "radius_scale_d12": 1.0,
+      "center_bbox_px": [
+        340.5,
+        936.3
+      ],
+      "overlap_pairs_core_baseline": 37,
+      "overlap_pairs_core_d12": 37,
+      "overlap_pairs_with_halo_baseline": 51,
+      "overlap_pairs_with_halo_d12": 51,
+      "sample_overlap_pairs_d12": [
+        "HS01-HS13",
+        "HS01-HS15",
+        "HS01-HS29",
+        "HS02-HS08",
+        "HS02-HS21"
+      ]
+    }
+  },
+  "zoom_behavior": {
+    "raster_layers": {
+      "minzoom": 11,
+      "maxzoom": 14,
+      "note": "高程/坡度/可视域使用原生 z11–z14 256×256 RGBA 瓦片，不降采样、不改变重采样方式（elevation/slope=mode，viewshed=near）；瓦片 alpha=0 为 NoData。"
+    },
+    "contours": {
+      "index_minzoom": 11,
+      "intermediate_minzoom": 13,
+      "note": "见 layers[contours].zoom_behavior；z11–z12 仅 100 m 计曲线，z13+ 25 m 首曲线+计曲线。"
+    },
+    "hotspots": {
+      "radius_scale": {
+        "11": 0.5,
+        "12": 0.65,
+        "13": 1.0
+      },
+      "note": "见 layers[hotspots].zoom_behavior；全部 46 组始终渲染，仅缩放半径。"
+    },
+    "viewshed": {
+      "loaded_variants": "active_only",
+      "note": "一次只加载当前视点瓦片；浏览器实测隐藏视点 0 请求（仅活动视点请求瓦片）。"
+    },
+    "basemap": {
+      "note": "底图由宿主提供；模块不加载在线 glyphs 或字体。"
+    }
+  },
+  "module_constants": {
+    "CONTOUR_INTERMEDIATE_MINZOOM": 13,
+    "HOTSPOT_RADIUS_SCALE": {
+      "11": 0.5,
+      "12": 0.65,
+      "13": 1.0
+    }
+  }
+}

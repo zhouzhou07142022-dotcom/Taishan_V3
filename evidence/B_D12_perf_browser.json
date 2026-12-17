@@ -1,0 +1,274 @@
+{
+  "label": "D12_B",
+  "url": "http://127.0.0.1:8767/modules/spatial/layers/demo.html",
+  "startedAt": "2026-12-17T13:33:22.889Z",
+  "steps": {
+    "enableAll_z13": {
+      "ms": 2933,
+      "requests": 50,
+      "tileRequests": 50,
+      "bytes": 113176,
+      "snap": {
+        "zoom": 13.3,
+        "mapSize": [
+          1224,
+          1000
+        ],
+        "visibility": {
+          "d11b-background": "visible",
+          "d11b-elevation": "visible",
+          "d11b-slope": "visible",
+          "d11b-contours-intermediate": "visible",
+          "d11b-contours-index": "visible",
+          "d11b-viewshed-S018": "visible",
+          "d11b-viewshed-G046": "none",
+          "d11b-viewshed-S014": "none",
+          "d11b-viewshed-S010": "none",
+          "d11b-viewshed-S001": "none",
+          "d11b-hotspots-halo": "visible",
+          "d11b-hotspots-core": "visible",
+          "d11b-reliability-halo": "visible",
+          "d11b-reliability": "visible"
+        },
+        "rendered": {
+          "contours_index": 80,
+          "contours_intermediate": 246,
+          "hotspots": 41,
+          "reliability": 96
+        },
+        "sourceCount": 10,
+        "layerCount": 14,
+        "layers_contours_inter": 13
+      }
+    },
+    "all_z11": {
+      "ms": 2268,
+      "requests": 27,
+      "tileRequests": 27,
+      "tileBytes": 56031,
+      "totalBytes": 56031,
+      "tilesByLayer": {
+        "elevation": 9,
+        "slope": 9,
+        "viewshed": 9
+      },
+      "snap": {
+        "zoom": 11,
+        "mapSize": [
+          1224,
+          1000
+        ],
+        "visibility": {
+          "d11b-background": "visible",
+          "d11b-elevation": "visible",
+          "d11b-slope": "visible",
+          "d11b-contours-intermediate": "visible",
+          "d11b-contours-index": "visible",
+          "d11b-viewshed-S018": "visible",
+          "d11b-viewshed-G046": "none",
+          "d11b-viewshed-S014": "none",
+          "d11b-viewshed-S010": "none",
+          "d11b-viewshed-S001": "none",
+          "d11b-hotspots-halo": "visible",
+          "d11b-hotspots-core": "visible",
+          "d11b-reliability-halo": "visible",
+          "d11b-reliability": "visible"
+        },
+        "rendered": {
+          "contours_index": 78,
+          "contours_intermediate": 0,
+          "hotspots": 46,
+          "reliability": 111
+        },
+        "sourceCount": 10,
+        "layerCount": 14,
+        "layers_contours_inter": 13
+      }
+    },
+    "all_z12": {
+      "ms": 8980,
+      "requests": 60,
+      "tileRequests": 60,
+      "tileBytes": 108064,
+      "totalBytes": 108064,
+      "tilesByLayer": {
+        "elevation": 20,
+        "slope": 20,
+        "viewshed": 20
+      },
+      "snap": {
+        "zoom": 12,
+        "mapSize": [
+          1224,
+          1000
+        ],
+        "visibility": {
+          "d11b-background": "visible",
+          "d11b-elevation": "visible",
+          "d11b-slope": "visible",
+          "d11b-contours-intermediate": "visible",
+          "d11b-contours-index": "visible",
+          "d11b-viewshed-S018": "visible",
+          "d11b-viewshed-G046": "none",
+          "d11b-viewshed-S014": "none",
+          "d11b-viewshed-S010": "none",
+          "d11b-viewshed-S001": "none",
+          "d11b-hotspots-halo": "visible",
+          "d11b-hotspots-core": "visible",
+          "d11b-reliability-halo": "visible",
+          "d11b-reliability": "visible"
+        },
+        "rendered": {
+          "contours_index": 97,
+          "contours_intermediate": 0,
+          "hotspots": 46,
+          "reliability": 111
+        },
+        "sourceCount": 10,
+        "layerCount": 14,
+        "layers_contours_inter": 13
+      }
+    },
+    "all_z13": {
+      "ms": 1631,
+      "requests": 0,
+      "tileRequests": 0,
+      "tileBytes": 0,
+      "totalBytes": 0,
+      "tilesByLayer": {},
+      "snap": {
+        "zoom": 13,
+        "mapSize": [
+          1224,
+          1000
+        ],
+        "visibility": {
+          "d11b-background": "visible",
+          "d11b-elevation": "visible",
+          "d11b-slope": "visible",
+          "d11b-contours-intermediate": "visible",
+          "d11b-contours-index": "visible",
+          "d11b-viewshed-S018": "visible",
+          "d11b-viewshed-G046": "none",
+          "d11b-viewshed-S014": "none",
+          "d11b-viewshed-S010": "none",
+          "d11b-viewshed-S001": "none",
+          "d11b-hotspots-halo": "visible",
+          "d11b-hotspots-core": "visible",
+          "d11b-reliability-halo": "visible",
+          "d11b-reliability": "visible"
+        },
+        "rendered": {
+          "contours_index": 93,
+          "contours_intermediate": 299,
+          "hotspots": 42,
+          "reliability": 100
+        },
+        "sourceCount": 10,
+        "layerCount": 14,
+        "layers_contours_inter": 13
+      }
+    },
+    "all_z14": {
+      "ms": 3091,
+      "requests": 0,
+      "tileRequests": 0,
+      "tileBytes": 0,
+      "totalBytes": 0,
+      "tilesByLayer": {},
+      "snap": {
+        "zoom": 14,
+        "mapSize": [
+          1224,
+          1000
+        ],
+        "visibility": {
+          "d11b-background": "visible",
+          "d11b-elevation": "visible",
+          "d11b-slope": "visible",
+          "d11b-contours-intermediate": "visible",
+          "d11b-contours-index": "visible",
+          "d11b-viewshed-S018": "visible",
+          "d11b-viewshed-G046": "none",
+          "d11b-viewshed-S014": "none",
+          "d11b-viewshed-S010": "none",
+          "d11b-viewshed-S001": "none",
+          "d11b-hotspots-halo": "visible",
+          "d11b-hotspots-core": "visible",
+          "d11b-reliability-halo": "visible",
+          "d11b-reliability": "visible"
+        },
+        "rendered": {
+          "contours_index": 61,
+          "contours_intermediate": 187,
+          "hotspots": 12,
+          "reliability": 30
+        },
+        "sourceCount": 10,
+        "layerCount": 14,
+        "layers_contours_inter": 13
+      }
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "ready": {
+    "ok": true,
+    "layerCount": 6,
+    "resourceCount": 23,
+    "sources": 10,
+    "mapLayerIds": 14
+  },
+  "contoursOnly": {
+    "z11": {
+      "ms": 1843,
+      "requests": 0,
+      "bytes": 0,
+      "snap": {
+        "zoom": 11,
+        "rendered": {
+          "d11b-contours-index": 78,
+          "d11b-contours-intermediate": 0
+        }
+      }
+    },
+    "z12": {
+      "ms": 2470,
+      "requests": 0,
+      "bytes": 0,
+      "snap": {
+        "zoom": 12,
+        "rendered": {
+          "d11b-contours-index": 97,
+          "d11b-contours-intermediate": 0
+        }
+      }
+    },
+    "z13": {
+      "ms": 1820,
+      "requests": 0,
+      "bytes": 0,
+      "snap": {
+        "zoom": 13,
+        "rendered": {
+          "d11b-contours-index": 93,
+          "d11b-contours-intermediate": 299
+        }
+      }
+    },
+    "z14": {
+      "ms": 1182,
+      "requests": 0,
+      "bytes": 0,
+      "snap": {
+        "zoom": 14,
+        "rendered": {
+          "d11b-contours-index": 61,
+          "d11b-contours-intermediate": 187
+        }
+      }
+    },
+    "consoleErrors": []
+  }
+}

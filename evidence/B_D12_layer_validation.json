@@ -1,0 +1,524 @@
+{
+  "version": "B_D12_layer_validation",
+  "date": "2026-12-17",
+  "owner": "B",
+  "package": "D12_B",
+  "manifest_version": "B_D12_layers_v1.1",
+  "script": "scripts/spatial/validate_d12_layers.py",
+  "summary": {
+    "total": 271,
+    "pass": 266,
+    "fail": 0,
+    "info": 5,
+    "ok": true,
+    "by_group": {
+      "point": {
+        "total": 180,
+        "pass": 180,
+        "fail": 0,
+        "info": 0
+      },
+      "viewshed": {
+        "total": 60,
+        "pass": 55,
+        "fail": 0,
+        "info": 5
+      },
+      "resource": {
+        "total": 23,
+        "pass": 23,
+        "fail": 0,
+        "info": 0
+      },
+      "manifest": {
+        "total": 6,
+        "pass": 6,
+        "fail": 0,
+        "info": 0
+      },
+      "precision": {
+        "total": 2,
+        "pass": 2,
+        "fail": 0,
+        "info": 0
+      }
+    },
+    "seconds": 3.54
+  },
+  "representative_points": [
+    {
+      "point_id": "P01",
+      "name": "低海拔最低像元",
+      "lon": 117.149167,
+      "lat": 36.165556,
+      "dem_m": 121.76,
+      "elev_class": 1,
+      "elev_tiles": [
+        "z11=1",
+        "z12=1",
+        "z13=1",
+        "z14=1"
+      ],
+      "slope_deg": 2.691,
+      "slope_class": 1,
+      "nearest_contour": {
+        "id": "C0001",
+        "elevation_m": 125.0,
+        "distance_m": 3.7,
+        "delta_m": 3.24
+      },
+      "note": "DEM 最低像元 (430,321)，位于研究区南缘附近"
+    },
+    {
+      "point_id": "P02",
+      "name": "高海拔最高像元",
+      "lon": 117.105556,
+      "lat": 36.256111,
+      "dem_m": 1531.93,
+      "elev_class": 9,
+      "elev_tiles": [
+        "z11=9",
+        "z12=9",
+        "z13=9",
+        "z14=9"
+      ],
+      "slope_deg": 9.815,
+      "slope_class": 2,
+      "nearest_contour": {
+        "id": "C0410",
+        "elevation_m": 1525.0,
+        "distance_m": 6.7,
+        "delta_m": 6.93
+      },
+      "note": "DEM 最高像元 (104,164)，玉皇顶附近"
+    },
+    {
+      "point_id": "P03",
+      "name": "中海拔分层边界（800 m 阈值上侧）",
+      "lon": 117.085,
+      "lat": 36.24,
+      "dem_m": 800.5,
+      "elev_class": 5,
+      "elev_tiles": [
+        "z11=5",
+        "z12=5",
+        "z13=5",
+        "z14=5"
+      ],
+      "slope_deg": 27.905,
+      "slope_class": 6,
+      "nearest_contour": {
+        "id": "C0271",
+        "elevation_m": 800.0,
+        "distance_m": 1.7,
+        "delta_m": 0.5
+      },
+      "note": "DEM 像元 (162,90)=800.50 m，紧邻 800 m 分层阈值"
+    },
+    {
+      "point_id": "P04",
+      "name": "北边界（顶行）",
+      "lon": 117.085,
+      "lat": 36.285,
+      "dem_m": 977.61,
+      "elev_class": 5,
+      "elev_tiles": [
+        "z11=5",
+        "z12=5",
+        "z13=5",
+        "z14=5"
+      ],
+      "slope_deg": null,
+      "slope_class": 255,
+      "nearest_contour": {
+        "id": "C0335",
+        "elevation_m": 975.0,
+        "distance_m": 12.4,
+        "delta_m": 2.61
+      },
+      "note": "DEM 第 0 行，UTM 栅格第 0 行坡度 NoData（8 邻域越界）"
+    },
+    {
+      "point_id": "P05",
+      "name": "南边界（底行）",
+      "lon": 117.11,
+      "lat": 36.165,
+      "dem_m": 136.66,
+      "elev_class": 1,
+      "elev_tiles": [
+        "z11=1",
+        "z12=1",
+        "z13=1",
+        "z14=1"
+      ],
+      "slope_deg": null,
+      "slope_class": 255,
+      "nearest_contour": {
+        "id": "C0105",
+        "elevation_m": 150.0,
+        "distance_m": 1689.2,
+        "delta_m": 13.34
+      },
+      "note": "DEM 最后一行，UTM 栅格最后一行坡度 NoData"
+    },
+    {
+      "point_id": "P06",
+      "name": "西边界（首列）",
+      "lon": 117.06,
+      "lat": 36.225,
+      "dem_m": 469.25,
+      "elev_class": 3,
+      "elev_tiles": [
+        "z11=3",
+        "z12=3",
+        "z13=3",
+        "z14=3"
+      ],
+      "slope_deg": null,
+      "slope_class": 255,
+      "nearest_contour": {
+        "id": "C0192",
+        "elevation_m": 475.0,
+        "distance_m": 18.0,
+        "delta_m": 5.75
+      },
+      "note": "DEM 首列，双线性插值需越界列 → 采用最近像元值；UTM 首列坡度 NoData"
+    },
+    {
+      "point_id": "P07",
+      "name": "东边界（末列）",
+      "lon": 117.16,
+      "lat": 36.225,
+      "dem_m": 178.16,
+      "elev_class": 1,
+      "elev_tiles": [
+        "z11=1",
+        "z12=1",
+        "z13=1",
+        "z14=1"
+      ],
+      "slope_deg": null,
+      "slope_class": 255,
+      "nearest_contour": {
+        "id": "C0125",
+        "elevation_m": 175.0,
+        "distance_m": 105.1,
+        "delta_m": 3.16
+      },
+      "note": "DEM 末列，双线性插值越界 → 采用最近像元值；UTM 末列附近坡度 NoData"
+    },
+    {
+      "point_id": "P08",
+      "name": "坡度缺值（UTM 栅格 NoData 像元）",
+      "lon": 117.159855,
+      "lat": 36.232018,
+      "dem_m": 257.18,
+      "elev_class": 2,
+      "elev_tiles": [
+        "z11=2",
+        "z12=2",
+        "z13=2",
+        "z14=2"
+      ],
+      "slope_deg": null,
+      "slope_class": 255,
+      "nearest_contour": {
+        "id": "C0148",
+        "elevation_m": 250.0,
+        "distance_m": 19.5,
+        "delta_m": 7.18
+      },
+      "note": "坡度度数栅格 (196,299) NoData；类别栅格 255；验证瓦片概括与缺值规则"
+    },
+    {
+      "point_id": "P09",
+      "name": "坡度分级边界（15° 阈值附近）",
+      "lon": 117.139882,
+      "lat": 36.26477,
+      "dem_m": 369.63,
+      "elev_class": 2,
+      "elev_tiles": [
+        "z11=2",
+        "z12=2",
+        "z13=2",
+        "z14=2"
+      ],
+      "slope_deg": 15.0,
+      "slope_class": 3,
+      "nearest_contour": {
+        "id": "C0172",
+        "elevation_m": 375.0,
+        "distance_m": 21.6,
+        "delta_m": 5.37
+      },
+      "note": "UTM (75,239) 坡度 15.000°"
+    },
+    {
+      "point_id": "P10",
+      "name": "最陡坡像元",
+      "lon": 117.072717,
+      "lat": 36.226423,
+      "dem_m": 692.44,
+      "elev_class": 4,
+      "elev_tiles": [
+        "z11=4",
+        "z12=4",
+        "z13=4",
+        "z14=4"
+      ],
+      "slope_deg": 57.899,
+      "slope_class": 8,
+      "nearest_contour": {
+        "id": "C0238",
+        "elevation_m": 675.0,
+        "distance_m": 0.7,
+        "delta_m": 17.44
+      },
+      "note": "UTM (217,38) 坡度 57.899°，分级 8（≥40°）"
+    },
+    {
+      "point_id": "PS001",
+      "name": "站点 S001 岱庙",
+      "lon": 117.125082,
+      "lat": 36.194706,
+      "dem_m": 153.03,
+      "elev_class": 1,
+      "elev_tiles": [
+        "z11=1",
+        "z12=1",
+        "z13=1",
+        "z14=1"
+      ],
+      "slope_deg": 2.006,
+      "slope_class": 1,
+      "nearest_contour": {
+        "id": "C0030",
+        "elevation_m": 150.0,
+        "distance_m": 165.3,
+        "delta_m": 3.03
+      },
+      "note": "可视域观察位置；站点参照坐标（D10 sites.csv）"
+    },
+    {
+      "point_id": "PS010",
+      "name": "站点 S010 中天门",
+      "lon": 117.108326,
+      "lat": 36.241042,
+      "dem_m": 819.14,
+      "elev_class": 5,
+      "elev_tiles": [
+        "z11=5",
+        "z12=5",
+        "z13=5",
+        "z14=5"
+      ],
+      "slope_deg": 14.292,
+      "slope_class": 3,
+      "nearest_contour": {
+        "id": "C0280",
+        "elevation_m": 825.0,
+        "distance_m": 17.7,
+        "delta_m": 5.86
+      },
+      "note": "可视域观察位置；站点参照坐标（D10 sites.csv）"
+    },
+    {
+      "point_id": "PS014",
+      "name": "站点 S014 南天门",
+      "lon": 117.098369,
+      "lat": 36.255489,
+      "dem_m": 1425.4,
+      "elev_class": 8,
+      "elev_tiles": [
+        "z11=8",
+        "z12=8",
+        "z13=8",
+        "z14=8"
+      ],
+      "slope_deg": 10.169,
+      "slope_class": 3,
+      "nearest_contour": {
+        "id": "C0401",
+        "elevation_m": 1425.0,
+        "distance_m": 3.3,
+        "delta_m": 0.4
+      },
+      "note": "可视域观察位置；站点参照坐标（D10 sites.csv）"
+    },
+    {
+      "point_id": "PS018",
+      "name": "站点 S018 玉皇顶",
+      "lon": 117.103265,
+      "lat": 36.257004,
+      "dem_m": 1527.54,
+      "elev_class": 9,
+      "elev_tiles": [
+        "z11=9",
+        "z12=9",
+        "z13=9",
+        "z14=9"
+      ],
+      "slope_deg": 6.49,
+      "slope_class": 2,
+      "nearest_contour": {
+        "id": "C0409",
+        "elevation_m": 1525.0,
+        "distance_m": 2.3,
+        "delta_m": 2.54
+      },
+      "note": "可视域观察位置；站点参照坐标（D10 sites.csv）"
+    },
+    {
+      "point_id": "PG046",
+      "name": "站点 G046 瞻鲁台",
+      "lon": 117.105973,
+      "lat": 36.254342,
+      "dem_m": 1464.37,
+      "elev_class": 8,
+      "elev_tiles": [
+        "z11=8",
+        "z12=8",
+        "z13=8",
+        "z14=8"
+      ],
+      "slope_deg": 45.045,
+      "slope_class": 8,
+      "nearest_contour": {
+        "id": "C0406",
+        "elevation_m": 1450.0,
+        "distance_m": 8.6,
+        "delta_m": 14.37
+      },
+      "note": "可视域观察位置；站点参照坐标（D10 sites.csv）"
+    }
+  ],
+  "viewsheds": [
+    {
+      "viewpoint_id": "S018",
+      "site_name": "玉皇顶",
+      "lon": 117.103265,
+      "lat": 36.257004,
+      "utm_easting_m": 509276.74,
+      "utm_northing_m": 4012459.51,
+      "dem_ground_m": 1525.59,
+      "observer_eye_elevation_m": 1527.29,
+      "visible_cells": 6894,
+      "invisible_cells": 63844,
+      "analyzed_cells": 70738,
+      "not_analyzed_cells": 63207,
+      "visible_fraction": 0.0975,
+      "los_sample": {
+        "visible_agree": 25,
+        "visible_total": 25,
+        "invisible_agree": 25,
+        "invisible_total": 25
+      },
+      "na_rule_violations": 0,
+      "limitations": "30 m DSM（含植被/建筑表面）；只按 DSM 地表计算地形遮挡，木/石构筑物与植被冠层内部遮挡未单独建模；15 m 射线步长；眼高/目标高 1.7 m；半径 5000 m；k=0.13 大气折光"
+    },
+    {
+      "viewpoint_id": "G046",
+      "site_name": "瞻鲁台",
+      "lon": 117.1059727,
+      "lat": 36.2543417,
+      "utm_easting_m": 509520.31,
+      "utm_northing_m": 4012164.47,
+      "dem_ground_m": 1461.06,
+      "observer_eye_elevation_m": 1462.76,
+      "visible_cells": 8788,
+      "invisible_cells": 65789,
+      "analyzed_cells": 74577,
+      "not_analyzed_cells": 59368,
+      "visible_fraction": 0.1178,
+      "los_sample": {
+        "visible_agree": 25,
+        "visible_total": 25,
+        "invisible_agree": 25,
+        "invisible_total": 25
+      },
+      "na_rule_violations": 0,
+      "limitations": "30 m DSM（含植被/建筑表面）；只按 DSM 地表计算地形遮挡，木/石构筑物与植被冠层内部遮挡未单独建模；15 m 射线步长；眼高/目标高 1.7 m；半径 5000 m；k=0.13 大气折光"
+    },
+    {
+      "viewpoint_id": "S014",
+      "site_name": "南天门",
+      "lon": 117.098369,
+      "lat": 36.255489,
+      "utm_easting_m": 508837.08,
+      "utm_northing_m": 4012291.01,
+      "dem_ground_m": 1425.37,
+      "observer_eye_elevation_m": 1427.07,
+      "visible_cells": 537,
+      "invisible_cells": 68387,
+      "analyzed_cells": 68924,
+      "not_analyzed_cells": 65021,
+      "visible_fraction": 0.0078,
+      "los_sample": {
+        "visible_agree": 25,
+        "visible_total": 25,
+        "invisible_agree": 25,
+        "invisible_total": 25
+      },
+      "na_rule_violations": 0,
+      "limitations": "30 m DSM（含植被/建筑表面）；只按 DSM 地表计算地形遮挡，木/石构筑物与植被冠层内部遮挡未单独建模；15 m 射线步长；眼高/目标高 1.7 m；半径 5000 m；k=0.13 大气折光"
+    },
+    {
+      "viewpoint_id": "S010",
+      "site_name": "中天门",
+      "lon": 117.108326,
+      "lat": 36.241042,
+      "utm_easting_m": 509733.37,
+      "utm_northing_m": 4010689.51,
+      "dem_ground_m": 820.22,
+      "observer_eye_elevation_m": 821.92,
+      "visible_cells": 1989,
+      "invisible_cells": 81774,
+      "analyzed_cells": 83763,
+      "not_analyzed_cells": 50182,
+      "visible_fraction": 0.0237,
+      "los_sample": {
+        "visible_agree": 25,
+        "visible_total": 25,
+        "invisible_agree": 25,
+        "invisible_total": 25
+      },
+      "na_rule_violations": 0,
+      "limitations": "30 m DSM（含植被/建筑表面）；只按 DSM 地表计算地形遮挡，木/石构筑物与植被冠层内部遮挡未单独建模；15 m 射线步长；眼高/目标高 1.7 m；半径 5000 m；k=0.13 大气折光"
+    },
+    {
+      "viewpoint_id": "S001",
+      "site_name": "岱庙",
+      "lon": 117.125082,
+      "lat": 36.194706,
+      "utm_easting_m": 511245.57,
+      "utm_northing_m": 4005551.8,
+      "dem_ground_m": 153.17,
+      "observer_eye_elevation_m": 154.87,
+      "visible_cells": 6095,
+      "invisible_cells": 60556,
+      "analyzed_cells": 66651,
+      "not_analyzed_cells": 67294,
+      "visible_fraction": 0.0914,
+      "los_sample": {
+        "visible_agree": 25,
+        "visible_total": 25,
+        "invisible_agree": 25,
+        "invisible_total": 25
+      },
+      "na_rule_violations": 0,
+      "limitations": "30 m DSM（含植被/建筑表面）；只按 DSM 地表计算地形遮挡，木/石构筑物与植被冠层内部遮挡未单独建模；15 m 射线步长；眼高/目标高 1.7 m；半径 5000 m；k=0.13 大气折光"
+    }
+  ],
+  "resources": {
+    "checked": 23,
+    "matched": 23
+  },
+  "limitations": [
+    "地形数据为 Copernicus GLO-30 30 m DSM（垂直基准 EGM2008），像元值包含植被冠层与建筑屋顶表面，不是裸地 DTM。",
+    "可视域仅按 30 m DSM 地表做径向视线判断（15 m 步长双线性、眼高/目标高各 1.7 m、k=0.13、半径 5000 m）；小于 30 m 的碑刻、石坊、院墙、树木等遮挡体未单独建模，实际站在地面时可能被更近的物体遮挡。",
+    "可视域栅格为 30 m 分辨率，观察点位于站点参照坐标；未分析像元=255 仅表示超出 5000 m 半径或 DEM 缺值，在瓦片中透明，不计入不可见。",
+    "坡度由 30 m DEM Horn(1981) 3×3 差分计算；UTM 栅格边缘/NoData 的 8 邻域像元保持 NoData(-9999)/类别 255，不填 0。",
+    "等高线由 30 m DEM 以 25 m 等高距生成并 10 m 简化，高程为 EGM2008 米制；D12 的低缩放分级（z11–z12 仅计曲线）只改变显示，不改变要素几何与高程。",
+    "高程/坡度/可视域瓦片为原生 z11–z14 256×256 RGBA，不降采样；z11–z12 每像元覆盖约 120 m，分层为覆盖范围众数概括，边界附近可能与单点像元类别不同。"
+  ]
+}

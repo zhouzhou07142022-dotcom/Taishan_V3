@@ -1,0 +1,13 @@
+contours: {'features': 410, 'vertices': 19348, 'index': 66, 'intermediate': 344} hotspots: {'groups': 46, 'records_total': 890}
+z11 contours: baseline 410 f/19348 v -> d12 66 f/4568 v (-76.4%); hotspot overlap core 280->140, halo 375->261 (scale 0.50)
+z12 contours: baseline 410 f/19348 v -> d12 66 f/4568 v (-76.4%); hotspot overlap core 140->93, halo 209->160 (scale 0.65)
+z13 contours: baseline 407 f/19311 v -> d12 407 f/19311 v (-0.0%); hotspot overlap core 70->70, halo 107->107 (scale 1.00)
+z14 contours: baseline 193 f/11979 v -> d12 193 f/11979 v (-0.0%); hotspot overlap core 37->37, halo 51->51 (scale 1.00)
+tiles elevation {'11': 4, '12': 9, '13': 20, '14': 48} bytes 84656
+tiles slope {'11': 4, '12': 9, '13': 20, '14': 48} bytes 249346
+tiles viewshed_S018 {'11': 4, '12': 9, '13': 20, '14': 48} bytes 48711
+tiles viewshed_G046 {'11': 4, '12': 9, '13': 20, '14': 48} bytes 54273
+tiles viewshed_S014 {'11': 4, '12': 9, '13': 20, '14': 48} bytes 43651
+tiles viewshed_S010 {'11': 4, '12': 9, '13': 20, '14': 48} bytes 48615
+tiles viewshed_S001 {'11': 4, '12': 9, '13': 20, '14': 48} bytes 49144
+json: D12_B/evidence/B_D12_perf_static.json

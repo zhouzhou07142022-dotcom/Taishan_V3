@@ -1,0 +1,80 @@
+{
+ "initial": {
+  "zoom": 13.3,
+  "count": 75,
+  "byLayer": {
+   "elevation": {
+    "14": 25
+   },
+   "slope": {
+    "14": 25
+   }
+  },
+  "failed": 0
+ },
+ "z11": {
+  "count": 27,
+  "byLayer": {
+   "elevation": {
+    "12": 9
+   },
+   "slope": {
+    "12": 9
+   }
+  },
+  "failed": 0,
+  "inView": {
+   "zoom": 11,
+   "dpr": 1,
+   "tileSize": 256
+  }
+ },
+ "z12": {
+  "count": 60,
+  "byLayer": {
+   "elevation": {
+    "13": 20
+   },
+   "slope": {
+    "13": 20
+   }
+  },
+  "failed": 0,
+  "inView": {
+   "zoom": 12,
+   "dpr": 1,
+   "tileSize": 256
+  }
+ },
+ "z13": {
+  "count": 0,
+  "byLayer": {},
+  "failed": 0,
+  "inView": {
+   "zoom": 13,
+   "dpr": 1,
+   "tileSize": 256
+  }
+ },
+ "z14": {
+  "count": 0,
+  "byLayer": {},
+  "failed": 0,
+  "inView": {
+   "zoom": 14,
+   "dpr": 1,
+   "tileSize": 256
+  }
+ },
+ "z15": {
+  "count": 0,
+  "byLayer": {},
+  "failed": 0,
+  "inView": {
+   "zoom": 15,
+   "dpr": 1,
+   "tileSize": 256
+  }
+ },
+ "failedSample": []
+}

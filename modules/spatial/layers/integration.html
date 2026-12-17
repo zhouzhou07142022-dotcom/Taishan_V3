@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>D12-B 宿主接入示例 · 地形图层与可靠性图例（模拟 C 端主网页）</title>
+  <link rel="icon" href="data:," />
+  <link id="maplibre-css" rel="stylesheet" href="./vendor/maplibre-gl.css" />
+  <script>
+    // 故障复现开关（仅用于 D12 接入验证，正常接入不需要）：
+    //   ?fault=zero-height  宿主容器未给高度
+    //   ?fault=no-css       宿主漏引 maplibre-gl.css
+    //   ?fault=bad-baseurl  baseUrl 指错（指向模块目录而非包根）
+    (function () {
+      var f = new URLSearchParams(location.search).get('fault');
+      if (f === 'no-css') { var l = document.getElementById('maplibre-css'); if (l) l.remove(); }
+      if (f === 'zero-height') document.documentElement.classList.add('fault-zero-height');
+      window.__D12_FAULT = f || '';
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #0b1620; --panel: #101f2b; --panel-2: #162a38; --line: #28414f;
+      --ink: #e9e2d2; --muted: #9db0ba; --gold: #e2b45a; --ok: #8fd3a0; --bad: #f19a7b;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 13px/1.55 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; }
+    #host-app { display: grid; grid-template-columns: 400px 1fr; height: 100vh; }
+    #host-panel { background: linear-gradient(180deg, #101f2b 0%, #0d1923 100%); border-right: 1px solid var(--line); overflow: auto; padding: 14px 14px 22px; }
+    #host-panel h1 { margin: 0 0 2px; font-size: 16px; color: #f4ead4; }
+    #host-panel .sub { color: var(--muted); font-size: 11.5px; margin-bottom: 8px; }
+    .badge { display: inline-block; padding: 1px 7px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 11px; margin-right: 4px; }
+    .section { margin-top: 12px; }
+    .section h2 { font-size: 12px; letter-spacing: .8px; color: var(--gold); margin: 0 0 6px; font-weight: 600; }
+    .card { background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin-bottom: 7px; }
+    .row { display: flex; align-items: center; gap: 8px; }
+    .row + .row { margin-top: 5px; }
+    .row label { flex: 1; cursor: pointer; }
+    input[type=checkbox], input[type=radio] { accent-color: #7fbf8a; }
+    .code { font-size: 10.5px; color: #0d1923; background: var(--gold); border-radius: 4px; padding: 1px 5px; font-weight: 700; }
+    .muted { color: var(--muted); font-size: 11px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: #cfdbe0; }
+    .swatch { width: 12px; height: 12px; border-radius: 3px; flex: none; border: 1px solid rgba(255,255,255,.18); }
+    .swatch.transparent { background: repeating-linear-gradient(45deg, #2b3d4a, #2b3d4a 3px, #1a2a36 3px, #1a2a36 6px); }
+    .line-swatch { width: 20px; height: 0; border-top-style: solid; flex: none; }
+    .circle-swatch { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+    .circle-swatch.solid { background: #2dd4bf; border: 1.5px solid #0f766e; }
+    .circle-swatch.hollow { background: rgba(251, 191, 36, .12); border: 2px solid #fbbf24; }
+    .note { color: var(--muted); font-size: 10.5px; margin-top: 4px; line-height: 1.55; }
+    .vp-list { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+    .vp { display: flex; align-items: center; gap: 7px; background: rgba(11, 22, 32, .55); border: 1px solid var(--line); border-radius: 6px; padding: 4px 7px; font-size: 11.5px; cursor: pointer; }
+    .vp.sel { border-color: #ffd166; background: rgba(255, 209, 102, .08); }
+    .vp .meta { color: var(--muted); font-size: 10.5px; margin-left: auto; white-space: nowrap; }
+    .diag { background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 8px; font-size: 11.5px; line-height: 1.65; }
+    .diag .k { color: var(--muted); }
+    .diag .ok { color: var(--ok); font-weight: 600; }
+    .diag .bad { color: var(--bad); font-weight: 600; }
+    .btn { background: #1c3242; color: #e9e2d2; border: 1px solid var(--line); border-radius: 6px; padding: 4px 9px; font-size: 11.5px; cursor: pointer; }
+    .btn:hover { border-color: var(--gold); }
+    code { color: #cfe3ea; }
+    #map-wrap { position: relative; }
+    #map { position: absolute; inset: 0; }
+    .fault-zero-height #map { inset: auto; width: 0; height: 0; }
+    #host-hud { position: absolute; left: 12px; top: 12px; z-index: 2; background: rgba(10, 20, 28, .82); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font-size: 12px; color: #dfe8e8; max-width: 68%; pointer-events: none; }
+    #host-hud b { color: #f4ead4; }
+    #host-error { position: absolute; left: 12px; right: 12px; top: 50%; transform: translateY(-50%); z-index: 3; background: #2b1a0c; border: 1px solid #b45309; color: #fde68a; border-radius: 8px; padding: 12px 14px; font-size: 13px; display: none; }
+    .maplibregl-popup-content { border-radius: 8px; padding: 10px 12px; background: #fbf6ea; color: #1d2b33; }
+  </style>
+</head>
+<body>
+<div id="host-app">
+  <aside id="host-panel">
+    <h1>宿主页面接入示例 · 地形图层与可靠性图例</h1>
+    <div class="sub"><span class="badge">D12-B</span><span class="badge">模拟 C 端主网页</span> 通过 <code>registerLayers(map, context)</code> 接入六项专题图层，不引入第二套全局状态</div>
+
+    <div class="section">
+      <h2>图层开关（宿主控件 → registration.update）</h2>
+      <div class="card" id="layer-toggles"></div>
+      <div class="row" style="gap:6px;flex-wrap:wrap">
+        <button class="btn" id="btn-all-on" type="button">全部显示</button>
+        <button class="btn" id="btn-all-off" type="button">全部隐藏</button>
+        <button class="btn" id="btn-reload" type="button">宿主切换底图样式（setStyle）</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>地形与专题图例（读取 manifest.layers[].legend）</h2>
+      <div id="legend-panel"><div class="muted">正在加载图层清单…</div></div>
+    </div>
+
+    <div class="section">
+      <h2>缺值、边界与精度说明</h2>
+      <div class="card">
+        <div class="note" style="margin-top:0">
+          高程/坡度/可视域为原生 z11–z14 256×256 RGBA 瓦片，不降采样；<b>NoData 统一 alpha=0 透明</b>，不填 0、不渲染伪值。坡度度数栅格缺值为 -9999、类别为 255（不填 0°）；可视域“未分析/范围外”只表示超出 5000 m 或 DEM 缺值，<b>不计入不可见</b>。<br />
+          等高距 25 m、计曲线每 100 m；D12 起 z11–z12 仅显示计曲线（首曲线 <code>minzoom=13</code>），z13 起恢复全部首曲线。数据仍为 410 条 / 19348 顶点，未简化。<br />
+          地形为 Copernicus GLO-30 <b>30 m DSM</b>（含植被/建筑表面，EGM2008）；可视域仅按 DSM 地表做径向视线判断（15 m 步长、眼高/目标高 1.7 m、折射 k=0.13），小于 30 m 的遮挡体未建模。<br />
+          热点按相同站点参照坐标合并为 46 组，等级为展示分级；定位可靠性 B 级实心圆为可靠定位点，C 级空心圆为近似/示意定位点；空坐标站点不落图，仅以 CSV 清单交付。
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>宿主接入状态</h2>
+      <div class="diag" id="host-diag">正在初始化…</div>
+    </div>
+    <div class="note">
+      集成方式：宿主自建 <code>maplibregl.Map</code> 与底图样式 → 取 <code>manifest.json</code> 与 <code>fetchLayersData()</code> → <code>registerLayers(map, { manifest, data, baseUrl, state, maplibregl, dispatch })</code>；卸载时调用 <code>registration.destroy()</code>。本页仅用于 D12 接入验证，不替代 C 端主网页。
+    </div>
+  </aside>
+
+  <main id="map-wrap">
+    <div id="map"></div>
+    <div id="host-hud">正在加载图层清单与矢量数据…</div>
+    <div id="host-error" role="alert"></div>
+  </main>
+</div>
+
+<script src="./vendor/maplibre-gl.js"></script>
+<script type="module">
+import {
+  registerLayers, fetchLayersData, validateLayersManifest, getViewshedVariants, getContourLod, getHotspotRadiusScale,
+  LAYER_IDS, TASK_CODES, STUDY_BOUNDS, DEFAULT_OPACITY,
+} from './index.js';
+
+const FAULT = window.__D12_FAULT || '';
+const BASE_URL = new URL('../../../', import.meta.url).href;
+const MANIFEST_URL = new URL('../../../data/spatial/layers/manifest.json', import.meta.url).href;
+const MODULE_LAYER_IDS = [
+  'd11b-elevation', 'd11b-slope', 'd11b-contours-intermediate', 'd11b-contours-index',
+  'd11b-hotspots-halo', 'd11b-hotspots-core', 'd11b-reliability-halo', 'd11b-reliability',
+  'd11b-viewshed-S018', 'd11b-viewshed-G046', 'd11b-viewshed-S014', 'd11b-viewshed-S010', 'd11b-viewshed-S001',
+];
+const HOST_LAYER_IDS = ['host-background', 'host-study-boundary'];
+
+const diagEl = document.getElementById('host-diag');
+const legendEl = document.getElementById('legend-panel');
+const togglesEl = document.getElementById('layer-toggles');
+const hud = document.getElementById('host-hud');
+const errEl = document.getElementById('host-error');
+
+const events = [];
+let manifest = null;
+let data = null;
+let registration = null;
+let map = null;
+let styleReloads = 0;
+
+const state = {
+  visible: { elevation: true, slope: true, contours: true, hotspots: true, viewshed: true, location_reliability: true },
+  opacity: { ...DEFAULT_OPACITY },
+  activeViewshed: 'S018',
+  selectedHotspotId: null,
+  selectedSiteId: null,
+};
+
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+function dispatch(action) {
+  events.push(action);
+  renderDiag();
+}
+
+// 宿主自己的样式：只含宿主背景与“研究范围”边框，用于证明模块不会覆盖宿主背景
+function hostStyle(theme = 'v1') {
+  const b = STUDY_BOUNDS;
+  const ring = [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]], [b[0], b[1]]];
+  const bg = theme === 'v2' ? '#15212e' : '#0a141c';
+  const border = theme === 'v2' ? '#6f93a6' : '#3b5a6b';
+  return {
+    version: 8,
+    name: 'host-' + theme,
+    sources: {
+      'host-study-area': { type: 'geojson', data: { type: 'Feature', properties: { host: theme }, geometry: { type: 'Polygon', coordinates: [ring] } } },
+    },
+    layers: [
+      { id: 'host-background', type: 'background', paint: { 'background-color': bg } },
+      { id: 'host-study-boundary', type: 'line', source: 'host-study-area', paint: { 'line-color': border, 'line-width': 1.5, 'line-dasharray': [4, 3] } },
+    ],
+  };
+}
+
+/* ---------------- 图例渲染（地形 + 可靠性） ---------------- */
+function legendHtml(layer) {
+  const id = layer.layer_id;
+  if (id === 'elevation' || id === 'slope') {
+    const items = layer.legend.map((e) => `<span class="legend-item"><span class="swatch" style="background:${esc(e.color)}"></span>${esc(e.label)}</span>`).join('');
+    const note = id === 'elevation'
+      ? '固定阈值 200/400/600/800/1000/1200/1400/1500 m（EGM2008），9 级；mode 重采样；NoData 透明。'
+      : 'Horn(1981) 30 m 坡度，阈值 5/10/15/20/25/30/40°，8 级；NoData（-9999）透明、不填 0°。';
+    return `<div class="card" data-legend-${id}><div class="row"><span class="code">${esc(TASK_CODES[id])}</span><b>${esc(layer.title)}</b></div><div class="legend" style="margin-top:6px">${items}</div><div class="note">${note}</div></div>`;
+  }
+  if (id === 'contours') {
+    const items = layer.legend.map((e) => `<span class="legend-item"><span class="line-swatch" style="border-top-width:${Number(e.line_width_px)}px;border-top-color:${esc(e.color)};opacity:${Number(e.opacity)}"></span>${esc(e.label)}（${esc(e.feature_count)} 条）</span>`).join('');
+    const lod = getContourLod(manifest);
+    return `<div class="card" data-legend-contours><div class="row"><span class="code">${esc(TASK_CODES[id])}</span><b>${esc(layer.title)}</b></div><div class="legend" style="margin-top:6px">${items}</div><div class="note">等高距 25 m，计曲线每 100 m；D12 分级显示：z11–z12 仅 100 m 计曲线，z13 起显示 25 m 首曲线（<code>intermediate minzoom=${lod.intermediateMinzoom}</code>）；几何与高程未改。</div></div>`;
+  }
+  if (id === 'hotspots') {
+    const items = layer.legend.map((e) => `<span class="legend-item"><span class="swatch" style="background:${esc(e.color)};border-radius:50%"></span>${esc(e.label)}（${esc(e.group_count)} 组）</span>`).join('');
+    const t = manifest.hotspots.totals;
+    const sc = getHotspotRadiusScale(manifest);
+    return `<div class="card" data-legend-hotspots><div class="row"><span class="code">${esc(TASK_CODES[id])}</span><b>${esc(layer.title)}</b></div><div class="legend" style="margin-top:6px">${items}</div><div class="note">口径：a_central_route_status=included 且 stone_map_eligible=true，同参照坐标合并；合计 ${esc(t.stone_mapped_records)} 条 / ${esc(t.unique_objects)} 个唯一对象；D12 缩放半径 z11=${esc(sc['11'])}、z12=${esc(sc['12'])}、z13+=1.0，全部 46 组始终渲染。等级为展示分级，不代表碑刻实际间距。</div></div>`;
+  }
+  if (id === 'viewshed') {
+    const items = layer.legend.map((e) => `<span class="legend-item"><span class="swatch ${e.color ? '' : 'transparent'}" style="${e.color ? `background:${esc(e.color)};${Number(e.alpha) < 255 ? 'opacity:.62' : ''}` : ''}"></span>${esc(e.label)}</span>`).join('');
+    const vps = getViewshedVariants(manifest).map((v) => {
+      const on = state.activeViewshed === v.viewpoint_id;
+      return `<label class="vp${on ? ' sel' : ''}" data-vp="${esc(v.viewpoint_id)}"><input type="radio" name="vp" value="${esc(v.viewpoint_id)}" ${on ? 'checked' : ''}/><span>${esc(v.viewpoint_id)} ${esc(v.site_name)}</span><span class="meta">${Number(v.visible_fraction_of_analyzed * 100).toFixed(1)}% 可见</span></label>`;
+    }).join('');
+    return `<div class="card" data-legend-viewshed><div class="row"><span class="code">${esc(TASK_CODES[id])}</span><b>${esc(layer.title)}</b></div><div class="legend" style="margin-top:6px">${items}</div><div class="vp-list">${vps}</div><div class="note">单选视点；半径 5000 m、眼高/目标高 1.7 m、步长 15 m、k=0.13；30 m DSM 地表，不含小于 30 m 遮挡体；“未分析”透明且不计入不可见。</div></div>`;
+  }
+  if (id === 'location_reliability') {
+    const lg = layer.legend || {};
+    const counts = manifest.reliability.symbol_counts || {};
+    const classes = (lg.classes || []).map((c) => {
+      const sw = c.key === 'B_solid' ? '<span class="circle-swatch solid"></span>' : '<span class="circle-swatch hollow"></span>';
+      return `<span class="legend-item">${sw}${esc(c.label)}（${esc(c.key === 'B_solid' ? counts.B_solid : counts.C_hollow)} 个）</span>`;
+    }).join('');
+    const miss = lg.missing_sites || {};
+    const unm = lg.unmapped_records || {};
+    return `<div class="card" data-legend-reliability><div class="row"><span class="code">${esc(TASK_CODES[id])}</span><b>${esc(layer.title)}</b></div><div class="legend" style="margin-top:6px">${classes}</div><div class="note">B 实心圆=可靠定位点；C 空心圆=近似/示意定位点，不表示精确点位。未落图站点 ${esc(miss.count)} 个（${esc((miss.site_ids || []).join('、'))}），未落图中路记录 ${esc(unm.count)} 条，清单见 <code>location_reliability_unlocated.csv</code> / <code>location_reliability_unmapped_records.csv</code>；空坐标保持为空，绝不填 0。</div></div>`;
+  }
+  return '';
+}
+
+function renderToggles() {
+  togglesEl.innerHTML = LAYER_IDS.map((id) => {
+    const layer = manifest.layers.find((l) => l.layer_id === id);
+    const on = Boolean(state.visible[id]);
+    return `<div class="row"><span class="code">${esc(TASK_CODES[id])}</span><label><input type="checkbox" data-toggle="${id}" ${on ? 'checked' : ''}/> ${esc(layer ? layer.title : id)}</label><span class="muted" data-toggle-state="${id}">${on ? '显示' : '关闭'}</span></div>`;
+  }).join('');
+  for (const cb of togglesEl.querySelectorAll('[data-toggle]')) {
+    cb.addEventListener('change', () => setLayerVisible(cb.dataset.toggle, cb.checked));
+  }
+}
+
+function renderLegend() {
+  legendEl.innerHTML = manifest.layers.map((l) => legendHtml(l)).join('');
+  for (const label of legendEl.querySelectorAll('.vp')) {
+    label.addEventListener('click', () => setActiveViewshed(label.dataset.vp));
+  }
+}
+
+function setLayerVisible(id, visible) {
+  if (!LAYER_IDS.includes(id)) return;
+  state.visible[id] = Boolean(visible);
+  if (registration) registration.update({ state });
+  renderToggles();
+  updateHud();
+  dispatch({ type: 'HOST_LAYER_TOGGLE', layerId: id, visible: Boolean(visible), origin: 'host-ui' });
+}
+
+function setAllVisible(v) {
+  for (const id of LAYER_IDS) state.visible[id] = Boolean(v);
+  if (registration) registration.update({ state });
+  renderToggles();
+  updateHud();
+  dispatch({ type: 'HOST_LAYER_TOGGLE_ALL', visible: Boolean(v), origin: 'host-ui' });
+}
+
+function setActiveViewshed(vp) {
+  if (!manifest) return;
+  const variants = getViewshedVariants(manifest);
+  if (!variants.some((v) => v.viewpoint_id === vp)) return;
+  state.activeViewshed = vp;
+  if (registration) registration.update({ state });
+  renderLegend();
+  updateHud();
+  dispatch({ type: 'HOST_VIEWSHED_SWITCH', viewpointId: vp, origin: 'host-ui' });
+}
+
+function reloadHostStyle(theme = 'v2') {
+  styleReloads += 1;
+  map.setStyle(hostStyle(theme));
+  dispatch({ type: 'HOST_STYLE_RELOAD', theme, origin: 'host-ui' });
+}
+
+function summary() {
+  const style = map ? map.getStyle() : null;
+  const present = (ids) => ids.filter((id) => map && map.getLayer(id));
+  const container = document.getElementById('map');
+  const r = container.getBoundingClientRect();
+  const ctrl = document.querySelector('.maplibregl-ctrl-top-right');
+  const ctrlRect = ctrl ? ctrl.getBoundingClientRect() : null;
+  const ctrlPos = ctrl ? getComputedStyle(ctrl).position : null;
+  const wrapRect = document.getElementById('map-wrap').getBoundingClientRect();
+  const navCtrlPositioned = !!(ctrlRect && ctrlPos === 'absolute'
+    && ctrlRect.width > 0 && ctrlRect.width < 80 && ctrlRect.height > 0
+    && wrapRect.right - ctrlRect.right >= 0 && wrapRect.right - ctrlRect.right < 20
+    && ctrlRect.top - wrapRect.top >= 0 && ctrlRect.top - wrapRect.top < 20);
+  // 注意：只对当前样式中确实存在的图层调用 queryRenderedFeatures，否则 MapLibre 会 console.error
+  const q = (id) => {
+    try { return map && map.getLayer(id) ? map.queryRenderedFeatures({ layers: [id] }).length : 0; } catch (_) { return 0; }
+  };
+  const rendered = {
+    contours_index: q('d11b-contours-index'),
+    contours_intermediate: q('d11b-contours-intermediate'),
+    hotspots: q('d11b-hotspots-core'),
+    reliability: q('d11b-reliability'),
+  };
+  const cell = (id) => {
+    const card = document.querySelector(`[data-legend-${id}]`);
+    return card ? card.querySelectorAll('.legend-item').length : 0;
+  };
+  const relCard = document.querySelector('[data-legend-reliability]');
+  return {
+    fault: FAULT,
+    baseUrlUsed: baseUrlUsed,
+    ready: !!(window.__D12_HOST && window.__D12_HOST.ready),
+    registrationOk: registration ? registration.ok : false,
+    attached: registration ? registration.isAttached() : false,
+    moduleLayersPresent: present(MODULE_LAYER_IDS),
+    hostLayersPresent: present(HOST_LAYER_IDS),
+    moduleLayerCount: present(MODULE_LAYER_IDS).length,
+    sourceCount: style ? Object.keys(style.sources).length : 0,
+    layerCount: style ? style.layers.length : 0,
+    mapSize: [Math.round(r.width), Math.round(r.height)],
+    zoom: map ? Number(map.getZoom().toFixed(3)) : null,
+    styleReloads,
+    styleName: style ? style.name : null,
+    visible: { ...state.visible },
+    activeViewshed: state.activeViewshed,
+    contoursIntermediateMinzoom: style && style.layers ? ((style.layers.find((l) => l.id === 'd11b-contours-intermediate') || {}).minzoom ?? null) : null,
+    rendered,
+    cssLoaded: !!document.querySelector('link[href*="maplibre-gl.css"]'),
+    cssLinks: document.querySelectorAll('link[rel="stylesheet"]').length,
+    navCtrlPosition: ctrlPos,
+    navCtrlBox: ctrlRect ? [Math.round(ctrlRect.left - wrapRect.left), Math.round(ctrlRect.top - wrapRect.top), Math.round(ctrlRect.width), Math.round(ctrlRect.height)] : null,
+    navCtrlPositioned,
+    legendCounts: {
+      elevation: cell('elevation'), slope: cell('slope'), contours: cell('contours'), hotspots: cell('hotspots'),
+      viewshed: cell('viewshed'), reliability: cell('reliability'),
+    },
+    legendReliabilityText: relCard ? relCard.textContent.replace(/\s+/g, ' ').trim() : '',
+    eventCount: events.length,
+    lastEvent: events.length ? events[events.length - 1] : null,
+  };
+}
+
+function updateHud() {
+  if (!map || !manifest) return;
+  const z = map.getZoom();
+  const lod = getContourLod(manifest);
+  const parts = [`<b>缩放 z${z.toFixed(1)}</b>`];
+  parts.push(state.visible.contours ? `等高线：${z < lod.intermediateMinzoom ? '仅 100 m 计曲线（首曲线 z≥' + lod.intermediateMinzoom + ' 显示）' : '计曲线 + 25 m 首曲线'}` : '等高线已关闭');
+  parts.push(`可视域：${state.activeViewshed}`);
+  parts.push(`缩放半径：仅缩放圆点，不聚合`);
+  hud.innerHTML = parts.join(' · ');
+}
+
+let baseUrlUsed = '';
+function renderDiag() {
+  if (!diagEl) return;
+  const s = window.__D12_HOST && map ? summary() : null;
+  if (!s) { diagEl.textContent = '等待地图初始化…'; return; }
+  const okCls = (b) => (b ? 'ok' : 'bad');
+  const ev = s.lastEvent ? `${esc(s.lastEvent.type)}${s.lastEvent.layerId ? ' · ' + esc(s.lastEvent.layerId) : ''}${s.lastEvent.viewpointId ? ' · ' + esc(s.lastEvent.viewpointId) : ''}` : '—';
+  diagEl.innerHTML = `
+    <div><span class="k">接入方式：</span>registerLayers(map, context)</div>
+    <div><span class="k">baseUrl：</span><code>${esc(s.baseUrlUsed || '—')}</code></div>
+    <div><span class="k">模块图层：</span><span class="${okCls(s.moduleLayerCount === 13)}">${s.moduleLayerCount}/13</span>（宿主图层 ${s.hostLayersPresent.length}/2）</div>
+    <div><span class="k">画布尺寸：</span><span class="${okCls(s.mapSize[0] > 0 && s.mapSize[1] > 0)}">${s.mapSize[0]}×${s.mapSize[1]}</span></div>
+    <div><span class="k">maplibre CSS：</span><span class="${okCls(s.cssLoaded && s.navCtrlPositioned)}">${s.cssLoaded ? (s.navCtrlPositioned ? '已加载，导航控件定位正常（absolute）' : '已加载，但导航控件未定位') : '缺失（控件未定位）'}</span></div>
+    <div><span class="k">底图样式重载：</span>${s.styleReloads} 次（当前 ${esc(s.styleName || '—')}）</div>
+    <div><span class="k">当前缩放：</span>z${s.zoom}；等高线首曲线 minzoom=${s.contoursIntermediateMinzoom}；渲染中 计/首 ${s.rendered.contours_index}/${s.rendered.contours_intermediate}</div>
+    <div><span class="k">最近事件：</span>${ev}</div>`;
+}
+
+function showError(msg) {
+  errEl.style.display = 'block';
+  errEl.textContent = msg;
+  hud.innerHTML = '<b>接入失败</b>：' + esc(msg);
+  diagEl.innerHTML = `<span class="bad">${esc(msg)}</span>`;
+}
+
+// 修复演示：用正确的包根 baseUrl 重新注册（先 destroy 旧注册，避免重复源/图层）
+function fixBaseUrl() {
+  if (!map) return false;
+  if (registration) registration.destroy();
+  baseUrlUsed = BASE_URL;
+  registration = registerLayers(map, {
+    manifest, data, baseUrl: baseUrlUsed, state, maplibregl: window.maplibregl, dispatch,
+  });
+  updateHud();
+  renderDiag();
+  return !!(registration && registration.isAttached());
+}
+
+window.__D12_HOST = {
+  ready: false, error: null, events, state,
+  get map() { return map; },
+  get registration() { return registration; },
+  get manifest() { return manifest; },
+  get data() { return data; },
+  setLayerVisible, setAllVisible, setActiveViewshed, reloadHostStyle, fixBaseUrl, summary,
+  hostStyle,
+};
+
+async function boot() {
+  try {
+    if (!window.maplibregl) throw new Error('缺少 MapLibre GL JS：请先加载 vendor/maplibre-gl.js');
+    const resp = await fetch(MANIFEST_URL);
+    if (!resp.ok) throw new Error(`manifest HTTP ${resp.status}`);
+    manifest = await resp.json();
+    const mv = validateLayersManifest(manifest);
+    if (!mv.ok) throw new Error(`图层清单校验未通过：${mv.errors.slice(0, 3).join('; ')}`);
+    state.activeViewshed = (manifest.default_layer_state && manifest.default_layer_state.viewshed_viewpoint) || 'S018';
+    data = await fetchLayersData(manifest, { baseUrl: BASE_URL });
+    renderToggles();
+    renderLegend();
+
+    map = new maplibregl.Map({
+      container: 'map',
+      style: hostStyle('v1'),
+      center: [117.105, 36.234],
+      zoom: 13.1,
+      attributionControl: false,
+      maxZoom: 18,
+    });
+    try { map.addControl(new maplibregl.NavigationControl({ visualizePitch: false }), 'top-right'); } catch (_) { /* optional */ }
+    map.on('zoomend', updateHud);
+    map.on('moveend', updateHud);
+
+    await new Promise((resolve, reject) => {
+      const t = setTimeout(() => reject(new Error('地图样式加载超时（10 s）')), 10000);
+      if (map.isStyleLoaded()) { clearTimeout(t); resolve(); return; }
+      map.once('load', () => { clearTimeout(t); resolve(); });
+    });
+
+    // 常见接入错误 3：baseUrl 指到模块目录而不是数据包根
+    baseUrlUsed = FAULT === 'bad-baseurl' ? new URL('./', location.href).href : BASE_URL;
+    registration = registerLayers(map, {
+      manifest, data, baseUrl: baseUrlUsed, state, maplibregl: window.maplibregl, dispatch,
+    });
+    if (!registration || registration.ok === false) {
+      throw new Error('registerLayers 返回失败：' + ((registration && registration.errors) || []).slice(0, 3).join('; '));
+    }
+    updateHud();
+    window.__D12_HOST.ready = true;
+    renderDiag();
+  } catch (err) {
+    console.error('[D12 integration]', err);
+    window.__D12_HOST.error = String((err && err.message) || err);
+    showError(String((err && err.message) || err));
+  }
+}
+
+document.getElementById('btn-all-on').addEventListener('click', () => setAllVisible(true));
+document.getElementById('btn-all-off').addEventListener('click', () => setAllVisible(false));
+document.getElementById('btn-reload').addEventListener('click', () => reloadHostStyle('v2'));
+setInterval(renderDiag, 500);
+
+boot();
+</script>
+</body>
+</html>

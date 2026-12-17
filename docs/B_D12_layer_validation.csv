@@ -1,0 +1,272 @@
+﻿record_id,check_group,target_id,target_name,lon,lat,metric,expected,actual,tolerance,status,note
+PV-001,point,P01,低海拔最低像元,117.149167,36.165556,elev_band,class 1（<200 m，DEM bilinear=121.76 m）,elevation raster class 1,阈值 200/400/600/800/1000/1200/1400/1500 m,PASS,"DEM 像元 (430,321)=121.76 m；双线性=121.76；DEM 最低像元 (430,321)，位于研究区南缘附近"
+PV-002,point,P01,低海拔最低像元,117.149167,36.165556,elev_tile_z11,class 1（源栅格 mode 重采样）,"class 1（11/1690/803 px(114,14)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 1 一致
+PV-003,point,P01,低海拔最低像元,117.149167,36.165556,elev_tile_z12,class 1（源栅格 mode 重采样）,"class 1（12/3380/1606 px(229,28)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 1 一致
+PV-004,point,P01,低海拔最低像元,117.149167,36.165556,elev_tile_z13,class 1（源栅格 mode 重采样）,"class 1（13/6761/3212 px(203,56)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 1 一致
+PV-005,point,P01,低海拔最低像元,117.149167,36.165556,elev_tile_z14,class 1（源栅格 mode 重采样）,"class 1（14/13523/6424 px(150,112)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 1 一致
+PV-006,point,P01,低海拔最低像元,117.149167,36.165556,slope_deg,"Horn 3×3 复算 2.6906°（UTM 像元 (442,267)）",slope raster = 2.6906°,|Δ| ≤ 0.01°,PASS,"D10 UTM50N 30 m DEM 独立 Horn(1981) 复算；DEM 最低像元 (430,321)，位于研究区南缘附近"
+PV-007,point,P01,低海拔最低像元,117.149167,36.165556,slope_class,class 1（0–5°）,slope class raster = 1,阈值 5/10/15/20/25/30/40°,PASS,"复算坡度 2.6906°；DEM 最低像元 (430,321)，位于研究区南缘附近"
+PV-008,point,P01,低海拔最低像元,117.149167,36.165556,slope_tile_z11,class 1（源栅格 mode 重采样）,"class 1（11/1690/803 px(114,14)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；11/1690/803 px(114,14)"
+PV-009,point,P01,低海拔最低像元,117.149167,36.165556,slope_tile_z12,class 1（源栅格 mode 重采样）,"class 1（12/3380/1606 px(229,28)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；12/3380/1606 px(229,28)"
+PV-010,point,P01,低海拔最低像元,117.149167,36.165556,slope_tile_z13,class 1（源栅格 mode 重采样）,"class 1（13/6761/3212 px(203,56)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；13/6761/3212 px(203,56)"
+PV-011,point,P01,低海拔最低像元,117.149167,36.165556,slope_tile_z14,class 1（源栅格 mode 重采样）,"class 1（14/13523/6424 px(150,112)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；14/13523/6424 px(150,112)"
+PV-012,point,P01,低海拔最低像元,117.149167,36.165556,contour_consistency,|DEM − 最近等高线高程| ≤ 25 m（一个等高距）,DEM 121.76 m；最近 C0001 = 125.0 m；Δ=3.24 m；水平距离 3.7 m；包夹等高线 100/125 m 存在,25 m（含 30 m DEM 与 10 m 简化）,PASS,DEM 取 bilinear；等高距 25 m、计曲线每 100 m；数据范围 125–1525 m
+PV-013,point,P02,高海拔最高像元,117.105556,36.256111,elev_band,class 9（≥1500 m，DEM bilinear=1531.93 m）,elevation raster class 9,阈值 200/400/600/800/1000/1200/1400/1500 m,PASS,"DEM 像元 (104,164)=1531.93 m；双线性=1531.93；DEM 最高像元 (104,164)，玉皇顶附近"
+PV-014,point,P02,高海拔最高像元,117.105556,36.256111,elev_tile_z11,class 9（源栅格 mode 重采样）,"class 9（11/1690/802 px(51,106)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 9 一致
+PV-015,point,P02,高海拔最高像元,117.105556,36.256111,elev_tile_z12,class 9（源栅格 mode 重采样）,"class 9（12/3380/1604 px(102,213)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 9 一致
+PV-016,point,P02,高海拔最高像元,117.105556,36.256111,elev_tile_z13,class 9（源栅格 mode 重采样）,"class 9（13/6760/3209 px(205,170)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 9 一致
+PV-017,point,P02,高海拔最高像元,117.105556,36.256111,elev_tile_z14,class 9（源栅格 mode 重采样）,"class 9（14/13521/6419 px(154,84)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 9 一致
+PV-018,point,P02,高海拔最高像元,117.105556,36.256111,slope_deg,"Horn 3×3 复算 9.8153°（UTM 像元 (107,136)）",slope raster = 9.8153°,|Δ| ≤ 0.01°,PASS,"D10 UTM50N 30 m DEM 独立 Horn(1981) 复算；DEM 最高像元 (104,164)，玉皇顶附近"
+PV-019,point,P02,高海拔最高像元,117.105556,36.256111,slope_class,class 2（5–10°）,slope class raster = 2,阈值 5/10/15/20/25/30/40°,PASS,"复算坡度 9.8153°；DEM 最高像元 (104,164)，玉皇顶附近"
+PV-020,point,P02,高海拔最高像元,117.105556,36.256111,slope_tile_z11,class 3（源栅格 mode 重采样）,"class 3（11/1690/802 px(51,106)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；11/1690/802 px(51,106)"
+PV-021,point,P02,高海拔最高像元,117.105556,36.256111,slope_tile_z12,class 2（源栅格 mode 重采样）,"class 2（12/3380/1604 px(102,213)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；12/3380/1604 px(102,213)"
+PV-022,point,P02,高海拔最高像元,117.105556,36.256111,slope_tile_z13,class 2（源栅格 mode 重采样）,"class 2（13/6760/3209 px(205,170)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；13/6760/3209 px(205,170)"
+PV-023,point,P02,高海拔最高像元,117.105556,36.256111,slope_tile_z14,class 2（源栅格 mode 重采样）,"class 2（14/13521/6419 px(154,84)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；14/13521/6419 px(154,84)"
+PV-024,point,P02,高海拔最高像元,117.105556,36.256111,contour_consistency,|DEM − 最近等高线高程| ≤ 25 m（一个等高距）,DEM 1531.93 m；最近 C0410 = 1525.0 m；Δ=6.93 m；水平距离 6.7 m；包夹等高线 1525/1550 m 存在,25 m（含 30 m DEM 与 10 m 简化）,PASS,DEM 取 bilinear；等高距 25 m、计曲线每 100 m；数据范围 125–1525 m
+PV-025,point,P03,中海拔分层边界（800 m 阈值上侧）,117.085000,36.240000,elev_band,class 5（800–1000 m，DEM bilinear=800.50 m）,elevation raster class 5,阈值 200/400/600/800/1000/1200/1400/1500 m,PASS,"DEM 像元 (162,90)=800.50 m；双线性=800.50；DEM 像元 (162,90)=800.50 m，紧邻 800 m 分层阈值"
+PV-026,point,P03,中海拔分层边界（800 m 阈值上侧）,117.085000,36.240000,elev_tile_z11,class 5（源栅格 mode 重采样）,"class 5（11/1690/802 px(21,135)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 5 一致
+PV-027,point,P03,中海拔分层边界（800 m 阈值上侧）,117.085000,36.240000,elev_tile_z12,class 5（源栅格 mode 重采样）,"class 5（12/3380/1605 px(42,15)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 5 一致
+PV-028,point,P03,中海拔分层边界（800 m 阈值上侧）,117.085000,36.240000,elev_tile_z13,class 5（源栅格 mode 重采样）,"class 5（13/6760/3210 px(85,30)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 5 一致
+PV-029,point,P03,中海拔分层边界（800 m 阈值上侧）,117.085000,36.240000,elev_tile_z14,class 5（源栅格 mode 重采样）,"class 5（14/13520/6420 px(171,61)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 5 一致
+PV-030,point,P03,中海拔分层边界（800 m 阈值上侧）,117.085000,36.240000,slope_deg,"Horn 3×3 复算 27.9047°（UTM 像元 (167,75)）",slope raster = 27.9047°,|Δ| ≤ 0.01°,PASS,"D10 UTM50N 30 m DEM 独立 Horn(1981) 复算；DEM 像元 (162,90)=800.50 m，紧邻 800 m 分层阈值"
+PV-031,point,P03,中海拔分层边界（800 m 阈值上侧）,117.085000,36.240000,slope_class,class 6（25–30°）,slope class raster = 6,阈值 5/10/15/20/25/30/40°,PASS,"复算坡度 27.9047°；DEM 像元 (162,90)=800.50 m，紧邻 800 m 分层阈值"
+PV-032,point,P03,中海拔分层边界（800 m 阈值上侧）,117.085000,36.240000,slope_tile_z11,class 6（源栅格 mode 重采样）,"class 6（11/1690/802 px(21,135)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；11/1690/802 px(21,135)"
+PV-033,point,P03,中海拔分层边界（800 m 阈值上侧）,117.085000,36.240000,slope_tile_z12,class 6（源栅格 mode 重采样）,"class 6（12/3380/1605 px(42,15)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；12/3380/1605 px(42,15)"
+PV-034,point,P03,中海拔分层边界（800 m 阈值上侧）,117.085000,36.240000,slope_tile_z13,class 6（源栅格 mode 重采样）,"class 6（13/6760/3210 px(85,30)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；13/6760/3210 px(85,30)"
+PV-035,point,P03,中海拔分层边界（800 m 阈值上侧）,117.085000,36.240000,slope_tile_z14,class 6（源栅格 mode 重采样）,"class 6（14/13520/6420 px(171,61)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；14/13520/6420 px(171,61)"
+PV-036,point,P03,中海拔分层边界（800 m 阈值上侧）,117.085000,36.240000,contour_consistency,|DEM − 最近等高线高程| ≤ 25 m（一个等高距）,DEM 800.50 m；最近 C0271 = 800.0 m；Δ=0.50 m；水平距离 1.7 m；包夹等高线 800/825 m 存在,25 m（含 30 m DEM 与 10 m 简化）,PASS,DEM 取 bilinear；等高距 25 m、计曲线每 100 m；数据范围 125–1525 m
+PV-037,point,P04,北边界（顶行）,117.085000,36.285000,elev_band,class 5（800–1000 m，DEM bilinear=977.61 m）,elevation raster class 5,阈值 200/400/600/800/1000/1200/1400/1500 m,PASS,"DEM 像元 (0,90)=977.61 m；双线性=977.61；DEM 第 0 行，UTM 栅格第 0 行坡度 NoData（8 邻域越界）"
+PV-038,point,P04,北边界（顶行）,117.085000,36.285000,elev_tile_z11,class 5（源栅格 mode 重采样）,"class 5（11/1690/802 px(21,54)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 5 一致
+PV-039,point,P04,北边界（顶行）,117.085000,36.285000,elev_tile_z12,class 5（源栅格 mode 重采样）,"class 5（12/3380/1604 px(42,108)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 5 一致
+PV-040,point,P04,北边界（顶行）,117.085000,36.285000,elev_tile_z13,class 5（源栅格 mode 重采样）,"class 5（13/6760/3208 px(85,217)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 5 一致
+PV-041,point,P04,北边界（顶行）,117.085000,36.285000,elev_tile_z14,class 5（源栅格 mode 重采样）,"class 5（14/13520/6417 px(171,179)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 5 一致
+PV-042,point,P04,北边界（顶行）,117.085000,36.285000,slope_deg,NoData（-9999，UTM 8 邻域含 NoData/越界）,"slope raster = NoData(-9999)（UTM 像元 (0,75)）",坡度缺值保持 NoData，不填 0,PASS,"UTM 坐标 (507633.19, 4015563.22)；DEM 第 0 行，UTM 栅格第 0 行坡度 NoData（8 邻域越界）"
+PV-043,point,P04,北边界（顶行）,117.085000,36.285000,slope_class,class 255（NoData）,slope class raster = 255,缺值类别 255，不填 class 1,PASS,DEM 第 0 行，UTM 栅格第 0 行坡度 NoData（8 邻域越界）
+PV-044,point,P04,北边界（顶行）,117.085000,36.285000,slope_tile_z11,class 7（源栅格 mode 重采样）,"class 7（11/1690/802 px(21,54)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；11/1690/802 px(21,54)；点所在 UTM 像元为 NoData，但该瓦片像元覆盖范围含相邻有效坡度像元，mode 概括为 class 7（缺值不以 0° 填充）"
+PV-045,point,P04,北边界（顶行）,117.085000,36.285000,slope_tile_z12,class 6（源栅格 mode 重采样）,"class 6（12/3380/1604 px(42,108)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；12/3380/1604 px(42,108)；点所在 UTM 像元为 NoData，但该瓦片像元覆盖范围含相邻有效坡度像元，mode 概括为 class 6（缺值不以 0° 填充）"
+PV-046,point,P04,北边界（顶行）,117.085000,36.285000,slope_tile_z13,class 7（源栅格 mode 重采样）,"class 7（13/6760/3208 px(85,217)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；13/6760/3208 px(85,217)；点所在 UTM 像元为 NoData，但该瓦片像元覆盖范围含相邻有效坡度像元，mode 概括为 class 7（缺值不以 0° 填充）"
+PV-047,point,P04,北边界（顶行）,117.085000,36.285000,slope_tile_z14,class 7（源栅格 mode 重采样）,"class 7（14/13520/6417 px(171,179)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；14/13520/6417 px(171,179)；点所在 UTM 像元为 NoData，但该瓦片像元覆盖范围含相邻有效坡度像元，mode 概括为 class 7（缺值不以 0° 填充）"
+PV-048,point,P04,北边界（顶行）,117.085000,36.285000,contour_consistency,|DEM − 最近等高线高程| ≤ 25 m（一个等高距）,DEM 977.61 m；最近 C0335 = 975.0 m；Δ=2.61 m；水平距离 12.4 m；包夹等高线 975/1000 m 存在,25 m（含 30 m DEM 与 10 m 简化）,PASS,DEM 取 bilinear；等高距 25 m、计曲线每 100 m；数据范围 125–1525 m
+PV-049,point,P05,南边界（底行）,117.110000,36.165000,elev_band,class 1（<200 m，DEM bilinear=136.66 m）,elevation raster class 1,阈值 200/400/600/800/1000/1200/1400/1500 m,PASS,"DEM 像元 (432,180)=136.66 m；双线性=136.66；DEM 最后一行，UTM 栅格最后一行坡度 NoData"
+PV-050,point,P05,南边界（底行）,117.110000,36.165000,elev_tile_z11,class 1（源栅格 mode 重采样）,"class 1（11/1690/803 px(57,15)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 1 一致
+PV-051,point,P05,南边界（底行）,117.110000,36.165000,elev_tile_z12,class 1（源栅格 mode 重采样）,"class 1（12/3380/1606 px(115,30)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 1 一致
+PV-052,point,P05,南边界（底行）,117.110000,36.165000,elev_tile_z13,class 1（源栅格 mode 重采样）,"class 1（13/6760/3212 px(231,60)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 1 一致
+PV-053,point,P05,南边界（底行）,117.110000,36.165000,elev_tile_z14,class 1（源栅格 mode 重采样）,"class 1（14/13521/6424 px(206,120)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 1 一致
+PV-054,point,P05,南边界（底行）,117.110000,36.165000,slope_deg,NoData（-9999，UTM 8 邻域含 NoData/越界）,"slope raster = NoData(-9999)（UTM 像元 (444,150)）",坡度缺值保持 NoData，不填 0,PASS,"UTM 坐标 (509893.35, 4002255.22)；DEM 最后一行，UTM 栅格最后一行坡度 NoData"
+PV-055,point,P05,南边界（底行）,117.110000,36.165000,slope_class,class 255（NoData）,slope class raster = 255,缺值类别 255，不填 class 1,PASS,DEM 最后一行，UTM 栅格最后一行坡度 NoData
+PV-056,point,P05,南边界（底行）,117.110000,36.165000,slope_tile_z11,class 255（源栅格 mode 重采样）,"class 255（11/1690/803 px(57,15)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；11/1690/803 px(57,15)；覆盖范围无有效坡度 → 透明（alpha=0）"
+PV-057,point,P05,南边界（底行）,117.110000,36.165000,slope_tile_z12,class 255（源栅格 mode 重采样）,"class 255（12/3380/1606 px(115,30)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；12/3380/1606 px(115,30)；覆盖范围无有效坡度 → 透明（alpha=0）"
+PV-058,point,P05,南边界（底行）,117.110000,36.165000,slope_tile_z13,class 255（源栅格 mode 重采样）,"class 255（13/6760/3212 px(231,60)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；13/6760/3212 px(231,60)；覆盖范围无有效坡度 → 透明（alpha=0）"
+PV-059,point,P05,南边界（底行）,117.110000,36.165000,slope_tile_z14,class 255（源栅格 mode 重采样）,"class 255（14/13521/6424 px(206,120)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；14/13521/6424 px(206,120)；覆盖范围无有效坡度 → 透明（alpha=0）"
+PV-060,point,P05,南边界（底行）,117.110000,36.165000,contour_consistency,|DEM − 最近等高线高程| ≤ 25 m（一个等高距）,DEM 136.66 m；最近 C0105 = 150.0 m；Δ=13.34 m；水平距离 1689.2 m；包夹等高线 125/150 m 存在,25 m（含 30 m DEM 与 10 m 简化）,PASS,DEM 取 bilinear；等高距 25 m、计曲线每 100 m；数据范围 125–1525 m
+PV-061,point,P06,西边界（首列）,117.060000,36.225000,elev_band,class 3（400–600 m，DEM nearest_cell=469.25 m）,elevation raster class 3,阈值 200/400/600/800/1000/1200/1400/1500 m,PASS,"DEM 像元 (216,0)=469.25 m；双线性=不可用（栅格边缘）；DEM 首列，双线性插值需越界列 → 采用最近像元值；UTM 首列坡度 NoData"
+PV-062,point,P06,西边界（首列）,117.060000,36.225000,elev_tile_z11,class 3（源栅格 mode 重采样）,"class 3（11/1689/802 px(240,162)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 3 一致
+PV-063,point,P06,西边界（首列）,117.060000,36.225000,elev_tile_z12,class 3（源栅格 mode 重采样）,"class 3（12/3379/1605 px(225,69)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 3 一致
+PV-064,point,P06,西边界（首列）,117.060000,36.225000,elev_tile_z13,class 3（源栅格 mode 重采样）,"class 3（13/6759/3210 px(195,139)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 3 一致
+PV-065,point,P06,西边界（首列）,117.060000,36.225000,elev_tile_z14,class 3（源栅格 mode 重采样）,"class 3（14/13519/6421 px(135,22)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 3 一致
+PV-066,point,P06,西边界（首列）,117.060000,36.225000,slope_deg,NoData（-9999，UTM 8 邻域含 NoData/越界）,"slope raster = NoData(-9999)（UTM 像元 (222,0)）",坡度缺值保持 NoData，不填 0,PASS,"UTM 坐标 (505392.25, 4008906.38)；DEM 首列，双线性插值需越界列 → 采用最近像元值；UTM 首列坡度 NoData"
+PV-067,point,P06,西边界（首列）,117.060000,36.225000,slope_class,class 255（NoData）,slope class raster = 255,缺值类别 255，不填 class 1,PASS,DEM 首列，双线性插值需越界列 → 采用最近像元值；UTM 首列坡度 NoData
+PV-068,point,P06,西边界（首列）,117.060000,36.225000,slope_tile_z11,class 255（源栅格 mode 重采样）,"class 255（11/1689/802 px(240,162)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；11/1689/802 px(240,162)；覆盖范围无有效坡度 → 透明（alpha=0）"
+PV-069,point,P06,西边界（首列）,117.060000,36.225000,slope_tile_z12,class 255（源栅格 mode 重采样）,"class 255（12/3379/1605 px(225,69)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；12/3379/1605 px(225,69)；覆盖范围无有效坡度 → 透明（alpha=0）"
+PV-070,point,P06,西边界（首列）,117.060000,36.225000,slope_tile_z13,class 255（源栅格 mode 重采样）,"class 255（13/6759/3210 px(195,139)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；13/6759/3210 px(195,139)；覆盖范围无有效坡度 → 透明（alpha=0）"
+PV-071,point,P06,西边界（首列）,117.060000,36.225000,slope_tile_z14,class 255（源栅格 mode 重采样）,"class 255（14/13519/6421 px(135,22)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；14/13519/6421 px(135,22)；覆盖范围无有效坡度 → 透明（alpha=0）"
+PV-072,point,P06,西边界（首列）,117.060000,36.225000,contour_consistency,|DEM − 最近等高线高程| ≤ 25 m（一个等高距）,DEM 469.25 m；最近 C0192 = 475.0 m；Δ=5.75 m；水平距离 18.0 m；包夹等高线 450/475 m 存在,25 m（含 30 m DEM 与 10 m 简化）,PASS,DEM 取 nearest_cell；等高距 25 m、计曲线每 100 m；数据范围 125–1525 m
+PV-073,point,P07,东边界（末列）,117.160000,36.225000,elev_band,class 1（<200 m，DEM nearest_cell=178.16 m）,elevation raster class 1,阈值 200/400/600/800/1000/1200/1400/1500 m,PASS,"DEM 像元 (216,360)=178.16 m；双线性=不可用（栅格边缘）；DEM 末列，双线性插值越界 → 采用最近像元值；UTM 末列附近坡度 NoData"
+PV-074,point,P07,东边界（末列）,117.160000,36.225000,elev_tile_z11,class 1（源栅格 mode 重采样）,"class 1（11/1690/802 px(130,162)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 1 一致
+PV-075,point,P07,东边界（末列）,117.160000,36.225000,elev_tile_z12,class 1（源栅格 mode 重采样）,"class 1（12/3381/1605 px(5,69)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 1 一致
+PV-076,point,P07,东边界（末列）,117.160000,36.225000,elev_tile_z13,class 1（源栅格 mode 重采样）,"class 1（13/6762/3210 px(10,139)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 1 一致
+PV-077,point,P07,东边界（末列）,117.160000,36.225000,elev_tile_z14,class 1（源栅格 mode 重采样）,"class 1（14/13524/6421 px(20,22)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 1 一致
+PV-078,point,P07,东边界（末列）,117.160000,36.225000,slope_deg,NoData（-9999，UTM 8 邻域含 NoData/越界）,"slope raster = NoData(-9999)（UTM 像元 (222,299)）",坡度缺值保持 NoData，不填 0,PASS,"UTM 坐标 (514379.35, 4008916.58)；DEM 末列，双线性插值越界 → 采用最近像元值；UTM 末列附近坡度 NoData"
+PV-079,point,P07,东边界（末列）,117.160000,36.225000,slope_class,class 255（NoData）,slope class raster = 255,缺值类别 255，不填 class 1,PASS,DEM 末列，双线性插值越界 → 采用最近像元值；UTM 末列附近坡度 NoData
+PV-080,point,P07,东边界（末列）,117.160000,36.225000,slope_tile_z11,class 1（源栅格 mode 重采样）,"class 1（11/1690/802 px(130,162)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；11/1690/802 px(130,162)；点所在 UTM 像元为 NoData，但该瓦片像元覆盖范围含相邻有效坡度像元，mode 概括为 class 1（缺值不以 0° 填充）"
+PV-081,point,P07,东边界（末列）,117.160000,36.225000,slope_tile_z12,class 255（源栅格 mode 重采样）,"class 255（12/3381/1605 px(5,69)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；12/3381/1605 px(5,69)；覆盖范围无有效坡度 → 透明（alpha=0）"
+PV-082,point,P07,东边界（末列）,117.160000,36.225000,slope_tile_z13,class 255（源栅格 mode 重采样）,"class 255（13/6762/3210 px(10,139)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；13/6762/3210 px(10,139)；覆盖范围无有效坡度 → 透明（alpha=0）"
+PV-083,point,P07,东边界（末列）,117.160000,36.225000,slope_tile_z14,class 255（源栅格 mode 重采样）,"class 255（14/13524/6421 px(20,22)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；14/13524/6421 px(20,22)；覆盖范围无有效坡度 → 透明（alpha=0）"
+PV-084,point,P07,东边界（末列）,117.160000,36.225000,contour_consistency,|DEM − 最近等高线高程| ≤ 25 m（一个等高距）,DEM 178.16 m；最近 C0125 = 175.0 m；Δ=3.16 m；水平距离 105.1 m；包夹等高线 175/200 m 存在,25 m（含 30 m DEM 与 10 m 简化）,PASS,DEM 取 nearest_cell；等高距 25 m、计曲线每 100 m；数据范围 125–1525 m
+PV-085,point,P08,坡度缺值（UTM 栅格 NoData 像元）,117.159855,36.232018,elev_band,class 2（200–400 m，DEM bilinear=257.18 m）,elevation raster class 2,阈值 200/400/600/800/1000/1200/1400/1500 m,PASS,"DEM 像元 (191,359)=252.76 m；双线性=257.18；坡度度数栅格 (196,299) NoData；类别栅格 255；验证瓦片概括与缺值规则"
+PV-086,point,P08,坡度缺值（UTM 栅格 NoData 像元）,117.159855,36.232018,elev_tile_z11,class 2（源栅格 mode 重采样）,"class 2（11/1690/802 px(130,150)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 2 一致
+PV-087,point,P08,坡度缺值（UTM 栅格 NoData 像元）,117.159855,36.232018,elev_tile_z12,class 2（源栅格 mode 重采样）,"class 2（12/3381/1605 px(4,44)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 2 一致
+PV-088,point,P08,坡度缺值（UTM 栅格 NoData 像元）,117.159855,36.232018,elev_tile_z13,class 2（源栅格 mode 重采样）,"class 2（13/6762/3210 px(9,88)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 2 一致
+PV-089,point,P08,坡度缺值（UTM 栅格 NoData 像元）,117.159855,36.232018,elev_tile_z14,class 2（源栅格 mode 重采样）,"class 2（14/13524/6420 px(19,177)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 2 一致
+PV-090,point,P08,坡度缺值（UTM 栅格 NoData 像元）,117.159855,36.232018,slope_deg,NoData（-9999，UTM 8 邻域含 NoData/越界）,"slope raster = NoData(-9999)（UTM 像元 (196,299)）",坡度缺值保持 NoData，不填 0,PASS,"UTM 坐标 (514365.00, 4009695.00)；坡度度数栅格 (196,299) NoData；类别栅格 255；验证瓦片概括与缺值规则"
+PV-091,point,P08,坡度缺值（UTM 栅格 NoData 像元）,117.159855,36.232018,slope_class,class 255（NoData）,slope class raster = 255,缺值类别 255，不填 class 1,PASS,"坡度度数栅格 (196,299) NoData；类别栅格 255；验证瓦片概括与缺值规则"
+PV-092,point,P08,坡度缺值（UTM 栅格 NoData 像元）,117.159855,36.232018,slope_tile_z11,class 3（源栅格 mode 重采样）,"class 3（11/1690/802 px(130,150)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；11/1690/802 px(130,150)；点所在 UTM 像元为 NoData，但该瓦片像元覆盖范围含相邻有效坡度像元，mode 概括为 class 3（缺值不以 0° 填充）"
+PV-093,point,P08,坡度缺值（UTM 栅格 NoData 像元）,117.159855,36.232018,slope_tile_z12,class 4（源栅格 mode 重采样）,"class 4（12/3381/1605 px(4,44)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；12/3381/1605 px(4,44)；点所在 UTM 像元为 NoData，但该瓦片像元覆盖范围含相邻有效坡度像元，mode 概括为 class 4（缺值不以 0° 填充）"
+PV-094,point,P08,坡度缺值（UTM 栅格 NoData 像元）,117.159855,36.232018,slope_tile_z13,class 255（源栅格 mode 重采样）,"class 255（13/6762/3210 px(9,88)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；13/6762/3210 px(9,88)；覆盖范围无有效坡度 → 透明（alpha=0）"
+PV-095,point,P08,坡度缺值（UTM 栅格 NoData 像元）,117.159855,36.232018,slope_tile_z14,class 255（源栅格 mode 重采样）,"class 255（14/13524/6420 px(19,177)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；14/13524/6420 px(19,177)；覆盖范围无有效坡度 → 透明（alpha=0）"
+PV-096,point,P08,坡度缺值（UTM 栅格 NoData 像元）,117.159855,36.232018,contour_consistency,|DEM − 最近等高线高程| ≤ 25 m（一个等高距）,DEM 257.18 m；最近 C0148 = 250.0 m；Δ=7.18 m；水平距离 19.5 m；包夹等高线 250/275 m 存在,25 m（含 30 m DEM 与 10 m 简化）,PASS,DEM 取 bilinear；等高距 25 m、计曲线每 100 m；数据范围 125–1525 m
+PV-097,point,P09,坡度分级边界（15° 阈值附近）,117.139882,36.264770,elev_band,class 2（200–400 m，DEM bilinear=369.63 m）,elevation raster class 2,阈值 200/400/600/800/1000/1200/1400/1500 m,PASS,"DEM 像元 (73,288)=367.68 m；双线性=369.63；UTM (75,239) 坡度 15.000°"
+PV-098,point,P09,坡度分级边界（15° 阈值附近）,117.139882,36.264770,elev_tile_z11,class 2（源栅格 mode 重采样）,"class 2（11/1690/802 px(101,90)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 2 一致
+PV-099,point,P09,坡度分级边界（15° 阈值附近）,117.139882,36.264770,elev_tile_z12,class 2（源栅格 mode 重采样）,"class 2（12/3380/1604 px(202,181)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 2 一致
+PV-100,point,P09,坡度分级边界（15° 阈值附近）,117.139882,36.264770,elev_tile_z13,class 2（源栅格 mode 重采样）,"class 2（13/6761/3209 px(149,107)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 2 一致
+PV-101,point,P09,坡度分级边界（15° 阈值附近）,117.139882,36.264770,elev_tile_z14,class 2（源栅格 mode 重采样）,"class 2（14/13523/6418 px(42,215)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 2 一致
+PV-102,point,P09,坡度分级边界（15° 阈值附近）,117.139882,36.264770,slope_deg,"Horn 3×3 复算 14.9998°（UTM 像元 (75,239)）",slope raster = 14.9998°,|Δ| ≤ 0.01°,PASS,"D10 UTM50N 30 m DEM 独立 Horn(1981) 复算；UTM (75,239) 坡度 15.000°"
+PV-103,point,P09,坡度分级边界（15° 阈值附近）,117.139882,36.264770,slope_class,class 3（10–15°）,slope class raster = 3,阈值 5/10/15/20/25/30/40°,PASS,"复算坡度 14.9998°；UTM (75,239) 坡度 15.000°"
+PV-104,point,P09,坡度分级边界（15° 阈值附近）,117.139882,36.264770,slope_tile_z11,class 3（源栅格 mode 重采样）,"class 3（11/1690/802 px(101,90)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；11/1690/802 px(101,90)"
+PV-105,point,P09,坡度分级边界（15° 阈值附近）,117.139882,36.264770,slope_tile_z12,class 3（源栅格 mode 重采样）,"class 3（12/3380/1604 px(202,181)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；12/3380/1604 px(202,181)"
+PV-106,point,P09,坡度分级边界（15° 阈值附近）,117.139882,36.264770,slope_tile_z13,class 3（源栅格 mode 重采样）,"class 3（13/6761/3209 px(149,107)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；13/6761/3209 px(149,107)"
+PV-107,point,P09,坡度分级边界（15° 阈值附近）,117.139882,36.264770,slope_tile_z14,class 3（源栅格 mode 重采样）,"class 3（14/13523/6418 px(42,215)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；14/13523/6418 px(42,215)"
+PV-108,point,P09,坡度分级边界（15° 阈值附近）,117.139882,36.264770,contour_consistency,|DEM − 最近等高线高程| ≤ 25 m（一个等高距）,DEM 369.63 m；最近 C0172 = 375.0 m；Δ=5.37 m；水平距离 21.6 m；包夹等高线 350/375 m 存在,25 m（含 30 m DEM 与 10 m 简化）,PASS,DEM 取 bilinear；等高距 25 m、计曲线每 100 m；数据范围 125–1525 m
+PV-109,point,P10,最陡坡像元,117.072717,36.226423,elev_band,class 4（600–800 m，DEM bilinear=692.44 m）,elevation raster class 4,阈值 200/400/600/800/1000/1200/1400/1500 m,PASS,"DEM 像元 (211,46)=682.01 m；双线性=692.44；UTM (217,38) 坡度 57.899°，分级 8（≥40°）"
+PV-110,point,P10,最陡坡像元,117.072717,36.226423,elev_tile_z11,class 4（源栅格 mode 重采样）,"class 4（11/1690/802 px(3,160)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 4 一致
+PV-111,point,P10,最陡坡像元,117.072717,36.226423,elev_tile_z12,class 4（源栅格 mode 重采样）,"class 4（12/3380/1605 px(7,64)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 4 一致
+PV-112,point,P10,最陡坡像元,117.072717,36.226423,elev_tile_z13,class 4（源栅格 mode 重采样）,"class 4（13/6760/3210 px(14,128)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 4 一致
+PV-113,point,P10,最陡坡像元,117.072717,36.226423,elev_tile_z14,class 4（源栅格 mode 重采样）,"class 4（14/13520/6421 px(28,1)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 4 一致
+PV-114,point,P10,最陡坡像元,117.072717,36.226423,slope_deg,"Horn 3×3 复算 57.8995°（UTM 像元 (217,38)）",slope raster = 57.8995°,|Δ| ≤ 0.01°,PASS,"D10 UTM50N 30 m DEM 独立 Horn(1981) 复算；UTM (217,38) 坡度 57.899°，分级 8（≥40°）"
+PV-115,point,P10,最陡坡像元,117.072717,36.226423,slope_class,class 8（≥40°）,slope class raster = 8,阈值 5/10/15/20/25/30/40°,PASS,"复算坡度 57.8995°；UTM (217,38) 坡度 57.899°，分级 8（≥40°）"
+PV-116,point,P10,最陡坡像元,117.072717,36.226423,slope_tile_z11,class 8（源栅格 mode 重采样）,"class 8（11/1690/802 px(3,160)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；11/1690/802 px(3,160)"
+PV-117,point,P10,最陡坡像元,117.072717,36.226423,slope_tile_z12,class 8（源栅格 mode 重采样）,"class 8（12/3380/1605 px(7,64)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；12/3380/1605 px(7,64)"
+PV-118,point,P10,最陡坡像元,117.072717,36.226423,slope_tile_z13,class 8（源栅格 mode 重采样）,"class 8（13/6760/3210 px(14,128)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；13/6760/3210 px(14,128)"
+PV-119,point,P10,最陡坡像元,117.072717,36.226423,slope_tile_z14,class 8（源栅格 mode 重采样）,"class 8（14/13520/6421 px(28,1)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；14/13520/6421 px(28,1)"
+PV-120,point,P10,最陡坡像元,117.072717,36.226423,contour_consistency,|DEM − 最近等高线高程| ≤ 25 m（一个等高距）,DEM 692.44 m；最近 C0238 = 675.0 m；Δ=17.44 m；水平距离 0.7 m；包夹等高线 675/700 m 存在,25 m（含 30 m DEM 与 10 m 简化）,PASS,DEM 取 bilinear；等高距 25 m、计曲线每 100 m；数据范围 125–1525 m
+PV-121,point,PS001,站点 S001 岱庙,117.125082,36.194706,elev_band,class 1（<200 m，DEM bilinear=153.03 m）,elevation raster class 1,阈值 200/400/600/800/1000/1200/1400/1500 m,PASS,"DEM 像元 (325,234)=152.65 m；双线性=153.03；可视域观察位置；站点参照坐标（D10 sites.csv）"
+PV-122,point,PS001,站点 S001 岱庙,117.125082,36.194706,elev_tile_z11,class 1（源栅格 mode 重采样）,"class 1（11/1690/802 px(79,217)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 1 一致
+PV-123,point,PS001,站点 S001 岱庙,117.125082,36.194706,elev_tile_z12,class 1（源栅格 mode 重采样）,"class 1（12/3380/1605 px(159,178)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 1 一致
+PV-124,point,PS001,站点 S001 岱庙,117.125082,36.194706,elev_tile_z13,class 1（源栅格 mode 重采样）,"class 1（13/6761/3211 px(63,101)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 1 一致
+PV-125,point,PS001,站点 S001 岱庙,117.125082,36.194706,elev_tile_z14,class 1（源栅格 mode 重采样）,"class 1（14/13522/6422 px(126,203)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 1 一致
+PV-126,point,PS001,站点 S001 岱庙,117.125082,36.194706,slope_deg,"Horn 3×3 复算 2.0065°（UTM 像元 (334,195)）",slope raster = 2.0065°,|Δ| ≤ 0.01°,PASS,D10 UTM50N 30 m DEM 独立 Horn(1981) 复算；可视域观察位置；站点参照坐标（D10 sites.csv）
+PV-127,point,PS001,站点 S001 岱庙,117.125082,36.194706,slope_class,class 1（0–5°）,slope class raster = 1,阈值 5/10/15/20/25/30/40°,PASS,复算坡度 2.0065°；可视域观察位置；站点参照坐标（D10 sites.csv）
+PV-128,point,PS001,站点 S001 岱庙,117.125082,36.194706,slope_tile_z11,class 1（源栅格 mode 重采样）,"class 1（11/1690/802 px(79,217)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；11/1690/802 px(79,217)"
+PV-129,point,PS001,站点 S001 岱庙,117.125082,36.194706,slope_tile_z12,class 1（源栅格 mode 重采样）,"class 1（12/3380/1605 px(159,178)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；12/3380/1605 px(159,178)"
+PV-130,point,PS001,站点 S001 岱庙,117.125082,36.194706,slope_tile_z13,class 1（源栅格 mode 重采样）,"class 1（13/6761/3211 px(63,101)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；13/6761/3211 px(63,101)"
+PV-131,point,PS001,站点 S001 岱庙,117.125082,36.194706,slope_tile_z14,class 1（源栅格 mode 重采样）,"class 1（14/13522/6422 px(126,203)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；14/13522/6422 px(126,203)"
+PV-132,point,PS001,站点 S001 岱庙,117.125082,36.194706,contour_consistency,|DEM − 最近等高线高程| ≤ 25 m（一个等高距）,DEM 153.03 m；最近 C0030 = 150.0 m；Δ=3.03 m；水平距离 165.3 m；包夹等高线 150/175 m 存在,25 m（含 30 m DEM 与 10 m 简化）,PASS,DEM 取 bilinear；等高距 25 m、计曲线每 100 m；数据范围 125–1525 m
+PV-133,point,PS010,站点 S010 中天门,117.108326,36.241042,elev_band,class 5（800–1000 m，DEM bilinear=819.14 m）,elevation raster class 5,阈值 200/400/600/800/1000/1200/1400/1500 m,PASS,"DEM 像元 (158,174)=819.83 m；双线性=819.14；可视域观察位置；站点参照坐标（D10 sites.csv）"
+PV-134,point,PS010,站点 S010 中天门,117.108326,36.241042,elev_tile_z11,class 5（源栅格 mode 重采样）,"class 5（11/1690/802 px(55,133)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 5 一致
+PV-135,point,PS010,站点 S010 中天门,117.108326,36.241042,elev_tile_z12,class 5（源栅格 mode 重采样）,"class 5（12/3380/1605 px(110,11)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 5 一致
+PV-136,point,PS010,站点 S010 中天门,117.108326,36.241042,elev_tile_z13,class 5（源栅格 mode 重采样）,"class 5（13/6760/3210 px(221,23)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 5 一致
+PV-137,point,PS010,站点 S010 中天门,117.108326,36.241042,elev_tile_z14,class 5（源栅格 mode 重采样）,"class 5（14/13521/6420 px(186,46)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 5 一致
+PV-138,point,PS010,站点 S010 中天门,117.108326,36.241042,slope_deg,"Horn 3×3 复算 14.2918°（UTM 像元 (163,145)）",slope raster = 14.2918°,|Δ| ≤ 0.01°,PASS,D10 UTM50N 30 m DEM 独立 Horn(1981) 复算；可视域观察位置；站点参照坐标（D10 sites.csv）
+PV-139,point,PS010,站点 S010 中天门,117.108326,36.241042,slope_class,class 3（10–15°）,slope class raster = 3,阈值 5/10/15/20/25/30/40°,PASS,复算坡度 14.2918°；可视域观察位置；站点参照坐标（D10 sites.csv）
+PV-140,point,PS010,站点 S010 中天门,117.108326,36.241042,slope_tile_z11,class 4（源栅格 mode 重采样）,"class 4（11/1690/802 px(55,133)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；11/1690/802 px(55,133)"
+PV-141,point,PS010,站点 S010 中天门,117.108326,36.241042,slope_tile_z12,class 3（源栅格 mode 重采样）,"class 3（12/3380/1605 px(110,11)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；12/3380/1605 px(110,11)"
+PV-142,point,PS010,站点 S010 中天门,117.108326,36.241042,slope_tile_z13,class 3（源栅格 mode 重采样）,"class 3（13/6760/3210 px(221,23)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；13/6760/3210 px(221,23)"
+PV-143,point,PS010,站点 S010 中天门,117.108326,36.241042,slope_tile_z14,class 3（源栅格 mode 重采样）,"class 3（14/13521/6420 px(186,46)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；14/13521/6420 px(186,46)"
+PV-144,point,PS010,站点 S010 中天门,117.108326,36.241042,contour_consistency,|DEM − 最近等高线高程| ≤ 25 m（一个等高距）,DEM 819.14 m；最近 C0280 = 825.0 m；Δ=5.86 m；水平距离 17.7 m；包夹等高线 800/825 m 存在,25 m（含 30 m DEM 与 10 m 简化）,PASS,DEM 取 bilinear；等高距 25 m、计曲线每 100 m；数据范围 125–1525 m
+PV-145,point,PS014,站点 S014 南天门,117.098369,36.255489,elev_band,class 8（1400–1500 m，DEM bilinear=1425.40 m）,elevation raster class 8,阈值 200/400/600/800/1000/1200/1400/1500 m,PASS,"DEM 像元 (106,138)=1425.83 m；双线性=1425.40；可视域观察位置；站点参照坐标（D10 sites.csv）"
+PV-146,point,PS014,站点 S014 南天门,117.098369,36.255489,elev_tile_z11,class 8（源栅格 mode 重采样）,"class 8（11/1690/802 px(40,107)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 8 一致
+PV-147,point,PS014,站点 S014 南天门,117.098369,36.255489,elev_tile_z12,class 8（源栅格 mode 重采样）,"class 8（12/3380/1604 px(81,215)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 8 一致
+PV-148,point,PS014,站点 S014 南天门,117.098369,36.255489,elev_tile_z13,class 8（源栅格 mode 重采样）,"class 8（13/6760/3209 px(163,174)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 8 一致
+PV-149,point,PS014,站点 S014 南天门,117.098369,36.255489,elev_tile_z14,class 8（源栅格 mode 重采样）,"class 8（14/13521/6419 px(70,93)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 8 一致
+PV-150,point,PS014,站点 S014 南天门,117.098369,36.255489,slope_deg,"Horn 3×3 复算 10.1690°（UTM 像元 (109,115)）",slope raster = 10.1690°,|Δ| ≤ 0.01°,PASS,D10 UTM50N 30 m DEM 独立 Horn(1981) 复算；可视域观察位置；站点参照坐标（D10 sites.csv）
+PV-151,point,PS014,站点 S014 南天门,117.098369,36.255489,slope_class,class 3（10–15°）,slope class raster = 3,阈值 5/10/15/20/25/30/40°,PASS,复算坡度 10.1690°；可视域观察位置；站点参照坐标（D10 sites.csv）
+PV-152,point,PS014,站点 S014 南天门,117.098369,36.255489,slope_tile_z11,class 2（源栅格 mode 重采样）,"class 2（11/1690/802 px(40,107)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；11/1690/802 px(40,107)"
+PV-153,point,PS014,站点 S014 南天门,117.098369,36.255489,slope_tile_z12,class 2（源栅格 mode 重采样）,"class 2（12/3380/1604 px(81,215)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；12/3380/1604 px(81,215)"
+PV-154,point,PS014,站点 S014 南天门,117.098369,36.255489,slope_tile_z13,class 3（源栅格 mode 重采样）,"class 3（13/6760/3209 px(163,174)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；13/6760/3209 px(163,174)"
+PV-155,point,PS014,站点 S014 南天门,117.098369,36.255489,slope_tile_z14,class 3（源栅格 mode 重采样）,"class 3（14/13521/6419 px(70,93)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；14/13521/6419 px(70,93)"
+PV-156,point,PS014,站点 S014 南天门,117.098369,36.255489,contour_consistency,|DEM − 最近等高线高程| ≤ 25 m（一个等高距）,DEM 1425.40 m；最近 C0401 = 1425.0 m；Δ=0.40 m；水平距离 3.3 m；包夹等高线 1425/1450 m 存在,25 m（含 30 m DEM 与 10 m 简化）,PASS,DEM 取 bilinear；等高距 25 m、计曲线每 100 m；数据范围 125–1525 m
+PV-157,point,PS018,站点 S018 玉皇顶,117.103265,36.257004,elev_band,class 9（≥1500 m，DEM bilinear=1527.54 m）,elevation raster class 9,阈值 200/400/600/800/1000/1200/1400/1500 m,PASS,"DEM 像元 (101,156)=1528.71 m；双线性=1527.54；可视域观察位置；站点参照坐标（D10 sites.csv）"
+PV-158,point,PS018,站点 S018 玉皇顶,117.103265,36.257004,elev_tile_z11,class 9（源栅格 mode 重采样）,"class 9（11/1690/802 px(47,105)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 9 一致
+PV-159,point,PS018,站点 S018 玉皇顶,117.103265,36.257004,elev_tile_z12,class 9（源栅格 mode 重采样）,"class 9（12/3380/1604 px(95,210)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 9 一致
+PV-160,point,PS018,站点 S018 玉皇顶,117.103265,36.257004,elev_tile_z13,class 9（源栅格 mode 重采样）,"class 9（13/6760/3209 px(191,164)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 9 一致
+PV-161,point,PS018,站点 S018 玉皇顶,117.103265,36.257004,elev_tile_z14,class 9（源栅格 mode 重采样）,"class 9（14/13521/6419 px(127,72)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 9 一致
+PV-162,point,PS018,站点 S018 玉皇顶,117.103265,36.257004,slope_deg,"Horn 3×3 复算 6.4899°（UTM 像元 (104,129)）",slope raster = 6.4899°,|Δ| ≤ 0.01°,PASS,D10 UTM50N 30 m DEM 独立 Horn(1981) 复算；可视域观察位置；站点参照坐标（D10 sites.csv）
+PV-163,point,PS018,站点 S018 玉皇顶,117.103265,36.257004,slope_class,class 2（5–10°）,slope class raster = 2,阈值 5/10/15/20/25/30/40°,PASS,复算坡度 6.4899°；可视域观察位置；站点参照坐标（D10 sites.csv）
+PV-164,point,PS018,站点 S018 玉皇顶,117.103265,36.257004,slope_tile_z11,class 4（源栅格 mode 重采样）,"class 4（11/1690/802 px(47,105)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；11/1690/802 px(47,105)"
+PV-165,point,PS018,站点 S018 玉皇顶,117.103265,36.257004,slope_tile_z12,class 2（源栅格 mode 重采样）,"class 2（12/3380/1604 px(95,210)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；12/3380/1604 px(95,210)"
+PV-166,point,PS018,站点 S018 玉皇顶,117.103265,36.257004,slope_tile_z13,class 2（源栅格 mode 重采样）,"class 2（13/6760/3209 px(191,164)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；13/6760/3209 px(191,164)"
+PV-167,point,PS018,站点 S018 玉皇顶,117.103265,36.257004,slope_tile_z14,class 2（源栅格 mode 重采样）,"class 2（14/13521/6419 px(127,72)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；14/13521/6419 px(127,72)"
+PV-168,point,PS018,站点 S018 玉皇顶,117.103265,36.257004,contour_consistency,|DEM − 最近等高线高程| ≤ 25 m（一个等高距）,DEM 1527.54 m；最近 C0409 = 1525.0 m；Δ=2.54 m；水平距离 2.3 m；包夹等高线 1525/1550 m 存在,25 m（含 30 m DEM 与 10 m 简化）,PASS,DEM 取 bilinear；等高距 25 m、计曲线每 100 m；数据范围 125–1525 m
+PV-169,point,PG046,站点 G046 瞻鲁台,117.105973,36.254342,elev_band,class 8（1400–1500 m，DEM bilinear=1464.37 m）,elevation raster class 8,阈值 200/400/600/800/1000/1200/1400/1500 m,PASS,"DEM 像元 (110,166)=1484.66 m；双线性=1464.37；可视域观察位置；站点参照坐标（D10 sites.csv）"
+PV-170,point,PG046,站点 G046 瞻鲁台,117.105973,36.254342,elev_tile_z11,class 8（源栅格 mode 重采样）,"class 8（11/1690/802 px(51,109)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 8 一致
+PV-171,point,PG046,站点 G046 瞻鲁台,117.105973,36.254342,elev_tile_z12,class 8（源栅格 mode 重采样）,"class 8（12/3380/1604 px(103,219)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 8 一致
+PV-172,point,PG046,站点 G046 瞻鲁台,117.105973,36.254342,elev_tile_z13,class 8（源栅格 mode 重采样）,"class 8（13/6760/3209 px(207,183)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 8 一致
+PV-173,point,PG046,站点 G046 瞻鲁台,117.105973,36.254342,elev_tile_z14,class 8（源栅格 mode 重采样）,"class 8（14/13521/6419 px(159,110)）",瓦片像元 == 源栅格 mode 重采样；与点所在分层核对,PASS,与点分层 class 8 一致
+PV-174,point,PG046,站点 G046 瞻鲁台,117.105973,36.254342,slope_deg,"Horn 3×3 复算 45.0449°（UTM 像元 (114,138)）",slope raster = 45.0449°,|Δ| ≤ 0.01°,PASS,D10 UTM50N 30 m DEM 独立 Horn(1981) 复算；可视域观察位置；站点参照坐标（D10 sites.csv）
+PV-175,point,PG046,站点 G046 瞻鲁台,117.105973,36.254342,slope_class,class 8（≥40°）,slope class raster = 8,阈值 5/10/15/20/25/30/40°,PASS,复算坡度 45.0449°；可视域观察位置；站点参照坐标（D10 sites.csv）
+PV-176,point,PG046,站点 G046 瞻鲁台,117.105973,36.254342,slope_tile_z11,class 8（源栅格 mode 重采样）,"class 8（11/1690/802 px(51,109)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；11/1690/802 px(51,109)"
+PV-177,point,PG046,站点 G046 瞻鲁台,117.105973,36.254342,slope_tile_z12,class 8（源栅格 mode 重采样）,"class 8（12/3380/1604 px(103,219)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；12/3380/1604 px(103,219)"
+PV-178,point,PG046,站点 G046 瞻鲁台,117.105973,36.254342,slope_tile_z13,class 8（源栅格 mode 重采样）,"class 8（13/6760/3209 px(207,183)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；13/6760/3209 px(207,183)"
+PV-179,point,PG046,站点 G046 瞻鲁台,117.105973,36.254342,slope_tile_z14,class 8（源栅格 mode 重采样）,"class 8（14/13521/6419 px(159,110)）",瓦片像元 == 源栅格 mode 重采样,PASS,"瓦片像元 == 源栅格 mode 重采样；14/13521/6419 px(159,110)"
+PV-180,point,PG046,站点 G046 瞻鲁台,117.105973,36.254342,contour_consistency,|DEM − 最近等高线高程| ≤ 25 m（一个等高距）,DEM 1464.37 m；最近 C0406 = 1450.0 m；Δ=14.37 m；水平距离 8.6 m；包夹等高线 1450/1475 m 存在,25 m（含 30 m DEM 与 10 m 简化）,PASS,DEM 取 bilinear；等高距 25 m、计曲线每 100 m；数据范围 125–1525 m
+PV-181,viewshed,S018,S018 玉皇顶,117.103265,36.257004,observer_position,"sites.csv S018 玉皇顶（117.103265, 36.257004）","params 117.103265, 36.257004；玉皇顶",经纬度一致（6 位小数）,PASS,观察位置取自 D10 站点参照坐标，不是碑刻单体位置
+PV-182,viewshed,S018,S018 玉皇顶,117.103265,36.257004,observer_utm,"OSR EPSG:4326→32650：E 509276.74, N 4012459.51","CSV：E 509276.74, N 4012459.51",≤ 0.01 m,PASS,投影 EPSG:32650（UTM 50N）
+PV-183,viewshed,S018,S018 玉皇顶,117.103265,36.257004,dem_ground,UTM DEM 双线性 1525.59 m,CSV dem_ground_m = 1525.59 m,≤ 0.01 m,PASS,"30 m DSM 地表值（EGM2008）；terrain_source=Copernicus GLO-30 30 m DEM (D10-B EPSG:32650 copy, EGM2008)"
+PV-184,viewshed,S018,S018 玉皇顶,117.103265,36.257004,observer_eye,dem_ground + 1.7 m = 1527.29 m,CSV observer_eye_elevation_m = 1527.29 m,≤ 0.01 m,PASS,观察者眼高 1.7 m
+PV-185,viewshed,S018,S018 玉皇顶,117.103265,36.257004,site_elevation_vs_dsm,D10 站点参考高程 1527.80 m,DSM 地表 1525.59 m；Δ=-2.21 m,记录差异（不参与判定）,INFO,站点参考高程与 30 m DSM 地表值口径不同（DSM 含植被/建筑表面），仅记录
+PV-186,viewshed,S018,S018 玉皇顶,117.103265,36.257004,visible_count,栅格像元=1 计数 6894,CSV 6894；manifest 6894,完全一致,PASS,Byte 栅格 301×445，可见=1
+PV-187,viewshed,S018,S018 玉皇顶,117.103265,36.257004,analyzed_count,栅格已分析（0/1）计数 70738,CSV 70738；invisible 63844；not_analyzed 63207,完全一致,PASS,total=133945 = visible+invisible+not_analyzed
+PV-188,viewshed,S018,S018 玉皇顶,117.103265,36.257004,visible_fraction,"round(visible/analyzed, 4) = 0.0975（9.75%）",CSV 0.0975；manifest 0.0975,≤ 0.0001,PASS,未分析像元不计入不可见
+PV-189,viewshed,S018,S018 玉皇顶,117.103265,36.257004,observer_cell,"观察位置所在像元 (104,129) 已分析且可见（值 1）",栅格值 1,= 1,PASS,视线起点位于观察者眼高 +1.7 m
+PV-190,viewshed,S018,S018 玉皇顶,117.103265,36.257004,not_analyzed_rule,全域 133945 像元：255 ⇔ 距离>5000 m 或 DEM NoData（违例 0）,违例 0；未分析 63207 像元,逐像元规则，0 违例,PASS,未分析（255）在瓦片中 alpha=0，不渲染、不计入不可见
+PV-191,viewshed,S018,S018 玉皇顶,117.103265,36.257004,los_sample,独立径向视线复算与栅格一致（可见 25 + 不可见 25）,一致 可见 25/25，不可见 25/25,一致率 100%（固定随机种子 20261217 起）,PASS,样本不一致 0 个；15 m 步长双线性、k=0.13、眼高/目标高 1.7 m、半径 5000 m
+PV-192,viewshed,S018,S018 玉皇顶,117.103265,36.257004,not_analyzed_sample,抽样 10 个 255 像元均满足 距离>5000 m 或 DEM NoData,符合 10/10,全部符合,PASS,未分析规则抽样核对
+PV-193,viewshed,G046,G046 瞻鲁台,117.105973,36.254342,observer_position,"sites.csv G046 瞻鲁台（117.105973, 36.254342）","params 117.105973, 36.254342；瞻鲁台",经纬度一致（6 位小数）,PASS,观察位置取自 D10 站点参照坐标，不是碑刻单体位置
+PV-194,viewshed,G046,G046 瞻鲁台,117.105973,36.254342,observer_utm,"OSR EPSG:4326→32650：E 509520.31, N 4012164.47","CSV：E 509520.31, N 4012164.47",≤ 0.01 m,PASS,投影 EPSG:32650（UTM 50N）
+PV-195,viewshed,G046,G046 瞻鲁台,117.105973,36.254342,dem_ground,UTM DEM 双线性 1461.06 m,CSV dem_ground_m = 1461.06 m,≤ 0.01 m,PASS,"30 m DSM 地表值（EGM2008）；terrain_source=Copernicus GLO-30 30 m DEM (D10-B EPSG:32650 copy, EGM2008)"
+PV-196,viewshed,G046,G046 瞻鲁台,117.105973,36.254342,observer_eye,dem_ground + 1.7 m = 1462.76 m,CSV observer_eye_elevation_m = 1462.76 m,≤ 0.01 m,PASS,观察者眼高 1.7 m
+PV-197,viewshed,G046,G046 瞻鲁台,117.105973,36.254342,site_elevation_vs_dsm,D10 站点参考高程 1464.40 m,DSM 地表 1461.06 m；Δ=-3.34 m,记录差异（不参与判定）,INFO,站点参考高程与 30 m DSM 地表值口径不同（DSM 含植被/建筑表面），仅记录
+PV-198,viewshed,G046,G046 瞻鲁台,117.105973,36.254342,visible_count,栅格像元=1 计数 8788,CSV 8788；manifest 8788,完全一致,PASS,Byte 栅格 301×445，可见=1
+PV-199,viewshed,G046,G046 瞻鲁台,117.105973,36.254342,analyzed_count,栅格已分析（0/1）计数 74577,CSV 74577；invisible 65789；not_analyzed 59368,完全一致,PASS,total=133945 = visible+invisible+not_analyzed
+PV-200,viewshed,G046,G046 瞻鲁台,117.105973,36.254342,visible_fraction,"round(visible/analyzed, 4) = 0.1178（11.78%）",CSV 0.1178；manifest 0.1178,≤ 0.0001,PASS,未分析像元不计入不可见
+PV-201,viewshed,G046,G046 瞻鲁台,117.105973,36.254342,observer_cell,"观察位置所在像元 (114,138) 已分析且可见（值 1）",栅格值 1,= 1,PASS,视线起点位于观察者眼高 +1.7 m
+PV-202,viewshed,G046,G046 瞻鲁台,117.105973,36.254342,not_analyzed_rule,全域 133945 像元：255 ⇔ 距离>5000 m 或 DEM NoData（违例 0）,违例 0；未分析 59368 像元,逐像元规则，0 违例,PASS,未分析（255）在瓦片中 alpha=0，不渲染、不计入不可见
+PV-203,viewshed,G046,G046 瞻鲁台,117.105973,36.254342,los_sample,独立径向视线复算与栅格一致（可见 25 + 不可见 25）,一致 可见 25/25，不可见 25/25,一致率 100%（固定随机种子 20261217 起）,PASS,样本不一致 0 个；15 m 步长双线性、k=0.13、眼高/目标高 1.7 m、半径 5000 m
+PV-204,viewshed,G046,G046 瞻鲁台,117.105973,36.254342,not_analyzed_sample,抽样 10 个 255 像元均满足 距离>5000 m 或 DEM NoData,符合 10/10,全部符合,PASS,未分析规则抽样核对
+PV-205,viewshed,S014,S014 南天门,117.098369,36.255489,observer_position,"sites.csv S014 南天门（117.098369, 36.255489）","params 117.098369, 36.255489；南天门",经纬度一致（6 位小数）,PASS,观察位置取自 D10 站点参照坐标，不是碑刻单体位置
+PV-206,viewshed,S014,S014 南天门,117.098369,36.255489,observer_utm,"OSR EPSG:4326→32650：E 508837.08, N 4012291.01","CSV：E 508837.08, N 4012291.01",≤ 0.01 m,PASS,投影 EPSG:32650（UTM 50N）
+PV-207,viewshed,S014,S014 南天门,117.098369,36.255489,dem_ground,UTM DEM 双线性 1425.37 m,CSV dem_ground_m = 1425.37 m,≤ 0.01 m,PASS,"30 m DSM 地表值（EGM2008）；terrain_source=Copernicus GLO-30 30 m DEM (D10-B EPSG:32650 copy, EGM2008)"
+PV-208,viewshed,S014,S014 南天门,117.098369,36.255489,observer_eye,dem_ground + 1.7 m = 1427.07 m,CSV observer_eye_elevation_m = 1427.07 m,≤ 0.01 m,PASS,观察者眼高 1.7 m
+PV-209,viewshed,S014,S014 南天门,117.098369,36.255489,site_elevation_vs_dsm,D10 站点参考高程 1425.50 m,DSM 地表 1425.37 m；Δ=-0.13 m,记录差异（不参与判定）,INFO,站点参考高程与 30 m DSM 地表值口径不同（DSM 含植被/建筑表面），仅记录
+PV-210,viewshed,S014,S014 南天门,117.098369,36.255489,visible_count,栅格像元=1 计数 537,CSV 537；manifest 537,完全一致,PASS,Byte 栅格 301×445，可见=1
+PV-211,viewshed,S014,S014 南天门,117.098369,36.255489,analyzed_count,栅格已分析（0/1）计数 68924,CSV 68924；invisible 68387；not_analyzed 65021,完全一致,PASS,total=133945 = visible+invisible+not_analyzed
+PV-212,viewshed,S014,S014 南天门,117.098369,36.255489,visible_fraction,"round(visible/analyzed, 4) = 0.0078（0.78%）",CSV 0.0078；manifest 0.0078,≤ 0.0001,PASS,未分析像元不计入不可见
+PV-213,viewshed,S014,S014 南天门,117.098369,36.255489,observer_cell,"观察位置所在像元 (109,115) 已分析且可见（值 1）",栅格值 1,= 1,PASS,视线起点位于观察者眼高 +1.7 m
+PV-214,viewshed,S014,S014 南天门,117.098369,36.255489,not_analyzed_rule,全域 133945 像元：255 ⇔ 距离>5000 m 或 DEM NoData（违例 0）,违例 0；未分析 65021 像元,逐像元规则，0 违例,PASS,未分析（255）在瓦片中 alpha=0，不渲染、不计入不可见
+PV-215,viewshed,S014,S014 南天门,117.098369,36.255489,los_sample,独立径向视线复算与栅格一致（可见 25 + 不可见 25）,一致 可见 25/25，不可见 25/25,一致率 100%（固定随机种子 20261217 起）,PASS,样本不一致 0 个；15 m 步长双线性、k=0.13、眼高/目标高 1.7 m、半径 5000 m
+PV-216,viewshed,S014,S014 南天门,117.098369,36.255489,not_analyzed_sample,抽样 10 个 255 像元均满足 距离>5000 m 或 DEM NoData,符合 10/10,全部符合,PASS,未分析规则抽样核对
+PV-217,viewshed,S010,S010 中天门,117.108326,36.241042,observer_position,"sites.csv S010 中天门（117.108326, 36.241042）","params 117.108326, 36.241042；中天门",经纬度一致（6 位小数）,PASS,观察位置取自 D10 站点参照坐标，不是碑刻单体位置
+PV-218,viewshed,S010,S010 中天门,117.108326,36.241042,observer_utm,"OSR EPSG:4326→32650：E 509733.37, N 4010689.51","CSV：E 509733.37, N 4010689.51",≤ 0.01 m,PASS,投影 EPSG:32650（UTM 50N）
+PV-219,viewshed,S010,S010 中天门,117.108326,36.241042,dem_ground,UTM DEM 双线性 820.22 m,CSV dem_ground_m = 820.22 m,≤ 0.01 m,PASS,"30 m DSM 地表值（EGM2008）；terrain_source=Copernicus GLO-30 30 m DEM (D10-B EPSG:32650 copy, EGM2008)"
+PV-220,viewshed,S010,S010 中天门,117.108326,36.241042,observer_eye,dem_ground + 1.7 m = 821.92 m,CSV observer_eye_elevation_m = 821.92 m,≤ 0.01 m,PASS,观察者眼高 1.7 m
+PV-221,viewshed,S010,S010 中天门,117.108326,36.241042,site_elevation_vs_dsm,D10 站点参考高程 819.30 m,DSM 地表 820.22 m；Δ=0.92 m,记录差异（不参与判定）,INFO,站点参考高程与 30 m DSM 地表值口径不同（DSM 含植被/建筑表面），仅记录
+PV-222,viewshed,S010,S010 中天门,117.108326,36.241042,visible_count,栅格像元=1 计数 1989,CSV 1989；manifest 1989,完全一致,PASS,Byte 栅格 301×445，可见=1
+PV-223,viewshed,S010,S010 中天门,117.108326,36.241042,analyzed_count,栅格已分析（0/1）计数 83763,CSV 83763；invisible 81774；not_analyzed 50182,完全一致,PASS,total=133945 = visible+invisible+not_analyzed
+PV-224,viewshed,S010,S010 中天门,117.108326,36.241042,visible_fraction,"round(visible/analyzed, 4) = 0.0237（2.37%）",CSV 0.0237；manifest 0.0237,≤ 0.0001,PASS,未分析像元不计入不可见
+PV-225,viewshed,S010,S010 中天门,117.108326,36.241042,observer_cell,"观察位置所在像元 (163,145) 已分析且可见（值 1）",栅格值 1,= 1,PASS,视线起点位于观察者眼高 +1.7 m
+PV-226,viewshed,S010,S010 中天门,117.108326,36.241042,not_analyzed_rule,全域 133945 像元：255 ⇔ 距离>5000 m 或 DEM NoData（违例 0）,违例 0；未分析 50182 像元,逐像元规则，0 违例,PASS,未分析（255）在瓦片中 alpha=0，不渲染、不计入不可见
+PV-227,viewshed,S010,S010 中天门,117.108326,36.241042,los_sample,独立径向视线复算与栅格一致（可见 25 + 不可见 25）,一致 可见 25/25，不可见 25/25,一致率 100%（固定随机种子 20261217 起）,PASS,样本不一致 0 个；15 m 步长双线性、k=0.13、眼高/目标高 1.7 m、半径 5000 m
+PV-228,viewshed,S010,S010 中天门,117.108326,36.241042,not_analyzed_sample,抽样 10 个 255 像元均满足 距离>5000 m 或 DEM NoData,符合 10/10,全部符合,PASS,未分析规则抽样核对
+PV-229,viewshed,S001,S001 岱庙,117.125082,36.194706,observer_position,"sites.csv S001 岱庙（117.125082, 36.194706）","params 117.125082, 36.194706；岱庙",经纬度一致（6 位小数）,PASS,观察位置取自 D10 站点参照坐标，不是碑刻单体位置
+PV-230,viewshed,S001,S001 岱庙,117.125082,36.194706,observer_utm,"OSR EPSG:4326→32650：E 511245.57, N 4005551.80","CSV：E 511245.57, N 4005551.80",≤ 0.01 m,PASS,投影 EPSG:32650（UTM 50N）
+PV-231,viewshed,S001,S001 岱庙,117.125082,36.194706,dem_ground,UTM DEM 双线性 153.17 m,CSV dem_ground_m = 153.17 m,≤ 0.01 m,PASS,"30 m DSM 地表值（EGM2008）；terrain_source=Copernicus GLO-30 30 m DEM (D10-B EPSG:32650 copy, EGM2008)"
+PV-232,viewshed,S001,S001 岱庙,117.125082,36.194706,observer_eye,dem_ground + 1.7 m = 154.87 m,CSV observer_eye_elevation_m = 154.87 m,≤ 0.01 m,PASS,观察者眼高 1.7 m
+PV-233,viewshed,S001,S001 岱庙,117.125082,36.194706,site_elevation_vs_dsm,D10 站点参考高程 153.40 m,DSM 地表 153.17 m；Δ=-0.23 m,记录差异（不参与判定）,INFO,站点参考高程与 30 m DSM 地表值口径不同（DSM 含植被/建筑表面），仅记录
+PV-234,viewshed,S001,S001 岱庙,117.125082,36.194706,visible_count,栅格像元=1 计数 6095,CSV 6095；manifest 6095,完全一致,PASS,Byte 栅格 301×445，可见=1
+PV-235,viewshed,S001,S001 岱庙,117.125082,36.194706,analyzed_count,栅格已分析（0/1）计数 66651,CSV 66651；invisible 60556；not_analyzed 67294,完全一致,PASS,total=133945 = visible+invisible+not_analyzed
+PV-236,viewshed,S001,S001 岱庙,117.125082,36.194706,visible_fraction,"round(visible/analyzed, 4) = 0.0914（9.14%）",CSV 0.0914；manifest 0.0914,≤ 0.0001,PASS,未分析像元不计入不可见
+PV-237,viewshed,S001,S001 岱庙,117.125082,36.194706,observer_cell,"观察位置所在像元 (334,195) 已分析且可见（值 1）",栅格值 1,= 1,PASS,视线起点位于观察者眼高 +1.7 m
+PV-238,viewshed,S001,S001 岱庙,117.125082,36.194706,not_analyzed_rule,全域 133945 像元：255 ⇔ 距离>5000 m 或 DEM NoData（违例 0）,违例 0；未分析 67294 像元,逐像元规则，0 违例,PASS,未分析（255）在瓦片中 alpha=0，不渲染、不计入不可见
+PV-239,viewshed,S001,S001 岱庙,117.125082,36.194706,los_sample,独立径向视线复算与栅格一致（可见 25 + 不可见 25）,一致 可见 25/25，不可见 25/25,一致率 100%（固定随机种子 20261217 起）,PASS,样本不一致 0 个；15 m 步长双线性、k=0.13、眼高/目标高 1.7 m、半径 5000 m
+PV-240,viewshed,S001,S001 岱庙,117.125082,36.194706,not_analyzed_sample,抽样 10 个 255 像元均满足 距离>5000 m 或 DEM NoData,符合 10/10,全部符合,PASS,未分析规则抽样核对
+PV-241,resource,d11b-elevation-tiles,thematic_layer,,,sha256_bytes,84656 B，sha256 6674c2f18e578ed1,目录 81 张瓦片，84656 B，digest 6674c2f18e578ed1,完全一致,PASS,data/spatial/layers/elevation
+PV-242,resource,d11b-elevation-bands-raster,data,,,sha256_bytes,9865 B，sha256 bc54f6e3d8b23a9d,9865 B，sha256 bc54f6e3d8b23a9d,完全一致,PASS,data/spatial/layers/elevation/elevation_bands_4326.tif
+PV-243,resource,d11b-slope-tiles,thematic_layer,,,sha256_bytes,249346 B，sha256 ef6b38dc25ca0ad9,目录 81 张瓦片，249346 B，digest ef6b38dc25ca0ad9,完全一致,PASS,data/spatial/layers/slope
+PV-244,resource,d11b-slope-degrees-raster,data,,,sha256_bytes,437194 B，sha256 9d7d8d7a82174db4,437194 B，sha256 9d7d8d7a82174db4,完全一致,PASS,data/spatial/layers/slope/slope_degrees_utm50n.tif
+PV-245,resource,d11b-slope-classes-raster,data,,,sha256_bytes,32928 B，sha256 ba3aab3a87c63e60,32928 B，sha256 ba3aab3a87c63e60,完全一致,PASS,data/spatial/layers/slope/slope_classes_utm50n.tif
+PV-246,resource,d11b-contours-geojson,thematic_layer,,,sha256_bytes,506239 B，sha256 ed4ab0232ef28638,506239 B，sha256 ed4ab0232ef28638,完全一致,PASS,data/spatial/layers/contours.geojson
+PV-247,resource,d11b-hotspots-geojson,thematic_layer,,,sha256_bytes,24933 B，sha256 c958c06b15808193,24933 B，sha256 c958c06b15808193,完全一致,PASS,data/spatial/layers/hotspots.geojson
+PV-248,resource,d11b-hotspot-sites-csv,data,,,sha256_bytes,6219 B，sha256 192be287314459e7,6219 B，sha256 192be287314459e7,完全一致,PASS,data/spatial/layers/hotspot_sites.csv
+PV-249,resource,d11b-hotspot-summary-json,data,,,sha256_bytes,6239 B，sha256 bf0a5e140b4dad0e,6239 B，sha256 bf0a5e140b4dad0e,完全一致,PASS,data/spatial/layers/hotspot_summary.json
+PV-250,resource,d11b-viewshed-S018-tiles,thematic_layer,,,sha256_bytes,48711 B，sha256 fed358f78c9ae16c,目录 81 张瓦片，48711 B，digest fed358f78c9ae16c,完全一致,PASS,data/spatial/layers/viewshed/S018
+PV-251,resource,d11b-viewshed-S018-raster,data,,,sha256_bytes,7277 B，sha256 1f4c8df311440041,7277 B，sha256 1f4c8df311440041,完全一致,PASS,data/spatial/layers/viewshed/S018/viewshed_S018_utm50n.tif
+PV-252,resource,d11b-viewshed-G046-tiles,thematic_layer,,,sha256_bytes,54273 B，sha256 66c2544591e96a06,目录 81 张瓦片，54273 B，digest 66c2544591e96a06,完全一致,PASS,data/spatial/layers/viewshed/G046
+PV-253,resource,d11b-viewshed-G046-raster,data,,,sha256_bytes,7929 B，sha256 8fda862ac3ea7d2c,7929 B，sha256 8fda862ac3ea7d2c,完全一致,PASS,data/spatial/layers/viewshed/G046/viewshed_G046_utm50n.tif
+PV-254,resource,d11b-viewshed-S014-tiles,thematic_layer,,,sha256_bytes,43651 B，sha256 f4eef78b9612efbb,目录 81 张瓦片，43651 B，digest f4eef78b9612efbb,完全一致,PASS,data/spatial/layers/viewshed/S014
+PV-255,resource,d11b-viewshed-S014-raster,data,,,sha256_bytes,6311 B，sha256 34ffff593e57bc2c,6311 B，sha256 34ffff593e57bc2c,完全一致,PASS,data/spatial/layers/viewshed/S014/viewshed_S014_utm50n.tif
+PV-256,resource,d11b-viewshed-S010-tiles,thematic_layer,,,sha256_bytes,48615 B，sha256 5dac9456201b9d5c,目录 81 张瓦片，48615 B，digest 5dac9456201b9d5c,完全一致,PASS,data/spatial/layers/viewshed/S010
+PV-257,resource,d11b-viewshed-S010-raster,data,,,sha256_bytes,6784 B，sha256 5441245c065bf7c6,6784 B，sha256 5441245c065bf7c6,完全一致,PASS,data/spatial/layers/viewshed/S010/viewshed_S010_utm50n.tif
+PV-258,resource,d11b-viewshed-S001-tiles,thematic_layer,,,sha256_bytes,49144 B，sha256 011be6b84d29f281,目录 81 张瓦片，49144 B，digest 011be6b84d29f281,完全一致,PASS,data/spatial/layers/viewshed/S001
+PV-259,resource,d11b-viewshed-S001-raster,data,,,sha256_bytes,7533 B，sha256 f101a33ad5566266,7533 B，sha256 f101a33ad5566266,完全一致,PASS,data/spatial/layers/viewshed/S001/viewshed_S001_utm50n.tif
+PV-260,resource,d11b-viewshed-parameters-csv,data,,,sha256_bytes,3407 B，sha256 e73a3e610d40e214,3407 B，sha256 e73a3e610d40e214,完全一致,PASS,data/spatial/viewshed_parameters.csv
+PV-261,resource,d11b-reliability-geojson,thematic_layer,,,sha256_bytes,65958 B，sha256 012ea9f54496bf10,65958 B，sha256 012ea9f54496bf10,完全一致,PASS,data/spatial/layers/location_reliability.geojson
+PV-262,resource,d11b-reliability-unlocated-csv,data,,,sha256_bytes,1067 B，sha256 c523e1889a085e3d,1067 B，sha256 c523e1889a085e3d,完全一致,PASS,data/spatial/layers/location_reliability_unlocated.csv
+PV-263,resource,d11b-reliability-unmapped-records-csv,data,,,sha256_bytes,6126 B，sha256 4b14918cfcce1bd2,6126 B，sha256 4b14918cfcce1bd2,完全一致,PASS,data/spatial/layers/location_reliability_unmapped_records.csv
+PV-264,manifest,contours,等高线分级,,,contours.zoom_behavior,index minzoom 11/maxzoom 14；intermediate minzoom 13/maxzoom 14,index 11–14；intermediate 13–14,与模块常量 CONTOUR_INTERMEDIATE_MINZOOM=13 一致（模块测试 T15）,PASS,z11–z12 隐藏 25 m 首曲线，仅显示 100 m 计曲线；数据文件未改动
+PV-265,manifest,hotspots,热点缩放半径,,,hotspots.zoom_behavior.radius_scale,z11 0.5，z12 0.65，z13 1.0（z≥13 为 1.0）,z11 0.5，z12 0.65，z13 1.0,与模块常量 HOTSPOT_RADIUS_SCALE 一致（模块测试 T16）,PASS,只缩放 circle-radius，不聚合并保留全部 46 组热点
+PV-266,manifest,global,zoom_behavior 顶层说明,,,zoom_behavior,raster_layers / contours / hotspots / viewshed / basemap,raster_layers、contours、hotspots、viewshed、basemap,五类说明齐全,PASS,viewshed loaded_variants=active_only
+PV-267,manifest,data,数据与 D11 一致,,,resources_unchanged_vs_D11,23/23 资源 sha256 与 bytes 与 D11 清单一致,23/23 一致,完全一致,PASS,D12 只改清单说明与模块显示层，不改瓦片/矢量/栅格数据（精度未变）
+PV-268,manifest,contours,等高线要素,,,contour_inventory,410 条（66 计 + 344 首）、19348 顶点、25 m 间距、仅 25 的倍数,410 条（66 计 + 344 首）、19348 顶点、非 25 倍数 0 条,完全一致,PASS,Legend 计数与要素一致
+PV-269,manifest,contours,计曲线标记,,,contour_index_rule,is_index ⇔ 高程为 100 的倍数 ⇔ kind=index,不符合 0 条,逐要素 0 例外,PASS,每 100 m 计曲线、每 25 m 首曲线
+PV-270,precision,viewshed,视点参数一致性,,,viewshed_parameters,5 行参数一致：半径 5000 m、步长 15 m、眼高/目标高 1.7 m、k=0.13、R=6371000 m、格网 30 m,5 行，一致,逐行一致,PASS,方法：radial_line_of_sight_bilinear_15m_earth_curvature
+PV-271,precision,terrain,DSM 分辨率与限制说明,,,dsm_resolution,Copernicus GLO-30 30 m DSM，EGM2008，含植被/建筑表面,contours 由 UTM50N 30 m DEM 生成（25 m 等高距、10 m 简化）；elevation/slope/viewshed 均由同一 30 m DSM 派生,参数与 manifest/参数表一致,PASS,植被/建筑仅体现为 DSM 表面高程，未单独建模；地形遮挡结论受 30 m 分辨率与 15 m 射线步长限制

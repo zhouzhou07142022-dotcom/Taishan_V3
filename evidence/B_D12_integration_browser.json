@@ -1,0 +1,684 @@
+{
+  "label": "D12_B_integration",
+  "startedAt": "2026-12-17T13:42:07.553Z",
+  "normal": {
+    "boot": {
+      "ready": true,
+      "error": null,
+      "hasMap": true
+    },
+    "initial": {
+      "fault": "",
+      "baseUrlUsed": "http://127.0.0.1:8767/",
+      "ready": true,
+      "registrationOk": true,
+      "attached": true,
+      "moduleLayersPresent": [
+        "d11b-elevation",
+        "d11b-slope",
+        "d11b-contours-intermediate",
+        "d11b-contours-index",
+        "d11b-hotspots-halo",
+        "d11b-hotspots-core",
+        "d11b-reliability-halo",
+        "d11b-reliability",
+        "d11b-viewshed-S018",
+        "d11b-viewshed-G046",
+        "d11b-viewshed-S014",
+        "d11b-viewshed-S010",
+        "d11b-viewshed-S001"
+      ],
+      "hostLayersPresent": [
+        "host-background",
+        "host-study-boundary"
+      ],
+      "moduleLayerCount": 13,
+      "sourceCount": 11,
+      "layerCount": 15,
+      "mapSize": [
+        1040,
+        900
+      ],
+      "zoom": 13.1,
+      "styleReloads": 0,
+      "styleName": "host-v1",
+      "visible": {
+        "elevation": true,
+        "slope": true,
+        "contours": true,
+        "hotspots": true,
+        "viewshed": true,
+        "location_reliability": true
+      },
+      "activeViewshed": "S018",
+      "contoursIntermediateMinzoom": 13,
+      "rendered": {
+        "contours_index": 79,
+        "contours_intermediate": 248,
+        "hotspots": 42,
+        "reliability": 99
+      },
+      "cssLoaded": true,
+      "cssLinks": 1,
+      "navCtrlPosition": "absolute",
+      "navCtrlBox": [
+        1001,
+        0,
+        39,
+        97
+      ],
+      "navCtrlPositioned": true,
+      "legendCounts": {
+        "elevation": 9,
+        "slope": 8,
+        "contours": 2,
+        "hotspots": 5,
+        "viewshed": 3,
+        "reliability": 2
+      },
+      "legendReliabilityText": "B08定位可靠性可视化B 级 · 实心圆（可靠定位点）（68 个）C 级 · 空心圆（近似/示意定位点）（43 个）B 实心圆=可靠定位点；C 空心圆=近似/示意定位点，不表示精确点位。未落图站点 5 个（G013、G077、G086、G087、G096），未落图中路记录 22 条，清单见 location_reliability_unlocated.csv / location_reliability_unmapped_records.csv；空坐标保持为空，绝不填 0。",
+      "eventCount": 0,
+      "lastEvent": null
+    },
+    "shots": [
+      "screenshots/B_D12_integration_01_overview.png",
+      "screenshots/B_D12_integration_02_zoom11_lod.png"
+    ],
+    "toggleChecks": [
+      {
+        "layer": "elevation",
+        "hiddenOk": true,
+        "shownOk": true,
+        "expectShown": [
+          "visible"
+        ],
+        "raw": {
+          "hidden": [
+            "none"
+          ],
+          "shown": [
+            "visible"
+          ]
+        }
+      },
+      {
+        "layer": "slope",
+        "hiddenOk": true,
+        "shownOk": true,
+        "expectShown": [
+          "visible"
+        ],
+        "raw": {
+          "hidden": [
+            "none"
+          ],
+          "shown": [
+            "visible"
+          ]
+        }
+      },
+      {
+        "layer": "contours",
+        "hiddenOk": true,
+        "shownOk": true,
+        "expectShown": [
+          "visible",
+          "visible"
+        ],
+        "raw": {
+          "hidden": [
+            "none",
+            "none"
+          ],
+          "shown": [
+            "visible",
+            "visible"
+          ]
+        }
+      },
+      {
+        "layer": "hotspots",
+        "hiddenOk": true,
+        "shownOk": true,
+        "expectShown": [
+          "visible",
+          "visible"
+        ],
+        "raw": {
+          "hidden": [
+            "none",
+            "none"
+          ],
+          "shown": [
+            "visible",
+            "visible"
+          ]
+        }
+      },
+      {
+        "layer": "viewshed",
+        "hiddenOk": true,
+        "shownOk": true,
+        "expectShown": [
+          "visible",
+          "none",
+          "none",
+          "none",
+          "none"
+        ],
+        "raw": {
+          "hidden": [
+            "none",
+            "none",
+            "none",
+            "none",
+            "none"
+          ],
+          "shown": [
+            "visible",
+            "none",
+            "none",
+            "none",
+            "none"
+          ]
+        }
+      },
+      {
+        "layer": "location_reliability",
+        "hiddenOk": true,
+        "shownOk": true,
+        "expectShown": [
+          "visible",
+          "visible"
+        ],
+        "raw": {
+          "hidden": [
+            "none",
+            "none"
+          ],
+          "shown": [
+            "visible",
+            "visible"
+          ]
+        }
+      }
+    ],
+    "viewshedSwitch": {
+      "g046": {
+        "S018": "none",
+        "G046": "visible",
+        "state": "G046"
+      },
+      "back": {
+        "S018": "visible",
+        "G046": "none",
+        "state": "S018"
+      }
+    },
+    "selection": {
+      "afterHotspot": {
+        "hotspotId": "HS01",
+        "siteId": "S001"
+      },
+      "afterSite": {
+        "hotspotId": "HS01",
+        "siteId": "S001"
+      },
+      "eventCount": 14,
+      "lastEvent": {
+        "type": "HOST_VIEWSHED_SWITCH",
+        "viewpointId": "S018",
+        "origin": "host-ui"
+      }
+    },
+    "contourLod": {
+      "z11.2": {
+        "zoom": 11.2,
+        "intermediateMinzoom": 13,
+        "rendered_index": 78,
+        "rendered_intermediate": 0,
+        "hud": "缩放 z11.2 · 等高线：仅 100 m 计曲线（首曲线 z≥13 显示） · 可视域：S018 · 缩放半径：仅缩放圆点，不聚合"
+      },
+      "z13.2": {
+        "zoom": 13.2,
+        "intermediateMinzoom": 13,
+        "rendered_index": 77,
+        "rendered_intermediate": 232,
+        "hud": "缩放 z13.2 · 等高线：计曲线 + 25 m 首曲线 · 可视域：S018 · 缩放半径：仅缩放圆点，不聚合"
+      }
+    },
+    "styleReload": {
+      "reloadOk": true,
+      "before": {
+        "styleName": "host-v1",
+        "moduleLayerCount": 13,
+        "hostLayersPresent": [
+          "host-background",
+          "host-study-boundary"
+        ],
+        "totalLayers": 15,
+        "totalSources": 11,
+        "visible": {
+          "elevation": true,
+          "slope": true,
+          "contours": true,
+          "hotspots": true,
+          "viewshed": true,
+          "location_reliability": true
+        }
+      },
+      "after": {
+        "fault": "",
+        "baseUrlUsed": "http://127.0.0.1:8767/",
+        "ready": true,
+        "registrationOk": true,
+        "attached": true,
+        "moduleLayersPresent": [
+          "d11b-elevation",
+          "d11b-slope",
+          "d11b-contours-intermediate",
+          "d11b-contours-index",
+          "d11b-hotspots-halo",
+          "d11b-hotspots-core",
+          "d11b-reliability-halo",
+          "d11b-reliability",
+          "d11b-viewshed-S018",
+          "d11b-viewshed-G046",
+          "d11b-viewshed-S014",
+          "d11b-viewshed-S010",
+          "d11b-viewshed-S001"
+        ],
+        "hostLayersPresent": [
+          "host-background",
+          "host-study-boundary"
+        ],
+        "moduleLayerCount": 13,
+        "sourceCount": 11,
+        "layerCount": 15,
+        "mapSize": [
+          1040,
+          900
+        ],
+        "zoom": 13.2,
+        "styleReloads": 1,
+        "styleName": "host-v2",
+        "visible": {
+          "elevation": true,
+          "slope": true,
+          "contours": true,
+          "hotspots": true,
+          "viewshed": true,
+          "location_reliability": true
+        },
+        "activeViewshed": "S018",
+        "contoursIntermediateMinzoom": 13,
+        "rendered": {
+          "contours_index": 77,
+          "contours_intermediate": 232,
+          "hotspots": 40,
+          "reliability": 86
+        },
+        "cssLoaded": true,
+        "cssLinks": 1,
+        "navCtrlPosition": "absolute",
+        "navCtrlBox": [
+          1001,
+          0,
+          39,
+          97
+        ],
+        "navCtrlPositioned": true,
+        "legendCounts": {
+          "elevation": 9,
+          "slope": 8,
+          "contours": 2,
+          "hotspots": 5,
+          "viewshed": 3,
+          "reliability": 2
+        },
+        "legendReliabilityText": "B08定位可靠性可视化B 级 · 实心圆（可靠定位点）（68 个）C 级 · 空心圆（近似/示意定位点）（43 个）B 实心圆=可靠定位点；C 空心圆=近似/示意定位点，不表示精确点位。未落图站点 5 个（G013、G077、G086、G087、G096），未落图中路记录 22 条，清单见 location_reliability_unlocated.csv / location_reliability_unmapped_records.csv；空坐标保持为空，绝不填 0。",
+        "eventCount": 15,
+        "lastEvent": {
+          "type": "HOST_STYLE_RELOAD",
+          "theme": "v2",
+          "origin": "host-ui"
+        }
+      },
+      "shots": [
+        "screenshots/B_D12_integration_03_style_reload.png"
+      ]
+    },
+    "afterReloadToggle": {
+      "off": "none",
+      "on": "visible"
+    },
+    "destroyAndReattach": {
+      "afterDestroy": {
+        "moduleLayerCount": 0,
+        "hostLayersPresent": [
+          "host-background",
+          "host-study-boundary"
+        ],
+        "attached": false
+      },
+      "fixed": true,
+      "afterReattach": {
+        "moduleLayerCount": 13,
+        "hostLayersPresent": [
+          "host-background",
+          "host-study-boundary"
+        ],
+        "attached": true,
+        "layerCount": 15,
+        "sourceCount": 11
+      }
+    },
+    "network": {
+      "responses": 232,
+      "png": 224,
+      "status404": 0,
+      "failed": 16,
+      "failedByError": {
+        "net::ERR_ABORTED": 16
+      },
+      "failedSample": [
+        {
+          "url": "http://127.0.0.1:8767/data/spatial/layers/viewshed/G046/14/13522/6420.png",
+          "err": "net::ERR_ABORTED",
+          "t": 1797514940802
+        },
+        {
+          "url": "http://127.0.0.1:8767/data/spatial/layers/viewshed/G046/14/13520/6420.png",
+          "err": "net::ERR_ABORTED",
+          "t": 1797514940803
+        },
+        {
+          "url": "http://127.0.0.1:8767/data/spatial/layers/viewshed/G046/14/13521/6419.png",
+          "err": "net::ERR_ABORTED",
+          "t": 1797514940804
+        },
+        {
+          "url": "http://127.0.0.1:8767/data/spatial/layers/viewshed/G046/14/13522/6421.png",
+          "err": "net::ERR_ABORTED",
+          "t": 1797514940804
+        },
+        {
+          "url": "http://127.0.0.1:8767/data/spatial/layers/viewshed/G046/14/13520/6421.png",
+          "err": "net::ERR_ABORTED",
+          "t": 1797514940804
+        },
+        {
+          "url": "http://127.0.0.1:8767/data/spatial/layers/viewshed/G046/14/13522/6419.png",
+          "err": "net::ERR_ABORTED",
+          "t": 1797514940804
+        },
+        {
+          "url": "http://127.0.0.1:8767/data/spatial/layers/viewshed/G046/14/13520/6419.png",
+          "err": "net::ERR_ABORTED",
+          "t": 1797514940805
+        },
+        {
+          "url": "http://127.0.0.1:8767/data/spatial/layers/viewshed/G046/14/13521/6422.png",
+          "err": "net::ERR_ABORTED",
+          "t": 1797514940805
+        },
+        {
+          "url": "http://127.0.0.1:8767/data/spatial/layers/viewshed/G046/14/13523/6420.png",
+          "err": "net::ERR_ABORTED",
+          "t": 1797514940805
+        },
+        {
+          "url": "http://127.0.0.1:8767/data/spatial/layers/viewshed/G046/14/13519/6420.png",
+          "err": "net::ERR_ABORTED",
+          "t": 1797514940806
+        }
+      ]
+    },
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  "faults": {
+    "zeroHeight": {
+      "boot": {
+        "ready": true,
+        "error": null,
+        "hasMap": true
+      },
+      "before": {
+        "mapSize": [
+          0,
+          0
+        ],
+        "moduleLayerCount": 13,
+        "zoom": 13.1,
+        "pngRequests": 18
+      },
+      "afterFix": {
+        "mapSize": [
+          1040,
+          900
+        ],
+        "moduleLayerCount": 13,
+        "zoom": 13.1,
+        "pngRequests": 75,
+        "rendered": {
+          "contours_index": 79,
+          "contours_intermediate": 248,
+          "hotspots": 42,
+          "reliability": 99
+        }
+      },
+      "shots": [
+        "screenshots/B_D12_integration_04_fault_zero_height.png",
+        "screenshots/B_D12_integration_05_fault_zero_height_fixed.png"
+      ],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    "noCss": {
+      "before": {
+        "cssLoaded": false,
+        "cssLinks": 0,
+        "navCtrlPosition": "static",
+        "navCtrlBox": [
+          0,
+          905,
+          1040,
+          20
+        ],
+        "navCtrlPositioned": false,
+        "mapSize": [
+          1040,
+          900
+        ],
+        "moduleLayerCount": 13
+      },
+      "afterFix": {
+        "cssLoaded": true,
+        "cssLinks": 1,
+        "navCtrlPosition": "absolute",
+        "navCtrlBox": [
+          1001,
+          0,
+          39,
+          97
+        ],
+        "navCtrlPositioned": true
+      },
+      "shots": [
+        "screenshots/B_D12_integration_06_fault_no_css.png",
+        "screenshots/B_D12_integration_07_fault_no_css_fixed.png"
+      ],
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    "badBaseUrl": {
+      "before": {
+        "baseUrl": "http://127.0.0.1:8767/modules/spatial/layers/",
+        "moduleLayerCount": 13,
+        "pngRequests": 72,
+        "png404": 72,
+        "failedRequests": 0,
+        "sample404": [
+          "http://127.0.0.1:8767/modules/spatial/layers/data/spatial/layers/elevation/14/13521/6420.png",
+          "http://127.0.0.1:8767/modules/spatial/layers/data/spatial/layers/elevation/14/13521/6421.png",
+          "http://127.0.0.1:8767/modules/spatial/layers/data/spatial/layers/elevation/14/13522/6421.png"
+        ]
+      },
+      "afterFix": {
+        "fixed": true,
+        "baseUrl": "http://127.0.0.1:8767/",
+        "moduleLayerCount": 13,
+        "pngRequests": 75,
+        "png404": 0,
+        "failedRequests": 0,
+        "rendered": {
+          "contours_index": 79,
+          "contours_intermediate": 248,
+          "hotspots": 42,
+          "reliability": 99
+        },
+        "pngStatuses": [
+          200
+        ]
+      },
+      "shots": [
+        "screenshots/B_D12_integration_08_fault_bad_baseurl.png",
+        "screenshots/B_D12_integration_09_fault_bad_baseurl_fixed.png"
+      ],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (File not found) @ http://127.0.0.1:8767/modules/spatial/layers/data/spatial/layers/elevation/14/13521/6420.png:0",
+        "Failed to load resource: the server responded with a status of 404 (File not found) @ http://127.0.0.1:8767/modules/spatial/layers/data/spatial/layers/elevation/14/13521/6421.png:0",
+        "Failed to load resource: the server responded with a status of 404 (File not found) @ http://127.0.0.1:8767/modules/spatial/layers/data/spatial/layers/elevation/14/13522/6421.png:0",
+        "Failed to load resource: the server responded with a status of 404 (File not found) @ http://127.0.0.1:8767/modules/spatial/layers/data/spatial/layers/elevation/14/13521/6419.png:0",
+        "Failed to load resource: the server responded with a status of 404 (File not found) @ http://127.0.0.1:8767/modules/spatial/layers/data/spatial/layers/elevation/14/13522/6420.png:0"
+      ],
+      "pageErrors": []
+    }
+  },
+  "ab": {
+    "done": true,
+    "result": {
+      "d11": {
+        "pkg": "D11_B",
+        "modVersion": "1.0.0-d11",
+        "before": {
+          "label": "before",
+          "layersPresent": [
+            "d11b-elevation",
+            "d11b-slope",
+            "d11b-contours-intermediate",
+            "d11b-contours-index",
+            "d11b-hotspots-halo",
+            "d11b-hotspots-core",
+            "d11b-reliability-halo",
+            "d11b-reliability",
+            "d11b-viewshed-S018",
+            "d11b-viewshed-G046",
+            "d11b-viewshed-S014",
+            "d11b-viewshed-S010",
+            "d11b-viewshed-S001"
+          ],
+          "layersPresentCount": 13,
+          "moduleLayersInStyle": 13,
+          "moduleSourcesInStyle": 10,
+          "hostLayersPresent": [
+            "host-background",
+            "host-study-boundary"
+          ],
+          "totalLayers": 15,
+          "totalSources": 11,
+          "attached": true
+        },
+        "after": {
+          "label": "after",
+          "layersPresent": [],
+          "layersPresentCount": 0,
+          "moduleLayersInStyle": 0,
+          "moduleSourcesInStyle": 0,
+          "hostLayersPresent": [
+            "host-background",
+            "host-study-boundary"
+          ],
+          "totalLayers": 2,
+          "totalSources": 1,
+          "attached": true
+        },
+        "error": null,
+        "hasDestroy": false
+      },
+      "d12": {
+        "pkg": "D12_B",
+        "modVersion": "1.1.0-d12",
+        "before": {
+          "label": "before",
+          "layersPresent": [
+            "d11b-elevation",
+            "d11b-slope",
+            "d11b-contours-intermediate",
+            "d11b-contours-index",
+            "d11b-hotspots-halo",
+            "d11b-hotspots-core",
+            "d11b-reliability-halo",
+            "d11b-reliability",
+            "d11b-viewshed-S018",
+            "d11b-viewshed-G046",
+            "d11b-viewshed-S014",
+            "d11b-viewshed-S010",
+            "d11b-viewshed-S001"
+          ],
+          "layersPresentCount": 13,
+          "moduleLayersInStyle": 13,
+          "moduleSourcesInStyle": 10,
+          "hostLayersPresent": [
+            "host-background",
+            "host-study-boundary"
+          ],
+          "totalLayers": 15,
+          "totalSources": 11,
+          "attached": true
+        },
+        "after": {
+          "label": "after",
+          "layersPresent": [
+            "d11b-elevation",
+            "d11b-slope",
+            "d11b-contours-intermediate",
+            "d11b-contours-index",
+            "d11b-hotspots-halo",
+            "d11b-hotspots-core",
+            "d11b-reliability-halo",
+            "d11b-reliability",
+            "d11b-viewshed-S018",
+            "d11b-viewshed-G046",
+            "d11b-viewshed-S014",
+            "d11b-viewshed-S010",
+            "d11b-viewshed-S001"
+          ],
+          "layersPresentCount": 13,
+          "moduleLayersInStyle": 13,
+          "moduleSourcesInStyle": 10,
+          "hostLayersPresent": [
+            "host-background",
+            "host-study-boundary"
+          ],
+          "totalLayers": 15,
+          "totalSources": 11,
+          "attached": true
+        },
+        "error": null,
+        "hasDestroy": true
+      }
+    },
+    "shot": "screenshots/B_D12_integration_10_d11_vs_d12_style_reload.png",
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  "consoleErrors": [
+    "[bad-baseurl] Failed to load resource: the server responded with a status of 404 (File not found) @ http://127.0.0.1:8767/modules/spatial/layers/data/spatial/layers/elevation/14/13521/6420.png:0",
+    "[bad-baseurl] Failed to load resource: the server responded with a status of 404 (File not found) @ http://127.0.0.1:8767/modules/spatial/layers/data/spatial/layers/elevation/14/13521/6421.png:0",
+    "[bad-baseurl] Failed to load resource: the server responded with a status of 404 (File not found) @ http://127.0.0.1:8767/modules/spatial/layers/data/spatial/layers/elevation/14/13522/6421.png:0"
+  ],
+  "pageErrors": [],
+  "finishedAt": "2026-12-17T13:43:13.448Z"
+}

@@ -1,0 +1,9 @@
+D12 layer validation: 271 checks, pass=266 fail=0 info=5 (3.6s)
+  [point] total=180 pass=180 fail=0 info=0
+  [viewshed] total=60 pass=55 fail=0 info=5
+  [resource] total=23 pass=23 fail=0 info=0
+  [manifest] total=6 pass=6 fail=0 info=0
+  [precision] total=2 pass=2 fail=0 info=0
+  resources matched: 23/23
+  csv: D12_B\docs\B_D12_layer_validation.csv
+  json: D12_B\evidence\B_D12_layer_validation.json

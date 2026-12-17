@@ -1,15 +1,18 @@
 /**
- * D11-B 空间专题图层组件（modules/spatial/layers/index.js）
+ * D11-B / D12-B 空间专题图层组件（modules/spatial/layers/index.js）
  *
  * 职责：消费 B 端图层资源清单（data/spatial/layers/manifest.json）与六项图层数据，
  * 构建 MapLibre 栅格/矢量源与样式，注册到 C 端地图或在独立原型中挂载，
  * 通过 context.state / dispatch 与宿主同步图层开关、透明度、当前可视域视点与选中对象。
  * 约定：不依赖打包器、在线 glyphs 或在线字体；MapLibre 由 context.maplibregl 注入或页面全局提供；
  *      模块内不持有第二份全局状态。
+ * D12 更新（1.1.0-d12）：① 等高线分级加载——首曲线 minzoom 由 manifest zoom_behavior 控制（默认 13），
+ *      z11–z12 仅显示 100 m 计曲线，数据与精度不变；② 热点半径按缩放级别缩放（11→0.5、12→0.65、13+→1.0），
+ *      减轻低缩放重叠，不聚合/不隐藏；③ registerLayers 监听 styledata，宿主 setStyle 后可自动重新附加。
  */
 
 export const MODULE_ID = 'd11b-layers-module';
-export const MODULE_VERSION = '1.0.0-d11';
+export const MODULE_VERSION = '1.1.0-d12';
 export const CONTRACT_VERSION = '1.0.0-draft';
 export const LAYER_IDS = ['elevation', 'slope', 'contours', 'hotspots', 'viewshed', 'location_reliability'];
 export const TASK_CODES = {
@@ -29,6 +32,9 @@ export const LAYER_MAP_IDS = {
   location_reliability: ['d11b-reliability-halo', 'd11b-reliability'],
 };
 export const CONTOUR_INTERVAL_M = 25;
+/* D12：低缩放级别分级加载默认值（可由 manifest layers[].zoom_behavior 覆盖） */
+export const CONTOUR_INTERMEDIATE_MINZOOM = 13;
+export const HOTSPOT_RADIUS_SCALE = { 11: 0.5, 12: 0.65, 13: 1.0 };
 
 const SOURCE_IDS = {
   elevation: 'd11b-elevation',
@@ -224,6 +230,54 @@ export function normalizeState(manifest, input = {}) {
 /* 3. 样式构建                                                         */
 /* ------------------------------------------------------------------ */
 
+/**
+ * D12：读取 manifest 中的缩放行为配置（缺省回退到内置默认值，兼容 D11 清单）。
+ * contours.zoom_behavior.intermediate.minzoom 控制首曲线最小显示级别（分级加载，不改数据）。
+ */
+export function getContourLod(manifest) {
+  let minzoom = CONTOUR_INTERMEDIATE_MINZOOM;
+  try {
+    const layer = manifest && Array.isArray(manifest.layers)
+      ? manifest.layers.find((l) => l.layer_id === 'contours') : null;
+    const raw = layer && layer.zoom_behavior && layer.zoom_behavior.intermediate
+      ? layer.zoom_behavior.intermediate.minzoom : undefined;
+    const v = (raw === null || raw === undefined || raw === '') ? NaN : Number(raw);
+    if (Number.isFinite(v) && v >= 0 && v <= 24) minzoom = v;
+  } catch (_) { /* fall back to default */ }
+  return { intermediateMinzoom: minzoom };
+}
+
+export function getHotspotRadiusScale(manifest) {
+  const out = { ...HOTSPOT_RADIUS_SCALE };
+  try {
+    const layer = manifest && Array.isArray(manifest.layers)
+      ? manifest.layers.find((l) => l.layer_id === 'hotspots') : null;
+    const rs = layer && layer.zoom_behavior && layer.zoom_behavior.radius_scale;
+    if (rs && typeof rs === 'object') {
+      for (const z of [11, 12, 13]) {
+        const v = Number(rs[z] ?? rs[String(z)]);
+        if (Number.isFinite(v) && v > 0 && v <= 4) out[z] = v;
+      }
+    }
+  } catch (_) { /* fall back to default */ }
+  return out;
+}
+
+/**
+ * D12：热点圆圈半径表达式。顶层按 zoom 分段线性插值（MapLibre 要求 zoom 表达式位于顶层
+ * interpolate 输入），各段内部保留按 stone_mapped_records 的半径插值；offset 为外圈增量（px）。
+ */
+export function hotspotRadiusExpression(manifest, offset = 0) {
+  const base = ['interpolate', ['linear'], ['get', 'stone_mapped_records'],
+    1, 5, 10, 8, 20, 12, 35, 15, 60, 18, 123, 22];
+  const sc = getHotspotRadiusScale(manifest);
+  const seg = (z) => {
+    const r = ['*', base, sc[z]];
+    return offset ? ['+', r, offset] : r;
+  };
+  return ['interpolate', ['linear'], ['zoom'], 11, seg(11), 12, seg(12), 13, seg(13)];
+}
+
 export function buildLayersStyle(manifest, data = {}, options = {}) {
   if (!manifest) throw new Error('buildLayersStyle 需要 manifest');
   const state = normalizeState(manifest, options.state);
@@ -231,6 +285,9 @@ export function buildLayersStyle(manifest, data = {}, options = {}) {
   const backgroundColor = options.backgroundColor || manifest.basemap?.background_color || '#0e1621';
   const variants = getViewshedVariants(manifest);
   const vis = (group) => (state.visible[group] ? 'visible' : 'none');
+  const contourLod = getContourLod(manifest);
+  const hotspotRadius = hotspotRadiusExpression(manifest, 0);
+  const hotspotHaloRadius = hotspotRadiusExpression(manifest, 4);
 
   const sources = {
     [SOURCE_IDS.elevation]: buildRasterSource(manifest, 'elevation', { baseUrl }),
@@ -268,6 +325,7 @@ export function buildLayersStyle(manifest, data = {}, options = {}) {
       type: 'line',
       source: SOURCE_IDS.contours,
       filter: ['==', ['get', 'kind'], 'intermediate'],
+      minzoom: contourLod.intermediateMinzoom,
       layout: { visibility: vis('contours'), 'line-cap': 'round', 'line-join': 'round' },
       paint: { 'line-color': '#f1d9b5', 'line-width': 1.0, 'line-opacity': 0.55 * state.opacity.contours },
     },
@@ -295,7 +353,7 @@ export function buildLayersStyle(manifest, data = {}, options = {}) {
       filter: ['==', ['get', 'hotspot_id'], '__none__'],
       layout: { visibility: vis('hotspots') },
       paint: {
-        'circle-radius': ['+', ['interpolate', ['linear'], ['get', 'stone_mapped_records'], 1, 5, 10, 8, 20, 12, 35, 15, 60, 18, 123, 22], 4],
+        'circle-radius': hotspotHaloRadius,
         'circle-color': 'rgba(0,0,0,0)',
         'circle-stroke-width': 2.6,
         'circle-stroke-color': '#ffffff',
@@ -308,7 +366,7 @@ export function buildLayersStyle(manifest, data = {}, options = {}) {
       source: SOURCE_IDS.hotspots,
       layout: { visibility: vis('hotspots') },
       paint: {
-        'circle-radius': ['interpolate', ['linear'], ['get', 'stone_mapped_records'], 1, 5, 10, 8, 20, 12, 35, 15, 60, 18, 123, 22],
+        'circle-radius': hotspotRadius,
         'circle-color': ['match', ['get', 'class'], 5, '#dc2626', 4, '#f97316', 3, '#f59e0b', 2, '#fbbf24', 1, '#fde68a', '#fde68a'],
         'circle-opacity': 0.9 * state.opacity.hotspots,
         'circle-stroke-width': 1.2,
@@ -1066,27 +1124,34 @@ export function registerLayers(map, context = {}) {
   const variants = getViewshedVariants(manifest);
   if (!variants.some((v) => v.viewpoint_id === state.activeViewshed)) state.activeViewshed = variants[0].viewpoint_id;
   let attached = false;
+  let attaching = false;
   const addedSources = [];
   const addedLayers = [];
 
   function attach() {
-    if (attached) return true;
-    const style = buildLayersStyle(manifest, data, { baseUrl: ctx.baseUrl, state });
-    for (const [sid, src] of Object.entries(style.sources)) {
-      if (!map.getSource(sid)) {
-        map.addSource(sid, src);
-        addedSources.push(sid);
+    if (attached && addedLayers.every((id) => map.getLayer(id))) return true;
+    if (attaching) return false;
+    attaching = true;
+    try {
+      const style = buildLayersStyle(manifest, data, { baseUrl: ctx.baseUrl, state });
+      for (const [sid, src] of Object.entries(style.sources)) {
+        if (!map.getSource(sid)) {
+          map.addSource(sid, src);
+          if (!addedSources.includes(sid)) addedSources.push(sid);
+        }
       }
-    }
-    for (const layer of style.layers) {
-      if (layer.id === 'd11b-background') continue;
-      if (!map.getLayer(layer.id)) {
-        map.addLayer(layer);
-        addedLayers.push(layer.id);
+      for (const layer of style.layers) {
+        if (layer.id === 'd11b-background') continue;
+        if (!map.getLayer(layer.id)) {
+          map.addLayer(layer);
+          if (!addedLayers.includes(layer.id)) addedLayers.push(layer.id);
+        }
       }
+      attached = true;
+      applyLayerState(map, manifest, state);
+    } finally {
+      attaching = false;
     }
-    attached = true;
-    applyLayerState(map, manifest, state);
     return true;
   }
 
@@ -1101,6 +1166,20 @@ export function registerLayers(map, context = {}) {
     addedSources.length = 0;
     attached = false;
   }
+
+  // D12：宿主 setStyle（切换底图/主题/2D-3D 样式）会清空模块附加的源与图层。
+  // 监听 styledata，一旦发现模块图层丢失且仍处于 attached 状态，自动重新附加并恢复状态。
+  function onStyledata() {
+    if (!attached || attaching) return;
+    const missing = addedLayers.some((id) => !map.getLayer(id));
+    if (!missing) return;
+    addedLayers.length = 0;
+    addedSources.length = 0;
+    attached = false;
+    attach();
+  }
+  const listensStyle = typeof map.on === 'function';
+  if (listensStyle) map.on('styledata', onStyledata);
 
   function maybeAttach() {
     if (typeof map.isStyleLoaded === 'function' && map.isStyleLoaded()) attach();
@@ -1132,7 +1211,11 @@ export function registerLayers(map, context = {}) {
     },
     attach,
     detach,
-    isAttached: () => attached,
+    isAttached: () => attached && addedLayers.every((id) => map.getLayer(id)),
+    destroy() {
+      detach();
+      if (listensStyle && typeof map.off === 'function') map.off('styledata', onStyledata);
+    },
     update,
     setLayerVisibility(layerId, visible) {
       if (!LAYER_IDS.includes(layerId)) throw new Error(`未知图层 ${layerId}`);
@@ -1186,4 +1269,7 @@ export default {
   resolveLayerTemplate,
   applyLayerState,
   applySelectionState,
+  getContourLod,
+  getHotspotRadiusScale,
+  hotspotRadiusExpression,
 };

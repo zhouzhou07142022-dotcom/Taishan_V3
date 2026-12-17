@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>D11-B 泰山中路空间专题图层原型（独立验证）</title>
+  <title>D12-B 泰山中路空间专题图层原型（复核与性能优化）</title>
   <link rel="icon" href="data:," />
   <link rel="stylesheet" href="./vendor/maplibre-gl.css" />
   <style>
@@ -87,7 +87,7 @@
 <div id="app">
   <aside id="panel">
     <h1>泰山中路 · 空间专题图层原型</h1>
-    <div class="sub"><span class="badge">D11-B</span><span class="badge">dev-b-spatial</span> 独立验证页，不替代 C 端集成</div>
+    <div class="sub"><span class="badge">D12-B</span><span class="badge">dev-b-spatial</span> 复核与性能优化页（v1.1.0-d12），不替代 C 端集成</div>
     <div class="chips" id="chips"></div>
 
     <div class="section">
@@ -364,6 +364,13 @@ function updateHud() {
   if (state.visible.viewshed) extra += ` · 可视域视点 <b>${escapeHtml(state.activeViewshed)}</b>`;
   if (state.selectedHotspotId) extra += ` · 选中热点 <b>${escapeHtml(state.selectedHotspotId)}</b>`;
   if (state.selectedSiteId) extra += ` · 选中站点 <b>${escapeHtml(state.selectedSiteId)}</b>`;
+  if (state.visible.contours && controller && controller.map) {
+    const z = controller.map.getZoom();
+    extra += z < 13 ? ' · 等高线分级加载：当前 z' + z.toFixed(1) + ' 仅显示 100 m 计曲线（z13 起显示 25 m 首曲线）' : ' · 等高线：25 m 首曲线 + 100 m 计曲线';
+  }
+  if (state.visible.hotspots && controller && controller.map) {
+    extra += ' · 热点半径按缩放级别缩放（不聚合/不隐藏）';
+  }
   hud.innerHTML = `已显示图层：<b>${escapeHtml(names)}</b>${extra}`;
 }
 
@@ -444,6 +451,10 @@ async function boot() {
 
     renderDiag();
     updateHud();
+    if (controller && controller.map && typeof controller.map.on === 'function') {
+      controller.map.on('zoomend', updateHud);
+      controller.map.on('moveend', updateHud);
+    }
     window.__D11_LAYERS.isReady = true;
   } catch (err) {
     console.error('[D11B demo]', err);

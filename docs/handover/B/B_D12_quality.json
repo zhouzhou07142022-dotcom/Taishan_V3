@@ -1,0 +1,819 @@
+{
+  "version": "B_D12_layers_v1.1",
+  "release": "B_D12_v1.0",
+  "date": "2026-12-17",
+  "owner": "B",
+  "package": "D12_B",
+  "stage": "D12",
+  "contract_version": "1.0.0-draft",
+  "module": {
+    "id": "d11b-layers-module",
+    "version": "1.1.0-d12",
+    "path": "modules/spatial/layers/index.js",
+    "bytes": 56438,
+    "sha256": "913ce0b58ec1d4cc8f11716301a424879fbcf394bc388026e59ec2700df829f6",
+    "changes": [
+      "manifest 读取 zoom_behavior：contours.intermediate.minzoom / hotspots.radius_scale",
+      "buildLayersStyle 为首曲线写入 minzoom 与 circle-radius 缩放表达式（46 组不聚合）",
+      "registerLayers styledata 自动重挂、isAttached 真实校验、destroy 清理监听",
+      "新增只读导出 getContourLod / getHotspotRadiusScale / hotspotRadiusExpression",
+      "getContourLod 对 null/空字符串安全回退默认 13"
+    ]
+  },
+  "inputs_note": "只读复用 D10_B 输入与 D11_B 数据资产；D12 未重建瓦片/矢量/栅格（23/23 资源 sha256 不变）",
+  "outputs": {
+    "manifest": {
+      "path": "data/spatial/layers/manifest.json",
+      "bytes": 282431,
+      "sha256": "c50935dd3d6789fb5a74e5a491b636780e1176551bb5a1d59da174fb974d26d4"
+    },
+    "layers_module": {
+      "path": "modules/spatial/layers/index.js",
+      "bytes": 56438,
+      "sha256": "913ce0b58ec1d4cc8f11716301a424879fbcf394bc388026e59ec2700df829f6"
+    },
+    "integration_page": {
+      "path": "modules/spatial/layers/integration.html",
+      "bytes": 26681,
+      "sha256": "5015710cc378ab34a5376765c2085db8b75e16429c0031b10b6d76ed14a28481"
+    },
+    "demo_page": {
+      "path": "modules/spatial/layers/demo.html",
+      "bytes": 25878,
+      "sha256": "fbea34188aa0fccf859a9fb0146c99c1d15786d7d4ec5e633df9043e3f19d7bb"
+    },
+    "validation_csv": {
+      "path": "docs/B_D12_layer_validation.csv",
+      "bytes": 73283,
+      "sha256": "647c645781c54f50c46f8f87c712119b5d457bf206d4740b4c4d8189e4558c78"
+    },
+    "validation_json": {
+      "path": "evidence/B_D12_layer_validation.json",
+      "bytes": 15105,
+      "sha256": "068ae1889405f7c3b41c2ce0317d8c5062544664fe132c6fa31caa29636fbc47"
+    },
+    "performance_report": {
+      "path": "docs/B_D12_performance.md",
+      "bytes": 17829,
+      "sha256": "7f5fb8bf98f458fed1f29f44c547ae4f5c2376c65673dd245af6db47f423ef2c"
+    },
+    "perf_static": {
+      "path": "evidence/B_D12_perf_static.json",
+      "bytes": 8017,
+      "sha256": "9701c9f2e11523ae0655edb97a61a29be98c953361765c7904e2d2c31498f539"
+    },
+    "perf_browser_run1": {
+      "path": "evidence/B_D12_perf_browser.json",
+      "bytes": 7115,
+      "sha256": "5dc1953c10d869bca18e9830112a9ea4416d8bfc4e70dad6e9bd50a2fd69fdb8"
+    },
+    "perf_browser_run2": {
+      "path": "evidence/B_D12_perf_browser_run2.json",
+      "bytes": 7119,
+      "sha256": "e47f23bbe3802d8fe58e9de723571630c9964a7fc2bb82aa9d91960e9d6071c8"
+    },
+    "perf_browser_d11_baseline": {
+      "path": "evidence/B_D12_perf_browser_d11_baseline.json",
+      "bytes": 7140,
+      "sha256": "0b25e6f9048d0b152d3a76e0322fd43cd28ee6a35b26f24c60202ffa94182890"
+    },
+    "tile_zoom_probe": {
+      "path": "evidence/B_D12_tile_zoom_probe.json",
+      "bytes": 945,
+      "sha256": "2c15696c803842a403309f84be8d1078d88f61acfd9ddbacef111865039a1167"
+    },
+    "integration_report": {
+      "path": "docs/B_D12_integration.md",
+      "bytes": 20000,
+      "sha256": "4c0b47af74add7a7d61d2df9aa1c7d66a3f11811b4cedcb6fb733041111361fc"
+    },
+    "integration_browser": {
+      "path": "evidence/B_D12_integration_browser.json",
+      "bytes": 19495,
+      "sha256": "4310563d1331bf191243d8ada129e3b2dcaac0eb7c6c13800ec51567502cdaba"
+    },
+    "issues_csv": {
+      "path": "docs/B_D12_issues.csv",
+      "bytes": 8854,
+      "sha256": "7c737c7ce0e9c1663c8e9d6343ab5a77fc9901e56c780f5255affabe89fd5b3a"
+    },
+    "cases_csv": {
+      "path": "tests/B_D12_cases.csv",
+      "bytes": 28972,
+      "sha256": "61b44571f104df035b1fbc7eb2d9795af29f2381013ab57f798c19e03aa9eee1"
+    },
+    "results_csv": {
+      "path": "tests/B_D12_results.csv",
+      "bytes": 28645,
+      "sha256": "e99fbd9279da0aa39095727a0e34201e5b34e6886efc22504aa06918dabb635b"
+    },
+    "module_test_log": {
+      "path": "evidence/B_D12_module_test_terminal.txt",
+      "bytes": 2574,
+      "sha256": "0a77a81c9d6d45ba7e4a148960f020126b8a7f0a138dc3d07590c18d1d232b70"
+    },
+    "contours": {
+      "path": "data/spatial/layers/contours.geojson",
+      "bytes": 506239,
+      "sha256": "ed4ab0232ef28638142c25eade62e5846f7efbe3cbcec7f1a9bfd893d61a442c"
+    },
+    "hotspots_geojson": {
+      "path": "data/spatial/layers/hotspots.geojson",
+      "bytes": 24933,
+      "sha256": "c958c06b158081938e235464ec9b013b10f4baac358f804800d5133b9645b093"
+    },
+    "reliability_geojson": {
+      "path": "data/spatial/layers/location_reliability.geojson",
+      "bytes": 65958,
+      "sha256": "012ea9f54496bf10df331d68a632f875e37476ffb7254cb27448b7bad5044fda"
+    }
+  },
+  "hashed_files": [
+    {
+      "path": "data/spatial/layers/manifest.json",
+      "bytes": 282431,
+      "sha256": "c50935dd3d6789fb5a74e5a491b636780e1176551bb5a1d59da174fb974d26d4"
+    },
+    {
+      "path": "data/spatial/layers/contours.geojson",
+      "bytes": 506239,
+      "sha256": "ed4ab0232ef28638142c25eade62e5846f7efbe3cbcec7f1a9bfd893d61a442c"
+    },
+    {
+      "path": "data/spatial/layers/hotspots.geojson",
+      "bytes": 24933,
+      "sha256": "c958c06b158081938e235464ec9b013b10f4baac358f804800d5133b9645b093"
+    },
+    {
+      "path": "data/spatial/layers/location_reliability.geojson",
+      "bytes": 65958,
+      "sha256": "012ea9f54496bf10df331d68a632f875e37476ffb7254cb27448b7bad5044fda"
+    },
+    {
+      "path": "data/spatial/layers/hotspot_summary.json",
+      "bytes": 6239,
+      "sha256": "bf0a5e140b4dad0e8245515b621905c36757e923cb7683b6a7ad4da12b6f0075"
+    },
+    {
+      "path": "data/spatial/layers/hotspot_sites.csv",
+      "bytes": 6219,
+      "sha256": "192be287314459e75ade9b4268495101582e77f6bf066c313fc35303c031e4f0"
+    },
+    {
+      "path": "modules/spatial/layers/index.js",
+      "bytes": 56438,
+      "sha256": "913ce0b58ec1d4cc8f11716301a424879fbcf394bc388026e59ec2700df829f6"
+    },
+    {
+      "path": "modules/spatial/layers/integration.html",
+      "bytes": 26681,
+      "sha256": "5015710cc378ab34a5376765c2085db8b75e16429c0031b10b6d76ed14a28481"
+    },
+    {
+      "path": "modules/spatial/layers/demo.html",
+      "bytes": 25878,
+      "sha256": "fbea34188aa0fccf859a9fb0146c99c1d15786d7d4ec5e633df9043e3f19d7bb"
+    },
+    {
+      "path": "scripts/spatial/validate_d12_layers.py",
+      "bytes": 44892,
+      "sha256": "4d595893aab3b6bdb786acfc8791b615f44b669eb1677a25b5919e0ccd959d92"
+    },
+    {
+      "path": "scripts/spatial/benchmark_d12_layers.py",
+      "bytes": 8938,
+      "sha256": "e7ddbb2830c10ff8c2384e73c735471fd2ddf9893dab7f9b91e91213fa96f53e"
+    },
+    {
+      "path": "scripts/spatial/probe_d12_tile_zoom.mjs",
+      "bytes": 3020,
+      "sha256": "558a539adc1e4df257da24bec1f9d668235e167d673e15a09b24f769b3d949bf"
+    },
+    {
+      "path": "docs/B_D12_layer_validation.csv",
+      "bytes": 73283,
+      "sha256": "647c645781c54f50c46f8f87c712119b5d457bf206d4740b4c4d8189e4558c78"
+    },
+    {
+      "path": "docs/B_D12_performance.md",
+      "bytes": 17829,
+      "sha256": "7f5fb8bf98f458fed1f29f44c547ae4f5c2376c65673dd245af6db47f423ef2c"
+    },
+    {
+      "path": "docs/B_D12_integration.md",
+      "bytes": 20000,
+      "sha256": "4c0b47af74add7a7d61d2df9aa1c7d66a3f11811b4cedcb6fb733041111361fc"
+    },
+    {
+      "path": "docs/B_D12_issues.csv",
+      "bytes": 8854,
+      "sha256": "7c737c7ce0e9c1663c8e9d6343ab5a77fc9901e56c780f5255affabe89fd5b3a"
+    },
+    {
+      "path": "tests/B_D12_module_check.mjs",
+      "bytes": 62846,
+      "sha256": "af4faaa5d0645f020a30192fc8cd78eb26162d2bfed6c0573118c659c8c3daf6"
+    },
+    {
+      "path": "tests/B_D12_cases.csv",
+      "bytes": 28972,
+      "sha256": "61b44571f104df035b1fbc7eb2d9795af29f2381013ab57f798c19e03aa9eee1"
+    },
+    {
+      "path": "tests/B_D12_results.csv",
+      "bytes": 28645,
+      "sha256": "e99fbd9279da0aa39095727a0e34201e5b34e6886efc22504aa06918dabb635b"
+    },
+    {
+      "path": "evidence/B_D12_layer_validation.json",
+      "bytes": 15105,
+      "sha256": "068ae1889405f7c3b41c2ce0317d8c5062544664fe132c6fa31caa29636fbc47"
+    },
+    {
+      "path": "evidence/B_D12_layer_validation_terminal.txt",
+      "bytes": 412,
+      "sha256": "5c696abf688a35556d2265a96a6d75d48f658c952b72e1b6e79d41241b094d38"
+    },
+    {
+      "path": "evidence/B_D12_module_test_terminal.txt",
+      "bytes": 2574,
+      "sha256": "0a77a81c9d6d45ba7e4a148960f020126b8a7f0a138dc3d07590c18d1d232b70"
+    },
+    {
+      "path": "evidence/B_D12_perf_static.json",
+      "bytes": 8017,
+      "sha256": "9701c9f2e11523ae0655edb97a61a29be98c953361765c7904e2d2c31498f539"
+    },
+    {
+      "path": "evidence/B_D12_perf_static_terminal.txt",
+      "bytes": 1162,
+      "sha256": "3de8c6c6b4ad59ac8b11758befb93ea7de2efd065a310f63a6f6c1f46f95a041"
+    },
+    {
+      "path": "evidence/B_D12_perf_browser.json",
+      "bytes": 7115,
+      "sha256": "5dc1953c10d869bca18e9830112a9ea4416d8bfc4e70dad6e9bd50a2fd69fdb8"
+    },
+    {
+      "path": "evidence/B_D12_perf_browser_run2.json",
+      "bytes": 7119,
+      "sha256": "e47f23bbe3802d8fe58e9de723571630c9964a7fc2bb82aa9d91960e9d6071c8"
+    },
+    {
+      "path": "evidence/B_D12_perf_browser_d11_baseline.json",
+      "bytes": 7140,
+      "sha256": "0b25e6f9048d0b152d3a76e0322fd43cd28ee6a35b26f24c60202ffa94182890"
+    },
+    {
+      "path": "evidence/B_D12_tile_zoom_probe.json",
+      "bytes": 945,
+      "sha256": "2c15696c803842a403309f84be8d1078d88f61acfd9ddbacef111865039a1167"
+    },
+    {
+      "path": "evidence/B_D12_integration_browser.json",
+      "bytes": 19495,
+      "sha256": "4310563d1331bf191243d8ada129e3b2dcaac0eb7c6c13800ec51567502cdaba"
+    },
+    {
+      "path": "evidence/B_D12_integration_terminal.txt",
+      "bytes": 7486,
+      "sha256": "b67897d76fc7a90d6ea4b9c4ab6bbfec60f36733dc536751602c4601dd19b4e0"
+    },
+    {
+      "path": "evidence/screenshots/B_D12_integration_01_overview.png",
+      "bytes": 1323648,
+      "sha256": "8b1ab7926e56c20bbec76fc8657b990a969868be8fcd5ea29f2791fd304bf5c2"
+    },
+    {
+      "path": "evidence/screenshots/B_D12_integration_02_zoom11_lod.png",
+      "bytes": 384101,
+      "sha256": "79007466f5af7047838e32f9642970c338907e1c0e25050ac7b69b00e6f2abc1"
+    },
+    {
+      "path": "evidence/screenshots/B_D12_integration_03_style_reload.png",
+      "bytes": 1294873,
+      "sha256": "6fe43a66e5b8260b0e980c6055f99800550f57f876c4831d72b450ad5e812891"
+    },
+    {
+      "path": "evidence/screenshots/B_D12_integration_04_fault_zero_height.png",
+      "bytes": 110296,
+      "sha256": "454214bc426bc1a4ac6c604965a7a246f658e977548fe8c0abd8bc2864bdc51a"
+    },
+    {
+      "path": "evidence/screenshots/B_D12_integration_05_fault_zero_height_fixed.png",
+      "bytes": 1323648,
+      "sha256": "8b1ab7926e56c20bbec76fc8657b990a969868be8fcd5ea29f2791fd304bf5c2"
+    },
+    {
+      "path": "evidence/screenshots/B_D12_integration_06_fault_no_css.png",
+      "bytes": 1324458,
+      "sha256": "8f55619c39b437912eed56db27ac7f11423d1f41ea0d94f7e204a3ac48f66a8e"
+    },
+    {
+      "path": "evidence/screenshots/B_D12_integration_07_fault_no_css_fixed.png",
+      "bytes": 1323648,
+      "sha256": "8b1ab7926e56c20bbec76fc8657b990a969868be8fcd5ea29f2791fd304bf5c2"
+    },
+    {
+      "path": "evidence/screenshots/B_D12_integration_08_fault_bad_baseurl.png",
+      "bytes": 1155940,
+      "sha256": "0387e45aa7f03f62d00efb03d70dc91f905ee437848df376b95b3bdcd0a2819d"
+    },
+    {
+      "path": "evidence/screenshots/B_D12_integration_09_fault_bad_baseurl_fixed.png",
+      "bytes": 1323648,
+      "sha256": "8b1ab7926e56c20bbec76fc8657b990a969868be8fcd5ea29f2791fd304bf5c2"
+    },
+    {
+      "path": "evidence/screenshots/B_D12_integration_10_d11_vs_d12_style_reload.png",
+      "bytes": 324759,
+      "sha256": "6004262d0f4480bb158e4ce2334986e28903c202d0ac4ac10ddae059a6e9d38a"
+    }
+  ],
+  "manifest_summary": {
+    "version": "B_D12_layers_v1.1",
+    "revision_of": "B_D11_layers_v1.0",
+    "release": "B_D12_v1.0",
+    "resources": 23,
+    "layers": [
+      "elevation",
+      "slope",
+      "contours",
+      "hotspots",
+      "viewshed",
+      "location_reliability"
+    ],
+    "zoom_behavior": {
+      "raster_layers": {
+        "minzoom": 11,
+        "maxzoom": 14,
+        "note": "高程/坡度/可视域使用原生 z11–z14 256×256 RGBA 瓦片，不降采样、不改变重采样方式（elevation/slope=mode，viewshed=near）；瓦片 alpha=0 为 NoData。"
+      },
+      "contours": {
+        "index_minzoom": 11,
+        "intermediate_minzoom": 13,
+        "note": "见 layers[contours].zoom_behavior；z11–z12 仅 100 m 计曲线，z13+ 25 m 首曲线+计曲线。"
+      },
+      "hotspots": {
+        "radius_scale": {
+          "11": 0.5,
+          "12": 0.65,
+          "13": 1.0
+        },
+        "note": "见 layers[hotspots].zoom_behavior；全部 46 组始终渲染，仅缩放半径。"
+      },
+      "viewshed": {
+        "loaded_variants": "active_only",
+        "note": "一次只加载当前视点瓦片；浏览器实测隐藏视点 0 请求（仅活动视点请求瓦片）。"
+      },
+      "basemap": {
+        "note": "底图由宿主提供；模块不加载在线 glyphs 或字体。"
+      }
+    },
+    "d12_review": {
+      "date": "2026-12-17",
+      "status": "B 端 D12 复核与性能优化完成，接口兼容 D11 1.0.0-draft",
+      "layer_validation_csv": "docs/B_D12_layer_validation.csv",
+      "performance_report": "docs/B_D12_performance.md",
+      "integration_note": "docs/B_D12_integration.md",
+      "issues": "docs/B_D12_issues.csv",
+      "module_version": "1.1.0-d12"
+    }
+  },
+  "data_unchanged_vs_d11": {
+    "resources_checked": 23,
+    "matched": 23,
+    "geojson_sha256_equal": {
+      "contours.geojson": true,
+      "hotspots.geojson": true,
+      "location_reliability.geojson": true
+    }
+  },
+  "validation": {
+    "script": "scripts/spatial/validate_d12_layers.py",
+    "csv": "docs/B_D12_layer_validation.csv",
+    "json": "evidence/B_D12_layer_validation.json",
+    "summary": {
+      "total": 271,
+      "pass": 266,
+      "fail": 0,
+      "info": 5,
+      "ok": true,
+      "by_group": {
+        "point": {
+          "total": 180,
+          "pass": 180,
+          "fail": 0,
+          "info": 0
+        },
+        "viewshed": {
+          "total": 60,
+          "pass": 55,
+          "fail": 0,
+          "info": 5
+        },
+        "resource": {
+          "total": 23,
+          "pass": 23,
+          "fail": 0,
+          "info": 0
+        },
+        "manifest": {
+          "total": 6,
+          "pass": 6,
+          "fail": 0,
+          "info": 0
+        },
+        "precision": {
+          "total": 2,
+          "pass": 2,
+          "fail": 0,
+          "info": 0
+        }
+      },
+      "seconds": 3.54
+    },
+    "resources": {
+      "checked": 23,
+      "matched": 23
+    },
+    "limitations_count": 6
+  },
+  "module_tests": {
+    "total": 20,
+    "pass": 20,
+    "fail": 0,
+    "duration_ms": 469.8936,
+    "all_ok": true,
+    "log": "evidence/B_D12_module_test_terminal.txt",
+    "cases": "tests/B_D12_module_check.mjs",
+    "t15_t20": "D12 新增：等高线 minzoom、热点半径、半径表达式、style 嵌入、清单 D12 元数据、styledata 重挂"
+  },
+  "performance": {
+    "tile_inventory": {
+      "tile_sets": 7,
+      "tiles": 567,
+      "bytes": 578396,
+      "per_set": {
+        "elevation": {
+          "tiles": 81,
+          "bytes": 84656
+        },
+        "slope": {
+          "tiles": 81,
+          "bytes": 249346
+        },
+        "viewshed_S018": {
+          "tiles": 81,
+          "bytes": 48711
+        },
+        "viewshed_G046": {
+          "tiles": 81,
+          "bytes": 54273
+        },
+        "viewshed_S014": {
+          "tiles": 81,
+          "bytes": 43651
+        },
+        "viewshed_S010": {
+          "tiles": 81,
+          "bytes": 48615
+        },
+        "viewshed_S001": {
+          "tiles": 81,
+          "bytes": 49144
+        }
+      }
+    },
+    "tile_zoom_probe": {
+      "initial_z13_3": 75,
+      "z11": 27,
+      "z12": 60,
+      "z13_up_new": 0,
+      "dpr": 1,
+      "tile_size": 256
+    },
+    "request_bytes_deterministic": {
+      "enableAll_z13": {
+        "requests": 50,
+        "bytes": 113176
+      },
+      "all_z11": {
+        "requests": 27,
+        "bytes": 56031,
+        "tiles_per_layer": 9
+      },
+      "all_z12": {
+        "requests": 60,
+        "bytes": 108064,
+        "tiles_per_layer": 20
+      },
+      "all_z13_new": 0,
+      "all_z14_new": 0
+    },
+    "contours": {
+      "features": 410,
+      "index": 66,
+      "intermediate": 344,
+      "vertices": 19348,
+      "z11_z12_static_features": 66,
+      "z11_z12_static_vertices": 4568,
+      "vertex_reduction_pct": 76.4,
+      "z13_14_reduction_pct": 0.0,
+      "intermediate_minzoom": 13,
+      "browser_rendered_intermediate_z11": 0,
+      "browser_rendered_intermediate_z12": 0,
+      "browser_rendered_intermediate_z13": 299,
+      "browser_rendered_intermediate_z14": 187
+    },
+    "hotspots": {
+      "groups_always": 46,
+      "radius_scale": {
+        "11": 0.5,
+        "12": 0.65,
+        "13": 1.0
+      },
+      "clustered": false,
+      "overlap_core_pairs": {
+        "11": [
+          280,
+          140
+        ],
+        "12": [
+          140,
+          93
+        ],
+        "13": [
+          70,
+          70
+        ],
+        "14": [
+          37,
+          37
+        ]
+      },
+      "overlap_halo_pairs": {
+        "11": [
+          375,
+          261
+        ],
+        "12": [
+          209,
+          160
+        ],
+        "13": [
+          107,
+          107
+        ],
+        "14": [
+          51,
+          51
+        ]
+      }
+    },
+    "browser_ms_runs": {
+      "d12_run1": {
+        "enableAll_z13": 2933,
+        "all_z11": 2268,
+        "all_z12": 8980,
+        "all_z13": 1631,
+        "all_z14": 3091
+      },
+      "d12_run2": {
+        "enableAll_z13": 2357,
+        "all_z11": 1856,
+        "all_z12": 7001,
+        "all_z13": 1096,
+        "all_z14": 2623
+      },
+      "d11_baseline": {
+        "enableAll_z13": 2778,
+        "all_z11": 2797,
+        "all_z12": 6378,
+        "all_z13": 1498,
+        "all_z14": 3305
+      },
+      "run1_vs_run2_diff_pct": {
+        "enableAll_z13": 19.6,
+        "all_z11": 18.2,
+        "all_z12": 22.0,
+        "all_z13": 32.8,
+        "all_z14": 15.1
+      },
+      "speedup_claim": false,
+      "note": "无头 Chrome + SwiftShader 波动 15–33%，不作加速结论"
+    },
+    "health": {
+      "runs": 3,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_requests": 0
+    },
+    "data_unchanged_vs_d11": {
+      "resources_checked": 23,
+      "matched": 23,
+      "geojson_sha256_equal": {
+        "contours.geojson": true,
+        "hotspots.geojson": true,
+        "location_reliability.geojson": true
+      }
+    }
+  },
+  "integration": {
+    "harness": "modules/spatial/layers/integration.html（宿主模拟页，非 C 真实主网页）",
+    "normal": {
+      "boot_ready": true,
+      "module_layers": 13,
+      "total_layers": 15,
+      "total_sources": 11,
+      "legend_counts": {
+        "elevation": 9,
+        "slope": 8,
+        "contours": 2,
+        "hotspots": 5,
+        "viewshed": 3,
+        "reliability": 2
+      },
+      "toggles_ok": 6,
+      "toggles_total": 6,
+      "viewshed_switch_ok": true,
+      "contour_lod_z11_2": {
+        "index": 78,
+        "intermediate": 0,
+        "minzoom": 13
+      },
+      "contour_lod_z13_2": {
+        "index": 77,
+        "intermediate": 232
+      },
+      "style_reload_ok": true,
+      "style_reload_module_layers_after": 13,
+      "style_reload_total_layers_after": 15,
+      "style_reload_sources_after": 11,
+      "destroy_module_layers_after": 0,
+      "reattach_module_layers": 13,
+      "network": {
+        "responses": 232,
+        "png": 224,
+        "status404": 0,
+        "failed": 16,
+        "failed_by_error": {
+          "net::ERR_ABORTED": 16
+        },
+        "console_errors": 0,
+        "page_errors": 0
+      }
+    },
+    "faults": {
+      "zeroHeight": {
+        "before_map_size": [
+          0,
+          0
+        ],
+        "before_png": 18,
+        "after_map_size": [
+          1040,
+          900
+        ],
+        "after_png": 75
+      },
+      "noCss": {
+        "before_css_loaded": false,
+        "before_nav_position": "static",
+        "before_nav_positioned": false,
+        "after_css_loaded": true,
+        "after_nav_position": "absolute",
+        "after_nav_positioned": true,
+        "after_nav_box": [
+          1001,
+          0,
+          39,
+          97
+        ]
+      },
+      "badBaseUrl": {
+        "before_png": 72,
+        "before_png404": 72,
+        "after_png": 75,
+        "after_png404": 0,
+        "after_png_statuses": [
+          200
+        ],
+        "expected_console_404_errors": 5
+      }
+    },
+    "ab_d11_vs_d12": {
+      "d11": {
+        "version": "1.0.0-d11",
+        "layers_before": 13,
+        "layers_after": 0,
+        "sources_after": 0,
+        "total_layers_after": 2,
+        "attached_after": true,
+        "has_destroy": false
+      },
+      "d12": {
+        "version": "1.1.0-d12",
+        "layers_before": 13,
+        "layers_after": 13,
+        "sources_after": 10,
+        "total_layers_after": 15,
+        "attached_after": true,
+        "has_destroy": true
+      }
+    },
+    "console_errors_total": 3,
+    "page_errors_total": 0,
+    "console_errors_note": "3 条均为 bad-baseurl 故障复现预期的 PNG 404；正常路径与另两类故障 0 错误",
+    "screenshots": [
+      "B_D12_integration_01_overview.png",
+      "B_D12_integration_02_zoom11_lod.png",
+      "B_D12_integration_03_style_reload.png",
+      "B_D12_integration_04_fault_zero_height.png",
+      "B_D12_integration_05_fault_zero_height_fixed.png",
+      "B_D12_integration_06_fault_no_css.png",
+      "B_D12_integration_07_fault_no_css_fixed.png",
+      "B_D12_integration_08_fault_bad_baseurl.png",
+      "B_D12_integration_09_fault_bad_baseurl_fixed.png",
+      "B_D12_integration_10_d11_vs_d12_style_reload.png"
+    ]
+  },
+  "issues": {
+    "csv": "docs/B_D12_issues.csv",
+    "total": 11,
+    "by_status": {
+      "OPEN": 10,
+      "FIXED": 1
+    },
+    "open_by_severity": {
+      "LOW": 9,
+      "MEDIUM": 1
+    },
+    "carried_from_d11": [
+      "I16",
+      "I17",
+      "I18",
+      "I19",
+      "I20",
+      "I21"
+    ],
+    "new_in_d12": [
+      "I22",
+      "I23",
+      "I24",
+      "I25",
+      "I26"
+    ]
+  },
+  "cases": {
+    "cases_csv": "tests/B_D12_cases.csv",
+    "results_csv": "tests/B_D12_results.csv",
+    "total": 63,
+    "by_category": {
+      "validate": 14,
+      "module": 20,
+      "performance": 13,
+      "integration": 13,
+      "package": 3
+    },
+    "by_status": {
+      "PASS": 63
+    },
+    "non_pass": []
+  },
+  "deliverables": {
+    "docs": [
+      "docs/B_D12_layer_validation.csv",
+      "docs/B_D12_performance.md",
+      "docs/B_D12_integration.md",
+      "docs/B_D12_issues.csv",
+      "docs/B_D12_handover.md"
+    ],
+    "data": [
+      "data/spatial/layers/manifest.json"
+    ],
+    "tests": [
+      "tests/B_D12_cases.csv",
+      "tests/B_D12_results.csv",
+      "tests/B_D12_module_check.mjs"
+    ],
+    "module": [
+      "modules/spatial/layers/index.js",
+      "modules/spatial/layers/demo.html",
+      "modules/spatial/layers/integration.html"
+    ],
+    "zip": "泰山V3_D12_B端图层复核与性能优化_v1.0.zip"
+  },
+  "limitations": [
+    "地形数据为 Copernicus GLO-30 30 m DSM（垂直基准 EGM2008），像元值包含植被冠层与建筑屋顶表面，不是裸地 DTM。",
+    "可视域仅按 30 m DSM 地表做径向视线判断（15 m 步长双线性、眼高/目标高各 1.7 m、k=0.13、半径 5000 m）；小于 30 m 的碑刻、石坊、院墙、树木等遮挡体未单独建模，实际站在地面时可能被更近的物体遮挡。",
+    "可视域栅格为 30 m 分辨率，观察点位于站点参照坐标；未分析像元=255 仅表示超出 5000 m 半径或 DEM 缺值，在瓦片中透明，不计入不可见。",
+    "坡度由 30 m DEM Horn(1981) 3×3 差分计算；UTM 栅格边缘/NoData 的 8 邻域像元保持 NoData(-9999)/类别 255，不填 0。",
+    "等高线由 30 m DEM 以 25 m 等高距生成并 10 m 简化，高程为 EGM2008 米制；D12 的低缩放分级（z11–z12 仅计曲线）只改变显示，不改变要素几何与高程。",
+    "高程/坡度/可视域瓦片为原生 z11–z14 256×256 RGBA，不降采样；z11–z12 每像元覆盖约 120 m，分层为覆盖范围众数概括，边界附近可能与单点像元类别不同。",
+    "无头 Chrome + SwiftShader 软件渲染：浏览器耗时不代表真实 GPU/网络/移动端。",
+    "integration.html 为宿主模拟页；C 真实主网页端到端接入待 C 完成后由 B 补记。",
+    "z11–z12 仅显示计曲线、热点半径 0.5×/0.65× 属显示分级，数据未改动（I24）。"
+  ],
+  "build_seconds": 0.25
+}

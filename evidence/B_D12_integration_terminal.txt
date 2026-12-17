@@ -1,0 +1,298 @@
+{
+  "normal": {
+    "boot": {
+      "ready": true,
+      "error": null,
+      "hasMap": true
+    },
+    "initial": {
+      "moduleLayerCount": 13,
+      "layerCount": 15,
+      "sourceCount": 11,
+      "legendCounts": {
+        "elevation": 9,
+        "slope": 8,
+        "contours": 2,
+        "hotspots": 5,
+        "viewshed": 3,
+        "reliability": 2
+      },
+      "rendered": {
+        "contours_index": 79,
+        "contours_intermediate": 248,
+        "hotspots": 42,
+        "reliability": 99
+      }
+    },
+    "toggles": [
+      "elevation:OK",
+      "slope:OK",
+      "contours:OK",
+      "hotspots:OK",
+      "viewshed:OK",
+      "location_reliability:OK"
+    ],
+    "viewshedSwitch": {
+      "g046": {
+        "S018": "none",
+        "G046": "visible",
+        "state": "G046"
+      },
+      "back": {
+        "S018": "visible",
+        "G046": "none",
+        "state": "S018"
+      }
+    },
+    "selection": {
+      "afterHotspot": {
+        "hotspotId": "HS01",
+        "siteId": "S001"
+      },
+      "afterSite": {
+        "hotspotId": "HS01",
+        "siteId": "S001"
+      },
+      "eventCount": 14,
+      "lastEvent": {
+        "type": "HOST_VIEWSHED_SWITCH",
+        "viewpointId": "S018",
+        "origin": "host-ui"
+      }
+    },
+    "contourLod": {
+      "z11.2": {
+        "zoom": 11.2,
+        "intermediateMinzoom": 13,
+        "rendered_index": 78,
+        "rendered_intermediate": 0,
+        "hud": "缩放 z11.2 · 等高线：仅 100 m 计曲线（首曲线 z≥13 显示） · 可视域：S018 · 缩放半径：仅缩放圆点，不聚合"
+      },
+      "z13.2": {
+        "zoom": 13.2,
+        "intermediateMinzoom": 13,
+        "rendered_index": 77,
+        "rendered_intermediate": 232,
+        "hud": "缩放 z13.2 · 等高线：计曲线 + 25 m 首曲线 · 可视域：S018 · 缩放半径：仅缩放圆点，不聚合"
+      }
+    },
+    "styleReload": {
+      "reloadOk": true,
+      "afterLayerCount": 13,
+      "afterTotalLayers": 15,
+      "afterSources": 11,
+      "afterStyle": "host-v2",
+      "afterVisible": {
+        "elevation": true,
+        "slope": true,
+        "contours": true,
+        "hotspots": true,
+        "viewshed": true,
+        "location_reliability": true
+      }
+    },
+    "afterReloadToggle": {
+      "off": "none",
+      "on": "visible"
+    },
+    "destroyAndReattach": {
+      "afterDestroy": {
+        "moduleLayerCount": 0,
+        "hostLayersPresent": [
+          "host-background",
+          "host-study-boundary"
+        ],
+        "attached": false
+      },
+      "fixed": true,
+      "afterReattach": {
+        "moduleLayerCount": 13,
+        "hostLayersPresent": [
+          "host-background",
+          "host-study-boundary"
+        ],
+        "attached": true,
+        "layerCount": 15,
+        "sourceCount": 11
+      }
+    },
+    "network": {
+      "responses": 232,
+      "png": 224,
+      "status404": 0,
+      "failed": 16,
+      "failedByError": {
+        "net::ERR_ABORTED": 16
+      },
+      "failedSample": [
+        {
+          "url": "http://127.0.0.1:8767/data/spatial/layers/viewshed/G046/14/13522/6420.png",
+          "err": "net::ERR_ABORTED",
+          "t": 1797514940802
+        },
+        {
+          "url": "http://127.0.0.1:8767/data/spatial/layers/viewshed/G046/14/13520/6420.png",
+          "err": "net::ERR_ABORTED",
+          "t": 1797514940803
+        },
+        {
+          "url": "http://127.0.0.1:8767/data/spatial/layers/viewshed/G046/14/13521/6419.png",
+          "err": "net::ERR_ABORTED",
+          "t": 1797514940804
+        },
+        {
+          "url": "http://127.0.0.1:8767/data/spatial/layers/viewshed/G046/14/13522/6421.png",
+          "err": "net::ERR_ABORTED",
+          "t": 1797514940804
+        },
+        {
+          "url": "http://127.0.0.1:8767/data/spatial/layers/viewshed/G046/14/13520/6421.png",
+          "err": "net::ERR_ABORTED",
+          "t": 1797514940804
+        },
+        {
+          "url": "http://127.0.0.1:8767/data/spatial/layers/viewshed/G046/14/13522/6419.png",
+          "err": "net::ERR_ABORTED",
+          "t": 1797514940804
+        },
+        {
+          "url": "http://127.0.0.1:8767/data/spatial/layers/viewshed/G046/14/13520/6419.png",
+          "err": "net::ERR_ABORTED",
+          "t": 1797514940805
+        },
+        {
+          "url": "http://127.0.0.1:8767/data/spatial/layers/viewshed/G046/14/13521/6422.png",
+          "err": "net::ERR_ABORTED",
+          "t": 1797514940805
+        },
+        {
+          "url": "http://127.0.0.1:8767/data/spatial/layers/viewshed/G046/14/13523/6420.png",
+          "err": "net::ERR_ABORTED",
+          "t": 1797514940805
+        },
+        {
+          "url": "http://127.0.0.1:8767/data/spatial/layers/viewshed/G046/14/13519/6420.png",
+          "err": "net::ERR_ABORTED",
+          "t": 1797514940806
+        }
+      ]
+    },
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  "faults": {
+    "zeroHeight": {
+      "boot": {
+        "ready": true,
+        "error": null,
+        "hasMap": true
+      },
+      "before": {
+        "mapSize": [
+          0,
+          0
+        ],
+        "moduleLayerCount": 13,
+        "zoom": 13.1,
+        "pngRequests": 18
+      },
+      "afterFix": {
+        "mapSize": [
+          1040,
+          900
+        ],
+        "moduleLayerCount": 13,
+        "zoom": 13.1,
+        "pngRequests": 75,
+        "rendered": {
+          "contours_index": 79,
+          "contours_intermediate": 248,
+          "hotspots": 42,
+          "reliability": 99
+        }
+      }
+    },
+    "noCss": {
+      "before": {
+        "cssLoaded": false,
+        "cssLinks": 0,
+        "navCtrlPosition": "static",
+        "navCtrlBox": [
+          0,
+          905,
+          1040,
+          20
+        ],
+        "navCtrlPositioned": false,
+        "mapSize": [
+          1040,
+          900
+        ],
+        "moduleLayerCount": 13
+      },
+      "afterFix": {
+        "cssLoaded": true,
+        "cssLinks": 1,
+        "navCtrlPosition": "absolute",
+        "navCtrlBox": [
+          1001,
+          0,
+          39,
+          97
+        ],
+        "navCtrlPositioned": true
+      }
+    },
+    "badBaseUrl": {
+      "before": {
+        "baseUrl": "http://127.0.0.1:8767/modules/spatial/layers/",
+        "moduleLayerCount": 13,
+        "pngRequests": 72,
+        "png404": 72,
+        "failedRequests": 0,
+        "sample404": [
+          "http://127.0.0.1:8767/modules/spatial/layers/data/spatial/layers/elevation/14/13521/6420.png",
+          "http://127.0.0.1:8767/modules/spatial/layers/data/spatial/layers/elevation/14/13521/6421.png",
+          "http://127.0.0.1:8767/modules/spatial/layers/data/spatial/layers/elevation/14/13522/6421.png"
+        ]
+      },
+      "afterFix": {
+        "fixed": true,
+        "baseUrl": "http://127.0.0.1:8767/",
+        "moduleLayerCount": 13,
+        "pngRequests": 75,
+        "png404": 0,
+        "failedRequests": 0,
+        "rendered": {
+          "contours_index": 79,
+          "contours_intermediate": 248,
+          "hotspots": 42,
+          "reliability": 99
+        },
+        "pngStatuses": [
+          200
+        ]
+      }
+    }
+  },
+  "ab": {
+    "done": true,
+    "d11": {
+      "version": "1.0.0-d11",
+      "before": 13,
+      "after": 0,
+      "afterAttached": true,
+      "error": null
+    },
+    "d12": {
+      "version": "1.1.0-d12",
+      "before": 13,
+      "after": 13,
+      "afterAttached": true,
+      "afterSources": 10,
+      "error": null
+    }
+  },
+  "consoleErrors": 3,
+  "pageErrors": 0
+}
