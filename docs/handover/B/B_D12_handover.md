@@ -54,7 +54,7 @@
 | `docs/B_D12_performance.md` | 已交付 | 17829 | `7f5fb8bf98f458fed1f29f44c547ae4f5c2376c65673dd245af6db47f423ef2c` |
 | `data/spatial/layers/manifest.json` | 已交付（`B_D12_layers_v1.1`） | 282431 | `c50935dd3d6789fb5a74e5a491b636780e1176551bb5a1d59da174fb974d26d4` |
 | `tests/B_D12_cases.csv` | 已交付（63 条用例） | 28972 | `61b44571f104df035b1fbc7eb2d9795af29f2381013ab57f798c19e03aa9eee1` |
-| `tests/B_D12_results.csv` | 已交付（63 条全部 PASS） | 26577 | `b1b4f6d5003d5568844d9d6f7eb5f2316a8b80c6e674240c51d4c1de10ecb1b4` |
+| `tests/B_D12_results.csv` | 已交付（63 条全部 PASS） | 28645 | `e99fbd9279da0aa39095727a0e34201e5b34e6886efc22504aa06918dabb635b` |
 | `docs/B_D12_integration.md` / `docs/B_D12_issues.csv` / `docs/B_D12_quality.json` / `docs/B_D12_handover.md` | 已交付 | — | 见 `docs/B_D12_quality.json` 与各文件 |
 | `modules/spatial/layers/index.js`（`1.1.0-d12`） | 已交付 | 56438 | `913ce0b58ec1d4cc8f11716301a424879fbcf394bc388026e59ec2700df829f6` |
 | `modules/spatial/layers/integration.html`（新增） | 已交付 | 26681 | `5015710cc378ab34a5376765c2085db8b75e16429c0031b10b6d76ed14a28481` |
@@ -179,7 +179,7 @@
 
 - 分支：`dev-b-spatial`（承接 D11 文档补记 `294f248`）；仓库副本 `Taishan_V3_D12_test`；作者沿用 `zhouzhou07142022-dotcom <zhouzhou07142022@gmail.com>`（仅仓库本地配置），`core.autocrlf=false`。
 - **交付提交**：`590e3a0c4ef11113a64d9d0a22679d5c563d04dc`（简写 `590e3a0`）— `D12-B: layer validation, zoom-level LOD, host integration fixes and evidence`（31 文件：4 修改 + 27 新增，+17628/−9083）。
-- **文档补记提交**：`D12-B: record delivery commit sha in handover`（紧接交付提交之上，仅把交付提交 SHA 与状态补记到本回执、README 与 `docs/handover/B/` 副本，不改代码/数据/证据；其 SHA 见仓库 `git log -1`）。
+- **文档补记提交**：`D12-B: record delivery commit sha in handover` 及其后两条仅文档的修正提交（`D12-B: correct file stats in handover`、`D12-B: update results.csv hash in handover`），仅更新本回执、README 与 `docs/handover/B/` 副本，不改代码/数据/证据；其 SHA 见仓库 `git log -1`。
 - **推送状态**：**未推送**。按约定推送需用户明确确认；确认后执行 `git push origin dev-b-spatial`（直连超时可加 `-c http.proxy=http://127.0.0.1:7890 -c https.proxy=http://127.0.0.1:7890`）。
 - 待用户确认的推送命令：
 
