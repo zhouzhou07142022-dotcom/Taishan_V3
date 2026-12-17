@@ -4,7 +4,7 @@
 **阶段**：D12 空间图层复核及性能优化（成员 B / `dev-b-spatial`，指南 §5.4，任务编码 B02–B08）
 **日期**：2026-12-17
 **版本**：`B_D12_v1.0`（图层清单 `B_D12_layers_v1.1`，修订自 `B_D11_layers_v1.0`，模块 `1.1.0-d12`，契约 `1.0.0-draft`）
-**状态**：**B 侧 D12 完成（独立校验 271 行：266 PASS / 0 FAIL / 5 INFO；模块测试 20/20；用例 63/63 PASS；浏览器接入正常路径 0 error、0 404）；本地已提交 `dev-b-spatial`（提交 SHA 见第 9 节），推送待用户确认**
+**状态**：**B 侧 D12 完成（独立校验 271 行：266 PASS / 0 FAIL / 5 INFO；模块测试 20/20；用例 63/63 PASS；浏览器接入正常路径 0 error、0 404）；已本地提交 `dev-b-spatial`（交付提交 `590e3a0`），未推送（待用户确认）**
 
 ---
 
@@ -178,8 +178,8 @@
 ## 9 提交与推送
 
 - 分支：`dev-b-spatial`（承接 D11 文档补记 `294f248`）；仓库副本 `Taishan_V3_D12_test`；作者沿用 `zhouzhou07142022-dotcom <zhouzhou07142022@gmail.com>`（仅仓库本地配置），`core.autocrlf=false`。
-- **交付提交**：`（提交后补记）` — 提交信息 `D12-B: layer validation, zoom-level LOD, host integration fixes and evidence`。
-- **文档补记提交**：把交付提交 SHA 与状态补记到本回执、README 与 `docs/handover/B/` 副本（仅文档，不改代码/数据/证据）。
+- **交付提交**：`590e3a0c4ef11113a64d9d0a22679d5c563d04dc`（简写 `590e3a0`）— `D12-B: layer validation, zoom-level LOD, host integration fixes and evidence`（31 文件，+17628/−9083；仓库共 156 个跟踪文件）。
+- **文档补记提交**：`D12-B: record delivery commit sha in handover`（紧接交付提交之上，仅把交付提交 SHA 与状态补记到本回执、README 与 `docs/handover/B/` 副本，不改代码/数据/证据；其 SHA 见仓库 `git log -1`）。
 - **推送状态**：**未推送**。按约定推送需用户明确确认；确认后执行 `git push origin dev-b-spatial`（直连超时可加 `-c http.proxy=http://127.0.0.1:7890 -c https.proxy=http://127.0.0.1:7890`）。
 - 待用户确认的推送命令：
 
