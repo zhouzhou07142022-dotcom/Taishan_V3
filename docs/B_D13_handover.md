@@ -260,7 +260,8 @@
 ## 9 提交与推送
 
 - 分支：`dev-b-spatial`（承接 D12 文档补记 `d42b9c6`）；仓库副本 `Taishan_V3_D13_test`；作者沿用 `zhouzhou07142022-dotcom <zhouzhou07142022@gmail.com>`（仅仓库本地配置），`core.autocrlf=false`。
-- **交付提交**：待提交（提交后由文档补记提交写入本回执）。
+- **交付提交**：`338e645c2877dc4b26ab762a9e1b2491ba6673df`（简写 `338e645`）— `D13-B: spatial crossfilter, 2D/3D invariance, mobile terrain fallback and evidence`（25 文件：2 修改 + 23 新增，+81169/−129）。
+- **文档补记提交**：`D13-B: record delivery commit sha in handover`（仅更新本回执与 `docs/handover/B/` 副本，不改代码/数据/证据），其 SHA 见仓库 `git log -1`。
 - **推送状态**：本地提交，**未推送**；按约定推送前须用户明确确认。D12 经验：直连可能 `Connection was reset`，经本机代理 `127.0.0.1:7890` 成功；推送命令：
 
 ```bash
