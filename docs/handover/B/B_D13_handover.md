@@ -4,7 +4,7 @@
 **阶段**：D13 空间联动及质量回归（成员 B / `dev-b-spatial`，指南 §5.5，任务编号 B01–B08）
 **日期**：2026-12-18
 **版本**：`B_D13_v1.0`（空间模型 `B_D13_spatial_model_v1.0`，计数快照 `B_D13_spatial_counts_v1.0`，crossfilter 模块 `1.0.0-d13`，图层模块 `1.2.0-d13`，契约 `1.0.0-draft`）
-**状态**：**B 侧 D13 完成（独立复算 1690 行：1690 PASS / 0 FAIL，其中主题 fixture 10 行；模块测试 31/31；用例 130/130 PASS；浏览器检查 128/128 PASS，控制台/页面错误 0，正常路径 0 个 404；已本地提交 `dev-b-spatial`，推送待用户明确确认）**
+**状态**：**B 侧 D13 完成（独立复算 1690 行：1690 PASS / 0 FAIL，其中主题 fixture 10 行；模块测试 31/31；用例 130/130 PASS；浏览器检查 128/128 PASS，控制台/页面错误 0，正常路径 0 个 404）；已推送 `origin/dev-b-spatial`（交付提交 `338e645`，推送 `d42b9c6..071c465`，其后推送本回执状态补记提交）**
 
 ---
 
@@ -261,14 +261,12 @@
 
 - 分支：`dev-b-spatial`（承接 D12 文档补记 `d42b9c6`）；仓库副本 `Taishan_V3_D13_test`；作者沿用 `zhouzhou07142022-dotcom <zhouzhou07142022@gmail.com>`（仅仓库本地配置），`core.autocrlf=false`。
 - **交付提交**：`338e645c2877dc4b26ab762a9e1b2491ba6673df`（简写 `338e645`）— `D13-B: spatial crossfilter, 2D/3D invariance, mobile terrain fallback and evidence`（25 文件：2 修改 + 23 新增，+81169/−129）。
-- **文档补记提交**：`D13-B: record delivery commit sha in handover`（仅更新本回执与 `docs/handover/B/` 副本，不改代码/数据/证据），其 SHA 见仓库 `git log -1`。
-- **推送状态**：本地提交，**未推送**；按约定推送前须用户明确确认。D12 经验：直连可能 `Connection was reset`，经本机代理 `127.0.0.1:7890` 成功；推送命令：
+- **文档补记提交**：`D13-B: record delivery commit sha in handover`（`071c465`，仅更新本回执与 `docs/handover/B/` 副本，不改代码/数据/证据），及其后仅更新推送状态的补记提交（`D13-B: record push status in handover`，SHA 见仓库 `git log -1`）。
+- **推送状态**：经用户明确确认后已执行推送（直连默认报 `Connection was reset`，改用 HTTP/1.1 重试成功，无需代理）：`d42b9c6..071c465  dev-b-spatial -> dev-b-spatial`；随后推送本回执状态补记提交，`origin/dev-b-spatial` 现指向该提交（`git log -1 origin/dev-b-spatial` 复核），并设置 upstream（`git push -u`）；`main` 未改动。推送命令：
 
 ```bash
-git -C "C:/Users/12592/Desktop/泰山可视化/Taishan_V3_D13_test" push origin dev-b-spatial    # 直连超时时加 -c http.proxy=http://127.0.0.1:7890 -c https.proxy=http://127.0.0.1:7890
+git -C "C:/Users/12592/Desktop/泰山可视化/Taishan_V3_D13_test" -c http.version=HTTP/1.1 push origin dev-b-spatial    # 直连报 Connection was reset 时重试或加 -c http.proxy=http://127.0.0.1:7890 -c https.proxy=http://127.0.0.1:7890
 ```
-
-- `main` 未改动；未执行任何远程写操作。
 
 ---
 
