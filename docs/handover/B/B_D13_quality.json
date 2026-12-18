@@ -1,0 +1,1598 @@
+{
+  "version": "B_D13_spatial_counts_v1.0",
+  "release": "B_D13_v1.0",
+  "date": "2026-12-18",
+  "owner": "B",
+  "package": "D13_B",
+  "stage": "D13",
+  "contract_version": "1.0.0-draft",
+  "crossfilter_version": "1.0.0-d13",
+  "model_version": "B_D13_spatial_model_v1.0",
+  "module": {
+    "id": "d11b-layers-module",
+    "version": "1.2.0-d13",
+    "path": "modules/spatial/layers/index.js",
+    "bytes": 73892,
+    "sha256": "098fa64bc2df613d7191b885af6bd33b28621e3702a0f0a5b8c7f36de8d731e1",
+    "changes": [
+      "引入 modules/spatial/crossfilter/index.js；新增 SPATIAL_FILTER_VERSION='1.0.0-d13' 与 TERRAIN_CAPABILITY_VERSION='1.0.0-d13'",
+      "registerLayers/mount 支持可选 context.model / context.sharedState，新增 applySharedState / getSpatialCounts / getSpatialState / getSelectionDetail / getActiveData（不传 model 时行为同 D12）",
+      "buildSpatialView / pushLayerData / applySpatialLayerState：热点 46 组保留并按当前计数过滤零值，可靠性 111 点保留并淡化 0 匹配点，选中光晕跟随派生 site_id/hotspot_id，不修改静态数据",
+      "props/自定义图层属性写入 static_* 与当前值两套字段；styledata 自动重挂后保留筛选数据、计数与选择",
+      "新增 evaluateTerrainCapability(env) 与 TERRAIN_2D_FALLBACK_HINT / TERRAIN_2D_CAUTION_HINT（ok/caution/fallback，纯函数）",
+      "新增导出 buildSpatialView / pushLayerData / applySpatialLayerState / evaluateTerrainCapability 等"
+    ]
+  },
+  "crossfilter_module": {
+    "id": "d13b-spatial-crossfilter",
+    "version": "1.0.0-d13",
+    "path": "modules/spatial/crossfilter/index.js",
+    "bytes": 35854,
+    "sha256": "732fc215f50097d38332c058bfa93959a55722b880a579c48b8fa8948e354445",
+    "exports": [
+      "normalizeSearch",
+      "normalizeRange",
+      "normalizeFilters",
+      "isFilterActive",
+      "normalizeSpatialState",
+      "inScope",
+      "isDisplayRecord",
+      "isReliableElevationRecord",
+      "hotspotClassForCount",
+      "matchesSpatialFilters",
+      "filterSpatialRecords",
+      "computeSpatialCounts",
+      "buildFilteredLayerData",
+      "deriveSelection",
+      "validateSpatialModel",
+      "loadSpatialModel",
+      "getFilterOptions"
+    ]
+  },
+  "inputs_note": "独立复算直接读取 C 仓库副本 location_links.csv / sites.csv、D13_B 静态图层（hotspots.geojson / hotspot_sites.csv / location_reliability.geojson）、A 端 period_dictionary.json 与 inscription_themes.csv；不导入 build_d13_model.py 与 JS 模块；静态图层/瓦片数据未改动（与 D12 资源一致）",
+  "outputs": {
+    "spatial_model": {
+      "path": "data/spatial/crossfilter/spatial_model.json",
+      "bytes": 1485352,
+      "sha256": "9815da7d1b45f586033a48163524af354a2ef0f25a38c26d6e6105ad369443b0"
+    },
+    "spatial_counts": {
+      "path": "docs/B_D13_spatial_counts.json",
+      "bytes": 361649,
+      "sha256": "f94fb3fa5a3861e187e8a348f5f64358a4ca55f9b8e39c8d543835fec1f6247f"
+    },
+    "crossfilter_module": {
+      "path": "modules/spatial/crossfilter/index.js",
+      "bytes": 35854,
+      "sha256": "732fc215f50097d38332c058bfa93959a55722b880a579c48b8fa8948e354445"
+    },
+    "layers_module": {
+      "path": "modules/spatial/layers/index.js",
+      "bytes": 73892,
+      "sha256": "098fa64bc2df613d7191b885af6bd33b28621e3702a0f0a5b8c7f36de8d731e1"
+    },
+    "integration_page": {
+      "path": "modules/spatial/layers/integration.html",
+      "bytes": 76655,
+      "sha256": "8d2b49780ffec0bfd5125dbb62a2b7c4beab6dc68dd2284f0f2171261dfa4d56"
+    },
+    "demo_page": {
+      "path": "modules/spatial/layers/demo.html",
+      "bytes": 25878,
+      "sha256": "fbea34188aa0fccf859a9fb0146c99c1d15786d7d4ec5e633df9043e3f19d7bb"
+    },
+    "integration_report": {
+      "path": "docs/B_D13_integration.md",
+      "bytes": 43627,
+      "sha256": "80332c885b58e49ded92e08688e9e89e547361f3d27036fc16196ac97ae5291a"
+    },
+    "issues_csv": {
+      "path": "docs/B_D13_issues.csv",
+      "bytes": 18537,
+      "sha256": "7b40db731e734187e56f0751a6c864f371c9a63ad726fd6eb174ef0e90430cd5"
+    },
+    "cases_csv": {
+      "path": "tests/B_D13_cases.csv",
+      "bytes": 56469,
+      "sha256": "f73914ffeeccbd6e48b802e3221a17887de62b48b9a875159f9e20aea3d11e3a"
+    },
+    "results_csv": {
+      "path": "tests/B_D13_results.csv",
+      "bytes": 59993,
+      "sha256": "d6a1837a62c8de31a91440b544965802344b575d9a4eeb28f5dcd2bab0f69478"
+    },
+    "crossfilter_csv": {
+      "path": "tests/B_D13_crossfilter.csv",
+      "bytes": 791650,
+      "sha256": "02e423e1698269a96c6c2f14a4baab4ba0f5da3066c1f00c56cfa04306d929a3"
+    },
+    "crossfilter_evidence": {
+      "path": "evidence/B_D13_crossfilter.json",
+      "bytes": 6157,
+      "sha256": "718a91061945941d787a307be69e62b5e07df79e3b29361387ff2aa73f9ab883"
+    },
+    "crossfilter_terminal": {
+      "path": "evidence/B_D13_crossfilter_terminal.txt",
+      "bytes": 2315,
+      "sha256": "d87e3bcfa300b4c36071ea56b9f8c31002961543cf91468f1cbf5ddd1c1e48a1"
+    },
+    "module_test_log": {
+      "path": "evidence/B_D13_module_test_terminal.txt",
+      "bytes": 3884,
+      "sha256": "be7813c8d768219b11edbc0a428dbc5a9998fe2bfec34e1de799829e3ba016f6"
+    },
+    "integration_browser": {
+      "path": "evidence/B_D13_integration_browser.json",
+      "bytes": 148744,
+      "sha256": "1c0459d5f92fc4ed83068d41ae4c9516c179a3933605bb64d2b5736ee9d6b783"
+    },
+    "integration_terminal": {
+      "path": "evidence/B_D13_integration_terminal.txt",
+      "bytes": 2057,
+      "sha256": "0f32554116702f02e4193a8773625b2f2afaea2b8a1e4b486c10a252c9d70d51"
+    }
+  },
+  "hashed_files": [
+    {
+      "path": "data/spatial/crossfilter/spatial_model.json",
+      "bytes": 1485352,
+      "sha256": "9815da7d1b45f586033a48163524af354a2ef0f25a38c26d6e6105ad369443b0"
+    },
+    {
+      "path": "data/spatial/layers/manifest.json",
+      "bytes": 282431,
+      "sha256": "c50935dd3d6789fb5a74e5a491b636780e1176551bb5a1d59da174fb974d26d4"
+    },
+    {
+      "path": "data/spatial/layers/contours.geojson",
+      "bytes": 506239,
+      "sha256": "ed4ab0232ef28638142c25eade62e5846f7efbe3cbcec7f1a9bfd893d61a442c"
+    },
+    {
+      "path": "data/spatial/layers/hotspots.geojson",
+      "bytes": 24933,
+      "sha256": "c958c06b158081938e235464ec9b013b10f4baac358f804800d5133b9645b093"
+    },
+    {
+      "path": "data/spatial/layers/location_reliability.geojson",
+      "bytes": 65958,
+      "sha256": "012ea9f54496bf10df331d68a632f875e37476ffb7254cb27448b7bad5044fda"
+    },
+    {
+      "path": "data/spatial/layers/hotspot_summary.json",
+      "bytes": 6239,
+      "sha256": "bf0a5e140b4dad0e8245515b621905c36757e923cb7683b6a7ad4da12b6f0075"
+    },
+    {
+      "path": "data/spatial/layers/hotspot_sites.csv",
+      "bytes": 6219,
+      "sha256": "192be287314459e75ade9b4268495101582e77f6bf066c313fc35303c031e4f0"
+    },
+    {
+      "path": "data/spatial/layers/location_reliability_unlocated.csv",
+      "bytes": 1067,
+      "sha256": "c523e1889a085e3d9c4c6cbace22d7b89d92737a5a1b2b7922ed2f38857d7b63"
+    },
+    {
+      "path": "data/spatial/layers/location_reliability_unmapped_records.csv",
+      "bytes": 6126,
+      "sha256": "4b14918cfcce1bd283f220420af70515e73c4a2209ec69f441083364c6ae6fd1"
+    },
+    {
+      "path": "modules/spatial/crossfilter/index.js",
+      "bytes": 35854,
+      "sha256": "732fc215f50097d38332c058bfa93959a55722b880a579c48b8fa8948e354445"
+    },
+    {
+      "path": "modules/spatial/layers/index.js",
+      "bytes": 73892,
+      "sha256": "098fa64bc2df613d7191b885af6bd33b28621e3702a0f0a5b8c7f36de8d731e1"
+    },
+    {
+      "path": "modules/spatial/layers/integration.html",
+      "bytes": 76655,
+      "sha256": "8d2b49780ffec0bfd5125dbb62a2b7c4beab6dc68dd2284f0f2171261dfa4d56"
+    },
+    {
+      "path": "modules/spatial/layers/demo.html",
+      "bytes": 25878,
+      "sha256": "fbea34188aa0fccf859a9fb0146c99c1d15786d7d4ec5e633df9043e3f19d7bb"
+    },
+    {
+      "path": "scripts/spatial/build_d13_model.py",
+      "bytes": 16509,
+      "sha256": "c5aa7c068edf99db97722b88050addd50a4601136ddaf317a2a3b53e91caef94"
+    },
+    {
+      "path": "scripts/spatial/gen_d13_spatial_counts.mjs",
+      "bytes": 19646,
+      "sha256": "430be03c3aeeb933dfcb18e1c885952b350cf606c7242f47732d3493e03d6563"
+    },
+    {
+      "path": "scripts/spatial/validate_d13_crossfilter.py",
+      "bytes": 81863,
+      "sha256": "b5aa1ddb297788ec5059d1ee81437655043f684cd7b4448bada2ebb76cbbbf4d"
+    },
+    {
+      "path": "docs/B_D13_spatial_counts.json",
+      "bytes": 361649,
+      "sha256": "f94fb3fa5a3861e187e8a348f5f64358a4ca55f9b8e39c8d543835fec1f6247f"
+    },
+    {
+      "path": "docs/B_D13_integration.md",
+      "bytes": 43627,
+      "sha256": "80332c885b58e49ded92e08688e9e89e547361f3d27036fc16196ac97ae5291a"
+    },
+    {
+      "path": "docs/B_D13_issues.csv",
+      "bytes": 18537,
+      "sha256": "7b40db731e734187e56f0751a6c864f371c9a63ad726fd6eb174ef0e90430cd5"
+    },
+    {
+      "path": "tests/B_D13_crossfilter.csv",
+      "bytes": 791650,
+      "sha256": "02e423e1698269a96c6c2f14a4baab4ba0f5da3066c1f00c56cfa04306d929a3"
+    },
+    {
+      "path": "tests/B_D13_module_check.mjs",
+      "bytes": 129881,
+      "sha256": "8df4f6f421635c2246ede3e68afece15baeb3fbeb9afb4eb51c675f6f1b2c134"
+    },
+    {
+      "path": "tests/B_D13_cases.csv",
+      "bytes": 56469,
+      "sha256": "f73914ffeeccbd6e48b802e3221a17887de62b48b9a875159f9e20aea3d11e3a"
+    },
+    {
+      "path": "tests/B_D13_results.csv",
+      "bytes": 59993,
+      "sha256": "d6a1837a62c8de31a91440b544965802344b575d9a4eeb28f5dcd2bab0f69478"
+    },
+    {
+      "path": "evidence/B_D13_crossfilter.json",
+      "bytes": 6157,
+      "sha256": "718a91061945941d787a307be69e62b5e07df79e3b29361387ff2aa73f9ab883"
+    },
+    {
+      "path": "evidence/B_D13_crossfilter_terminal.txt",
+      "bytes": 2315,
+      "sha256": "d87e3bcfa300b4c36071ea56b9f8c31002961543cf91468f1cbf5ddd1c1e48a1"
+    },
+    {
+      "path": "evidence/B_D13_module_test_terminal.txt",
+      "bytes": 3884,
+      "sha256": "be7813c8d768219b11edbc0a428dbc5a9998fe2bfec34e1de799829e3ba016f6"
+    },
+    {
+      "path": "evidence/B_D13_integration_browser.json",
+      "bytes": 148744,
+      "sha256": "1c0459d5f92fc4ed83068d41ae4c9516c179a3933605bb64d2b5736ee9d6b783"
+    },
+    {
+      "path": "evidence/B_D13_integration_terminal.txt",
+      "bytes": 2057,
+      "sha256": "0f32554116702f02e4193a8773625b2f2afaea2b8a1e4b486c10a252c9d70d51"
+    },
+    {
+      "path": "evidence/screenshots/B_D13_01_desktop_initial.png",
+      "bytes": 1273315,
+      "sha256": "67d250b37239d1a7b5a5747b149b61b94440ed552414c701e7e2524fcd69799d"
+    },
+    {
+      "path": "evidence/screenshots/B_D13_02_desktop_filter_F01_tang.png",
+      "bytes": 1266774,
+      "sha256": "1daafe373e6454812712995b68383262a8c77f1c3e39ccdbc015fe2ebc8951d9"
+    },
+    {
+      "path": "evidence/screenshots/B_D13_03_desktop_scope_full.png",
+      "bytes": 1272413,
+      "sha256": "10edc37499054fcf03fee4eaf614db367260d120f2cdc611d6bac0348f8bd64c"
+    },
+    {
+      "path": "evidence/screenshots/B_D13_04_desktop_selection_A2429.png",
+      "bytes": 1299807,
+      "sha256": "994ba68e263fad289eed91102c4ca9e9cc5ab07b6223e9b6f40e42e73bc4a1cb"
+    },
+    {
+      "path": "evidence/screenshots/B_D13_05_desktop_selection_S001.png",
+      "bytes": 1289658,
+      "sha256": "5a16f310d39d94f0d77743aac218a339ceca40e83e4f102c0e9fe02afb64da97"
+    },
+    {
+      "path": "evidence/screenshots/B_D13_06_desktop_3d_terrain_tang_A2429.png",
+      "bytes": 1098933,
+      "sha256": "966666e3b625440ed5f41f3b0e47ffd4b92d130fd32be59d2250edb7c9a85703"
+    },
+    {
+      "path": "evidence/screenshots/B_D13_07_desktop_3d_after_style_reload.png",
+      "bytes": 1100618,
+      "sha256": "ebb20a12541464efa881b63c81c4b78caa1f251f9ba5b548f6bcdb09fc66fb31"
+    },
+    {
+      "path": "evidence/screenshots/B_D13_08_desktop_2d_back.png",
+      "bytes": 1227482,
+      "sha256": "b34dd28adb7d113722168598adc048db382e7dd920da320db7322e1a1f44b79a"
+    },
+    {
+      "path": "evidence/screenshots/B_D13_09_mobile_normal_2d.png",
+      "bytes": 695160,
+      "sha256": "3870d5d3083a191364dd080098d8051fbccd80ea3eef447c7a3f1cf632daf635"
+    },
+    {
+      "path": "evidence/screenshots/B_D13_10_mobile_normal_3d_terrain.png",
+      "bytes": 760176,
+      "sha256": "7b959c146f14f3416b174d3da5701d7ec054b06a7bc44ced321be96155b710f6"
+    },
+    {
+      "path": "evidence/screenshots/B_D13_11_mobile_lowmem_fallback_banner.png",
+      "bytes": 597340,
+      "sha256": "b8340f004b52664f71d1ea121a19242e539c907e707063adf81eb988f5d538b2"
+    },
+    {
+      "path": "evidence/screenshots/B_D13_12_mobile_lowmem_after_switch_2d.png",
+      "bytes": 720401,
+      "sha256": "366e7692e274ec60e70cf1b12c2a0f61ece38ca89df3018a6b2369c4a6f0da76"
+    },
+    {
+      "path": "evidence/screenshots/B_D13_13_mobile_caution_banner.png",
+      "bytes": 650227,
+      "sha256": "eacf17a328f6b099632be1c4c518151fb42808473d98c47bdafe475d7c7c5f8f"
+    },
+    {
+      "path": "evidence/screenshots/B_D13_14_fault_zero_height.png",
+      "bytes": 109859,
+      "sha256": "1326255add5e83752dac46d277bca57fa32a70fbe96c0113fe58cf5f266f40f9"
+    },
+    {
+      "path": "evidence/screenshots/B_D13_15_fault_zero_height_fixed.png",
+      "bytes": 1273315,
+      "sha256": "67d250b37239d1a7b5a5747b149b61b94440ed552414c701e7e2524fcd69799d"
+    },
+    {
+      "path": "evidence/screenshots/B_D13_16_fault_no_css.png",
+      "bytes": 1274187,
+      "sha256": "9aa36d28436a061f89050834cd274d2a05cee41fc706caf2e9e6a1c1de45edc0"
+    },
+    {
+      "path": "evidence/screenshots/B_D13_17_fault_no_css_fixed.png",
+      "bytes": 1273315,
+      "sha256": "67d250b37239d1a7b5a5747b149b61b94440ed552414c701e7e2524fcd69799d"
+    },
+    {
+      "path": "evidence/screenshots/B_D13_18_fault_bad_baseurl.png",
+      "bytes": 1121059,
+      "sha256": "89e5d66dac4913db0a290b38d6ad9a3043cbe57c311e03d647ff7bd2470c8211"
+    },
+    {
+      "path": "evidence/screenshots/B_D13_19_fault_bad_baseurl_fixed.png",
+      "bytes": 1273315,
+      "sha256": "67d250b37239d1a7b5a5747b149b61b94440ed552414c701e7e2524fcd69799d"
+    }
+  ],
+  "model_summary": {
+    "version": "B_D13_spatial_model_v1.0",
+    "path": "D13_B/data/spatial/crossfilter/spatial_model.json",
+    "bytes": 1485352,
+    "sha256": "9815da7d1b45f586033a48163524af354a2ef0f25a38c26d6e6105ad369443b0",
+    "validation": {
+      "ok": true,
+      "errors": [],
+      "recordCount": 1214,
+      "siteCount": 116,
+      "hotspotCount": 46,
+      "version": "B_D13_spatial_model_v1.0",
+      "themeApproved": 0,
+      "themePending": 612
+    },
+    "summary": {
+      "links": 1214,
+      "period_mapped": 913,
+      "period_unmapped": 301,
+      "theme_approved_tags": 0,
+      "theme_source_ids": 0,
+      "theme_pending_tags": 612,
+      "records_with_hotspot": 954,
+      "records_without_site": 12,
+      "stone_map_eligible_without_coords": 0,
+      "reliable_elevation_field_true": 882,
+      "reliable_elevation_derived_true": 882,
+      "reliable_elevation_mismatch": 0
+    },
+    "theme_status": {
+      "approved_count": 0,
+      "pending_count": 612,
+      "note": "A 端未审标签不展示；当前生产数据非空 themes 筛选结果为 0，待 A 交付已审主题/兴趣组件后按同一接口联调。"
+    }
+  },
+  "canonical_counts": {
+    "path": "docs/B_D13_spatial_counts.json",
+    "bytes": 361649,
+    "sha256": "f94fb3fa5a3861e187e8a348f5f64358a4ca55f9b8e39c8d543835fec1f6247f",
+    "version": "B_D13_spatial_counts_v1.0",
+    "release": "B_D13_v1.0",
+    "generated_by": "D13_B/scripts/spatial/gen_d13_spatial_counts.mjs（调用 modules/spatial/crossfilter/index.js 纯函数；不修改任何输入文件）",
+    "scopes": {
+      "central": {
+        "matched_records": 913,
+        "display_records": 890,
+        "reliable_elevation_records": 671,
+        "unreliable_elevation_records": 219,
+        "excluded_not_display": 23,
+        "sites": 63,
+        "hotspot_groups_active": 46,
+        "hotspot_groups_total": 46,
+        "hotspot_total_records": 890,
+        "hotspot_class_counts": {
+          "1": 25,
+          "2": 6,
+          "3": 6,
+          "4": 5,
+          "5": 4
+        }
+      },
+      "full": {
+        "matched_records": 1214,
+        "display_records": 1167,
+        "reliable_elevation_records": 882,
+        "unreliable_elevation_records": 285,
+        "excluded_not_display": 47,
+        "sites": 103,
+        "hotspot_groups_active": 46,
+        "hotspot_groups_total": 46,
+        "hotspot_total_records": 950,
+        "hotspot_class_counts": {
+          "1": 24,
+          "2": 5,
+          "3": 8,
+          "4": 5,
+          "5": 4
+        }
+      },
+      "extant_candidates": {
+        "matched_records": 859,
+        "display_records": 838,
+        "reliable_elevation_records": 632,
+        "unreliable_elevation_records": 206,
+        "excluded_not_display": 21,
+        "sites": 62,
+        "hotspot_groups_active": 45,
+        "hotspot_groups_total": 46,
+        "hotspot_total_records": 838,
+        "hotspot_class_counts": {
+          "1": 25,
+          "2": 6,
+          "3": 6,
+          "4": 4,
+          "5": 4
+        }
+      }
+    },
+    "filter_cases": 22,
+    "selection_cases": 13,
+    "view_mode_invariance_all_equal": true,
+    "display_vs_reliable": [
+      {
+        "scope": "central",
+        "scope_records": 913,
+        "display_records": 890,
+        "reliable_elevation_records": 671,
+        "unreliable_elevation_records": 219,
+        "excluded_not_display": 23,
+        "hotspot_total_records": 890,
+        "display_records_outside_hotspots": 0,
+        "reliable_elevation_records_in_hotspots": 671,
+        "reliable_elevation_records_outside_hotspots": 0,
+        "sites_breakdown_total_records": 890,
+        "sites_breakdown_total_reliable": 671
+      },
+      {
+        "scope": "full",
+        "scope_records": 1214,
+        "display_records": 1167,
+        "reliable_elevation_records": 882,
+        "unreliable_elevation_records": 285,
+        "excluded_not_display": 47,
+        "hotspot_total_records": 950,
+        "display_records_outside_hotspots": 217,
+        "reliable_elevation_records_in_hotspots": 685,
+        "reliable_elevation_records_outside_hotspots": 197,
+        "sites_breakdown_total_records": 1167,
+        "sites_breakdown_total_reliable": 882
+      },
+      {
+        "scope": "extant_candidates",
+        "scope_records": 859,
+        "display_records": 838,
+        "reliable_elevation_records": 632,
+        "unreliable_elevation_records": 206,
+        "excluded_not_display": 21,
+        "hotspot_total_records": 838,
+        "display_records_outside_hotspots": 0,
+        "reliable_elevation_records_in_hotspots": 632,
+        "reliable_elevation_records_outside_hotspots": 0,
+        "sites_breakdown_total_records": 838,
+        "sites_breakdown_total_reliable": 632
+      }
+    ],
+    "filter_options_summary": {
+      "central": {
+        "periods": 17,
+        "scripts": 6,
+        "objectTypes": 8,
+        "contentTypes": 7,
+        "regions": 6,
+        "themes": [],
+        "coordGrades": [
+          "C",
+          "D"
+        ],
+        "elevationRange": [
+          151.2,
+          1527.8
+        ],
+        "yearRange": [
+          168,
+          2001
+        ]
+      },
+      "full": {
+        "periods": 17,
+        "scripts": 6,
+        "objectTypes": 8,
+        "contentTypes": 7,
+        "regions": 13,
+        "themes": [],
+        "coordGrades": [
+          "C",
+          "D"
+        ],
+        "elevationRange": [
+          139.5,
+          1527.8
+        ],
+        "yearRange": [
+          168,
+          2001
+        ]
+      },
+      "extant_candidates": {
+        "periods": 15,
+        "scripts": 6,
+        "objectTypes": 7,
+        "contentTypes": 7,
+        "regions": 6,
+        "themes": [],
+        "coordGrades": [
+          "C",
+          "D"
+        ],
+        "elevationRange": [
+          151.2,
+          1527.8
+        ],
+        "yearRange": [
+          168,
+          2001
+        ]
+      }
+    },
+    "theme_fixture": {
+      "production_approved_count": 0,
+      "production_pending_count": 612,
+      "production_themes_filter_result": 0,
+      "fixture_filter_options_themes": [
+        "P02",
+        "T01"
+      ],
+      "fixture_cases": [
+        {
+          "filter": {
+            "themes": [
+              "T01"
+            ]
+          },
+          "matched_records": 2,
+          "display_records": 2,
+          "reliable_elevation_records": 1,
+          "fixture_only": true
+        },
+        {
+          "filter": {
+            "themes": [
+              "P02"
+            ]
+          },
+          "matched_records": 2,
+          "display_records": 2,
+          "reliable_elevation_records": 2,
+          "fixture_only": true
+        },
+        {
+          "filter": {
+            "themes": [
+              "T01",
+              "P02"
+            ]
+          },
+          "matched_records": 3,
+          "display_records": 3,
+          "reliable_elevation_records": 2,
+          "fixture_only": true
+        },
+        {
+          "filter": {
+            "themes": [
+              "T01"
+            ],
+            "periods": [
+              "唐"
+            ]
+          },
+          "matched_records": 0,
+          "display_records": 0,
+          "reliable_elevation_records": 0,
+          "fixture_only": true
+        }
+      ]
+    }
+  },
+  "validation": {
+    "script": "scripts/spatial/validate_d13_crossfilter.py",
+    "csv": "tests/B_D13_crossfilter.csv",
+    "json": "evidence/B_D13_crossfilter.json",
+    "terminal": "evidence/B_D13_crossfilter_terminal.txt",
+    "summary": {
+      "total": 1690,
+      "pass": 1690,
+      "fail": 0,
+      "fixture_rows": 10,
+      "by_category": {
+        "inputs": 15,
+        "model_records": 34,
+        "model_sites": 19,
+        "model_hotspots": 11,
+        "model_summary": 13,
+        "canonical_scope": 27,
+        "canonical_reliability": 1,
+        "scope_baseline": 54,
+        "filter_options": 30,
+        "theme_production": 5,
+        "filter_case": 462,
+        "canonical_filter": 110,
+        "selection": 91,
+        "view_mode": 17,
+        "display_vs_reliable": 6,
+        "canonical_display_vs_reliable": 17,
+        "hotspot_baseline": 138,
+        "canonical_full_hotspot": 13,
+        "site_breakdown": 168,
+        "reliability_point": 444,
+        "unlocated_site": 5,
+        "theme_fixture": 10
+      }
+    },
+    "canonical_scopes": {
+      "central": {
+        "matched_records": 913,
+        "display_records": 890,
+        "reliable_elevation_records": 671,
+        "sites": 63,
+        "hotspot_total_records": 890
+      },
+      "full": {
+        "matched_records": 1214,
+        "display_records": 1167,
+        "reliable_elevation_records": 882,
+        "sites": 103,
+        "hotspot_total_records": 950
+      },
+      "extant_candidates": {
+        "matched_records": 859,
+        "display_records": 838,
+        "reliable_elevation_records": 632,
+        "sites": 62,
+        "hotspot_total_records": 838
+      }
+    },
+    "limitations_count": 5,
+    "limitations": [
+      "主题标签：生产数据 612 条候选全部 pending（approved=0），主题筛选正例仅能通过内存 fixture 验证（CSV 中标注 fixture=true），未写入模型。",
+      "空间计数只反映 location_links.csv / sites.csv 的站点参照坐标口径，不代表碑刻单体实测位置。",
+      "热点分组仅覆盖有 hotspot_id 的站点：full 范围 1167 条展示记录中 217 条（可靠 197 条）位于 46 组热点之外；sites_breakdown 覆盖全部展示记录。",
+      "yearRange 仅对 A 端已映射分期记录生效（913 条映射 / 301 条未映射）；唐 7 条与 [618,907] 6 条的差异来自 timeline_years / timeline_range 边界语义。",
+      "前端 2D/3D 切换与图层写回行为由模块测试与浏览器验证覆盖；本脚本只核验模型与计数快照的数值一致性。"
+    ]
+  },
+  "module_tests": {
+    "total": 31,
+    "pass": 31,
+    "fail": 0,
+    "duration_ms": 347.024,
+    "all_ok": true,
+    "log": "evidence/B_D13_module_test_terminal.txt",
+    "cases": "tests/B_D13_module_check.mjs",
+    "new_in_d13": "T21–T31：空间模型校验/范围基线/筛选维度/展示≠可靠/图层数据/选中派生/registerLayers 联动/2D↔3D/setStyle 重挂/范围切换/地形能力/mount+模型"
+  },
+  "integration": {
+    "harness": "modules/spatial/layers/integration.html（宿主模拟页，非 C 真实主网页）；store_contract 使用 C 真实 Taishan_V3_D13_test/src/state/store.js 与 stateContract.js",
+    "browser": {
+      "json": "evidence/B_D13_integration_browser.json",
+      "terminal": "evidence/B_D13_integration_terminal.txt",
+      "chrome": "Chrome/159.0.8154.59",
+      "started_at": "2026-12-18T06:58:40.629Z",
+      "finished_at": "2026-12-18T07:00:30.946Z",
+      "checks_total": 128,
+      "checks_passed": 128,
+      "checks_failed": 0,
+      "by_prefix": {
+        "desktop": {
+          "total": 11,
+          "passed": 11,
+          "failed": 0
+        },
+        "filter": {
+          "total": 25,
+          "passed": 25,
+          "failed": 0
+        },
+        "scope": {
+          "total": 5,
+          "passed": 5,
+          "failed": 0
+        },
+        "selection": {
+          "total": 26,
+          "passed": 26,
+          "failed": 0
+        },
+        "view3d": {
+          "total": 12,
+          "passed": 12,
+          "failed": 0
+        },
+        "view2d": {
+          "total": 5,
+          "passed": 5,
+          "failed": 0
+        },
+        "layers": {
+          "total": 3,
+          "passed": 3,
+          "failed": 0
+        },
+        "mobile": {
+          "total": 24,
+          "passed": 24,
+          "failed": 0
+        },
+        "fault": {
+          "total": 6,
+          "passed": 6,
+          "failed": 0
+        },
+        "store": {
+          "total": 9,
+          "passed": 9,
+          "failed": 0
+        },
+        "clean": {
+          "total": 2,
+          "passed": 2,
+          "failed": 0
+        }
+      }
+    },
+    "desktop": {
+      "initial_counts": "913/890/671",
+      "legend_counts": {
+        "elevation": 9,
+        "slope": 8,
+        "contours": 2,
+        "hotspots": 5,
+        "viewshed": 3,
+        "reliability": 2
+      },
+      "initial_rendered": {
+        "contours_index": 78,
+        "contours_intermediate": 242,
+        "hotspots": 42,
+        "reliability": 99
+      },
+      "terrain_2d": {
+        "enabled": false,
+        "mapTerrain": null,
+        "sourcePresent": true,
+        "tileUrl": "http://127.0.0.1:8767/D10_B/assets/terrain/web_terrain_rgb/{z}/{x}/{y}.png"
+      },
+      "map_click": {
+        "hits": 6,
+        "hits_detail": [
+          {
+            "site_id": "G007",
+            "reliability_class": "C_hollow"
+          },
+          {
+            "site_id": "G006",
+            "reliability_class": "C_hollow"
+          },
+          {
+            "site_id": "G004",
+            "reliability_class": "C_hollow"
+          },
+          {
+            "site_id": "G003",
+            "reliability_class": "C_hollow"
+          },
+          {
+            "site_id": "G002",
+            "reliability_class": "B_solid"
+          },
+          {
+            "site_id": "S001",
+            "reliability_class": "B_solid"
+          }
+        ],
+        "selected_site": "G002",
+        "hotspot": "HS13"
+      },
+      "full_outside": {
+        "display_outside_hotspots": 217,
+        "reliable_outside_hotspots": 197,
+        "hud": "full · 全部目录 · 无筛选 · 命中 1214 · 展示 1167 · 可靠高程 882 · 站点 103 · 热点 46/46 · 视角 2D · 缩放 z13.1 · 计 + 25 m 首曲线 · 视点 S018"
+      },
+      "view3d": {
+        "counts": {
+          "matched_records": 7,
+          "display_records": 7,
+          "reliable_elevation_records": 7
+        },
+        "selection": {
+          "source": "source",
+          "selected": {
+            "source_id": "TSGW_322517_A2429",
+            "inscription_id": null,
+            "site_id": "G057",
+            "hotspot_id": "HS09"
+          },
+          "matches_filters": false,
+          "displayed": false,
+          "coordinates": {
+            "lon": 117.1109933,
+            "lat": 36.2068066,
+            "source": "site_reference"
+          },
+          "reliability": {
+            "reliability_class": "C_hollow",
+            "symbol": "hollow_ring",
+            "coord_grade": "C",
+            "label": "C 级 · 空心圆（近似/示意定位点）",
+            "coord_quality": "osm_adjacent",
+            "coord_accuracy_m": 50,
+            "proxy_point": true
+          },
+          "hotspot": {
+            "hotspot_id": "HS09",
+            "source": "record",
+            "count": 0,
+            "class": 0,
+            "reliable_elevation_count": 0,
+            "static_count": 35,
+            "static_class": 4,
+            "primary_site_id": "G057",
+            "primary_site_name": "烈士祠",
+            "site_ids": [
+              "G057"
+            ]
+          },
+          "site_matched": {
+            "site_id": "G057",
+            "count": 0,
+            "reliable_elevation_count": 0
+          }
+        },
+        "terrain": {
+          "enabled": true,
+          "mapTerrain": {
+            "source": "d13b-terrain",
+            "exaggeration": 1.25
+          },
+          "sourcePresent": true,
+          "sourceId": "d13b-terrain",
+          "exaggeration": 1.25,
+          "tileUrl": "http://127.0.0.1:8767/D10_B/assets/terrain/web_terrain_rgb/{z}/{x}/{y}.png",
+          "pitch": 60,
+          "bearing": -17,
+          "lastTerrainLoadMs": 9150,
+          "pendingMeasure": false,
+          "capabilityLevel": "caution"
+        },
+        "capability": {
+          "level": "caution",
+          "reasons": [
+            {
+              "code": "slow-terrain-load",
+              "level": "caution",
+              "message": "地形瓦片加载约 9150 ms，网络或设备响应偏慢，建议使用 2D。"
+            }
+          ],
+          "signals": {
+            "webgl": true,
+            "deviceMemory": 16,
+            "hardwareConcurrency": 16,
+            "isMobile": false,
+            "saveData": false,
+            "terrainLoadMs": 9150,
+            "fps": null
+          }
+        },
+        "banner": {
+          "visible": true,
+          "level": "caution"
+        },
+        "terrain_tiles": {
+          "count": 18,
+          "distinct": 18,
+          "all_200": true
+        },
+        "site_screen": {
+          "x": 428,
+          "y": 702,
+          "inView": true,
+          "mapW": 1000,
+          "mapH": 900
+        },
+        "halo_filter": [
+          "==",
+          [
+            "get",
+            "site_id"
+          ],
+          "G057"
+        ],
+        "reliability_hit_exact": [],
+        "style_reload": {
+          "styleName": "host-v2",
+          "styleReloads": 1,
+          "moduleLayerCount": 13,
+          "terrain": {
+            "enabled": true,
+            "mapTerrain": {
+              "source": "d13b-terrain",
+              "exaggeration": 1.25
+            },
+            "sourcePresent": true,
+            "sourceId": "d13b-terrain",
+            "exaggeration": 1.25,
+            "tileUrl": "http://127.0.0.1:8767/D10_B/assets/terrain/web_terrain_rgb/{z}/{x}/{y}.png",
+            "pitch": 60,
+            "bearing": -17,
+            "lastTerrainLoadMs": 9150,
+            "pendingMeasure": false,
+            "capabilityLevel": "caution"
+          },
+          "counts": {
+            "matched_records": 7,
+            "display_records": 7,
+            "reliable_elevation_records": 7
+          }
+        }
+      },
+      "view2d_after": {
+        "counts": {
+          "matched_records": 7,
+          "display_records": 7,
+          "reliable_elevation_records": 7
+        },
+        "terrain": {
+          "enabled": false,
+          "mapTerrain": null,
+          "sourcePresent": true,
+          "sourceId": "d13b-terrain",
+          "exaggeration": 1.25,
+          "tileUrl": "http://127.0.0.1:8767/D10_B/assets/terrain/web_terrain_rgb/{z}/{x}/{y}.png",
+          "pitch": 0,
+          "bearing": 0,
+          "lastTerrainLoadMs": 9150,
+          "pendingMeasure": false,
+          "capabilityLevel": "caution"
+        }
+      },
+      "layers": {
+        "toggle": {
+          "hidden": [
+            "none",
+            "none"
+          ],
+          "shown": [
+            "visible",
+            "visible"
+          ],
+          "hiddenC": [
+            "none",
+            "none"
+          ],
+          "shownC": [
+            "visible",
+            "visible"
+          ]
+        },
+        "vp": {
+          "a": {
+            "S018": "none",
+            "S001": "visible",
+            "active": "S001"
+          },
+          "b": {
+            "S018": "visible",
+            "S001": "none",
+            "active": "S018"
+          }
+        },
+        "z11": {
+          "zoom": 11.5,
+          "rendered": {
+            "contours_index": 78,
+            "contours_intermediate": 0,
+            "hotspots": 46,
+            "reliability": 111
+          },
+          "minzoom": 13,
+          "hud": "central · 中路范围 · 无筛选 · 命中 913 · 展示 890 · 可靠高程 671 · 站点 63 · 热点 46/46 · 视角 2D · 缩放 z11.5 · 仅 100 m 计曲线 · 视点 S018 · 设备能力 caution（建议优先 2D）"
+        },
+        "z13": {
+          "zoom": 13.1,
+          "rendered": {
+            "contours_index": 78,
+            "contours_intermediate": 242,
+            "hotspots": 42,
+            "reliability": 99
+          },
+          "hud": "central · 中路范围 · 无筛选 · 命中 913 · 展示 890 · 可靠高程 671 · 站点 63 · 热点 46/46 · 视角 2D · 缩放 z13.1 · 计 + 25 m 首曲线 · 视点 S018 · 设备能力 caution（建议优先 2D）"
+        }
+      }
+    },
+    "filter_cases": {
+      "total": 22,
+      "all_ok": true,
+      "browser_checks": 25,
+      "f01_highlights": {
+        "HS01": {
+          "filtered_records": 4,
+          "filtered_class": 1,
+          "filtered_zero": false,
+          "stone_mapped_records": 4,
+          "class": 1,
+          "reliable_elevation_records": 4,
+          "static_stone_mapped_records": 123,
+          "static_class": 5
+        },
+        "HS03": {
+          "filtered_records": 0,
+          "filtered_class": 0,
+          "filtered_zero": true,
+          "stone_mapped_records": 0,
+          "class": 0,
+          "reliable_elevation_records": 0,
+          "static_stone_mapped_records": 79,
+          "static_class": 5
+        },
+        "HS09": {
+          "filtered_records": 0,
+          "filtered_class": 0,
+          "filtered_zero": true,
+          "stone_mapped_records": 0,
+          "class": 0,
+          "reliable_elevation_records": 0,
+          "static_stone_mapped_records": 35,
+          "static_class": 4
+        },
+        "relS001": {
+          "matched_records": 4,
+          "matched_reliable_elevation_records": 4,
+          "filtered_zero": false,
+          "linked_central_stone_mapped": 4,
+          "reliability_class": "B_solid"
+        },
+        "relG057": {
+          "matched_records": 0,
+          "matched_reliable_elevation_records": 0,
+          "filtered_zero": true,
+          "linked_central_stone_mapped": 0,
+          "reliability_class": "C_hollow"
+        }
+      },
+      "f01_rendered_hotspot_ids": [
+        "HS04",
+        "HS06"
+      ],
+      "f01_active_data_counts": 4
+    },
+    "scope_cases": {
+      "total": 3,
+      "all_ok": true,
+      "browser_checks": 5
+    },
+    "selection_cases": {
+      "browser_total": 12,
+      "all_ok": true,
+      "canonical_total": 13,
+      "browser_checks": 26
+    },
+    "mobile": {
+      "normal": {
+        "map_size": [
+          390,
+          456
+        ],
+        "signals": {
+          "webgl": true,
+          "deviceMemory": 4,
+          "hardwareConcurrency": 4,
+          "isMobile": true,
+          "saveData": false,
+          "terrainLoadMs": null,
+          "fps": null
+        },
+        "initial_capability": "ok",
+        "banner_initial": false,
+        "counts": {
+          "matched_records": 913,
+          "display_records": 890,
+          "reliable_elevation_records": 671
+        },
+        "selection_after3d": {
+          "selected": {
+            "source_id": null,
+            "inscription_id": null,
+            "site_id": "S001",
+            "hotspot_id": "HS01"
+          },
+          "coordinates": {
+            "lon": 117.125082,
+            "lat": 36.194706,
+            "source": "site_reference"
+          },
+          "reliability": {
+            "reliability_class": "B_solid",
+            "symbol": "solid_circle",
+            "coord_grade": "B",
+            "label": "B 级 · 实心圆（可靠定位点）",
+            "coord_quality": "reference",
+            "coord_accuracy_m": 20,
+            "proxy_point": false
+          }
+        },
+        "terrain_3d": {
+          "enabled": true,
+          "mapTerrain": {
+            "source": "d13b-terrain",
+            "exaggeration": 1.25
+          },
+          "pitch": 60,
+          "lastTerrainLoadMs": 4351
+        },
+        "tiles": {
+          "count": 12,
+          "byZoom": {
+            "11": 2,
+            "12": 4,
+            "13": 4,
+            "14": 2
+          },
+          "statuses": [
+            200
+          ],
+          "sample": [
+            {
+              "url": "/D10_B/assets/terrain/web_terrain_rgb/13/6760/3210.png",
+              "status": 200,
+              "bytes": 119812
+            },
+            {
+              "url": "/D10_B/assets/terrain/web_terrain_rgb/13/6761/3210.png",
+              "status": 200,
+              "bytes": 118911
+            },
+            {
+              "url": "/D10_B/assets/terrain/web_terrain_rgb/12/3380/1604.png",
+              "status": 200,
+              "bytes": 83336
+            }
+          ]
+        },
+        "capability_after_3d": {
+          "level": "caution",
+          "reasons": [
+            {
+              "code": "slow-terrain-load",
+              "level": "caution",
+              "message": "地形瓦片加载约 4351 ms，网络或设备响应偏慢，建议使用 2D。"
+            }
+          ]
+        },
+        "console_errors": 0,
+        "page_errors": 0
+      },
+      "lowmem": {
+        "signals": {
+          "webgl": true,
+          "deviceMemory": 1,
+          "hardwareConcurrency": 4,
+          "isMobile": true,
+          "saveData": false,
+          "terrainLoadMs": null,
+          "fps": null
+        },
+        "capability": {
+          "level": "fallback",
+          "force2d": true,
+          "recommend2d": true,
+          "reasons": [
+            {
+              "code": "very-low-memory",
+              "level": "fallback",
+              "message": "设备内存约 1 GB，3D 地形可能卡顿或崩溃，建议使用 2D。"
+            }
+          ],
+          "message": "设备性能或图形能力不足，建议 2D 降级：请切换到 2D 地图继续浏览；筛选计数、选中对象与定位可靠性数值不受 2D/3D 视角影响。",
+          "advice": "请切换 2D 地图；筛选计数与选中对象保持不变。"
+        },
+        "blocked": {
+          "viewMode": "2d",
+          "terrain_enabled": false,
+          "mapTerrain": null,
+          "pitch": 0,
+          "api": {
+            "ok": false,
+            "blocked": true,
+            "reason": "capability-fallback",
+            "viewMode": "2d"
+          },
+          "tilesRequested": 0
+        },
+        "banner": {
+          "visible": true,
+          "level": "fallback",
+          "text": "设备性能/图形能力不足 · 建议 2D 降级 设备性能或图形能力不足，建议 2D 降级：请切换到 2D 地图继续浏览；筛选计数、选中对象与定位可靠性数值不受 2D/3D 视角影响。 请切换 2D 地图；筛选计数与选中对象保持不变。 切换到 2D 地图 知道了"
+        },
+        "after_switch_2d": {
+          "viewMode": "2d",
+          "banner": {
+            "visible": false,
+            "level": "",
+            "text": "",
+            "dismissed": true,
+            "dismissedBy": "switch-2d"
+          },
+          "counts": {
+            "matched_records": 913,
+            "display_records": 890,
+            "reliable_elevation_records": 671
+          },
+          "selected_site": "S001"
+        },
+        "console_errors": 0,
+        "page_errors": 0
+      },
+      "caution": {
+        "signals": {
+          "webgl": true,
+          "deviceMemory": 2,
+          "hardwareConcurrency": 4,
+          "isMobile": true,
+          "saveData": false,
+          "terrainLoadMs": null,
+          "fps": null
+        },
+        "capability": {
+          "level": "caution",
+          "force2d": false,
+          "reasons": [
+            {
+              "code": "low-memory",
+              "level": "caution",
+              "message": "设备内存约 2 GB，3D 地形可能不流畅，建议优先使用 2D。"
+            }
+          ],
+          "message": "检测到设备性能或网络条件偏弱，建议优先使用 2D 地形；可随时切回 2D，筛选计数与选中对象不受影响。"
+        },
+        "banner": {
+          "visible": true,
+          "level": "caution"
+        },
+        "after_dismiss": {
+          "visible": false,
+          "level": "",
+          "text": "",
+          "dismissed": true,
+          "dismissedBy": "dismiss"
+        },
+        "after_3d": {
+          "viewMode": "3d",
+          "terrain_enabled": true,
+          "pendingMeasure": true,
+          "counts": {
+            "matched_records": 913,
+            "display_records": 890,
+            "reliable_elevation_records": 671
+          }
+        },
+        "console_errors": 0,
+        "page_errors": 0
+      }
+    },
+    "faults": {
+      "zeroHeight": {
+        "before": {
+          "mapSize": [
+            0,
+            0
+          ],
+          "moduleLayerCount": 13,
+          "attached": true,
+          "navCtrlPositioned": false,
+          "rendered": {
+            "contours_index": 14,
+            "contours_intermediate": 50,
+            "hotspots": 6,
+            "reliability": 9
+          }
+        },
+        "after": {
+          "mapSize": [
+            1000,
+            900
+          ],
+          "moduleLayerCount": 13,
+          "rendered": {
+            "contours_index": 78,
+            "contours_intermediate": 242,
+            "hotspots": 42,
+            "reliability": 99
+          },
+          "navCtrlPositioned": true,
+          "counts": {
+            "m": 913,
+            "d": 890,
+            "r": 671
+          }
+        }
+      },
+      "noCss": {
+        "before": {
+          "ready": true,
+          "error": null,
+          "cssLoaded": false,
+          "cssLinks": 0,
+          "navCtrlPositionProbe": "static",
+          "navCtrlBox": [
+            0,
+            905,
+            1000,
+            20
+          ],
+          "navCtrlPositioned": false,
+          "mapSize": [
+            1000,
+            900
+          ],
+          "moduleLayerCount": 13
+        },
+        "after": {
+          "cssLoaded": true,
+          "navCtrlPosition": "PROBE",
+          "navCtrlPos": "absolute",
+          "navCtrlBox": [
+            961,
+            0,
+            39,
+            97
+          ],
+          "navCtrlPositioned": true,
+          "mapSize": [
+            1000,
+            900
+          ],
+          "moduleLayerCount": 13
+        }
+      },
+      "badBaseUrl": {
+        "before": {
+          "baseUrlUsed": "http://127.0.0.1:8767/D13_B/modules/spatial/layers/",
+          "moduleLayerCount": 13,
+          "attached": true,
+          "png404": 120,
+          "sample404": [
+            "http://127.0.0.1:8767/D13_B/modules/spatial/layers/data/spatial/layers/elevation/14/13521/6420.png",
+            "http://127.0.0.1:8767/D13_B/modules/spatial/layers/data/spatial/layers/elevation/14/13521/6421.png"
+          ]
+        },
+        "after": {
+          "baseUrlUsed": "http://127.0.0.1:8767/D13_B/",
+          "moduleLayerCount": 13,
+          "attached": true,
+          "rendered": {
+            "contours_index": 78,
+            "contours_intermediate": 242,
+            "hotspots": 42,
+            "reliability": 99
+          },
+          "counts": {
+            "m": 913,
+            "d": 890,
+            "r": 671
+          },
+          "png404AfterFix": 0,
+          "fixed": true
+        },
+        "consoleErrorCount": 120
+      }
+    },
+    "store_contract": {
+      "store_path": "Taishan_V3_D13_test/src/state/store.js",
+      "contract_path": "Taishan_V3_D13_test/src/state/stateContract.js",
+      "records": 1214,
+      "sites": 116,
+      "trace_steps": 6,
+      "trace_labels": [
+        "SELECT_SOURCE A2429",
+        "SET_FILTERS periods=[唐]",
+        "SET_VIEW_MODE 3d",
+        "SET_SCOPE full",
+        "RESET_FILTERS",
+        "SELECT_SITE S001 + SET_FILTERS periods=[清]"
+      ],
+      "extra_checks": {
+        "yearRangeCompose": {
+          "清": 301,
+          "清_and_yearRange_1900_2000": 37
+        }
+      },
+      "checks_passed": 9,
+      "checks_total": 9
+    },
+    "console_errors_total": 0,
+    "page_errors_total": 0,
+    "bag_summary": {
+      "desktop": {
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failed": 12
+      },
+      "mobileNormal": {
+        "consoleErrors": 0,
+        "pageErrors": 0
+      },
+      "mobileLowmem": {
+        "consoleErrors": 0,
+        "pageErrors": 0
+      },
+      "mobileCaution": {
+        "consoleErrors": 0,
+        "pageErrors": 0
+      }
+    },
+    "screenshots": [
+      "evidence/screenshots/B_D13_01_desktop_initial.png",
+      "evidence/screenshots/B_D13_02_desktop_filter_F01_tang.png",
+      "evidence/screenshots/B_D13_03_desktop_scope_full.png",
+      "evidence/screenshots/B_D13_04_desktop_selection_A2429.png",
+      "evidence/screenshots/B_D13_05_desktop_selection_S001.png",
+      "evidence/screenshots/B_D13_06_desktop_3d_terrain_tang_A2429.png",
+      "evidence/screenshots/B_D13_07_desktop_3d_after_style_reload.png",
+      "evidence/screenshots/B_D13_08_desktop_2d_back.png",
+      "evidence/screenshots/B_D13_09_mobile_normal_2d.png",
+      "evidence/screenshots/B_D13_10_mobile_normal_3d_terrain.png",
+      "evidence/screenshots/B_D13_11_mobile_lowmem_fallback_banner.png",
+      "evidence/screenshots/B_D13_12_mobile_lowmem_after_switch_2d.png",
+      "evidence/screenshots/B_D13_13_mobile_caution_banner.png",
+      "evidence/screenshots/B_D13_14_fault_zero_height.png",
+      "evidence/screenshots/B_D13_15_fault_zero_height_fixed.png",
+      "evidence/screenshots/B_D13_16_fault_no_css.png",
+      "evidence/screenshots/B_D13_17_fault_no_css_fixed.png",
+      "evidence/screenshots/B_D13_18_fault_bad_baseurl.png",
+      "evidence/screenshots/B_D13_19_fault_bad_baseurl_fixed.png"
+    ]
+  },
+  "issues": {
+    "csv": "docs/B_D13_issues.csv",
+    "total": 21,
+    "by_status": {
+      "OPEN": 20,
+      "FIXED": 1
+    },
+    "open_by_severity": {
+      "LOW": 18,
+      "MEDIUM": 2
+    },
+    "carried_from_d12": [
+      "I16",
+      "I17",
+      "I18",
+      "I19",
+      "I20",
+      "I21",
+      "I22",
+      "I23",
+      "I24",
+      "I25",
+      "I26"
+    ],
+    "new_in_d13": [
+      "I27",
+      "I28",
+      "I29",
+      "I30",
+      "I31",
+      "I32",
+      "I33",
+      "I34",
+      "I35",
+      "I36"
+    ]
+  },
+  "cases": {
+    "cases_csv": "tests/B_D13_cases.csv",
+    "results_csv": "tests/B_D13_results.csv",
+    "total": 130,
+    "by_category": {
+      "crossfilter": 18,
+      "module": 31,
+      "filter": 22,
+      "scope": 5,
+      "selection": 13,
+      "view": 5,
+      "layers": 3,
+      "mobile": 9,
+      "fault": 6,
+      "store": 9,
+      "desktop": 6,
+      "package": 3
+    },
+    "by_status": {
+      "PASS": 130
+    },
+    "non_pass": []
+  },
+  "deliverables": {
+    "docs": [
+      "docs/B_D13_spatial_counts.json",
+      "docs/B_D13_integration.md",
+      "docs/B_D13_issues.csv",
+      "docs/B_D13_handover.md"
+    ],
+    "data": [
+      "data/spatial/crossfilter/spatial_model.json"
+    ],
+    "tests": [
+      "tests/B_D13_crossfilter.csv",
+      "tests/B_D13_module_check.mjs",
+      "tests/B_D13_cases.csv",
+      "tests/B_D13_results.csv"
+    ],
+    "module": [
+      "modules/spatial/crossfilter/index.js",
+      "modules/spatial/layers/index.js",
+      "modules/spatial/layers/integration.html"
+    ],
+    "scripts": [
+      "scripts/spatial/build_d13_model.py",
+      "scripts/spatial/gen_d13_spatial_counts.mjs",
+      "scripts/spatial/validate_d13_crossfilter.py"
+    ],
+    "zip": "泰山V3_D13_B端空间联动与质量回归_v1.0.zip"
+  },
+  "limitations": [
+    "主题标签生产数据 612 条候选全部 pending（approved=0），生产 themes 非空筛选结果恒为 0；同维 OR / 跨维 AND 仅用内存 fixture（T01/P02）验证，未写回模型（I27）。",
+    "C 真实主网页端到端尚未联调；integration.html 为宿主模拟页，store_contract 直接使用 C 真实 store.js / stateContract.js（I28）。",
+    "手机端为无头 Chrome 设备模拟（390×456 + 信号注入）+ SwiftShader 软件渲染；3D 地形加载 4351–9150 ms 触发 slow-terrain-load caution，不代表真机 GPU/网络表现与帧率（I29）。",
+    "计数与可靠性采用站点参照坐标口径（location_links.csv / sites.csv），不是碑刻单体实测坐标；5 个未落图站点不进入地图点层（I17）。",
+    "记录级 coord_grade（C/D）与站点级定位可靠性符号（B_solid/C_hollow）是两套维度（I30）。",
+    "full 范围 217 条展示 / 197 条可靠记录无 hotspot_id（热点外），热点图层只覆盖 950 条展示；热点等级为相同参照坐标合并的关联集中度展示分级（I16、I32）。",
+    "periods（已映射 913，未映射 301 回退 dynasty）与 yearRange（仅已映射记录，matchesTime）语义不同；唐 7 条 vs yearRange[618,907] 6 条（I33）。",
+    "3D 俯视 + 地形起伏下投影点 queryRenderedFeatures 命中为空属预期，选中不变性以状态/DOM/图层数据/光晕滤镜为判据（docs/B_D13_integration.md 第 3 节）。",
+    "地形瓦片依赖 D10_B/assets/terrain/web_terrain_rgb/**（z11–z14），D13_B 资源包不包含；可用 ?terrainBase= 覆盖（I34）。",
+    "integration.html 中 full 热点外 217/197 提示为固定文案（I35）；run3 曾出现 1 条瞬时 pageerror 于 run4 未复现（I36，最终证据 run4 为 0/0）。"
+  ],
+  "build_seconds": 0.32
+}

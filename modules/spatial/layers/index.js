@@ -1,5 +1,5 @@
 /**
- * D11-B / D12-B 空间专题图层组件（modules/spatial/layers/index.js）
+ * D11-B / D12-B / D13-B 空间专题图层组件（modules/spatial/layers/index.js）
  *
  * 职责：消费 B 端图层资源清单（data/spatial/layers/manifest.json）与六项图层数据，
  * 构建 MapLibre 栅格/矢量源与样式，注册到 C 端地图或在独立原型中挂载，
@@ -9,11 +9,30 @@
  * D12 更新（1.1.0-d12）：① 等高线分级加载——首曲线 minzoom 由 manifest zoom_behavior 控制（默认 13），
  *      z11–z12 仅显示 100 m 计曲线，数据与精度不变；② 热点半径按缩放级别缩放（11→0.5、12→0.65、13+→1.0），
  *      减轻低缩放重叠，不聚合/不隐藏；③ registerLayers 监听 styledata，宿主 setStyle 后可自动重新附加。
+ * D13 更新（1.2.0-d13）：接入空间交叉筛选接口（modules/spatial/crossfilter/index.js）——
+ *      ① registerLayers/mount 可选 context.model（spatial_model.json）与 context.sharedState（C 共享状态）；
+ *      ② 新增 applySharedState / getSpatialCounts / getSpatialState / getSelectionDetail，按 datasetScope+filters
+ *         重算计数并刷新热点（46 组全部保留、按当前计数重算等级、0 条隐藏）与定位可靠性点（111 点保留、
+ *         0 匹配淡化），选中派生与 2D/3D 视角无关；setStyle 自动重挂沿用当前筛选后的数据与选择；
+ *      ③ 新增 evaluateTerrainCapability(env)：移动端/低配设备的地形能力分级与明确的 2D 降级提示。
+ *      未提供 model 时保持 D12 行为（纯图层开关/选择，不改变样式源与图层数量）。
  */
 
+import {
+  CROSSFILTER_VERSION as D13_CROSSFILTER_VERSION,
+  normalizeSpatialState,
+  computeSpatialCounts,
+  buildFilteredLayerData,
+  deriveSelection,
+} from '../crossfilter/index.js';
+
 export const MODULE_ID = 'd11b-layers-module';
-export const MODULE_VERSION = '1.1.0-d12';
+export const MODULE_VERSION = '1.2.0-d13';
 export const CONTRACT_VERSION = '1.0.0-draft';
+export const SPATIAL_FILTER_VERSION = D13_CROSSFILTER_VERSION;
+export const TERRAIN_CAPABILITY_VERSION = '1.0.0-d13';
+export const TERRAIN_2D_FALLBACK_HINT = '设备性能或图形能力不足，建议 2D 降级：请切换到 2D 地图继续浏览；筛选计数、选中对象与定位可靠性数值不受 2D/3D 视角影响。';
+export const TERRAIN_2D_CAUTION_HINT = '检测到设备性能或网络条件偏弱，建议优先使用 2D 地形；可随时切回 2D，筛选计数与选中对象不受影响。';
 export const LAYER_IDS = ['elevation', 'slope', 'contours', 'hotspots', 'viewshed', 'location_reliability'];
 export const TASK_CODES = {
   elevation: 'B03', slope: 'B04', contours: 'B05', hotspots: 'B06', viewshed: 'B07', location_reliability: 'B08',
@@ -276,6 +295,67 @@ export function hotspotRadiusExpression(manifest, offset = 0) {
     return offset ? ['+', r, offset] : r;
   };
   return ['interpolate', ['linear'], ['zoom'], 11, seg(11), 12, seg(12), 13, seg(13)];
+}
+
+/**
+ * D13：移动端/低配设备地形能力评估与 2D 降级提示（纯函数，不读取全局 navigator）。
+ * env 字段（均可缺省）：
+ *   webgl:boolean、deviceMemory:number(GB)、hardwareConcurrency:number、isMobile:boolean、
+ *   saveData:boolean、terrainLoadMs:number（地形瓦片加载实测耗时）、fps:number（3D 渲染实测帧率）
+ * 返回 level: 'ok' | 'caution' | 'fallback'；fallback 表示设备性能/图形能力不足，应明确提示改用 2D，
+ * 但不得因此改变筛选计数、选中对象或定位可靠性数值。
+ */
+export function evaluateTerrainCapability(env = {}) {
+  const e = env && typeof env === 'object' ? env : {};
+  const num = (v) => {
+    if (v === null || v === undefined || v === '') return null;
+    const n = Number(v);
+    return Number.isFinite(n) ? n : null;
+  };
+  const webgl = e.webgl === false ? false : (e.webgl === true ? true : null);
+  const deviceMemory = num(e.deviceMemory);
+  const hardwareConcurrency = num(e.hardwareConcurrency);
+  const isMobile = e.isMobile === true;
+  const saveData = e.saveData === true;
+  const terrainLoadMs = num(e.terrainLoadMs);
+  const fps = num(e.fps);
+  const reasons = [];
+  const push = (code, level, message) => reasons.push({ code, level, message });
+
+  if (webgl === false) push('no-webgl', 'fallback', '浏览器未启用 WebGL，3D 地形无法渲染，请使用 2D 地图。');
+  if (deviceMemory !== null && deviceMemory <= 1) {
+    push('very-low-memory', 'fallback', `设备内存约 ${deviceMemory} GB，3D 地形可能卡顿或崩溃，建议使用 2D。`);
+  } else if (deviceMemory !== null && deviceMemory <= 2) {
+    push('low-memory', 'caution', `设备内存约 ${deviceMemory} GB，3D 地形可能不流畅，建议优先使用 2D。`);
+  }
+  if (hardwareConcurrency !== null && hardwareConcurrency <= 1) {
+    push('very-low-cpu', 'fallback', `CPU 核心数仅 ${hardwareConcurrency}，3D 地形可能严重卡顿，建议使用 2D。`);
+  } else if (hardwareConcurrency !== null && hardwareConcurrency <= 2) {
+    push('low-cpu', 'caution', `CPU 核心数仅 ${hardwareConcurrency}，3D 地形可能不流畅，建议优先使用 2D。`);
+  }
+  if (saveData) push('save-data', 'caution', '已开启省流量模式，3D 地形需加载高程瓦片，建议优先使用 2D。');
+  const slowLoad = terrainLoadMs !== null && terrainLoadMs >= 4000;
+  const lowFps = fps !== null && fps < 24;
+  if (slowLoad) push('slow-terrain-load', 'caution', `地形瓦片加载约 ${Math.round(terrainLoadMs)} ms，网络或设备响应偏慢，建议使用 2D。`);
+  if (lowFps) push('low-fps', 'caution', `3D 渲染帧率约 ${Math.round(fps)} fps，建议使用 2D 以保持流畅。`);
+
+  let level = reasons.some((r) => r.level === 'fallback') ? 'fallback' : (reasons.length ? 'caution' : 'ok');
+  if (level !== 'fallback' && slowLoad && lowFps) {
+    push('degraded-terrain', 'fallback', '地形加载慢且 3D 帧率偏低，建议切换到 2D 地图。');
+    level = 'fallback';
+  }
+  const message = level === 'fallback' ? TERRAIN_2D_FALLBACK_HINT : (level === 'caution' ? TERRAIN_2D_CAUTION_HINT : '');
+  return {
+    version: TERRAIN_CAPABILITY_VERSION,
+    level,
+    supported: webgl !== false,
+    recommend2d: level !== 'ok',
+    force2d: level === 'fallback',
+    message,
+    advice: level === 'ok' ? '当前设备可正常加载 3D 地形。' : (level === 'caution' ? '可继续使用 3D，但建议在移动端或弱网环境优先 2D。' : '请切换 2D 地图；筛选计数与选中对象保持不变。'),
+    reasons,
+    signals: { webgl, deviceMemory, hardwareConcurrency, isMobile, saveData, terrainLoadMs, fps },
+  };
 }
 
 export function buildLayersStyle(manifest, data = {}, options = {}) {
@@ -686,6 +766,80 @@ export function applySelectionState(map, state) {
 }
 
 /* ------------------------------------------------------------------ */
+/* 5.1 D13 空间交叉筛选图层联动（可选 model；未提供时全部为空操作）     */
+/* ------------------------------------------------------------------ */
+
+/** 由空间模型与共享状态计算当前活动数据、计数与选中派生（不修改 baseData / spatialState） */
+export function buildSpatialView(manifest, baseData, model, sharedState = {}) {
+  const spatialState = normalizeSpatialState(sharedState || {});
+  if (!model) {
+    return { enabled: false, spatialState, counts: null, activeData: baseData, derived: null };
+  }
+  const counts = computeSpatialCounts(model, spatialState);
+  const filtered = buildFilteredLayerData(model, baseData, spatialState, { counts });
+  const activeData = {
+    ...baseData,
+    hotspots: filtered.hotspots || baseData.hotspots || EMPTY_FC(),
+    reliability: filtered.reliability || baseData.reliability || EMPTY_FC(),
+  };
+  const derived = deriveSelection(model, spatialState, { counts });
+  return { enabled: true, spatialState, counts, activeData, derived };
+}
+
+/** 把当前活动矢量数据推送到已注册的 GeoJSON 源（真实 MapLibre GeoJSONSource.setData；测试替身可实现 setData） */
+export function pushLayerData(map, data) {
+  if (!map || typeof map.getSource !== 'function' || !data) return false;
+  let pushed = false;
+  for (const [sid, fc] of [[SOURCE_IDS.hotspots, data.hotspots], [SOURCE_IDS.reliability, data.reliability]]) {
+    if (!fc) continue;
+    try {
+      const src = map.getSource(sid);
+      if (src && typeof src.setData === 'function') { src.setData(fc); pushed = true; }
+    } catch (_) { /* source may be absent before attach */ }
+  }
+  return pushed;
+}
+
+/**
+ * 在 applyLayerState 之后叠加空间筛选表现：
+ * - 热点核心层隐藏当前计数为 0 的组（46 组要素仍保留在源中，计数 0 时 filtered_zero=true）；
+ * - 定位可靠性点保留全部 111 点与 B/C 符号；仅筛选启用时，0 匹配点淡化到 0.25 倍不透明度；
+ * - 选择光晕仍由选择状态决定（筛选不清除选择）。
+ */
+export function applySpatialLayerState(map, manifest, layerState, spatial) {
+  if (!map || typeof map.getLayer !== 'function' || !spatial || !spatial.enabled) return;
+  const s = normalizeState(manifest, layerState);
+  if (map.getLayer('d11b-hotspots-core') && typeof map.setFilter === 'function') {
+    map.setFilter('d11b-hotspots-core', ['>', ['get', 'stone_mapped_records'], 0]);
+  }
+  if (map.getLayer('d11b-reliability') && typeof map.setPaintProperty === 'function') {
+    map.setPaintProperty('d11b-reliability', 'circle-opacity', [
+      '*',
+      ['match', ['get', 'reliability_class'], 'B_solid', 1.0, 'C_hollow', 0.12, 0],
+      ['case', ['==', ['get', 'filtered_zero'], true], 0.25, 1],
+      s.opacity.location_reliability,
+    ]);
+  }
+  if (typeof map.setFilter === 'function') {
+    if (map.getLayer('d11b-hotspots-halo')) {
+      map.setFilter('d11b-hotspots-halo', s.selectedHotspotId
+        ? ['==', ['get', 'hotspot_id'], s.selectedHotspotId]
+        : ['==', ['get', 'hotspot_id'], '__none__']);
+    }
+    if (map.getLayer('d11b-reliability-halo')) {
+      map.setFilter('d11b-reliability-halo', s.selectedSiteId
+        ? ['==', ['get', 'site_id'], s.selectedSiteId]
+        : ['==', ['get', 'site_id'], '__none__']);
+    }
+  }
+}
+
+function applyFullLayerState(map, manifest, layerState, spatial) {
+  applyLayerState(map, manifest, layerState);
+  if (spatial && spatial.enabled) applySpatialLayerState(map, manifest, layerState, spatial);
+}
+
+/* ------------------------------------------------------------------ */
 /* 6. 弹出信息                                                         */
 /* ------------------------------------------------------------------ */
 
@@ -734,6 +888,13 @@ function resolveContext(context = {}) {
   const baseUrl = context.baseUrl ?? resources.layersBaseUrl ?? resources.baseUrl ?? '';
   const maplibregl = context.maplibregl || (typeof globalThis !== 'undefined' ? globalThis.maplibregl : undefined);
   const dispatch = typeof context.dispatch === 'function' ? context.dispatch : () => {};
+  // D13：可选空间交叉索引模型（data/spatial/crossfilter/spatial_model.json）与 C 共享状态
+  const model = context.model || data.spatialModel || data.crossfilterModel || resources.spatialModel || null;
+  let sharedState = context.sharedState || resources.sharedState || null;
+  if (!sharedState && context.state && typeof context.state === 'object'
+    && (context.state.filters || context.state.datasetScope || context.state.viewMode)) {
+    sharedState = context.state;
+  }
   return {
     manifest,
     baseUrl,
@@ -743,6 +904,8 @@ function resolveContext(context = {}) {
       reliability: data.reliability || data.locationReliability || null,
       hotspotSummary: data.hotspotSummary || null,
     },
+    model,
+    sharedState,
     state: context.state || {},
     options: context.options || {},
     maplibregl,
@@ -781,6 +944,10 @@ function failureResult(el, message, onDestroy) {
     destroy() { if (onDestroy) onDestroy(); else if (el) el.innerHTML = ''; },
     getState() { return null; },
     getSelection() { return { hotspotId: null, siteId: null }; },
+    getSelectionDetail() { return null; },
+    applySharedState() { return null; },
+    getSpatialCounts() { return null; },
+    getSpatialState() { return null; },
     getMap() { return null; },
   };
 }
@@ -823,9 +990,28 @@ export function mount(container, context = {}) {
     state.activeViewshed = variants[0].viewpoint_id;
   }
 
+  // D13：可选空间模型 → 当前活动数据（未提供 model 时 activeData === ctx.data，行为与 D12 一致）
+  const baseData = ctx.data;
+  let spatial = buildSpatialView(manifest, baseData, ctx.model, ctx.sharedState || {});
+  let activeData = spatial.activeData;
+  if (spatial.enabled && spatial.derived) {
+    state = {
+      ...state,
+      selectedSiteId: spatial.derived.selected.site_id || null,
+      selectedHotspotId: spatial.derived.selected.hotspot_id || null,
+    };
+  }
+  // 显式选择输入（与图层高亮 state 区分：站点选择派生的热点只用于高亮，不视为显式热点选择）
+  const pickSel = (ss) => ({
+    selectedSourceId: ss.selectedSourceId || null,
+    selectedSiteId: ss.selectedSiteId || null,
+    selectedHotspotId: ss.selectedHotspotId || null,
+  });
+  let selectionInput = pickSel(spatial.spatialState);
+
   let style;
   try {
-    style = buildLayersStyle(manifest, ctx.data, { baseUrl: ctx.baseUrl, state });
+    style = buildLayersStyle(manifest, activeData, { baseUrl: ctx.baseUrl, state });
   } catch (err) {
     return failureResult(el, `图层样式构建失败：${err.message || err}`);
   }
@@ -859,12 +1045,13 @@ export function mount(container, context = {}) {
   }
 
   function hotspotFeature(hotspotId) {
-    return (ctx.data.hotspots.features || []).find((f) => f.properties && f.properties.hotspot_id === hotspotId) || null;
+    return (activeData.hotspots.features || []).find((f) => f.properties && f.properties.hotspot_id === hotspotId) || null;
   }
 
   function emitHotspot(f, lngLat) {
     const p = f.properties || {};
     state = { ...state, selectedHotspotId: p.hotspot_id || null, selectedSiteId: p.primary_site_id || null };
+    selectionInput = { selectedSourceId: null, selectedSiteId: p.primary_site_id || null, selectedHotspotId: p.hotspot_id || null };
     applySelectionState(map, state);
     if (lngLat) showPopup(hotspotPopupHtml(p), lngLat);
     const siteIds = String(p.site_ids || '').split(';').filter(Boolean);
@@ -884,6 +1071,7 @@ export function mount(container, context = {}) {
   function emitSite(f, lngLat) {
     const p = f.properties || {};
     state = { ...state, selectedSiteId: p.site_id || null };
+    selectionInput = { ...selectionInput, selectedSourceId: null, selectedSiteId: p.site_id || null, selectedHotspotId: null };
     applySelectionState(map, state);
     if (lngLat) showPopup(reliabilityPopupHtml(p), lngLat);
     dispatch('SITE_SELECTED', {
@@ -892,6 +1080,7 @@ export function mount(container, context = {}) {
       coordGrade: p.coord_grade,
       reliabilityClass: p.reliability_class,
       coordQuality: p.coord_quality,
+      matchedRecords: Number(p.matched_records ?? p.linked_central_stone_mapped ?? 0),
     });
   }
 
@@ -902,7 +1091,7 @@ export function mount(container, context = {}) {
       map.addControl(new mgl.NavigationControl({ visualizePitch: false }), 'top-right');
       map.addControl(new mgl.ScaleControl({ unit: 'metric', maxWidth: 120 }), 'bottom-left');
     } catch (err) { /* controls are optional */ }
-    applyLayerState(map, manifest, state);
+    applyFullLayerState(map, manifest, state, spatial);
 
     // 每类要素只绑定一个 click 处理，避免同一点命中多图层时重复派发事件。
     // 热点/站点重叠时按距点击位置最近（站点再按 B 级优先、site_id 升序）确定唯一目标。
@@ -996,8 +1185,15 @@ export function mount(container, context = {}) {
       selectedSiteId: ns.selectedSiteId !== undefined ? ns.selectedSiteId : state.selectedSiteId,
     };
     state = normalizeState(manifest, merged);
+    if (ns.selectedHotspotId !== undefined || ns.selectedSiteId !== undefined) {
+      selectionInput = {
+        ...selectionInput,
+        selectedHotspotId: ns.selectedHotspotId !== undefined ? ns.selectedHotspotId : selectionInput.selectedHotspotId,
+        selectedSiteId: ns.selectedSiteId !== undefined ? ns.selectedSiteId : selectionInput.selectedSiteId,
+      };
+    }
     if (!variants.some((v) => v.viewpoint_id === state.activeViewshed)) state.activeViewshed = variants[0].viewpoint_id;
-    if (loaded && map) applyLayerState(map, manifest, state);
+    if (loaded && map) applyFullLayerState(map, manifest, state, spatial);
     return clone(state);
   }
 
@@ -1025,10 +1221,63 @@ export function mount(container, context = {}) {
   }
 
   function selectSite(siteId) {
-    const f = (ctx.data.reliability.features || []).find((x) => x.properties && x.properties.site_id === siteId);
+    const f = (activeData.reliability.features || []).find((x) => x.properties && x.properties.site_id === siteId);
     if (!f) return null;
     emitSite(f, null);
     return clone(state);
+  }
+
+  /**
+   * D13：应用 C 共享状态（datasetScope / filters / 选中 / viewMode）。
+   * 传入完整共享状态（含 filters 或 datasetScope）时整体替换；仅传 viewMode 等局部字段时与现有空间状态合并。
+   * 返回 { ok, spatialState, selection, counts, layerState }；未提供 model 时返回 null。
+   */
+  function applySharedState(nextSharedState = {}) {
+    if (destroyed || !ctx.model) return null;
+    const raw = nextSharedState && typeof nextSharedState === 'object' ? nextSharedState : {};
+    const full = Object.hasOwn(raw, 'filters') || Object.hasOwn(raw, 'datasetScope');
+    let source;
+    if (full) {
+      source = raw;
+    } else {
+      const hasSel = ['selectedSourceId', 'selectedSiteId', 'selectedHotspotId'].some((k) => Object.hasOwn(raw, k));
+      source = { ...spatial.spatialState, ...raw };
+      if (!hasSel) {
+        source.selectedSourceId = selectionInput.selectedSourceId;
+        source.selectedSiteId = selectionInput.selectedSiteId;
+        source.selectedHotspotId = selectionInput.selectedHotspotId;
+      }
+    }
+    spatial = buildSpatialView(manifest, baseData, ctx.model, source);
+    activeData = spatial.activeData;
+    selectionInput = pickSel(spatial.spatialState);
+    if (spatial.derived) {
+      state = {
+        ...state,
+        selectedSiteId: spatial.derived.selected.site_id || null,
+        selectedHotspotId: spatial.derived.selected.hotspot_id || null,
+      };
+    }
+    pushLayerData(map, activeData);
+    if (loaded && map) applyFullLayerState(map, manifest, state, spatial);
+    return {
+      ok: true,
+      spatialState: clone(spatial.spatialState),
+      selection: clone(spatial.derived),
+      counts: clone(spatial.counts),
+      layerState: clone(state),
+    };
+  }
+
+  function getSpatialCounts() { return destroyed || !spatial.counts ? null : clone(spatial.counts); }
+  function getSpatialState() { return clone(spatial.spatialState); }
+  function getSelectionDetail() {
+    if (destroyed || !ctx.model) return null;
+    const merged = {
+      ...spatial.spatialState,
+      ...selectionInput,
+    };
+    return clone(deriveSelection(ctx.model, merged, { counts: spatial.counts }));
   }
 
   function flyToHotspot(hotspotId, opts = {}) {
@@ -1044,7 +1293,7 @@ export function mount(container, context = {}) {
   }
 
   function flyToSite(siteId, opts = {}) {
-    const f = (ctx.data.reliability.features || []).find((x) => x.properties && x.properties.site_id === siteId);
+    const f = (activeData.reliability.features || []).find((x) => x.properties && x.properties.site_id === siteId);
     if (!f || !map) return false;
     map.flyTo({
       center: f.geometry.coordinates,
@@ -1090,6 +1339,10 @@ export function mount(container, context = {}) {
     selectSite,
     flyToHotspot,
     flyToSite,
+    applySharedState,
+    getSpatialCounts,
+    getSpatialState,
+    getSelectionDetail,
     getState() { return clone(state); },
     getSelection() { return { hotspotId: state.selectedHotspotId, siteId: state.selectedSiteId }; },
     getMap() { return map; },
@@ -1111,7 +1364,7 @@ export function registerLayers(map, context = {}) {
   if (!manifestValidation.ok) {
     return { ok: false, errors: manifestValidation.errors, validation: { ok: false, manifest: manifestValidation } };
   }
-  const data = {
+  const baseData = {
     contours: ctx.data.contours || EMPTY_FC(),
     hotspots: ctx.data.hotspots || EMPTY_FC(),
     reliability: ctx.data.reliability || EMPTY_FC(),
@@ -1120,9 +1373,27 @@ export function registerLayers(map, context = {}) {
   const dataValidation = validateVectorData({
     contours: ctx.data.contours || null, hotspots: ctx.data.hotspots || null, reliability: ctx.data.reliability || null,
   });
+  const model = ctx.model || null;
   let state = normalizeState(manifest, ctx.state);
   const variants = getViewshedVariants(manifest);
   if (!variants.some((v) => v.viewpoint_id === state.activeViewshed)) state.activeViewshed = variants[0].viewpoint_id;
+  // D13：可选空间模型 → 活动数据（未提供 model 时与 D12 完全相同）
+  let spatial = buildSpatialView(manifest, baseData, model, ctx.sharedState || {});
+  let activeData = spatial.activeData;
+  if (spatial.enabled && spatial.derived) {
+    state = {
+      ...state,
+      selectedSiteId: spatial.derived.selected.site_id || null,
+      selectedHotspotId: spatial.derived.selected.hotspot_id || null,
+    };
+  }
+  // 显式选择输入（与图层高亮 state 区分：站点选择派生的热点只用于高亮，不视为显式热点选择）
+  const pickSel = (ss) => ({
+    selectedSourceId: ss.selectedSourceId || null,
+    selectedSiteId: ss.selectedSiteId || null,
+    selectedHotspotId: ss.selectedHotspotId || null,
+  });
+  let selectionInput = pickSel(spatial.spatialState);
   let attached = false;
   let attaching = false;
   const addedSources = [];
@@ -1133,7 +1404,7 @@ export function registerLayers(map, context = {}) {
     if (attaching) return false;
     attaching = true;
     try {
-      const style = buildLayersStyle(manifest, data, { baseUrl: ctx.baseUrl, state });
+      const style = buildLayersStyle(manifest, activeData, { baseUrl: ctx.baseUrl, state });
       for (const [sid, src] of Object.entries(style.sources)) {
         if (!map.getSource(sid)) {
           map.addSource(sid, src);
@@ -1148,7 +1419,7 @@ export function registerLayers(map, context = {}) {
         }
       }
       attached = true;
-      applyLayerState(map, manifest, state);
+      applyFullLayerState(map, manifest, state, spatial);
     } finally {
       attaching = false;
     }
@@ -1197,10 +1468,70 @@ export function registerLayers(map, context = {}) {
       selectedSiteId: ns.selectedSiteId !== undefined ? ns.selectedSiteId : state.selectedSiteId,
     };
     state = normalizeState(manifest, merged);
+    if (ns.selectedHotspotId !== undefined || ns.selectedSiteId !== undefined) {
+      selectionInput = {
+        ...selectionInput,
+        selectedHotspotId: ns.selectedHotspotId !== undefined ? ns.selectedHotspotId : selectionInput.selectedHotspotId,
+        selectedSiteId: ns.selectedSiteId !== undefined ? ns.selectedSiteId : selectionInput.selectedSiteId,
+      };
+    }
     if (!variants.some((v) => v.viewpoint_id === state.activeViewshed)) state.activeViewshed = variants[0].viewpoint_id;
-    if (attached) applyLayerState(map, manifest, state);
+    if (attached) applyFullLayerState(map, manifest, state, spatial);
     return clone(state);
   }
+
+  /**
+   * D13：应用 C 共享状态（datasetScope / filters / 选中 / viewMode）。
+   * 完整共享状态（含 filters 或 datasetScope）整体替换；仅 viewMode 等局部字段时与现有空间状态合并。
+   * 纯函数计算计数与活动数据，不修改模型/静态图层数据；2D↔3D 仅改变 viewMode，计数与选中派生不变。
+   */
+  function applySharedState(nextSharedState = {}) {
+    if (!model) return null;
+    const raw = nextSharedState && typeof nextSharedState === 'object' ? nextSharedState : {};
+    const full = Object.hasOwn(raw, 'filters') || Object.hasOwn(raw, 'datasetScope');
+    let source;
+    if (full) {
+      source = raw;
+    } else {
+      const hasSel = ['selectedSourceId', 'selectedSiteId', 'selectedHotspotId'].some((k) => Object.hasOwn(raw, k));
+      source = { ...spatial.spatialState, ...raw };
+      if (!hasSel) {
+        source.selectedSourceId = selectionInput.selectedSourceId;
+        source.selectedSiteId = selectionInput.selectedSiteId;
+        source.selectedHotspotId = selectionInput.selectedHotspotId;
+      }
+    }
+    spatial = buildSpatialView(manifest, baseData, model, source);
+    activeData = spatial.activeData;
+    selectionInput = pickSel(spatial.spatialState);
+    if (spatial.derived) {
+      state = {
+        ...state,
+        selectedSiteId: spatial.derived.selected.site_id || null,
+        selectedHotspotId: spatial.derived.selected.hotspot_id || null,
+      };
+    }
+    pushLayerData(map, activeData);
+    if (attached) applyFullLayerState(map, manifest, state, spatial);
+    return {
+      ok: true,
+      spatialState: clone(spatial.spatialState),
+      selection: clone(spatial.derived),
+      counts: clone(spatial.counts),
+      layerState: clone(state),
+    };
+  }
+
+  function getSelectionDetail() {
+    if (!model) return null;
+    const merged = {
+      ...spatial.spatialState,
+      ...selectionInput,
+    };
+    return clone(deriveSelection(model, merged, { counts: spatial.counts }));
+  }
+
+  function currentActiveData() { return activeData; }
 
   return {
     ok: true,
@@ -1217,6 +1548,12 @@ export function registerLayers(map, context = {}) {
       if (listensStyle && typeof map.off === 'function') map.off('styledata', onStyledata);
     },
     update,
+    applySharedState,
+    getSpatialCounts() { return spatial.counts ? clone(spatial.counts) : null; },
+    getSpatialState() { return clone(spatial.spatialState); },
+    getSelectionDetail,
+    getActiveData: currentActiveData,
+    getDataSummary() { return spatial.counts ? clone(spatial.counts) : null; },
     setLayerVisibility(layerId, visible) {
       if (!LAYER_IDS.includes(layerId)) throw new Error(`未知图层 ${layerId}`);
       return update({ state: { visible: { [layerId]: Boolean(visible) } } });
@@ -1231,14 +1568,16 @@ export function registerLayers(map, context = {}) {
       return update({ state: { activeViewshed: v.viewpoint_id } });
     },
     selectHotspot(hotspotId) {
-      const f = (data.hotspots.features || []).find((x) => x.properties && x.properties.hotspot_id === hotspotId);
+      const f = (activeData.hotspots.features || []).find((x) => x.properties && x.properties.hotspot_id === hotspotId);
       if (!f) return null;
       state = { ...state, selectedHotspotId: hotspotId, selectedSiteId: f.properties.primary_site_id || null };
+      selectionInput = { selectedSourceId: null, selectedSiteId: f.properties.primary_site_id || null, selectedHotspotId: hotspotId };
       if (attached) applySelectionState(map, state);
       return clone(state);
     },
     selectSite(siteId) {
       state = { ...state, selectedSiteId: siteId };
+      selectionInput = { ...selectionInput, selectedSourceId: null, selectedSiteId: siteId, selectedHotspotId: null };
       if (attached) applySelectionState(map, state);
       return clone(state);
     },
@@ -1269,6 +1608,10 @@ export default {
   resolveLayerTemplate,
   applyLayerState,
   applySelectionState,
+  applySpatialLayerState,
+  buildSpatialView,
+  pushLayerData,
+  evaluateTerrainCapability,
   getContourLod,
   getHotspotRadiusScale,
   hotspotRadiusExpression,

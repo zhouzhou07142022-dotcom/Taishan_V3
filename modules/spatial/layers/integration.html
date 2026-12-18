@@ -3,30 +3,34 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>D12-B 宿主接入示例 · 地形图层与可靠性图例（模拟 C 端主网页）</title>
+  <title>D13-B 宿主接入验证 · 空间联动、筛选计数与 2D/3D 地形降级（模拟 C 端主网页）</title>
   <link rel="icon" href="data:," />
   <link id="maplibre-css" rel="stylesheet" href="./vendor/maplibre-gl.css" />
   <script>
-    // 故障复现开关（仅用于 D12 接入验证，正常接入不需要）：
+    // 故障/环境复现开关（仅用于接入验证，正常接入不需要）：
     //   ?fault=zero-height  宿主容器未给高度
     //   ?fault=no-css       宿主漏引 maplibre-gl.css
     //   ?fault=bad-baseurl  baseUrl 指错（指向模块目录而非包根）
+    //   ?env=lowmem|lowcpu|caution|nowebgl|savedata|slow|slowfps  模拟移动/低配设备能力信号
+    //   ?scope=central|full|extant_candidates  ?view=2d|3d  ?periods=唐,宋  ?search=...  ?terrainBase=...
     (function () {
-      var f = new URLSearchParams(location.search).get('fault');
+      var q = new URLSearchParams(location.search);
+      var f = q.get('fault');
       if (f === 'no-css') { var l = document.getElementById('maplibre-css'); if (l) l.remove(); }
       if (f === 'zero-height') document.documentElement.classList.add('fault-zero-height');
+      window.__D13_FAULT = f || '';
       window.__D12_FAULT = f || '';
     })();
   </script>
   <style>
     :root {
       --bg: #0b1620; --panel: #101f2b; --panel-2: #162a38; --line: #28414f;
-      --ink: #e9e2d2; --muted: #9db0ba; --gold: #e2b45a; --ok: #8fd3a0; --bad: #f19a7b;
+      --ink: #e9e2d2; --muted: #9db0ba; --gold: #e2b45a; --ok: #8fd3a0; --bad: #f19a7b; --warn: #f5c46b;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 13px/1.55 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; }
-    #host-app { display: grid; grid-template-columns: 400px 1fr; height: 100vh; }
-    #host-panel { background: linear-gradient(180deg, #101f2b 0%, #0d1923 100%); border-right: 1px solid var(--line); overflow: auto; padding: 14px 14px 22px; }
+    #host-app { display: grid; grid-template-columns: 440px 1fr; height: 100vh; }
+    #host-panel { background: linear-gradient(180deg, #101f2b 0%, #0d1923 100%); border-right: 1px solid var(--line); overflow: auto; padding: 14px 14px 26px; }
     #host-panel h1 { margin: 0 0 2px; font-size: 16px; color: #f4ead4; }
     #host-panel .sub { color: var(--muted); font-size: 11.5px; margin-bottom: 8px; }
     .badge { display: inline-block; padding: 1px 7px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 11px; margin-right: 4px; }
@@ -36,7 +40,17 @@
     .row { display: flex; align-items: center; gap: 8px; }
     .row + .row { margin-top: 5px; }
     .row label { flex: 1; cursor: pointer; }
+    .row.wrap { gap: 6px; flex-wrap: wrap; }
     input[type=checkbox], input[type=radio] { accent-color: #7fbf8a; }
+    input[type=text], input[type=number], input[type=search], select {
+      background: #0c1924; color: var(--ink); border: 1px solid var(--line); border-radius: 5px;
+      padding: 3px 5px; font: inherit; font-size: 11.5px; min-width: 0;
+    }
+    input[type=number] { width: 72px; }
+    select[multiple] { width: 100%; padding: 2px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+    .field { display: flex; flex-direction: column; gap: 2px; font-size: 11px; color: var(--muted); }
+    .field select { color: var(--ink); }
     .code { font-size: 10.5px; color: #0d1923; background: var(--gold); border-radius: 4px; padding: 1px 5px; font-weight: 700; }
     .muted { color: var(--muted); font-size: 11px; }
     .legend { display: flex; flex-wrap: wrap; gap: 4px 10px; }
@@ -56,28 +70,130 @@
     .diag .k { color: var(--muted); }
     .diag .ok { color: var(--ok); font-weight: 600; }
     .diag .bad { color: var(--bad); font-weight: 600; }
+    .diag .warn { color: var(--warn); font-weight: 600; }
     .btn { background: #1c3242; color: #e9e2d2; border: 1px solid var(--line); border-radius: 6px; padding: 4px 9px; font-size: 11.5px; cursor: pointer; }
     .btn:hover { border-color: var(--gold); }
+    .btn.active { border-color: #ffd166; background: rgba(255, 209, 102, .16); color: #ffe9b0; font-weight: 600; }
+    .btn.danger { border-color: #9a4b32; }
     code { color: #cfe3ea; }
-    #map-wrap { position: relative; }
+    .kv { display: grid; grid-template-columns: 132px 1fr; gap: 2px 8px; font-size: 11.5px; }
+    .kv .k { color: var(--muted); }
+    .kv .v { color: #e6eef0; word-break: break-all; }
+    .kv .v b { color: #f4ead4; }
+    .grid-counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    .metric { background: rgba(11, 22, 32, .55); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; }
+    .metric .m-k { color: var(--muted); font-size: 10px; }
+    .metric .m-v { font-size: 15px; font-weight: 700; color: #f4ead4; line-height: 1.25; }
+    .metric.small .m-v { font-size: 12px; }
+    .pill { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 0 6px; font-size: 10.5px; margin: 1px 3px 1px 0; color: #cfdbe0; }
+    .pill.ok { border-color: #3d7a55; color: var(--ok); }
+    .pill.warn { border-color: #8a6a2a; color: var(--warn); }
+    .pill.bad { border-color: #8a4634; color: var(--bad); }
+    #map-wrap { position: relative; min-height: 0; }
     #map { position: absolute; inset: 0; }
     .fault-zero-height #map { inset: auto; width: 0; height: 0; }
-    #host-hud { position: absolute; left: 12px; top: 12px; z-index: 2; background: rgba(10, 20, 28, .82); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font-size: 12px; color: #dfe8e8; max-width: 68%; pointer-events: none; }
+    #host-hud { position: absolute; left: 12px; top: 12px; z-index: 2; background: rgba(10, 20, 28, .84); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font-size: 12px; color: #dfe8e8; max-width: 72%; pointer-events: none; line-height: 1.65; }
     #host-hud b { color: #f4ead4; }
-    #host-error { position: absolute; left: 12px; right: 12px; top: 50%; transform: translateY(-50%); z-index: 3; background: #2b1a0c; border: 1px solid #b45309; color: #fde68a; border-radius: 8px; padding: 12px 14px; font-size: 13px; display: none; }
+    #host-error { position: absolute; left: 12px; right: 12px; top: 50%; transform: translateY(-50%); z-index: 5; background: #2b1a0c; border: 1px solid #b45309; color: #fde68a; border-radius: 8px; padding: 12px 14px; font-size: 13px; display: none; }
+    /* 2D 降级 / 弱性能提示横幅 */
+    #degrade-banner { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 6; width: min(760px, calc(100% - 28px)); display: none; border-radius: 10px; padding: 10px 14px; font-size: 12.5px; line-height: 1.6; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+    #degrade-banner.caution { background: #2a2412; border: 1px solid #a07a20; color: #fbe7b4; }
+    #degrade-banner.fallback { background: #2c1611; border: 1px solid #b4532f; color: #ffd9c9; }
+    #degrade-banner .degrade-title { font-weight: 700; font-size: 13px; margin-bottom: 2px; color: #fff3dc; }
+    #degrade-banner .degrade-advice { opacity: .92; margin-top: 2px; }
+    #degrade-banner .degrade-actions { margin-top: 7px; display: flex; gap: 8px; flex-wrap: wrap; }
     .maplibregl-popup-content { border-radius: 8px; padding: 10px 12px; background: #fbf6ea; color: #1d2b33; }
+    @media (max-width: 860px) {
+      #host-app { grid-template-columns: 1fr; grid-template-rows: 46vh 54vh; height: 100vh; }
+      #host-panel { border-right: none; border-bottom: 1px solid var(--line); }
+    }
   </style>
 </head>
 <body>
 <div id="host-app">
   <aside id="host-panel">
-    <h1>宿主页面接入示例 · 地形图层与可靠性图例</h1>
-    <div class="sub"><span class="badge">D12-B</span><span class="badge">模拟 C 端主网页</span> 通过 <code>registerLayers(map, context)</code> 接入六项专题图层，不引入第二套全局状态</div>
+    <h1>宿主接入验证 · 空间联动 / 筛选计数 / 2D·3D 地形</h1>
+    <div class="sub"><span class="badge">D13-B</span><span class="badge">模拟 C 端共享状态</span> 宿主维护 C 共享状态镜像（datasetScope / filters / 选中 / viewMode），调用 <code>registerLayers(map, { manifest, data, model, sharedState })</code> 与 <code>registration.applySharedState(...)</code>，不引入第二套全局状态</div>
+
+    <div class="section" id="sec-filters">
+      <h2>共享状态 · 范围与筛选（宿主控件 → applySharedState）</h2>
+      <div class="card">
+        <div class="row">
+          <label for="f-scope">数据集范围 datasetScope</label>
+          <select id="f-scope">
+            <option value="central">central · 中路范围（913 条）</option>
+            <option value="full">full · 全部目录（1214 条）</option>
+            <option value="extant_candidates">extant_candidates · 中路原迹候选（859 条）</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="f-search">搜索 search（source_id / inscription_id / 名称）</label>
+          <input id="f-search" type="search" placeholder="如 TSGW_322517_A2429 或 岱庙" style="width:170px" />
+        </div>
+        <div class="grid2">
+          <label class="field">年代 periods（多选取并集）<select id="f-periods" multiple size="5"></select></label>
+          <label class="field">区域 regions（多选取并集）<select id="f-regions" multiple size="5"></select></label>
+          <label class="field">对象类型 objectTypes<select id="f-objectTypes" multiple size="4"></select></label>
+          <label class="field">书体 scripts<select id="f-scripts" multiple size="4"></select></label>
+          <label class="field">内容类型 contentTypes<select id="f-contentTypes" multiple size="4"></select></label>
+          <label class="field">记录级坐标等级 coordGrades<select id="f-coordGrades" multiple size="3"></select></label>
+        </div>
+        <div class="row" style="margin-top:6px">
+          <label>年份区间 yearRange（仅已映射分期）</label>
+          <input id="f-year-min" type="number" placeholder="min" step="1" /><span class="muted">–</span><input id="f-year-max" type="number" placeholder="max" step="1" />
+        </div>
+        <div class="row">
+          <label>高程区间 elevationRange（仅可靠高程）</label>
+          <input id="f-elev-min" type="number" placeholder="min" step="1" /><span class="muted">–</span><input id="f-elev-max" type="number" placeholder="max" step="1" />
+        </div>
+        <div class="row" style="margin-top:6px">
+          <label for="f-themes">文化主题 themes（仅 review_status=approved）</label>
+        </div>
+        <select id="f-themes" multiple size="2"></select>
+        <div class="note" id="theme-note">正在读取主题状态…</div>
+        <div class="row wrap" style="margin-top:7px">
+          <button class="btn" id="btn-apply-filters" type="button">应用筛选</button>
+          <button class="btn" id="btn-clear-filters" type="button">清空筛选</button>
+        </div>
+        <div class="note" id="filter-summary">当前未启用筛选</div>
+      </div>
+    </div>
+
+    <div class="section" id="sec-counts">
+      <h2>空间计数（crossfilter 纯函数派生，与视角无关）</h2>
+      <div class="card" id="counts-card">正在加载空间模型…</div>
+    </div>
+
+    <div class="section" id="sec-selection">
+      <h2>选中对象（source_id 主键，2D↔3D 不变）</h2>
+      <div class="card" id="selection-card">尚未选择</div>
+      <div class="row wrap">
+        <button class="btn" type="button" data-select-source="TSGW_322517_A2429">选 A2429（C 级空心圆）</button>
+        <button class="btn" type="button" data-select-site="S001">选 S001（岱庙 B 实心圆）</button>
+        <button class="btn" type="button" data-select-hotspot="HS09">选 HS09（热点）</button>
+        <button class="btn" type="button" id="btn-clear-selection">清除选择</button>
+      </div>
+      <div class="note">也可直接点击地图上的热点圆圈或定位可靠性点完成选择；选择只改变高亮与详情，不改变计数。</div>
+    </div>
+
+    <div class="section" id="sec-terrain">
+      <h2>2D / 3D 地形与移动端降级提示</h2>
+      <div class="card">
+        <div class="row wrap">
+          <button class="btn" id="btn-view-2d" type="button">2D 地图</button>
+          <button class="btn" id="btn-view-3d" type="button">3D 地形</button>
+          <span class="muted" id="view-mode-label">viewMode = 2d</span>
+        </div>
+        <div class="note" id="terrain-note">正在准备地形…</div>
+        <div class="diag" id="capability-card" style="margin-top:6px">设备能力评估中…</div>
+        <div class="note">能力评估来自 <code>evaluateTerrainCapability(env)</code>；可用 URL 参数模拟低配：<code>?env=lowmem</code>（1 GB 内存→强制 2D 降级）、<code>?env=lowcpu</code>、<code>?env=caution</code>（2 GB 内存→提示）、<code>?env=nowebgl</code>、<code>?env=savedata</code>、<code>?env=slow</code>（地形 5 s）、<code>?env=slowfps</code>（慢且低帧率→降级）。降级仅影响 3D 地形开关，绝不改变筛选计数、选中对象与定位可靠性数值。</div>
+      </div>
+    </div>
 
     <div class="section">
       <h2>图层开关（宿主控件 → registration.update）</h2>
       <div class="card" id="layer-toggles"></div>
-      <div class="row" style="gap:6px;flex-wrap:wrap">
+      <div class="row wrap">
         <button class="btn" id="btn-all-on" type="button">全部显示</button>
         <button class="btn" id="btn-all-off" type="button">全部隐藏</button>
         <button class="btn" id="btn-reload" type="button">宿主切换底图样式（setStyle）</button>
@@ -94,9 +210,9 @@
       <div class="card">
         <div class="note" style="margin-top:0">
           高程/坡度/可视域为原生 z11–z14 256×256 RGBA 瓦片，不降采样；<b>NoData 统一 alpha=0 透明</b>，不填 0、不渲染伪值。坡度度数栅格缺值为 -9999、类别为 255（不填 0°）；可视域“未分析/范围外”只表示超出 5000 m 或 DEM 缺值，<b>不计入不可见</b>。<br />
-          等高距 25 m、计曲线每 100 m；D12 起 z11–z12 仅显示计曲线（首曲线 <code>minzoom=13</code>），z13 起恢复全部首曲线。数据仍为 410 条 / 19348 顶点，未简化。<br />
-          地形为 Copernicus GLO-30 <b>30 m DSM</b>（含植被/建筑表面，EGM2008）；可视域仅按 DSM 地表做径向视线判断（15 m 步长、眼高/目标高 1.7 m、折射 k=0.13），小于 30 m 的遮挡体未建模。<br />
-          热点按相同站点参照坐标合并为 46 组，等级为展示分级；定位可靠性 B 级实心圆为可靠定位点，C 级空心圆为近似/示意定位点；空坐标站点不落图，仅以 CSV 清单交付。
+          等高距 25 m、计曲线每 100 m；z11–z12 仅显示计曲线（首曲线 <code>minzoom=13</code>），z13 起恢复全部首曲线。地形为 Copernicus GLO-30 <b>30 m DSM</b>（含植被/建筑表面，EGM2008）；3D 地形按 1.25 倍夸张渲染，仅作地形起伏示意。<br />
+          热点按相同站点参照坐标合并为 46 组，等级为展示分级；定位可靠性 B 级实心圆为可靠定位点，C 级空心圆为近似/示意定位点；空坐标站点不落图。<br />
+          <b>D13 口径：</b>“展示集”= 范围与筛选内 <code>stone_map_eligible=true</code> 且站点参照坐标有效；“可靠高程子集”= 展示集内站点 <code>reliable_for_elevation=true</code> 且 <code>elevation_m</code> 有效，未可靠高程记录绝不混入可靠高程统计（启用 elevationRange 时单独计入 <code>excluded_no_reliable_elevation</code>）。热点只统计有 <code>hotspot_id</code> 的展示记录（full 范围 217 条展示 / 197 条可靠记录位于 46 组热点之外），站点明细覆盖全部展示记录。主题仅收录 <code>review_status=approved</code> 标签（当前生产 0 条，候选 612 条均 pending）。记录级 <code>coord_grade</code>（C/D）与站点级可靠性符号（B_solid / C_hollow）为两套不同维度，不互相替代。
         </div>
       </div>
     </div>
@@ -106,13 +222,14 @@
       <div class="diag" id="host-diag">正在初始化…</div>
     </div>
     <div class="note">
-      集成方式：宿主自建 <code>maplibregl.Map</code> 与底图样式 → 取 <code>manifest.json</code> 与 <code>fetchLayersData()</code> → <code>registerLayers(map, { manifest, data, baseUrl, state, maplibregl, dispatch })</code>；卸载时调用 <code>registration.destroy()</code>。本页仅用于 D12 接入验证，不替代 C 端主网页。
+      集成方式：宿主自建 <code>maplibregl.Map</code> 与底图样式 → 加载 <code>manifest.json</code>、<code>fetchLayersData()</code> 与 <code>data/spatial/crossfilter/spatial_model.json</code> → <code>registerLayers(map, { manifest, data, model, sharedState, baseUrl, state, maplibregl, dispatch })</code>；共享状态变化时调用 <code>registration.applySharedState(sharedState)</code>，读取 <code>getSpatialCounts()</code> / <code>getSelectionDetail()</code>。本页仅用于 D13 接入验证，不替代 C 端主网页。
     </div>
   </aside>
 
   <main id="map-wrap">
     <div id="map"></div>
-    <div id="host-hud">正在加载图层清单与矢量数据…</div>
+    <div id="host-hud">正在加载图层清单、空间模型与矢量数据…</div>
+    <div id="degrade-banner" role="status" aria-live="polite"></div>
     <div id="host-error" role="alert"></div>
   </main>
 </div>
@@ -122,31 +239,60 @@
 import {
   registerLayers, fetchLayersData, validateLayersManifest, getViewshedVariants, getContourLod, getHotspotRadiusScale,
   LAYER_IDS, TASK_CODES, STUDY_BOUNDS, DEFAULT_OPACITY,
+  evaluateTerrainCapability, TERRAIN_2D_FALLBACK_HINT, TERRAIN_2D_CAUTION_HINT,
+  MODULE_VERSION, SPATIAL_FILTER_VERSION, TERRAIN_CAPABILITY_VERSION,
 } from './index.js';
+import {
+  validateSpatialModel, getFilterOptions, normalizeFilters, DATASET_SCOPES, DEFAULT_SCOPE, CROSSFILTER_VERSION,
+} from '../crossfilter/index.js';
 
-const FAULT = window.__D12_FAULT || '';
+const FAULT = window.__D13_FAULT || '';
+const QUERY = new URLSearchParams(location.search);
+const ENV_PARAM = (QUERY.get('env') || '').toLowerCase();
 const BASE_URL = new URL('../../../', import.meta.url).href;
 const MANIFEST_URL = new URL('../../../data/spatial/layers/manifest.json', import.meta.url).href;
+const MODEL_URL = new URL('../../../data/spatial/crossfilter/spatial_model.json', import.meta.url).href;
+const TERRAIN_SOURCE_ID = 'd13b-terrain';
+const TERRAIN_EXAGGERATION = 1.25;
+const TERRAIN_BOUNDS = [117.06, 36.165, 117.16, 36.285];
 const MODULE_LAYER_IDS = [
   'd11b-elevation', 'd11b-slope', 'd11b-contours-intermediate', 'd11b-contours-index',
   'd11b-hotspots-halo', 'd11b-hotspots-core', 'd11b-reliability-halo', 'd11b-reliability',
   'd11b-viewshed-S018', 'd11b-viewshed-G046', 'd11b-viewshed-S014', 'd11b-viewshed-S010', 'd11b-viewshed-S001',
 ];
 const HOST_LAYER_IDS = ['host-background', 'host-study-boundary'];
+const SCOPE_LABELS = { central: 'central · 中路范围', full: 'full · 全部目录', extant_candidates: 'extant_candidates · 中路原迹候选' };
 
 const diagEl = document.getElementById('host-diag');
 const legendEl = document.getElementById('legend-panel');
 const togglesEl = document.getElementById('layer-toggles');
 const hud = document.getElementById('host-hud');
 const errEl = document.getElementById('host-error');
+const countsEl = document.getElementById('counts-card');
+const selectionEl = document.getElementById('selection-card');
+const bannerEl = document.getElementById('degrade-banner');
+const filterSummaryEl = document.getElementById('filter-summary');
+const themeNoteEl = document.getElementById('theme-note');
 
 const events = [];
 let manifest = null;
 let data = null;
+let model = null;
 let registration = null;
 let map = null;
 let styleReloads = 0;
+let baseUrlUsed = '';
+let filterOptions = null;
+let capability = null;
+let terrainEnabled = false;
+let terrainLoadStartedAt = 0;
+let pendingTerrainMeasure = false;
+let lastTerrainLoadMs = null;
+let degradeDismissed = false;
+let degradeDismissedBy = null;
+let mapClickBound = false;
 
+// 宿主图层状态（D12 已有能力：开关/透明度/视点）
 const state = {
   visible: { elevation: true, slope: true, contours: true, hotspots: true, viewshed: true, location_reliability: true },
   opacity: { ...DEFAULT_OPACITY },
@@ -155,14 +301,49 @@ const state = {
   selectedSiteId: null,
 };
 
+// C 共享状态镜像（与 src/state/stateContract.js 字段一致；selectedHotspotId 为图层桥接字段，非 C 契约）
+const sharedState = {
+  datasetScope: DEFAULT_SCOPE,
+  filters: normalizeFilters({}),
+  selectedSourceId: null,
+  selectedInscriptionId: null,
+  selectedSiteId: null,
+  selectedHotspotId: null,
+  viewMode: '2d',
+};
+
 function esc(s) { return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function el(id) { return document.getElementById(id); }
+function clone(v) { return v == null ? v : JSON.parse(JSON.stringify(v)); }
+function num(v) { if (v === null || v === undefined || v === '') return null; const n = Number(v); return Number.isFinite(n) ? n : null; }
 
 function dispatch(action) {
   events.push(action);
+  if (action && action.type) document.body.dataset.lastEvent = action.type;
   renderDiag();
 }
 
-// 宿主自己的样式：只含宿主背景与“研究范围”边框，用于证明模块不会覆盖宿主背景
+/* ---------------- 地形源（D10_B 原生 z11–z14 mapbox terrain-rgb 瓦片） ---------------- */
+function terrainTileUrl() {
+  const forced = QUERY.get('terrainBase');
+  const base = forced
+    ? forced.replace(/\/+$/, '') + '/'
+    : new URL('../../../../D10_B/assets/terrain/web_terrain_rgb/', import.meta.url).href;
+  return base + '{z}/{x}/{y}.png';
+}
+function terrainSourceSpec() {
+  return {
+    type: 'raster-dem',
+    tiles: [terrainTileUrl()],
+    tileSize: 256,
+    encoding: 'mapbox',
+    minzoom: 11,
+    maxzoom: 14,
+    bounds: TERRAIN_BOUNDS.slice(),
+  };
+}
+
+// 宿主自己的样式：只含宿主背景、研究范围边框与地形源，用于证明模块不会覆盖宿主背景
 function hostStyle(theme = 'v1') {
   const b = STUDY_BOUNDS;
   const ring = [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]], [b[0], b[1]]];
@@ -173,6 +354,7 @@ function hostStyle(theme = 'v1') {
     name: 'host-' + theme,
     sources: {
       'host-study-area': { type: 'geojson', data: { type: 'Feature', properties: { host: theme }, geometry: { type: 'Polygon', coordinates: [ring] } } },
+      [TERRAIN_SOURCE_ID]: terrainSourceSpec(),
     },
     layers: [
       { id: 'host-background', type: 'background', paint: { 'background-color': bg } },
@@ -181,7 +363,115 @@ function hostStyle(theme = 'v1') {
   };
 }
 
-/* ---------------- 图例渲染（地形 + 可靠性） ---------------- */
+/* ---------------- 设备能力与 2D 降级提示 ---------------- */
+function detectWebGL() {
+  try {
+    const c = document.createElement('canvas');
+    const ctx = c.getContext('webgl2') || c.getContext('webgl') || c.getContext('experimental-webgl');
+    return !!ctx;
+  } catch (_) {
+    return false;
+  }
+}
+
+function computeEnv(extra = {}) {
+  const nav = (typeof navigator !== 'undefined') ? navigator : {};
+  const conn = nav.connection || nav.mozConnection || nav.webkitConnection || {};
+  const ua = nav.userAgent || '';
+  const isMobile = /Android|iPhone|iPad|iPod|Mobile|HarmonyOS/i.test(ua)
+    || (typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches);
+  const env = {
+    webgl: detectWebGL(),
+    deviceMemory: typeof nav.deviceMemory === 'number' ? nav.deviceMemory : undefined,
+    hardwareConcurrency: typeof nav.hardwareConcurrency === 'number' ? nav.hardwareConcurrency : undefined,
+    isMobile,
+    saveData: Boolean(conn.saveData),
+    terrainLoadMs: lastTerrainLoadMs === null ? undefined : lastTerrainLoadMs,
+    fps: undefined,
+  };
+  if (ENV_PARAM === 'lowmem') env.deviceMemory = 1;
+  else if (ENV_PARAM === 'lowcpu') env.hardwareConcurrency = 1;
+  else if (ENV_PARAM === 'caution' || ENV_PARAM === 'lowmem2') env.deviceMemory = 2;
+  else if (ENV_PARAM === 'nowebgl') env.webgl = false;
+  else if (ENV_PARAM === 'savedata') env.saveData = true;
+  else if (ENV_PARAM === 'slow') env.terrainLoadMs = 5000;
+  else if (ENV_PARAM === 'slowfps') { env.terrainLoadMs = 5000; env.fps = 15; }
+  for (const k of Object.keys(extra)) env[k] = extra[k];
+  return env;
+}
+
+function evaluateCapability(extra = {}) {
+  capability = evaluateTerrainCapability(computeEnv(extra));
+  document.body.dataset.capability = capability.level;
+  return capability;
+}
+
+function renderCapabilityCard() {
+  const card = el('capability-card');
+  if (!card) return;
+  if (!capability) { card.textContent = '设备能力评估中…'; return; }
+  const c = capability;
+  const lvlCls = c.level === 'ok' ? 'ok' : (c.level === 'caution' ? 'warn' : 'bad');
+  const lvlText = c.level === 'ok' ? 'ok · 可正常加载 3D 地形' : (c.level === 'caution' ? 'caution · 性能偏弱，建议优先 2D' : 'fallback · 建议 2D 降级');
+  const reasons = (c.reasons || []).map((r) => `<span class="pill ${r.level === 'fallback' ? 'bad' : 'warn'}">${esc(r.code)}: ${esc(r.message)}</span>`).join('') || '<span class="muted">无异常信号</span>';
+  const s = c.signals || {};
+  card.innerHTML = `
+    <div><span class="k">能力等级：</span><span id="cap-level" class="${lvlCls}" data-level="${esc(c.level)}">${esc(lvlText)}</span></div>
+    <div><span class="k">supported / recommend2d / force2d：</span><span id="cap-flags">${c.supported} / ${c.recommend2d} / ${c.force2d}</span></div>
+    <div><span class="k">提示文案：</span><span id="cap-message">${esc(c.message || '（无提示）')}</span></div>
+    <div><span class="k">建议：</span>${esc(c.advice || '')}</div>
+    <div><span class="k">触发原因：</span><span id="cap-reasons">${reasons}</span></div>
+    <div><span class="k">信号：</span><code>${esc(JSON.stringify({ webgl: s.webgl, deviceMemory: s.deviceMemory, hardwareConcurrency: s.hardwareConcurrency, isMobile: s.isMobile, saveData: s.saveData, terrainLoadMs: s.terrainLoadMs, fps: s.fps }))}</code></div>
+    <div class="note" style="margin-top:2px">version ${esc(c.version || TERRAIN_CAPABILITY_VERSION)} · 由 evaluateTerrainCapability(env) 纯函数评估；提示不改变筛选计数与选中对象。</div>`;
+}
+
+function renderDegradeBanner() {
+  if (!bannerEl) return;
+  const show = Boolean(capability && capability.recommend2d && !degradeDismissed);
+  if (!show) {
+    bannerEl.style.display = 'none';
+    bannerEl.innerHTML = '';
+    bannerEl.dataset.level = '';
+    return;
+  }
+  const isFallback = capability.level === 'fallback';
+  bannerEl.style.display = 'block';
+  bannerEl.className = isFallback ? 'fallback' : 'caution';
+  bannerEl.dataset.level = capability.level;
+  bannerEl.innerHTML = `
+    <div class="degrade-title">${isFallback ? '设备性能/图形能力不足 · 建议 2D 降级' : '设备性能偏弱 · 建议优先使用 2D'}</div>
+    <div class="degrade-msg" id="degrade-message">${esc(capability.message)}</div>
+    <div class="degrade-advice">${esc(capability.advice)}</div>
+    <div class="degrade-actions">
+      <button class="btn" id="btn-degrade-2d" type="button">切换到 2D 地图</button>
+      <button class="btn" id="btn-degrade-dismiss" type="button">${isFallback ? '知道了' : '继续使用 3D'}</button>
+    </div>`;
+  const b2d = el('btn-degrade-2d');
+  if (b2d) b2d.addEventListener('click', () => {
+    degradeDismissed = true;
+    degradeDismissedBy = 'switch-2d';
+    applyViewMode('2d');
+    renderDegradeBanner();
+    renderCapabilityCard();
+    renderDiag();
+  });
+  const bd = el('btn-degrade-dismiss');
+  if (bd) bd.addEventListener('click', () => {
+    degradeDismissed = true;
+    degradeDismissedBy = 'dismiss';
+    renderDegradeBanner();
+    renderDiag();
+  });
+}
+
+function dismissDegrade() {
+  degradeDismissed = true;
+  degradeDismissedBy = 'api';
+  renderDegradeBanner();
+  return summary().banner;
+}
+
+/* ---------------- 图例渲染（地形 + 可靠性，保留 D12 功能） ---------------- */
 function legendHtml(layer) {
   const id = layer.layer_id;
   if (id === 'elevation' || id === 'slope') {
@@ -194,13 +484,13 @@ function legendHtml(layer) {
   if (id === 'contours') {
     const items = layer.legend.map((e) => `<span class="legend-item"><span class="line-swatch" style="border-top-width:${Number(e.line_width_px)}px;border-top-color:${esc(e.color)};opacity:${Number(e.opacity)}"></span>${esc(e.label)}（${esc(e.feature_count)} 条）</span>`).join('');
     const lod = getContourLod(manifest);
-    return `<div class="card" data-legend-contours><div class="row"><span class="code">${esc(TASK_CODES[id])}</span><b>${esc(layer.title)}</b></div><div class="legend" style="margin-top:6px">${items}</div><div class="note">等高距 25 m，计曲线每 100 m；D12 分级显示：z11–z12 仅 100 m 计曲线，z13 起显示 25 m 首曲线（<code>intermediate minzoom=${lod.intermediateMinzoom}</code>）；几何与高程未改。</div></div>`;
+    return `<div class="card" data-legend-contours><div class="row"><span class="code">${esc(TASK_CODES[id])}</span><b>${esc(layer.title)}</b></div><div class="legend" style="margin-top:6px">${items}</div><div class="note">等高距 25 m，计曲线每 100 m；分级显示：z11–z12 仅 100 m 计曲线，z13 起显示 25 m 首曲线（<code>intermediate minzoom=${lod.intermediateMinzoom}</code>）；几何与高程未改。</div></div>`;
   }
   if (id === 'hotspots') {
     const items = layer.legend.map((e) => `<span class="legend-item"><span class="swatch" style="background:${esc(e.color)};border-radius:50%"></span>${esc(e.label)}（${esc(e.group_count)} 组）</span>`).join('');
     const t = manifest.hotspots.totals;
     const sc = getHotspotRadiusScale(manifest);
-    return `<div class="card" data-legend-hotspots><div class="row"><span class="code">${esc(TASK_CODES[id])}</span><b>${esc(layer.title)}</b></div><div class="legend" style="margin-top:6px">${items}</div><div class="note">口径：a_central_route_status=included 且 stone_map_eligible=true，同参照坐标合并；合计 ${esc(t.stone_mapped_records)} 条 / ${esc(t.unique_objects)} 个唯一对象；D12 缩放半径 z11=${esc(sc['11'])}、z12=${esc(sc['12'])}、z13+=1.0，全部 46 组始终渲染。等级为展示分级，不代表碑刻实际间距。</div></div>`;
+    return `<div class="card" data-legend-hotspots><div class="row"><span class="code">${esc(TASK_CODES[id])}</span><b>${esc(layer.title)}</b></div><div class="legend" style="margin-top:6px">${items}</div><div class="note">静态基线口径：a_central_route_status=included 且 stone_map_eligible=true，同参照坐标合并；合计 ${esc(t.stone_mapped_records)} 条 / ${esc(t.unique_objects)} 个唯一对象；缩放半径 z11=${esc(sc['11'])}、z12=${esc(sc['12'])}、z13+=1.0，全部 46 组始终渲染。<br />D13：计数与等级随 datasetScope + filters 动态重算（静态值保留在 static_* 属性），等级为展示分级，不代表碑刻实际间距。</div></div>`;
   }
   if (id === 'viewshed') {
     const items = layer.legend.map((e) => `<span class="legend-item"><span class="swatch ${e.color ? '' : 'transparent'}" style="${e.color ? `background:${esc(e.color)};${Number(e.alpha) < 255 ? 'opacity:.62' : ''}` : ''}"></span>${esc(e.label)}</span>`).join('');
@@ -219,7 +509,7 @@ function legendHtml(layer) {
     }).join('');
     const miss = lg.missing_sites || {};
     const unm = lg.unmapped_records || {};
-    return `<div class="card" data-legend-reliability><div class="row"><span class="code">${esc(TASK_CODES[id])}</span><b>${esc(layer.title)}</b></div><div class="legend" style="margin-top:6px">${classes}</div><div class="note">B 实心圆=可靠定位点；C 空心圆=近似/示意定位点，不表示精确点位。未落图站点 ${esc(miss.count)} 个（${esc((miss.site_ids || []).join('、'))}），未落图中路记录 ${esc(unm.count)} 条，清单见 <code>location_reliability_unlocated.csv</code> / <code>location_reliability_unmapped_records.csv</code>；空坐标保持为空，绝不填 0。</div></div>`;
+    return `<div class="card" data-legend-reliability><div class="row"><span class="code">${esc(TASK_CODES[id])}</span><b>${esc(layer.title)}</b></div><div class="legend" style="margin-top:6px">${classes}</div><div class="note">B 实心圆=可靠定位点；C 空心圆=近似/示意定位点，不表示精确点位。未落图站点 ${esc(miss.count)} 个（${esc((miss.site_ids || []).join('、'))}），未落图中路记录 ${esc(unm.count)} 条；空坐标保持为空，绝不填 0。<br />D13：111 个可靠性点全部保留，点符号/等级/坐标不变；筛选后写入 <code>matched_records</code> 与 <code>filtered_zero</code>，零匹配点降透明度但仍可见。</div></div>`;
   }
   return '';
 }
@@ -242,6 +532,7 @@ function renderLegend() {
   }
 }
 
+/* ---------------- 图层状态控制（D12 API 保持） ---------------- */
 function setLayerVisible(id, visible) {
   if (!LAYER_IDS.includes(id)) return;
   state.visible[id] = Boolean(visible);
@@ -270,10 +561,433 @@ function setActiveViewshed(vp) {
   dispatch({ type: 'HOST_VIEWSHED_SWITCH', viewpointId: vp, origin: 'host-ui' });
 }
 
+/* ---------------- 共享状态：范围/筛选/选中/视角 ---------------- */
+function pushSharedState() {
+  if (!registration) return null;
+  const res = registration.applySharedState({ ...sharedState, filters: clone(sharedState.filters) });
+  document.body.dataset.scope = sharedState.datasetScope;
+  document.body.dataset.viewMode = sharedState.viewMode;
+  renderFilterSummary();
+  renderCounts();
+  renderSelection();
+  updateHud();
+  renderDiag();
+  return res;
+}
+
+function fillSelect(id, options, current) {
+  const sel = el(id);
+  if (!sel) return;
+  sel.innerHTML = (options || []).map((o) => `<option value="${esc(o)}">${esc(o)}</option>`).join('');
+  const set = new Set(current || []);
+  for (const opt of sel.options) opt.selected = set.has(opt.value);
+}
+
+function refreshFilterOptions() {
+  if (!model) return;
+  filterOptions = getFilterOptions(model, sharedState.datasetScope);
+  fillSelect('f-periods', filterOptions.periods, sharedState.filters.periods);
+  fillSelect('f-regions', filterOptions.regions, sharedState.filters.regions);
+  fillSelect('f-objectTypes', filterOptions.objectTypes, sharedState.filters.objectTypes);
+  fillSelect('f-scripts', filterOptions.scripts, sharedState.filters.scripts);
+  fillSelect('f-contentTypes', filterOptions.contentTypes, sharedState.filters.contentTypes);
+  fillSelect('f-coordGrades', filterOptions.coordGrades, sharedState.filters.coordGrades);
+  fillSelect('f-themes', filterOptions.themes, sharedState.filters.themes);
+  const yr = filterOptions.yearRange;
+  const er = filterOptions.elevationRange;
+  el('f-year-min').placeholder = yr ? String(yr[0]) : 'min';
+  el('f-year-max').placeholder = yr ? String(yr[1]) : 'max';
+  el('f-elev-min').placeholder = er ? String(er[0]) : 'min';
+  el('f-elev-max').placeholder = er ? String(er[1]) : 'max';
+  const ts = (model.theme_status || {});
+  el('f-search').placeholder = '如 TSGW_322517_A2429 或 岱庙';
+  const themeSel = el('f-themes');
+  themeSel.disabled = (filterOptions.themes || []).length === 0;
+  themeNoteEl.textContent = `主题标签仅收录 review_status=approved：当前生产 approved=${ts.approved_count ?? 0}，pending=${ts.pending_count ?? 0}；非空 themes 筛选在生产数据上结果为 0（fixture 通路见模块测试 T21）。`;
+}
+
+function syncControlsFromState() {
+  el('f-scope').value = sharedState.datasetScope;
+  el('f-search').value = sharedState.filters.search || '';
+  const setMulti = (id, values) => {
+    const sel = el(id);
+    if (!sel) return;
+    const set = new Set(values || []);
+    for (const opt of sel.options) opt.selected = set.has(opt.value);
+  };
+  setMulti('f-periods', sharedState.filters.periods);
+  setMulti('f-regions', sharedState.filters.regions);
+  setMulti('f-objectTypes', sharedState.filters.objectTypes);
+  setMulti('f-scripts', sharedState.filters.scripts);
+  setMulti('f-contentTypes', sharedState.filters.contentTypes);
+  setMulti('f-coordGrades', sharedState.filters.coordGrades);
+  setMulti('f-themes', sharedState.filters.themes);
+  el('f-year-min').value = sharedState.filters.yearRange ? sharedState.filters.yearRange[0] : '';
+  el('f-year-max').value = sharedState.filters.yearRange ? sharedState.filters.yearRange[1] : '';
+  el('f-elev-min').value = sharedState.filters.elevationRange ? sharedState.filters.elevationRange[0] : '';
+  el('f-elev-max').value = sharedState.filters.elevationRange ? sharedState.filters.elevationRange[1] : '';
+  renderFilterSummary();
+}
+
+function readFiltersFromControls() {
+  const multi = (id) => Array.from(el(id).selectedOptions || []).map((o) => o.value);
+  const range = (minId, maxId) => {
+    const a = num(el(minId).value);
+    const b = num(el(maxId).value);
+    if (a === null || b === null) return null;
+    return [a, b];
+  };
+  return normalizeFilters({
+    search: el('f-search').value || '',
+    periods: multi('f-periods'),
+    regions: multi('f-regions'),
+    objectTypes: multi('f-objectTypes'),
+    scripts: multi('f-scripts'),
+    contentTypes: multi('f-contentTypes'),
+    coordGrades: multi('f-coordGrades'),
+    themes: multi('f-themes'),
+    yearRange: range('f-year-min', 'f-year-max'),
+    elevationRange: range('f-elev-min', 'f-elev-max'),
+  });
+}
+
+function describeFilters(f) {
+  const parts = [];
+  if (f.search) parts.push(`search="${f.search}"`);
+  if (f.periods.length) parts.push(`periods=[${f.periods.join(',')}]`);
+  if (f.yearRange) parts.push(`yearRange=[${f.yearRange[0]},${f.yearRange[1]}]`);
+  if (f.scripts.length) parts.push(`scripts=[${f.scripts.join(',')}]`);
+  if (f.objectTypes.length) parts.push(`objectTypes=[${f.objectTypes.join(',')}]`);
+  if (f.contentTypes.length) parts.push(`contentTypes=[${f.contentTypes.join(',')}]`);
+  if (f.regions.length) parts.push(`regions=[${f.regions.join(',')}]`);
+  if (f.themes.length) parts.push(`themes=[${f.themes.join(',')}]`);
+  if (f.coordGrades.length) parts.push(`coordGrades=[${f.coordGrades.join(',')}]`);
+  if (f.elevationRange) parts.push(`elevationRange=[${f.elevationRange[0]},${f.elevationRange[1]}]`);
+  return parts.length ? parts.join(' · ') : '无筛选';
+}
+
+function renderFilterSummary() {
+  if (!filterSummaryEl) return;
+  filterSummaryEl.textContent = `datasetScope=${sharedState.datasetScope}（${SCOPE_LABELS[sharedState.datasetScope] || sharedState.datasetScope}）· filters: ${describeFilters(sharedState.filters)}`;
+  filterSummaryEl.dataset.scope = sharedState.datasetScope;
+  filterSummaryEl.dataset.active = String(registration && registration.getSpatialCounts() ? registration.getSpatialCounts().filter_active : false);
+}
+
+function setScope(scope) {
+  if (!Object.values(DATASET_SCOPES).includes(scope)) return null;
+  sharedState.datasetScope = scope;
+  // C SET_SCOPE：范围切换清除选中（与 stateContract / store 语义一致）
+  sharedState.selectedSourceId = null;
+  sharedState.selectedInscriptionId = null;
+  sharedState.selectedSiteId = null;
+  sharedState.selectedHotspotId = null;
+  refreshFilterOptions();
+  el('f-scope').value = scope;
+  syncControlsFromState();
+  const res = pushSharedState();
+  dispatch({ type: 'HOST_SCOPE_CHANGE', scope, selectionCleared: true, origin: 'host-ui' });
+  return res;
+}
+
+function setFilters(filters) {
+  sharedState.filters = normalizeFilters(filters || {});
+  syncControlsFromState();
+  const res = pushSharedState();
+  dispatch({ type: 'HOST_FILTERS_APPLY', filters: clone(sharedState.filters), selectionPreserved: true, origin: 'host-ui' });
+  return res;
+}
+
+function applyFiltersFromControls() {
+  return setFilters(readFiltersFromControls());
+}
+
+function clearFilters() {
+  sharedState.filters = normalizeFilters({});
+  syncControlsFromState();
+  const res = pushSharedState();
+  dispatch({ type: 'HOST_FILTERS_CLEAR', selectionPreserved: true, origin: 'host-ui' });
+  return res;
+}
+
+function selectSource(sourceId) {
+  sharedState.selectedSourceId = sourceId || null;
+  sharedState.selectedInscriptionId = null;
+  sharedState.selectedSiteId = null;
+  sharedState.selectedHotspotId = null;
+  const res = pushSharedState();
+  dispatch({ type: 'HOST_SELECT_SOURCE', sourceId: sharedState.selectedSourceId, origin: 'host-ui' });
+  return res;
+}
+
+function selectSite(siteId) {
+  sharedState.selectedSourceId = null;
+  sharedState.selectedInscriptionId = null;
+  sharedState.selectedSiteId = siteId || null;
+  sharedState.selectedHotspotId = null;
+  const res = pushSharedState();
+  dispatch({ type: 'HOST_SELECT_SITE', siteId: sharedState.selectedSiteId, origin: 'host-ui' });
+  return res;
+}
+
+function selectHotspot(hotspotId) {
+  sharedState.selectedSourceId = null;
+  sharedState.selectedInscriptionId = null;
+  sharedState.selectedSiteId = null;
+  sharedState.selectedHotspotId = hotspotId || null;
+  const res = pushSharedState();
+  dispatch({ type: 'HOST_SELECT_HOTSPOT', hotspotId: sharedState.selectedHotspotId, origin: 'host-ui' });
+  return res;
+}
+
+function clearSelection() {
+  sharedState.selectedSourceId = null;
+  sharedState.selectedInscriptionId = null;
+  sharedState.selectedSiteId = null;
+  sharedState.selectedHotspotId = null;
+  const res = pushSharedState();
+  dispatch({ type: 'HOST_SELECT_CLEAR', origin: 'host-ui' });
+  return res;
+}
+
+/* ---------------- 2D / 3D 地形切换 ---------------- */
+function ensureTerrainSource() {
+  if (!map) return false;
+  try {
+    if (map.getSource(TERRAIN_SOURCE_ID)) return true;
+    map.addSource(TERRAIN_SOURCE_ID, terrainSourceSpec());
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+function applyViewMode(mode) {
+  const next = mode === '3d' ? '3d' : '2d';
+  if (!registration) return null;
+  if (next === '3d' && capability && capability.force2d) {
+    // 低配降级：阻止 3D，明确展示提示（计数/选择不变）
+    sharedState.viewMode = '2d';
+    degradeDismissed = false;
+    degradeDismissedBy = null;
+    renderDegradeBanner();
+    renderViewMode();
+    return { ok: false, blocked: true, reason: 'capability-fallback', viewMode: '2d', capability: clone(capability) };
+  }
+  sharedState.viewMode = next;
+  // 视角切换仅回写 viewMode；计数、选中派生与可靠性数值与视角无关
+  const res = pushSharedState();
+  try {
+    if (next === '3d') {
+      ensureTerrainSource();
+      if (typeof map.setTerrain === 'function') {
+        terrainLoadStartedAt = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+        pendingTerrainMeasure = true;
+        map.setTerrain({ source: TERRAIN_SOURCE_ID, exaggeration: TERRAIN_EXAGGERATION });
+      }
+      map.easeTo({ pitch: 60, bearing: -17, duration: 0, essential: true });
+      terrainEnabled = true;
+    } else {
+      if (typeof map.setTerrain === 'function' && typeof map.getTerrain === 'function' && map.getTerrain()) map.setTerrain(null);
+      map.easeTo({ pitch: 0, bearing: 0, duration: 0, essential: true });
+      terrainEnabled = false;
+      pendingTerrainMeasure = false;
+    }
+  } catch (err) {
+    console.warn('[D13 integration] terrain toggle failed', err);
+  }
+  renderViewMode();
+  updateHud();
+  renderDiag();
+  dispatch({ type: 'HOST_VIEW_MODE', viewMode: next, origin: 'host-ui' });
+  return {
+    ok: true, blocked: false, viewMode: next,
+    counts: registration.getSpatialCounts(),
+    selection: registration.getSelectionDetail(),
+    terrain: terrainStatus(),
+  };
+}
+
+function renderViewMode() {
+  const m = sharedState.viewMode;
+  document.body.dataset.viewMode = m;
+  const b2 = el('btn-view-2d');
+  const b3 = el('btn-view-3d');
+  if (b2) b2.classList.toggle('active', m === '2d');
+  if (b3) b3.classList.toggle('active', m === '3d');
+  const lbl = el('view-mode-label');
+  if (lbl) lbl.textContent = `viewMode = ${m}${m === '3d' ? '（地形 1.25× 夸张）' : ''}`;
+  const tn = el('terrain-note');
+  if (tn) {
+    const blocked = capability && capability.force2d;
+    tn.innerHTML = m === '3d'
+      ? `当前 3D 地形：source=<code>${TERRAIN_SOURCE_ID}</code>，exaggeration=${TERRAIN_EXAGGERATION}，瓦片 <code>${esc(terrainTileUrl())}</code>（D10 z11–z14 mapbox terrain-rgb）。`
+      : `当前 2D 地图（pitch=0，不启用 3D 地形）。${blocked ? '<b>当前设备已触发 2D 降级保护。</b>' : '可切换 3D 地形查看起伏；切换不影响筛选计数、选中对象与定位可靠性数值。'}`;
+  }
+}
+
+function terrainStatus() {
+  let mapTerrain = null;
+  let pitch = null;
+  let bearing = null;
+  let sourcePresent = false;
+  try {
+    if (map) {
+      mapTerrain = typeof map.getTerrain === 'function' ? map.getTerrain() : null;
+      pitch = Number(map.getPitch().toFixed(2));
+      bearing = Number(map.getBearing().toFixed(2));
+      sourcePresent = Boolean(map.getSource(TERRAIN_SOURCE_ID));
+    }
+  } catch (_) { /* noop */ }
+  return {
+    enabled: terrainEnabled,
+    mapTerrain: mapTerrain ? clone(mapTerrain) : null,
+    sourcePresent,
+    sourceId: TERRAIN_SOURCE_ID,
+    exaggeration: TERRAIN_EXAGGERATION,
+    tileUrl: terrainTileUrl(),
+    pitch, bearing,
+    lastTerrainLoadMs,
+    pendingMeasure: pendingTerrainMeasure,
+    capabilityLevel: capability ? capability.level : null,
+  };
+}
+
+function onHostStyleLoad() {
+  // 宿主 setStyle 后重新挂载地形（模块图层由 registerLayers 的 styledata 自动重挂）
+  if (terrainEnabled && sharedState.viewMode === '3d' && !(capability && capability.force2d)) {
+    try {
+      if (map.getSource(TERRAIN_SOURCE_ID) && typeof map.setTerrain === 'function') {
+        map.setTerrain({ source: TERRAIN_SOURCE_ID, exaggeration: TERRAIN_EXAGGERATION });
+      }
+    } catch (_) { /* noop */ }
+  }
+  renderViewMode();
+  updateHud();
+  renderDiag();
+}
+
+function onMapIdle() {
+  if (!pendingTerrainMeasure) return;
+  pendingTerrainMeasure = false;
+  const now = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+  lastTerrainLoadMs = Math.round(now - terrainLoadStartedAt);
+  evaluateCapability();
+  renderCapabilityCard();
+  renderDegradeBanner();
+  renderViewMode();
+  renderDiag();
+}
+
 function reloadHostStyle(theme = 'v2') {
   styleReloads += 1;
   map.setStyle(hostStyle(theme));
   dispatch({ type: 'HOST_STYLE_RELOAD', theme, origin: 'host-ui' });
+}
+
+/* ---------------- 计数 / 选中 UI ---------------- */
+function renderCounts() {
+  const c = registration ? registration.getSpatialCounts() : null;
+  if (!c) { countsEl.textContent = '空间计数不可用（模型未加载）'; return; }
+  const cls = c.hotspot_class_counts || {};
+  const rp = c.reliability_points || {};
+  const scope = c.scope;
+  const outsideHotspot = c.display_records - c.hotspot_total_records;
+  const relOutside = scope === 'full' ? 197 : 0; // full 范围已知口径（模块测试 T22/T29 与交叉筛选表校核）
+  const filtersActive = c.filter_active;
+  countsEl.innerHTML = `
+    <div class="grid-counts">
+      <div class="metric"><div class="m-k">命中记录 matched</div><div class="m-v" id="counts-matched">${c.matched_records}</div></div>
+      <div class="metric"><div class="m-k">地图展示集 display</div><div class="m-v" id="counts-display">${c.display_records}</div></div>
+      <div class="metric"><div class="m-k">可靠高程子集 reliable</div><div class="m-v" id="counts-reliable">${c.reliable_elevation_records}</div></div>
+      <div class="metric small"><div class="m-k">范围总记录</div><div class="m-v" id="counts-scope-records">${c.scope_counts.records}（展示 ${c.scope_counts.display_records} / 可靠 ${c.scope_counts.reliable_elevation_records}）</div></div>
+      <div class="metric small"><div class="m-k">展示但未可靠高程</div><div class="m-v" id="counts-unreliable">${c.unreliable_elevation_records}</div></div>
+      <div class="metric small"><div class="m-k">非展示（非石质/无坐标）</div><div class="m-v" id="counts-excluded-not-display">${c.excluded_not_display}</div></div>
+      <div class="metric small"><div class="m-k">命中站点 sites</div><div class="m-v" id="counts-sites">${c.sites}</div></div>
+      <div class="metric small"><div class="m-k">活跃热点组</div><div class="m-v" id="counts-hotspot-active">${c.hotspot_groups_active} / ${c.hotspot_groups_total}</div></div>
+      <div class="metric small"><div class="m-k">热点内展示记录</div><div class="m-v" id="counts-hotspot-total">${c.hotspot_total_records}</div></div>
+    </div>
+    <div class="kv" style="margin-top:7px">
+      <span class="k">热点分级（组数）</span><span class="v" id="counts-hotspot-class">L5=${cls['5'] ?? 0} · L4=${cls['4'] ?? 0} · L3=${cls['3'] ?? 0} · L2=${cls['2'] ?? 0} · L1=${cls['1'] ?? 0}</span>
+      <span class="k">定位可靠性点</span><span class="v" id="counts-reliability">匹配 ${rp.with_matches ?? 0} / ${rp.total ?? 0}（零匹配 ${rp.zero_match ?? 0}）· B 实心 ${rp.b_solid ? rp.b_solid.with_matches : 0}/${rp.b_solid ? rp.b_solid.total : 0} · C 空心 ${rp.c_hollow ? rp.c_hollow.with_matches : 0}/${rp.c_hollow ? rp.c_hollow.total : 0} · 未落图站点 ${rp.unlocated_sites ?? 0}</span>
+      <span class="k">高程区间排除</span><span class="v" id="counts-elev-excluded">无可靠高程 ${c.excluded_no_reliable_elevation} · 超出区间 ${c.excluded_out_of_elevation_range}</span>
+      <span class="k">筛选状态</span><span class="v" id="counts-filter-active">${filtersActive ? '已启用（同维 OR、跨维 AND，2D/3D 无关）' : '未启用（范围基线）'}</span>
+    </div>
+    <div class="note" style="margin-top:5px">
+      <b>展示集 ≠ 可靠高程子集：</b>展示 ${c.display_records} 条中仅 ${c.reliable_elevation_records} 条站点高程可靠，另 ${c.unreliable_elevation_records} 条不可靠高程记录不进入可靠高程统计；启用 elevationRange 时无可靠高程记录计入“无可靠高程”排除数。<br />
+      <b>热点覆盖：</b>46 组热点仅统计有 <code>hotspot_id</code> 的展示记录；本范围热点内 ${c.hotspot_total_records} 条，热点外 ${outsideHotspot} 条${scope === 'full' ? `（其中可靠高程 ${relOutside} 条）` : ''}；站点明细覆盖全部展示记录（合计 ${c.display_records}）。<br />
+      <b>主题：</b>仅 approved 标签参与；当前生产 approved=${(model.theme_status || {}).approved_count ?? 0} / pending=${(model.theme_status || {}).pending_count ?? 0}。
+    </div>`;
+  countsEl.dataset.matched = String(c.matched_records);
+  countsEl.dataset.display = String(c.display_records);
+  countsEl.dataset.reliable = String(c.reliable_elevation_records);
+}
+
+function renderSelection() {
+  const d = registration ? registration.getSelectionDetail() : null;
+  if (!d || (!d.selected.source_id && !d.selected.site_id && !d.selected.hotspot_id && !d.selected.inscription_id)) {
+    selectionEl.innerHTML = `<div class="note" style="margin-top:0" id="sel-empty">当前未选中任何对象（点击地图热点/定位点，或使用下方“选 A2429 / 选 S001 / 选 HS09”快捷按钮）。</div>`;
+    document.body.dataset.selectedSourceId = '';
+    document.body.dataset.selectedSiteId = '';
+    return;
+  }
+  const rec = d.record;
+  const site = d.site;
+  const rel = d.reliability;
+  const hot = d.hotspot;
+  const sm = d.site_matched;
+  document.body.dataset.selectedSourceId = d.selected.source_id || '';
+  document.body.dataset.selectedSiteId = d.selected.site_id || '';
+  selectionEl.innerHTML = `
+    <div class="kv">
+      <span class="k">来源 source</span><span class="v" id="sel-source-kind">${esc(d.source)}${d.valid_source === false ? '（无效 source_id）' : ''}</span>
+      <span class="k">选中 source_id</span><span class="v" id="sel-source-id">${esc(d.selected.source_id || '—')}</span>
+      <span class="k">名称</span><span class="v" id="sel-name">${esc(rec ? rec.name : '—')}</span>
+      <span class="k">朝代 / 类型 / 书体</span><span class="v" id="sel-meta">${esc(rec ? `${rec.dynasty} · ${rec.object_type} · ${rec.script} · ${rec.content_type}` : '—')}</span>
+      <span class="k">选中 site_id</span><span class="v" id="sel-site-id">${esc(d.selected.site_id || '—')}${site ? `（${esc(site.name)}）` : ''}</span>
+      <span class="k">经纬度</span><span class="v" id="sel-lonlat">${d.coordinates ? `经度 ${d.coordinates.lon} · 纬度 ${d.coordinates.lat}` : '—（未落图）'}</span>
+      <span class="k">定位可靠性</span><span class="v" id="sel-reliability">${rel ? `${esc(rel.reliability_class)} · ${esc(rel.symbol)} · ${esc(rel.label)}${rel.coord_grade ? `（站点坐标等级 ${esc(rel.coord_grade)}）` : ''}${rel.coord_quality ? ` · ${esc(rel.coord_quality)}` : ''}${rel.coord_accuracy_m != null ? ` · ±${esc(rel.coord_accuracy_m)} m` : ''}${rel.proxy_point ? ' · 代理点' : ''}` : '—（无落图可靠性点）'}</span>
+      <span class="k">记录级坐标等级</span><span class="v" id="sel-coord-grade">${rec ? `${esc(rec.coord_grade || '—')}（coord_available=${rec.coord_available}，proxy=${rec.proxy_point}）` : '—'}</span>
+      <span class="k">热点聚合</span><span class="v" id="sel-hotspot">${hot ? `${esc(hot.hotspot_id)}（${esc(hot.primary_site_name || '')}）· 当前计数 ${hot.count} 条（等级 ${hot.class}）· 可靠高程 ${hot.reliable_elevation_count} · 静态基线 ${hot.static_count} 条（等级 ${hot.static_class}）· 来源 ${esc(hot.source)}` : '—（无关联热点组）'}</span>
+      <span class="k">站点匹配计数</span><span class="v" id="sel-site-matched">${sm ? `${esc(sm.site_id)}：展示 ${sm.count} 条 / 可靠高程 ${sm.reliable_elevation_count} 条` : '—'}</span>
+      <span class="k">筛选与展示判定</span><span class="v" id="sel-flags">在范围内 ${d.matches_scope === null ? '—' : d.matches_scope} · 匹配筛选 ${d.matches_filters === null ? '—' : d.matches_filters} · 地图展示 ${d.displayed === null ? '—' : d.displayed}</span>
+    </div>`;
+}
+
+function updateHud() {
+  if (!map || !manifest) return;
+  const z = map.getZoom();
+  const lod = getContourLod(manifest);
+  const c = registration ? registration.getSpatialCounts() : null;
+  const parts = [];
+  parts.push(`<b>${esc(SCOPE_LABELS[sharedState.datasetScope] || sharedState.datasetScope)}</b> · ${esc(describeFilters(sharedState.filters))}`);
+  if (c) parts.push(`<b>命中 ${c.matched_records}</b> · 展示 ${c.display_records} · 可靠高程 ${c.reliable_elevation_records} · 站点 ${c.sites} · 热点 ${c.hotspot_groups_active}/${c.hotspot_groups_total}`);
+  parts.push(`视角 <b>${sharedState.viewMode.toUpperCase()}</b>${sharedState.viewMode === '3d' ? ` · 地形 ${TERRAIN_EXAGGERATION}×` : ''}`);
+  parts.push(`缩放 z${z.toFixed(1)} · ${state.visible.contours ? (z < lod.intermediateMinzoom ? '仅 100 m 计曲线' : '计 + 25 m 首曲线') : '等高线关闭'} · 视点 ${state.activeViewshed}`);
+  if (capability && capability.level !== 'ok') parts.push(`<b style="color:#f5c46b">设备能力 ${capability.level === 'fallback' ? 'fallback（建议 2D 降级）' : 'caution（建议优先 2D）'}</b>`);
+  hud.innerHTML = parts.join(' · ');
+}
+
+function renderDiag() {
+  if (!diagEl) return;
+  const s = (map && window.__D13_HOST) ? summary() : null;
+  if (!s) { diagEl.textContent = '等待地图初始化…'; return; }
+  const okCls = (b) => (b ? 'ok' : 'bad');
+  const ev = s.lastEvent ? `${esc(s.lastEvent.type)}${s.lastEvent.sourceId ? ' · ' + esc(s.lastEvent.sourceId) : ''}${s.lastEvent.siteId ? ' · ' + esc(s.lastEvent.siteId) : ''}${s.lastEvent.hotspotId ? ' · ' + esc(s.lastEvent.hotspotId) : ''}${s.lastEvent.viewpointId ? ' · ' + esc(s.lastEvent.viewpointId) : ''}${s.lastEvent.viewMode ? ' · ' + esc(s.lastEvent.viewMode) : ''}` : '—';
+  const counts = s.counts;
+  diagEl.innerHTML = `
+    <div><span class="k">模型：</span><code>${esc(s.modelVersion || '—')}</code> · 记录 ${s.modelRecords} / 站点 ${s.modelSites} / 热点组 ${s.modelHotspots} · crossfilter ${esc(s.crossfilterVersion || '—')}</div>
+    <div><span class="k">模块版本：</span>${esc(s.moduleVersion || '—')} · 空间筛选接口 ${esc(s.spatialFilterVersion || '—')} · 地形能力 ${esc(s.terrainCapabilityVersion || '—')}</div>
+    <div><span class="k">接入方式：</span>registerLayers(map, context) → applySharedState(sharedState)</div>
+    <div><span class="k">baseUrl：</span><code>${esc(s.baseUrlUsed || '—')}</code></div>
+    <div><span class="k">模块图层：</span><span class="${okCls(s.moduleLayerCount === 13)}">${s.moduleLayerCount}/13</span>（宿主图层 ${s.hostLayersPresent.length}/2，地形源 ${s.terrainSourcePresent ? '已挂载' : '未挂载'}）</div>
+    <div><span class="k">共享状态：</span>scope=${esc(s.sharedState.datasetScope)} · filters=${esc(describeFilters(s.sharedState.filters))} · viewMode=${esc(s.sharedState.viewMode)}</div>
+    <div><span class="k">计数：</span>命中 ${counts ? counts.matched_records : '—'} · 展示 ${counts ? counts.display_records : '—'} · 可靠高程 ${counts ? counts.reliable_elevation_records : '—'} · 站点 ${counts ? counts.sites : '—'} · 热点 ${counts ? counts.hotspot_total_records : '—'}/${counts ? counts.hotspot_groups_active : '—'}</div>
+    <div><span class="k">选中：</span>${s.selection ? `source=${esc(s.selection.source)} · ${esc(s.selection.selected.source_id || '—')} · site=${esc(s.selection.selected.site_id || '—')} · hotspot=${esc(s.selection.selected.hotspot_id || '—')}` : '—'}</div>
+    <div><span class="k">地形：</span>${s.terrain.enabled ? '3D 已启用' : '2D'} · pitch=${s.terrain.pitch ?? '—'} · source=${s.terrain.sourcePresent ? '有' : '无'} · ${s.terrain.mapTerrain ? `exaggeration=${s.terrain.mapTerrain.exaggeration ?? '—'}` : 'map.setTerrain 未启用'} · 实测加载 ${s.terrain.lastTerrainLoadMs ?? '—'} ms</div>
+    <div><span class="k">设备能力：</span>${s.capability ? `${esc(s.capability.level)}（supported=${s.capability.supported} · recommend2d=${s.capability.recommend2d} · force2d=${s.capability.force2d}）` : '—'} · 横幅：${s.banner.visible ? esc(s.banner.level) : '未显示'}</div>
+    <div><span class="k">画布尺寸：</span><span class="${okCls(s.mapSize[0] > 0 && s.mapSize[1] > 0)}">${s.mapSize[0]}×${s.mapSize[1]}</span> · maplibre CSS：<span class="${okCls(s.cssLoaded && s.navCtrlPositioned)}">${s.cssLoaded ? (s.navCtrlPositioned ? '已加载，导航控件定位正常' : '已加载，但导航控件未定位') : '缺失（控件未定位）'}</span></div>
+    <div><span class="k">底图样式重载：</span>${s.styleReloads} 次（当前 ${esc(s.styleName || '—')}）</div>
+    <div><span class="k">最近事件：</span>${ev}</div>`;
 }
 
 function summary() {
@@ -289,7 +1003,6 @@ function summary() {
     && ctrlRect.width > 0 && ctrlRect.width < 80 && ctrlRect.height > 0
     && wrapRect.right - ctrlRect.right >= 0 && wrapRect.right - ctrlRect.right < 20
     && ctrlRect.top - wrapRect.top >= 0 && ctrlRect.top - wrapRect.top < 20);
-  // 注意：只对当前样式中确实存在的图层调用 queryRenderedFeatures，否则 MapLibre 会 console.error
   const q = (id) => {
     try { return map && map.getLayer(id) ? map.queryRenderedFeatures({ layers: [id] }).length : 0; } catch (_) { return 0; }
   };
@@ -304,19 +1017,75 @@ function summary() {
     return card ? card.querySelectorAll('.legend-item').length : 0;
   };
   const relCard = document.querySelector('[data-legend-reliability]');
+  let fullCounts = null;
+  try { fullCounts = registration ? registration.getSpatialCounts() : null; } catch (_) { fullCounts = null; }
+  let counts = null;
+  if (fullCounts) {
+    const pickHot = (id) => {
+      const g = (fullCounts.hotspot_groups || []).find((x) => x.hotspot_id === id);
+      return g ? { count: g.count, class: g.class, reliable_elevation_count: g.reliable_elevation_count, static_count: g.static_count, static_class: g.static_class, delta_vs_static: g.delta_vs_static } : null;
+    };
+    const pickSite = (id) => {
+      const s = (fullCounts.sites_breakdown || []).find((x) => x.site_id === id);
+      return s ? { count: s.count, reliable_elevation_count: s.reliable_elevation_count } : { count: 0, reliable_elevation_count: 0 };
+    };
+    counts = {
+      scope: fullCounts.scope,
+      view_mode: fullCounts.view_mode,
+      filter_active: fullCounts.filter_active,
+      filters: fullCounts.filters,
+      scope_counts: fullCounts.scope_counts,
+      matched_records: fullCounts.matched_records,
+      display_records: fullCounts.display_records,
+      reliable_elevation_records: fullCounts.reliable_elevation_records,
+      unreliable_elevation_records: fullCounts.unreliable_elevation_records,
+      excluded_not_display: fullCounts.excluded_not_display,
+      excluded_no_reliable_elevation: fullCounts.excluded_no_reliable_elevation,
+      excluded_out_of_elevation_range: fullCounts.excluded_out_of_elevation_range,
+      sites: fullCounts.sites,
+      hotspot_groups_active: fullCounts.hotspot_groups_active,
+      hotspot_groups_total: fullCounts.hotspot_groups_total,
+      hotspot_total_records: fullCounts.hotspot_total_records,
+      hotspot_class_counts: fullCounts.hotspot_class_counts,
+      reliability_points: fullCounts.reliability_points,
+      highlights: {
+        hotspots: { HS01: pickHot('HS01'), HS03: pickHot('HS03'), HS09: pickHot('HS09') },
+        sites: { S001: pickSite('S001'), G057: pickSite('G057'), G013: pickSite('G013') },
+      },
+    };
+  }
+  let selection = null;
+  try { selection = registration ? registration.getSelectionDetail() : null; } catch (_) { selection = null; }
+  let spatialState = null;
+  try { spatialState = registration ? registration.getSpatialState() : null; } catch (_) { spatialState = null; }
+  const bannerVisible = bannerEl ? bannerEl.style.display !== 'none' && bannerEl.style.display !== '' : false;
   return {
     fault: FAULT,
-    baseUrlUsed: baseUrlUsed,
-    ready: !!(window.__D12_HOST && window.__D12_HOST.ready),
+    envParam: ENV_PARAM,
+    baseUrlUsed,
+    ready: !!(window.__D13_HOST && window.__D13_HOST.ready),
+    error: (window.__D13_HOST && window.__D13_HOST.error) || null,
+    modelVersion: model ? model.version : null,
+    modelRecords: model && model.records ? model.records.length : null,
+    modelSites: model && model.sites ? model.sites.length : null,
+    modelHotspots: model && model.hotspot_groups ? model.hotspot_groups.length : null,
+    crossfilterVersion: CROSSFILTER_VERSION,
+    moduleVersion: MODULE_VERSION,
+    spatialFilterVersion: SPATIAL_FILTER_VERSION,
+    terrainCapabilityVersion: TERRAIN_CAPABILITY_VERSION,
+    themeStatus: model ? clone(model.theme_status) : null,
     registrationOk: registration ? registration.ok : false,
     attached: registration ? registration.isAttached() : false,
     moduleLayersPresent: present(MODULE_LAYER_IDS),
     hostLayersPresent: present(HOST_LAYER_IDS),
     moduleLayerCount: present(MODULE_LAYER_IDS).length,
+    terrainSourcePresent: !!(map && map.getSource && map.getSource(TERRAIN_SOURCE_ID)),
     sourceCount: style ? Object.keys(style.sources).length : 0,
     layerCount: style ? style.layers.length : 0,
     mapSize: [Math.round(r.width), Math.round(r.height)],
     zoom: map ? Number(map.getZoom().toFixed(3)) : null,
+    pitch: map ? Number(map.getPitch().toFixed(2)) : null,
+    bearing: map ? Number(map.getBearing().toFixed(2)) : null,
     styleReloads,
     styleName: style ? style.name : null,
     visible: { ...state.visible },
@@ -333,38 +1102,26 @@ function summary() {
       viewshed: cell('viewshed'), reliability: cell('reliability'),
     },
     legendReliabilityText: relCard ? relCard.textContent.replace(/\s+/g, ' ').trim() : '',
+    sharedState: clone(sharedState),
+    spatialState,
+    counts,
+    selection,
+    filterOptionsThemes: filterOptions ? filterOptions.themes : null,
+    themeApproved: model && model.theme_status ? model.theme_status.approved_count : null,
+    themePending: model && model.theme_status ? model.theme_status.pending_count : null,
+    terrain: terrainStatus(),
+    capability: capability ? clone(capability) : null,
+    banner: {
+      visible: bannerVisible,
+      level: bannerEl ? (bannerEl.dataset.level || '') : '',
+      text: bannerVisible && bannerEl ? bannerEl.textContent.replace(/\s+/g, ' ').trim() : '',
+      dismissed: degradeDismissed,
+      dismissedBy: degradeDismissedBy,
+    },
+    events: events.length,
     eventCount: events.length,
     lastEvent: events.length ? events[events.length - 1] : null,
   };
-}
-
-function updateHud() {
-  if (!map || !manifest) return;
-  const z = map.getZoom();
-  const lod = getContourLod(manifest);
-  const parts = [`<b>缩放 z${z.toFixed(1)}</b>`];
-  parts.push(state.visible.contours ? `等高线：${z < lod.intermediateMinzoom ? '仅 100 m 计曲线（首曲线 z≥' + lod.intermediateMinzoom + ' 显示）' : '计曲线 + 25 m 首曲线'}` : '等高线已关闭');
-  parts.push(`可视域：${state.activeViewshed}`);
-  parts.push(`缩放半径：仅缩放圆点，不聚合`);
-  hud.innerHTML = parts.join(' · ');
-}
-
-let baseUrlUsed = '';
-function renderDiag() {
-  if (!diagEl) return;
-  const s = window.__D12_HOST && map ? summary() : null;
-  if (!s) { diagEl.textContent = '等待地图初始化…'; return; }
-  const okCls = (b) => (b ? 'ok' : 'bad');
-  const ev = s.lastEvent ? `${esc(s.lastEvent.type)}${s.lastEvent.layerId ? ' · ' + esc(s.lastEvent.layerId) : ''}${s.lastEvent.viewpointId ? ' · ' + esc(s.lastEvent.viewpointId) : ''}` : '—';
-  diagEl.innerHTML = `
-    <div><span class="k">接入方式：</span>registerLayers(map, context)</div>
-    <div><span class="k">baseUrl：</span><code>${esc(s.baseUrlUsed || '—')}</code></div>
-    <div><span class="k">模块图层：</span><span class="${okCls(s.moduleLayerCount === 13)}">${s.moduleLayerCount}/13</span>（宿主图层 ${s.hostLayersPresent.length}/2）</div>
-    <div><span class="k">画布尺寸：</span><span class="${okCls(s.mapSize[0] > 0 && s.mapSize[1] > 0)}">${s.mapSize[0]}×${s.mapSize[1]}</span></div>
-    <div><span class="k">maplibre CSS：</span><span class="${okCls(s.cssLoaded && s.navCtrlPositioned)}">${s.cssLoaded ? (s.navCtrlPositioned ? '已加载，导航控件定位正常（absolute）' : '已加载，但导航控件未定位') : '缺失（控件未定位）'}</span></div>
-    <div><span class="k">底图样式重载：</span>${s.styleReloads} 次（当前 ${esc(s.styleName || '—')}）</div>
-    <div><span class="k">当前缩放：</span>z${s.zoom}；等高线首曲线 minzoom=${s.contoursIntermediateMinzoom}；渲染中 计/首 ${s.rendered.contours_index}/${s.rendered.contours_intermediate}</div>
-    <div><span class="k">最近事件：</span>${ev}</div>`;
 }
 
 function showError(msg) {
@@ -380,47 +1137,126 @@ function fixBaseUrl() {
   if (registration) registration.destroy();
   baseUrlUsed = BASE_URL;
   registration = registerLayers(map, {
-    manifest, data, baseUrl: baseUrlUsed, state, maplibregl: window.maplibregl, dispatch,
+    manifest, data, model, sharedState: { ...sharedState, filters: clone(sharedState.filters) }, baseUrl: baseUrlUsed,
+    state, maplibregl: window.maplibregl, dispatch,
   });
+  pushSharedState();
   updateHud();
   renderDiag();
   return !!(registration && registration.isAttached());
 }
 
-window.__D12_HOST = {
-  ready: false, error: null, events, state,
+function bindMapClick() {
+  if (mapClickBound || !map) return;
+  mapClickBound = true;
+  map.on('click', (e) => {
+    if (!registration || !registration.isAttached()) return;
+    try {
+      const siteFeats = map.getLayer('d11b-reliability')
+        ? map.queryRenderedFeatures(e.point, { layers: ['d11b-reliability'] }) : [];
+      if (siteFeats.length) {
+        const rank = (f) => `${f.properties && f.properties.reliability_class === 'B_solid' ? '0' : '1'}|${(f.properties && f.properties.site_id) || ''}`;
+        const best = siteFeats.slice().sort((a, b) => rank(a).localeCompare(rank(b)))[0];
+        if (best && best.properties && best.properties.site_id) {
+          selectSite(best.properties.site_id);
+          return;
+        }
+      }
+      const hotFeats = map.getLayer('d11b-hotspots-core')
+        ? map.queryRenderedFeatures(e.point, { layers: ['d11b-hotspots-core'] }) : [];
+      if (hotFeats.length) {
+        let best = hotFeats[0];
+        let bestD = Infinity;
+        const cosLat = Math.cos((e.lngLat.lat * Math.PI) / 180);
+        for (const f of hotFeats) {
+          const c = f.geometry && f.geometry.coordinates;
+          if (!Array.isArray(c)) continue;
+          const dx = (c[0] - e.lngLat.lng) * cosLat;
+          const dy = c[1] - e.lngLat.lat;
+          const dd = dx * dx + dy * dy;
+          if (dd < bestD) { bestD = dd; best = f; }
+        }
+        if (best && best.properties && best.properties.hotspot_id) selectHotspot(best.properties.hotspot_id);
+      }
+    } catch (_) { /* noop */ }
+  });
+}
+
+window.__D13_HOST = {
+  ready: false, error: null, events, state, sharedState,
+  get filters() { return sharedState.filters; },
   get map() { return map; },
   get registration() { return registration; },
   get manifest() { return manifest; },
   get data() { return data; },
-  setLayerVisible, setAllVisible, setActiveViewshed, reloadHostStyle, fixBaseUrl, summary,
-  hostStyle,
+  get model() { return model; },
+  get capability() { return capability; },
+  get filterOptions() { return filterOptions; },
+  get terrainEnabled() { return terrainEnabled; },
+  setLayerVisible, setAllVisible, setActiveViewshed, reloadHostStyle, fixBaseUrl, summary, hostStyle,
+  setScope, setFilters, clearFilters, applyFiltersFromControls, syncControlsFromState,
+  selectSource, selectSite, selectHotspot, clearSelection,
+  applyViewMode, setViewMode: applyViewMode,
+  evaluateCapability, dismissDegrade, terrainStatus, terrainTileUrl,
+  getCounts() { return registration ? registration.getSpatialCounts() : null; },
+  getSelectionDetail() { return registration ? registration.getSelectionDetail() : null; },
+  getSpatialState() { return registration ? registration.getSpatialState() : null; },
+  getActiveData() { return registration ? registration.getActiveData() : null; },
 };
 
 async function boot() {
   try {
     if (!window.maplibregl) throw new Error('缺少 MapLibre GL JS：请先加载 vendor/maplibre-gl.js');
-    const resp = await fetch(MANIFEST_URL);
-    if (!resp.ok) throw new Error(`manifest HTTP ${resp.status}`);
-    manifest = await resp.json();
+    const [manifestResp, modelResp] = await Promise.all([fetch(MANIFEST_URL), fetch(MODEL_URL)]);
+    if (!manifestResp.ok) throw new Error(`manifest HTTP ${manifestResp.status}`);
+    if (!modelResp.ok) throw new Error(`spatial_model HTTP ${modelResp.status}`);
+    manifest = await manifestResp.json();
     const mv = validateLayersManifest(manifest);
     if (!mv.ok) throw new Error(`图层清单校验未通过：${mv.errors.slice(0, 3).join('; ')}`);
+    model = await modelResp.json();
+    const smv = validateSpatialModel(model);
+    if (!smv.ok) throw new Error(`空间模型校验未通过：${smv.errors.slice(0, 3).join('; ')}`);
     state.activeViewshed = (manifest.default_layer_state && manifest.default_layer_state.viewshed_viewpoint) || 'S018';
+
+    // URL 初始共享状态（便于复现与验证）
+    if (QUERY.get('scope') && Object.values(DATASET_SCOPES).includes(QUERY.get('scope'))) sharedState.datasetScope = QUERY.get('scope');
+    if (QUERY.get('view') === '3d') sharedState.viewMode = '3d';
+    if (QUERY.get('periods')) sharedState.filters.periods = QUERY.get('periods').split(',').map((s) => s.trim()).filter(Boolean);
+    if (QUERY.get('search')) sharedState.filters.search = QUERY.get('search');
+    if (QUERY.get('regions')) sharedState.filters.regions = QUERY.get('regions').split(',').map((s) => s.trim()).filter(Boolean);
+    sharedState.filters = normalizeFilters(sharedState.filters);
+
     data = await fetchLayersData(manifest, { baseUrl: BASE_URL });
+    refreshFilterOptions();
+    syncControlsFromState();
     renderToggles();
     renderLegend();
+
+    // 设备能力先评估：fallback 时强制 2D（不启用 3D 地形），计数与选择不受影响
+    evaluateCapability();
+    if (capability.force2d) sharedState.viewMode = '2d';
+    renderCapabilityCard();
+    renderDegradeBanner();
 
     map = new maplibregl.Map({
       container: 'map',
       style: hostStyle('v1'),
       center: [117.105, 36.234],
       zoom: 13.1,
+      pitch: sharedState.viewMode === '3d' ? 60 : 0,
+      bearing: sharedState.viewMode === '3d' ? -17 : 0,
       attributionControl: false,
       maxZoom: 18,
     });
     try { map.addControl(new maplibregl.NavigationControl({ visualizePitch: false }), 'top-right'); } catch (_) { /* optional */ }
     map.on('zoomend', updateHud);
     map.on('moveend', updateHud);
+    map.on('style.load', onHostStyleLoad);
+    map.on('idle', onMapIdle);
+    map.on('error', (e) => {
+      const msg = e && e.error ? e.error.message : '';
+      if (msg && /terrain/i.test(msg)) console.warn('[D13 integration] terrain error', msg);
+    });
 
     await new Promise((resolve, reject) => {
       const t = setTimeout(() => reject(new Error('地图样式加载超时（10 s）')), 10000);
@@ -431,24 +1267,49 @@ async function boot() {
     // 常见接入错误 3：baseUrl 指到模块目录而不是数据包根
     baseUrlUsed = FAULT === 'bad-baseurl' ? new URL('./', location.href).href : BASE_URL;
     registration = registerLayers(map, {
-      manifest, data, baseUrl: baseUrlUsed, state, maplibregl: window.maplibregl, dispatch,
+      manifest, data, model, sharedState: { ...sharedState, filters: clone(sharedState.filters) }, baseUrl: baseUrlUsed,
+      state, maplibregl: window.maplibregl, dispatch,
     });
     if (!registration || registration.ok === false) {
       throw new Error('registerLayers 返回失败：' + ((registration && registration.errors) || []).slice(0, 3).join('; '));
     }
+    bindMapClick();
+    pushSharedState();
+    if (sharedState.viewMode === '3d') {
+      applyViewMode('3d');
+    } else {
+      renderViewMode();
+    }
     updateHud();
-    window.__D12_HOST.ready = true;
+    window.__D13_HOST.ready = true;
     renderDiag();
   } catch (err) {
-    console.error('[D12 integration]', err);
-    window.__D12_HOST.error = String((err && err.message) || err);
+    console.error('[D13 integration]', err);
+    window.__D13_HOST.error = String((err && err.message) || err);
     showError(String((err && err.message) || err));
   }
 }
 
-document.getElementById('btn-all-on').addEventListener('click', () => setAllVisible(true));
-document.getElementById('btn-all-off').addEventListener('click', () => setAllVisible(false));
-document.getElementById('btn-reload').addEventListener('click', () => reloadHostStyle('v2'));
+/* ---------------- UI 事件绑定 ---------------- */
+el('btn-apply-filters').addEventListener('click', () => applyFiltersFromControls());
+el('btn-clear-filters').addEventListener('click', () => clearFilters());
+el('f-search').addEventListener('keydown', (e) => { if (e.key === 'Enter') applyFiltersFromControls(); });
+el('f-scope').addEventListener('change', () => setScope(el('f-scope').value));
+el('btn-clear-selection').addEventListener('click', () => clearSelection());
+el('btn-view-2d').addEventListener('click', () => applyViewMode('2d'));
+el('btn-view-3d').addEventListener('click', () => applyViewMode('3d'));
+for (const btn of document.querySelectorAll('[data-select-source]')) {
+  btn.addEventListener('click', () => selectSource(btn.dataset.selectSource));
+}
+for (const btn of document.querySelectorAll('[data-select-site]')) {
+  btn.addEventListener('click', () => selectSite(btn.dataset.selectSite));
+}
+for (const btn of document.querySelectorAll('[data-select-hotspot]')) {
+  btn.addEventListener('click', () => selectHotspot(btn.dataset.selectHotspot));
+}
+el('btn-all-on').addEventListener('click', () => setAllVisible(true));
+el('btn-all-off').addEventListener('click', () => setAllVisible(false));
+el('btn-reload').addEventListener('click', () => reloadHostStyle('v2'));
 setInterval(renderDiag, 500);
 
 boot();

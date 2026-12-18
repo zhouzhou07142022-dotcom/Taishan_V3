@@ -1,0 +1,22 @@
+D13_B integration browser check — chrome Chrome/159.0.8154.59 — 2026-12-18T07:00:30.946Z
+url: http://127.0.0.1:8767/D13_B/modules/spatial/layers/integration.html
+checks: total=128 passed=128 failed=0
+  [clean] total=2 passed=2 failed=0
+  [desktop] total=11 passed=11 failed=0
+  [fault] total=6 passed=6 failed=0
+  [filter] total=25 passed=25 failed=0
+  [layers] total=3 passed=3 failed=0
+  [mobile] total=24 passed=24 failed=0
+  [scope] total=5 passed=5 failed=0
+  [selection] total=26 passed=26 failed=0
+  [store] total=9 passed=9 failed=0
+  [view2d] total=5 passed=5 failed=0
+  [view3d] total=12 passed=12 failed=0
+screenshots (19): screenshots/B_D13_01_desktop_initial.png, screenshots/B_D13_02_desktop_filter_F01_tang.png, screenshots/B_D13_03_desktop_scope_full.png, screenshots/B_D13_04_desktop_selection_A2429.png, screenshots/B_D13_05_desktop_selection_S001.png, screenshots/B_D13_06_desktop_3d_terrain_tang_A2429.png, screenshots/B_D13_07_desktop_3d_after_style_reload.png, screenshots/B_D13_08_desktop_2d_back.png, screenshots/B_D13_09_mobile_normal_2d.png, screenshots/B_D13_10_mobile_normal_3d_terrain.png, screenshots/B_D13_11_mobile_lowmem_fallback_banner.png, screenshots/B_D13_12_mobile_lowmem_after_switch_2d.png, screenshots/B_D13_13_mobile_caution_banner.png, screenshots/B_D13_14_fault_zero_height.png, screenshots/B_D13_15_fault_zero_height_fixed.png, screenshots/B_D13_16_fault_no_css.png, screenshots/B_D13_17_fault_no_css_fixed.png, screenshots/B_D13_18_fault_bad_baseurl.png, screenshots/B_D13_19_fault_bad_baseurl_fixed.png
+json: D13_B/evidence/B_D13_integration_browser.json (148744 bytes)
+desktop consoleErrors=0 pageErrors=0
+mobile normal tiles=12 3d lastTerrainLoadMs=4351
+mobile lowmem capability=fallback force2d=true bannerVisible=true blocked3d=true dismissedBy=switch-2d
+mobile caution capability=caution force2d=false allowed3d=true
+faults: zeroHeight before=[0,0] after=[1000,900]; noCss positioned false->true; badBaseUrl 404 120->afterFix 0 baseUrl=http://127.0.0.1:8767/D13_B/
+store_contract trace=6 records=1214
