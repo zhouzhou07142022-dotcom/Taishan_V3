@@ -9,12 +9,14 @@
     "delivery_commit": "ff153cc9623d8aadf53e695e7e40271bd0c0fc8b",
     "delivery_commit_short": "ff153cc",
     "delivery_commit_subject": "D14-B: final GIS acceptance, frozen resources and delivery package",
-    "addendum_commit": null,
-    "addendum_commit_short": null,
+    "addendum_commit": "94fd8d0dea2a30a867a42e8e690521302d9c2b43",
+    "addendum_commit_short": "94fd8d0",
     "push": {
-      "attempted": false,
-      "ok": false,
-      "detail": ""
+      "attempted": true,
+      "ok": true,
+      "detail": "To https://github.com/zhouzhou07142022-dotcom/Taishan_V3.git 4442472..94fd8d0 dev-b-spatial -> dev-b-spatial（经本地代理 127.0.0.1:7890；直连 HTTP/1.1 首次尝试报 Recv failure: Connection was reset）",
+      "first_attempt": "git -c http.version=HTTP/1.1 push origin dev-b-spatial -> fatal: unable to access ... Recv failure: Connection was reset (exit 128)",
+      "succeeded_with": "git -c http.version=HTTP/1.1 -c http.proxy=http://127.0.0.1:7890 -c https.proxy=http://127.0.0.1:7890 push origin dev-b-spatial -> 4442472..94fd8d0 dev-b-spatial -> dev-b-spatial"
     }
   },
   "date": "2026-12-19",
@@ -147,7 +149,7 @@
   },
   "package_summary": {
     "files_total": 789,
-    "bytes_total": 53267776,
+    "bytes_total": 53268728,
     "public_dirs": [
       "data/",
       "assets/",
@@ -275,17 +277,17 @@
     "readme_for_c": {
       "path": "docs/B_README.md",
       "bytes": 17164,
-      "sha256": "a4c7b74080fbf866c5bc7a2473ab85adb735a21012a626b4beb180e746e10170"
+      "sha256": "631d5ffd42086e07562d9b3c8f8f87fd8d0d52e4314ebd7611700d990ef29640"
     },
     "changelog": {
       "path": "docs/B_CHANGELOG.md",
       "bytes": 6579,
-      "sha256": "b8bc8cfcb51ecd982905630e8353e9c7d3bc9d9f8112ffdac069e4f789b71402"
+      "sha256": "5bcec7317e8c748b5fb6f55652e99c866c5590e5dbe74cf5185a4cc28b715488"
     },
     "handover": {
       "path": "docs/B_D14_handover.md",
-      "bytes": 51400,
-      "sha256": "c3bda8072254182671ab2ca9289f86a23938004c1e125b0281c2d28bcfe69be7"
+      "bytes": 51734,
+      "sha256": "a540bd44c5e96713789619842f24d7029cfdb8e650d2122bf8027e401d351caf"
     },
     "issues_csv": {
       "path": "docs/B_D14_issues.csv",
@@ -365,7 +367,7 @@
     {
       "path": "README.md",
       "bytes": 5445,
-      "sha256": "c3047472dcda7935c28a666f60ae69cb48ef491d33baa26d516a2e4750d47c05"
+      "sha256": "daae10765e10e8fe88e2edaef8ede3f0ce301ea12de29b3f84d8047776695dcb"
     },
     {
       "path": "data/spatial/crossfilter/inputs/inscription_themes.csv",
@@ -455,7 +457,7 @@
     {
       "path": "docs/B_CHANGELOG.md",
       "bytes": 6579,
-      "sha256": "b8bc8cfcb51ecd982905630e8353e9c7d3bc9d9f8112ffdac069e4f789b71402"
+      "sha256": "5bcec7317e8c748b5fb6f55652e99c866c5590e5dbe74cf5185a4cc28b715488"
     },
     {
       "path": "docs/B_D12_handover.md",
@@ -514,8 +516,8 @@
     },
     {
       "path": "docs/B_D14_handover.md",
-      "bytes": 51400,
-      "sha256": "c3bda8072254182671ab2ca9289f86a23938004c1e125b0281c2d28bcfe69be7"
+      "bytes": 51734,
+      "sha256": "a540bd44c5e96713789619842f24d7029cfdb8e650d2122bf8027e401d351caf"
     },
     {
       "path": "docs/B_D14_issues.csv",
@@ -525,7 +527,7 @@
     {
       "path": "docs/B_README.md",
       "bytes": 17164,
-      "sha256": "a4c7b74080fbf866c5bc7a2473ab85adb735a21012a626b4beb180e746e10170"
+      "sha256": "631d5ffd42086e07562d9b3c8f8f87fd8d0d52e4314ebd7611700d990ef29640"
     },
     {
       "path": "docs/B_final_acceptance.csv",

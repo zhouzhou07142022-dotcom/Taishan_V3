@@ -16,7 +16,7 @@
 | `evidence/` | D12–D14 证据 JSON 与终端日志（`B_D14_crossfilter.*`、`B_D14_deploy_check.*`、`B_D14_module_test_terminal.txt`、`B_D14_reload_check.*`）与 35 张截图（D14 为 `B_D14_01…06_*.png`） |
 | `resources/B_SHA256SUMS.txt` | 全包 788 个文件的 SHA-256 清单（不含自身） |
 
-包统计：789 个文件、53,267,776 B；公开部署目录 `data/`、`assets/`、`modules/` 共 688 个文件、13,435,906 B（其中 648 张 PNG 瓦片）。
+包统计：789 个文件、53,268,728 B；公开部署目录 `data/`、`assets/`、`modules/` 共 688 个文件、13,435,906 B（其中 648 张 PNG 瓦片）。
 
 与 D13_B 的差异：新增 124 个文件、删除 0 个；共同文件 665 个中仅 `README.md`、`modules/spatial/layers/integration.html`、`package.json` 变更（FRZ-06 允许 integration.html / README.md / package.json）。
 
