@@ -4,18 +4,18 @@
 
 ## 0 结论
 
-- B01–B08 八项空间任务全部 PASS（证据逐项列于 §3 与 `docs/B_final_acceptance.csv`）；验收清单共 27 项：PASS 17、PENDING 10、FAIL 0。
+- B01–B08 八项空间任务全部 PASS（证据逐项列于 §3 与 `docs/B_final_acceptance.csv`）；验收清单共 27 项：PASS 18、PENDING 9、FAIL 0。
 - 冻结：相对 D13_B 新增 124 个文件、缺失 0 个、共同文件 665 个中仅 3 个变更（README.md、modules/spatial/layers/integration.html、package.json）；图层 23 项 + 地形 4 项资源逐字节哈希与包摘要复算一致。
 - 公开部署检查（本地 HTTP 模拟 + 静态检查）：27 项中 26 PASS / 0 FAIL / 1 SKIP；SKIP 为 DEP-04 远端公网复检（本交付环境离线，`remote_check.executed=false`），已在验收清单 GATE-03 与 XC-02 标为 PENDING。
 - 许可署名、NoData 规则、研究区边界与瓦片范围检查全部 PASS；可视域为地形通视理论分析，页面公开免责声明，**不构成真实观景保证**。
 - 验证：独立复算 1690/1690 PASS；模块测试 31/31 PASS；浏览器重载 64/64 PASS（`/public/taishan/` 子路径，223 请求全部 200）；资源包 K01–K03 全部 PASS。
 - 问题：21 条（OPEN 18 / FIXED 3）；D14 修复 I34、I35，未新增；开放项均为数据/坐标/主题标签/宿主接入/公开上线/真机性能等跨方事项。
-- 交付提交：待提交（交付提交后由补记提交回填）。
+- 交付提交：`ff153cc9623d8aadf53e695e7e40271bd0c0fc8b`（`ff153cc`）。
 
 ## 1 实际环境与输入
 
 - 环境：Windows（Git Bash）；QGIS Python 3.12（`C:/Users/12592/AppData/Local/Programs/QGIS 3.44.16/apps/Python312/python.exe`，含 numpy/GDAL）；Node v24.18.0；Chrome/159.0.8154.59（headless，SwiftShader 软件 WebGL）。
-- 工作包：`D14_B/`（789 个文件、53,266,604 B）；公开目录 `data/`、`assets/`、`modules/` 共 688 个文件、13,435,906 B；仓库副本 `Taishan_V3_D14_test`（分支 `dev-b-spatial`）。
+- 工作包：`D14_B/`（789 个文件、53,267,776 B）；公开目录 `data/`、`assets/`、`modules/` 共 688 个文件、13,435,906 B；仓库副本 `Taishan_V3_D14_test`（分支 `dev-b-spatial`）。
 - 冻结输入：图层资源 23 项（`B_D12_layers_v1.1`，567 张瓦片 + 16 个文件，包摘要 `c50935dd…`）；地形资源 4 项（`B_D10_terrain_v1.0`，2 DEM + 81 张 terrain-RGB 瓦片 + `sites.geojson`，包摘要 `2322ff15…`）；空间模型 `B_D13_spatial_model_v1.0`（1,485,352 B，sha256 `9815da7d…`）；计数 `B_D13_spatial_counts_v1.0`（361,649 B，sha256 `f94fb3fa…`）。
 - 原始输入：Copernicus GLO-30 瓦片 `Copernicus_DSM_COG_10_N36_00_E117_00_DEM.tif`（46,546,418 B，sha256 `33bed088…`）仅记录不复分发；A 端分期字典与主题候选表随包存入 `data/spatial/crossfilter/inputs/`。
 - 部署模拟前缀：`/public/taishan/`（本地 node:http / Python http.server，只读静态）；页面 `modules/spatial/layers/integration.html`。
@@ -51,8 +51,8 @@
 | B01–B08 逐项有证据 | PASS | §3 表；每项含 evidence 文件、actual 数值与备注 |
 | 公开资源可访问且合法 | PASS（本地）/ PENDING（远端） | DEP-03 子路径 688/688 文件 200（13,435,906 B），负例 404；LIC-01–05、DEP-05 零外部依赖、27 项资源署名/许可/权利状态完整；远端 DEP-04 待上线复检 |
 | 不得把理论可视域当真实观景保证 | PASS | LIC-04 与 reload_check `disclaimer.viewshedTheoreticalOnly` 5 关键词可见；`docs/B_final_limitations.md` §4；集成页与 README 均声明“仅作地形通视理论示意，不含植被/建筑遮挡，不替代现场勘测，不构成真实观景保证” |
-| 最终版本对应共享仓库提交 + 资源版本 | PENDING（待提交） | 版本 `B_D14_v1.0`；提交后由补记提交回填 §9 与 quality.release |
-| 缺失/阻塞/失败项写入报告 | PASS | 验收清单 PENDING 10 项（GATE-03、GATE-08、GATE-12、XB-01、XB-02、XC-01、XC-02、XC-03、XC-04、XABC-01）；部署检查 SKIP 1 项（DEP-04）；问题台账 OPEN 18 条；无 FAIL |
+| 最终版本对应共享仓库提交 + 资源版本 | PASS（提交见 §9） | 版本 `B_D14_v1.0`；`docs/B_final_quality.json` 的 `release` 字段记录提交；交付提交 + 文档补记提交 |
+| 缺失/阻塞/失败项写入报告 | PASS | 验收清单 PENDING 9 项（GATE-03、GATE-08、XB-01、XB-02、XC-01、XC-02、XC-03、XC-04、XABC-01）；部署检查 SKIP 1 项（DEP-04）；问题台账 OPEN 18 条；无 FAIL |
 
 ## 3 B01–B08 最终验收清单
 
@@ -241,17 +241,17 @@
 
 | 顶层目录/文件 | 文件数 | 字节数 |
 |---|---:|---:|
-| `README.md` | 1 | 5,446 |
+| `README.md` | 1 | 5,445 |
 | `assets` | 83 | 4,914,669 |
 | `data` | 592 | 5,981,337 |
-| `docs` | 18 | 867,051 |
+| `docs` | 18 | 868,224 |
 | `evidence` | 58 | 36,182,426 |
 | `modules` | 13 | 2,539,900 |
 | `package.json` | 1 | 466 |
 | `resources` | 1 | 90,017 |
 | `scripts` | 14 | 735,122 |
 | `tests` | 8 | 1,950,170 |
-| **合计** | **789** | **53,266,604** |
+| **合计** | **789** | **53,267,776** |
 
 - 公开部署目录 `data/`、`assets/`、`modules/`：688 个文件、13,435,906 B（data/, assets/, modules/）。
 - 二进制栅格 693 个（图层瓦片 567、地形瓦片 81、截图 35、图层 GeoTIFF 8、DEM 2）；`hashed_files` 94 个非二进制文件；`resources/B_SHA256SUMS.txt` 788 行。
@@ -286,10 +286,10 @@
 | terrain_module（`modules/spatial/terrain/index.js`） | 23,962 | `dcfabe3efe0c502d2031986000ad132702c754ae2c1a812e22e8bab0551496d4` |
 | integration_page（`modules/spatial/layers/integration.html`） | 79,799 | `ca3db6d99ebe8d1fd793d8fc4760f598224219017d5d40ee9256d04d53eff6a3` |
 | demo_page（`modules/spatial/layers/demo.html`） | 25,878 | `fbea34188aa0fccf859a9fb0146c99c1d15786d7d4ec5e633df9043e3f19d7bb` |
-| final_acceptance（`docs/B_final_acceptance.csv`） | 13,178 | `cf5c896906bde94653829f1f3803d252a114ea774edcfae3b386b9e3c65eeabe` |
-| final_limitations（`docs/B_final_limitations.md`） | 24,197 | `1c8973de7d538ef33fdddb9f703e9133fd90d971c69a63ee4b96ceb2eecaaf8f` |
-| readme_for_c（`docs/B_README.md`） | 17,165 | `75fe02d526a6b1c5eb9f96e0c3bad3f35d9d498515c5904c7a3a6cff90c2459d` |
-| changelog（`docs/B_CHANGELOG.md`） | 6,580 | `6433b0a01a9261d92f1bbcc5d738f7608fa38cec37d435442afc107bea6cb8b5` |
+| final_acceptance（`docs/B_final_acceptance.csv`） | 13,261 | `976c997c80557102ae1d4c4b706539a63c16ae3648074f0826102d26a96938b5` |
+| final_limitations（`docs/B_final_limitations.md`） | 24,296 | `5e4879782bc6db3fa5c58a55dd5a57eb650e04d1df53d344789694ac51477f61` |
+| readme_for_c（`docs/B_README.md`） | 17,164 | `a4c7b74080fbf866c5bc7a2473ab85adb735a21012a626b4beb180e746e10170` |
+| changelog（`docs/B_CHANGELOG.md`） | 6,579 | `b8bc8cfcb51ecd982905630e8353e9c7d3bc9d9f8112ffdac069e4f789b71402` |
 | handover（`docs/B_D14_handover.md`） | — | 见 `docs/B_final_quality.json` 的 `outputs.handover`（本回执不内嵌自身哈希） |
 | issues_csv（`docs/B_D14_issues.csv`） | 21,743 | `aa9d25005130063c76fb588541dd4ae3abe9d21fef84e7b467cc28620a5f4326` |
 | crossfilter_csv（`tests/B_D14_crossfilter.csv`） | 791,714 | `f2264bc89b3ffbe0bc3184ead9b67799b473a73a254f0897f4c2f71d14a4b64f` |
@@ -308,7 +308,10 @@
 
 ## 9 提交与推送
 
-- 分支：`dev-b-spatial`；仓库副本 `Taishan_V3_D14_test`；交付提交与补记提交信息待提交后由补记提交回填（见 `_d14_work/release_state.json`）。
+- 分支：`dev-b-spatial`（承接 D13 补记 `4442472`）；仓库副本 `Taishan_V3_D14_test`；作者沿用 `zhouzhou07142022-dotcom <zhouzhou07142022@gmail.com>`（仅仓库本地配置），`core.autocrlf=false`。
+- **交付提交**：`ff153cc9623d8aadf53e695e7e40271bd0c0fc8b`（简写 `ff153cc`）— `D14-B: final GIS acceptance, frozen resources and delivery package`。
+- **文档补记提交**：`D14-B: record delivery commit sha in handover`（仅更新本回执与 `docs/handover/B/` 副本，不改代码/数据/证据），SHA 见仓库 `git log -1`。
+- **推送状态**：尚未尝试推送（`release_state.json` 中 `push.attempted=false`）；交付以本地提交与资源包为准。
 
 ## 10 给 C 与 A 的说明
 

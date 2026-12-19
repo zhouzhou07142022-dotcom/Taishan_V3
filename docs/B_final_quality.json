@@ -3,7 +3,19 @@
   "release": {
     "version": "B_D14_v1.0",
     "branch": "dev-b-spatial",
-    "status": "PENDING（交付提交后由补记提交回填）"
+    "repo": "Taishan_V3_D14_test",
+    "base_commit": "44424720e3c28cadf606d9d7706a2483afd03bd5",
+    "base_commit_short": "4442472",
+    "delivery_commit": "ff153cc9623d8aadf53e695e7e40271bd0c0fc8b",
+    "delivery_commit_short": "ff153cc",
+    "delivery_commit_subject": "D14-B: final GIS acceptance, frozen resources and delivery package",
+    "addendum_commit": null,
+    "addendum_commit_short": null,
+    "push": {
+      "attempted": false,
+      "ok": false,
+      "detail": ""
+    }
   },
   "date": "2026-12-19",
   "owner": "member B (spatial & terrain)",
@@ -135,7 +147,7 @@
   },
   "package_summary": {
     "files_total": 789,
-    "bytes_total": 53266604,
+    "bytes_total": 53267776,
     "public_dirs": [
       "data/",
       "assets/",
@@ -252,28 +264,28 @@
     },
     "final_acceptance": {
       "path": "docs/B_final_acceptance.csv",
-      "bytes": 13178,
-      "sha256": "cf5c896906bde94653829f1f3803d252a114ea774edcfae3b386b9e3c65eeabe"
+      "bytes": 13261,
+      "sha256": "976c997c80557102ae1d4c4b706539a63c16ae3648074f0826102d26a96938b5"
     },
     "final_limitations": {
       "path": "docs/B_final_limitations.md",
-      "bytes": 24197,
-      "sha256": "1c8973de7d538ef33fdddb9f703e9133fd90d971c69a63ee4b96ceb2eecaaf8f"
+      "bytes": 24296,
+      "sha256": "5e4879782bc6db3fa5c58a55dd5a57eb650e04d1df53d344789694ac51477f61"
     },
     "readme_for_c": {
       "path": "docs/B_README.md",
-      "bytes": 17165,
-      "sha256": "75fe02d526a6b1c5eb9f96e0c3bad3f35d9d498515c5904c7a3a6cff90c2459d"
+      "bytes": 17164,
+      "sha256": "a4c7b74080fbf866c5bc7a2473ab85adb735a21012a626b4beb180e746e10170"
     },
     "changelog": {
       "path": "docs/B_CHANGELOG.md",
-      "bytes": 6580,
-      "sha256": "6433b0a01a9261d92f1bbcc5d738f7608fa38cec37d435442afc107bea6cb8b5"
+      "bytes": 6579,
+      "sha256": "b8bc8cfcb51ecd982905630e8353e9c7d3bc9d9f8112ffdac069e4f789b71402"
     },
     "handover": {
       "path": "docs/B_D14_handover.md",
-      "bytes": 50830,
-      "sha256": "cf1447984b5d2606d234e97fbb66abe1a3f7e64c4c11f4afa090cbb25c4b7581"
+      "bytes": 51400,
+      "sha256": "c3bda8072254182671ab2ca9289f86a23938004c1e125b0281c2d28bcfe69be7"
     },
     "issues_csv": {
       "path": "docs/B_D14_issues.csv",
@@ -352,8 +364,8 @@
   "hashed_files": [
     {
       "path": "README.md",
-      "bytes": 5446,
-      "sha256": "36858ae313a60cabdf4d6ffceba07b605cd4d08a1e85e1bdabbd1f229f5e855b"
+      "bytes": 5445,
+      "sha256": "c3047472dcda7935c28a666f60ae69cb48ef491d33baa26d516a2e4750d47c05"
     },
     {
       "path": "data/spatial/crossfilter/inputs/inscription_themes.csv",
@@ -442,8 +454,8 @@
     },
     {
       "path": "docs/B_CHANGELOG.md",
-      "bytes": 6580,
-      "sha256": "6433b0a01a9261d92f1bbcc5d738f7608fa38cec37d435442afc107bea6cb8b5"
+      "bytes": 6579,
+      "sha256": "b8bc8cfcb51ecd982905630e8353e9c7d3bc9d9f8112ffdac069e4f789b71402"
     },
     {
       "path": "docs/B_D12_handover.md",
@@ -502,8 +514,8 @@
     },
     {
       "path": "docs/B_D14_handover.md",
-      "bytes": 50830,
-      "sha256": "cf1447984b5d2606d234e97fbb66abe1a3f7e64c4c11f4afa090cbb25c4b7581"
+      "bytes": 51400,
+      "sha256": "c3bda8072254182671ab2ca9289f86a23938004c1e125b0281c2d28bcfe69be7"
     },
     {
       "path": "docs/B_D14_issues.csv",
@@ -512,18 +524,18 @@
     },
     {
       "path": "docs/B_README.md",
-      "bytes": 17165,
-      "sha256": "75fe02d526a6b1c5eb9f96e0c3bad3f35d9d498515c5904c7a3a6cff90c2459d"
+      "bytes": 17164,
+      "sha256": "a4c7b74080fbf866c5bc7a2473ab85adb735a21012a626b4beb180e746e10170"
     },
     {
       "path": "docs/B_final_acceptance.csv",
-      "bytes": 13178,
-      "sha256": "cf5c896906bde94653829f1f3803d252a114ea774edcfae3b386b9e3c65eeabe"
+      "bytes": 13261,
+      "sha256": "976c997c80557102ae1d4c4b706539a63c16ae3648074f0826102d26a96938b5"
     },
     {
       "path": "docs/B_final_limitations.md",
-      "bytes": 24197,
-      "sha256": "1c8973de7d538ef33fdddb9f703e9133fd90d971c69a63ee4b96ceb2eecaaf8f"
+      "bytes": 24296,
+      "sha256": "5e4879782bc6db3fa5c58a55dd5a57eb650e04d1df53d344789694ac51477f61"
     },
     {
       "path": "evidence/B_D12_integration_browser.json",
@@ -1522,8 +1534,8 @@
       "cross_acceptance": 7
     },
     "by_status": {
-      "PASS": 17,
-      "PENDING": 10
+      "PASS": 18,
+      "PENDING": 9
     },
     "pass_ids": [
       "B01",
@@ -1542,12 +1554,12 @@
       "GATE-07",
       "GATE-09",
       "GATE-10",
-      "GATE-11"
+      "GATE-11",
+      "GATE-12"
     ],
     "pending_ids": [
       "GATE-03",
       "GATE-08",
-      "GATE-12",
       "XB-01",
       "XB-02",
       "XC-01",

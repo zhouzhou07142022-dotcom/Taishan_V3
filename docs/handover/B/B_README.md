@@ -16,7 +16,7 @@
 | `evidence/` | D12–D14 证据 JSON 与终端日志（`B_D14_crossfilter.*`、`B_D14_deploy_check.*`、`B_D14_module_test_terminal.txt`、`B_D14_reload_check.*`）与 35 张截图（D14 为 `B_D14_01…06_*.png`） |
 | `resources/B_SHA256SUMS.txt` | 全包 788 个文件的 SHA-256 清单（不含自身） |
 
-包统计：789 个文件、53,266,604 B；公开部署目录 `data/`、`assets/`、`modules/` 共 688 个文件、13,435,906 B（其中 648 张 PNG 瓦片）。
+包统计：789 个文件、53,267,776 B；公开部署目录 `data/`、`assets/`、`modules/` 共 688 个文件、13,435,906 B（其中 648 张 PNG 瓦片）。
 
 与 D13_B 的差异：新增 124 个文件、删除 0 个；共同文件 665 个中仅 `README.md`、`modules/spatial/layers/integration.html`、`package.json` 变更（FRZ-06 允许 integration.html / README.md / package.json）。
 
@@ -107,7 +107,7 @@ python -m http.server 8080 --bind 127.0.0.1
 | 瓦片 | 8 套 × 81 = 648 张 256×256 RGBA PNG（z11–z14：4/9/20/48）；图层 567 + 地形 81；瓦片合计 4,704,817 B |
 | 冻结版本 | 图层清单 `B_D12_layers_v1.1`；地形清单 `B_D10_terrain_v1.0`；模型 `B_D13_spatial_model_v1.0`；计数 `B_D13_spatial_counts_v1.0`；模块 crossfilter `1.0.0-d13` / layers `1.2.0-d13` / terrain `1.0.0-d10`；MapLibre `5.24.2` |
 | 验证 | 独立复算 1690/1690 PASS；模块测试 31/31 PASS（679.092 ms）；部署检查 26/27 PASS + 1 SKIP；重载 64/64 PASS |
-| 验收与问题 | 验收清单 27 项（PASS 17 / PENDING 10 / FAIL 0）；问题台账 21 条（OPEN 18 / FIXED 3） |
+| 验收与问题 | 验收清单 27 项（PASS 18 / PENDING 9 / FAIL 0）；问题台账 21 条（OPEN 18 / FIXED 3） |
 
 ## 7 复跑校验（包内脚本）
 
