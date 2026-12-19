@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>D13-B 宿主接入验证 · 空间联动、筛选计数与 2D/3D 地形降级（模拟 C 端主网页）</title>
+  <title>D14-B 最终冻结验证 · 空间联动、筛选计数与 2D/3D 地形降级（模拟 C 端主网页）</title>
   <link rel="icon" href="data:," />
   <link id="maplibre-css" rel="stylesheet" href="./vendor/maplibre-gl.css" />
   <script>
@@ -113,7 +113,7 @@
 <div id="host-app">
   <aside id="host-panel">
     <h1>宿主接入验证 · 空间联动 / 筛选计数 / 2D·3D 地形</h1>
-    <div class="sub"><span class="badge">D13-B</span><span class="badge">模拟 C 端共享状态</span> 宿主维护 C 共享状态镜像（datasetScope / filters / 选中 / viewMode），调用 <code>registerLayers(map, { manifest, data, model, sharedState })</code> 与 <code>registration.applySharedState(...)</code>，不引入第二套全局状态</div>
+    <div class="sub"><span class="badge">D14-B</span><span class="badge">最终冻结验证</span><span class="badge">模拟 C 端共享状态</span> 宿主维护 C 共享状态镜像（datasetScope / filters / 选中 / viewMode），调用 <code>registerLayers(map, { manifest, data, model, sharedState })</code> 与 <code>registration.applySharedState(...)</code>，不引入第二套全局状态</div>
 
     <div class="section" id="sec-filters">
       <h2>共享状态 · 范围与筛选（宿主控件 → applySharedState）</h2>
@@ -209,10 +209,10 @@
       <h2>缺值、边界与精度说明</h2>
       <div class="card">
         <div class="note" style="margin-top:0">
-          高程/坡度/可视域为原生 z11–z14 256×256 RGBA 瓦片，不降采样；<b>NoData 统一 alpha=0 透明</b>，不填 0、不渲染伪值。坡度度数栅格缺值为 -9999、类别为 255（不填 0°）；可视域“未分析/范围外”只表示超出 5000 m 或 DEM 缺值，<b>不计入不可见</b>。<br />
-          等高距 25 m、计曲线每 100 m；z11–z12 仅显示计曲线（首曲线 <code>minzoom=13</code>），z13 起恢复全部首曲线。地形为 Copernicus GLO-30 <b>30 m DSM</b>（含植被/建筑表面，EGM2008）；3D 地形按 1.25 倍夸张渲染，仅作地形起伏示意。<br />
+          高程/坡度/可视域为原生 z11–z14 256×256 RGBA 瓦片，不降采样；<b>NoData 统一 alpha=0 透明</b>，不填 0、不渲染伪值。坡度度数栅格缺值为 -9999、类别为 255（不填 0°）；可视域“未分析/范围外”只表示超出 5000 m 或 DEM 缺值，<b>不计入不可见</b>。可视域为 30 m DEM 径向视线<b>理论分析</b>（不含植被/建筑遮挡），仅作地形通视示意，<b>不替代现场勘测，不构成真实观景保证</b>。<br />
+          等高距 25 m、计曲线每 100 m；z11–z12 仅显示计曲线（首曲线 <code>minzoom=13</code>），z13 起恢复全部首曲线。地形为 Copernicus GLO-30 <b>30 m DSM</b>（含植被/建筑表面，EGM2008，D14 随包冻结于 <code>assets/terrain/</code>）；3D 地形按 1.25 倍夸张渲染，仅作地形起伏示意。<br />
           热点按相同站点参照坐标合并为 46 组，等级为展示分级；定位可靠性 B 级实心圆为可靠定位点，C 级空心圆为近似/示意定位点；空坐标站点不落图。<br />
-          <b>D13 口径：</b>“展示集”= 范围与筛选内 <code>stone_map_eligible=true</code> 且站点参照坐标有效；“可靠高程子集”= 展示集内站点 <code>reliable_for_elevation=true</code> 且 <code>elevation_m</code> 有效，未可靠高程记录绝不混入可靠高程统计（启用 elevationRange 时单独计入 <code>excluded_no_reliable_elevation</code>）。热点只统计有 <code>hotspot_id</code> 的展示记录（full 范围 217 条展示 / 197 条可靠记录位于 46 组热点之外），站点明细覆盖全部展示记录。主题仅收录 <code>review_status=approved</code> 标签（当前生产 0 条，候选 612 条均 pending）。记录级 <code>coord_grade</code>（C/D）与站点级可靠性符号（B_solid / C_hollow）为两套不同维度，不互相替代。
+          <b>D13 口径：</b>“展示集”= 范围与筛选内 <code>stone_map_eligible=true</code> 且站点参照坐标有效；“可靠高程子集”= 展示集内站点 <code>reliable_for_elevation=true</code> 且 <code>elevation_m</code> 有效，未可靠高程记录绝不混入可靠高程统计（启用 elevationRange 时单独计入 <code>excluded_no_reliable_elevation</code>）。热点只统计有 <code>hotspot_id</code> 的展示记录（热点外展示数与热点外可靠高程数由上方 <code>getSpatialCounts()</code> 动态计算），站点明细覆盖全部展示记录。主题仅收录 <code>review_status=approved</code> 标签（当前生产 0 条，候选 612 条均 pending）。记录级 <code>coord_grade</code>（C/D）与站点级可靠性符号（B_solid / C_hollow）为两套不同维度，不互相替代。
         </div>
       </div>
     </div>
@@ -221,8 +221,15 @@
       <h2>宿主接入状态</h2>
       <div class="diag" id="host-diag">正在初始化…</div>
     </div>
+    <div class="section">
+      <h2>许可与署名（公开部署可见）</h2>
+      <div class="card" id="attribution-card" style="margin-bottom:0">
+        <div class="note" id="attribution-note" style="margin-top:0">© ESA / Airbus — Copernicus DEM GLO-30；© OpenStreetMap contributors (ODbL)；MapLibre GL JS 5.24.2（BSD-3-Clause，许可随 <code>vendor/maplibre-gl.LICENSE.txt</code>）。</div>
+        <div class="note" id="license-note">Copernicus DEM free licence (ESA/Airbus), attribution required; ODbL for OpenStreetMap-derived reference coordinates。</div>
+      </div>
+    </div>
     <div class="note">
-      集成方式：宿主自建 <code>maplibregl.Map</code> 与底图样式 → 加载 <code>manifest.json</code>、<code>fetchLayersData()</code> 与 <code>data/spatial/crossfilter/spatial_model.json</code> → <code>registerLayers(map, { manifest, data, model, sharedState, baseUrl, state, maplibregl, dispatch })</code>；共享状态变化时调用 <code>registration.applySharedState(sharedState)</code>，读取 <code>getSpatialCounts()</code> / <code>getSelectionDetail()</code>。本页仅用于 D13 接入验证，不替代 C 端主网页。
+      集成方式：宿主自建 <code>maplibregl.Map</code> 与底图样式 → 加载 <code>manifest.json</code>、<code>fetchLayersData()</code> 与 <code>data/spatial/crossfilter/spatial_model.json</code> → <code>registerLayers(map, { manifest, data, model, sharedState, baseUrl, state, maplibregl, dispatch })</code>；共享状态变化时调用 <code>registration.applySharedState(sharedState)</code>，读取 <code>getSpatialCounts()</code> / <code>getSelectionDetail()</code>。本页用于 D14 最终冻结验收与部署自检，不替代 C 端主网页。
     </div>
   </aside>
 
@@ -323,12 +330,12 @@ function dispatch(action) {
   renderDiag();
 }
 
-/* ---------------- 地形源（D10_B 原生 z11–z14 mapbox terrain-rgb 瓦片） ---------------- */
+/* ---------------- 地形源（包内 assets/terrain 的 z11–z14 mapbox terrain-rgb 瓦片；D14 已随包冻结） ---------------- */
 function terrainTileUrl() {
   const forced = QUERY.get('terrainBase');
   const base = forced
     ? forced.replace(/\/+$/, '') + '/'
-    : new URL('../../../../D10_B/assets/terrain/web_terrain_rgb/', import.meta.url).href;
+    : new URL('../../../assets/terrain/web_terrain_rgb/', import.meta.url).href;
   return base + '{z}/{x}/{y}.png';
 }
 function terrainSourceSpec() {
@@ -498,7 +505,7 @@ function legendHtml(layer) {
       const on = state.activeViewshed === v.viewpoint_id;
       return `<label class="vp${on ? ' sel' : ''}" data-vp="${esc(v.viewpoint_id)}"><input type="radio" name="vp" value="${esc(v.viewpoint_id)}" ${on ? 'checked' : ''}/><span>${esc(v.viewpoint_id)} ${esc(v.site_name)}</span><span class="meta">${Number(v.visible_fraction_of_analyzed * 100).toFixed(1)}% 可见</span></label>`;
     }).join('');
-    return `<div class="card" data-legend-viewshed><div class="row"><span class="code">${esc(TASK_CODES[id])}</span><b>${esc(layer.title)}</b></div><div class="legend" style="margin-top:6px">${items}</div><div class="vp-list">${vps}</div><div class="note">单选视点；半径 5000 m、眼高/目标高 1.7 m、步长 15 m、k=0.13；30 m DSM 地表，不含小于 30 m 遮挡体；“未分析”透明且不计入不可见。</div></div>`;
+    return `<div class="card" data-legend-viewshed><div class="row"><span class="code">${esc(TASK_CODES[id])}</span><b>${esc(layer.title)}</b></div><div class="legend" style="margin-top:6px">${items}</div><div class="vp-list">${vps}</div><div class="note">单选视点；半径 5000 m、眼高/目标高 1.7 m、步长 15 m、k=0.13；30 m DSM 地表，不含小于 30 m 遮挡体；“未分析”透明且不计入不可见。仅作地形通视理论示意，不含植被/建筑遮挡，不替代现场勘测，不构成真实观景保证。</div></div>`;
   }
   if (id === 'location_reliability') {
     const lg = layer.legend || {};
@@ -892,7 +899,10 @@ function renderCounts() {
   const rp = c.reliability_points || {};
   const scope = c.scope;
   const outsideHotspot = c.display_records - c.hotspot_total_records;
-  const relOutside = scope === 'full' ? 197 : 0; // full 范围已知口径（模块测试 T22/T29 与交叉筛选表校核）
+  // I35（D14 修复）：热点外记录数全部由当前计数动态派生，不再写死 full 范围常量。
+  // 热点内可靠高程 = 46 组 current reliable_elevation_count 之和；热点外可靠 = 范围可靠高程 - 热点内可靠。
+  const relInHotspot = (c.hotspot_groups || []).reduce((s, g) => s + (Number.isFinite(Number(g.reliable_elevation_count)) ? Number(g.reliable_elevation_count) : 0), 0);
+  const relOutside = Math.max(0, c.reliable_elevation_records - relInHotspot);
   const filtersActive = c.filter_active;
   countsEl.innerHTML = `
     <div class="grid-counts">
@@ -1213,6 +1223,10 @@ async function boot() {
     manifest = await manifestResp.json();
     const mv = validateLayersManifest(manifest);
     if (!mv.ok) throw new Error(`图层清单校验未通过：${mv.errors.slice(0, 3).join('; ')}`);
+    const attrEl = document.getElementById('attribution-note');
+    const licEl = document.getElementById('license-note');
+    if (attrEl && manifest.attribution) attrEl.textContent = `${manifest.attribution}；MapLibre GL JS 5.24.2（BSD-3-Clause，许可随 vendor/maplibre-gl.LICENSE.txt）。`;
+    if (licEl && manifest.license) licEl.textContent = `${manifest.license}。`;
     model = await modelResp.json();
     const smv = validateSpatialModel(model);
     if (!smv.ok) throw new Error(`空间模型校验未通过：${smv.errors.slice(0, 3).join('; ')}`);

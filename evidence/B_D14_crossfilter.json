@@ -1,0 +1,209 @@
+{
+  "version": "B_D14_crossfilter_evidence_v1.0",
+  "date": "2026-12-19",
+  "owner": "B",
+  "stage": "D14",
+  "script": "D14_B/scripts/spatial/validate_d14_final.py",
+  "method": "独立 Python 复算：直接读取原始关联表、站点表、静态图层、A 端分期字典与主题候选表，不导入 build_d13_model.py 或 JS 模块",
+  "model": {
+    "path": "D14_B/data/spatial/crossfilter/spatial_model.json",
+    "bytes": 1485352,
+    "sha256": "9815da7d1b45f586033a48163524af354a2ef0f25a38c26d6e6105ad369443b0"
+  },
+  "spatial_counts": {
+    "path": "D14_B/docs/B_D13_spatial_counts.json",
+    "bytes": 361649,
+    "sha256": "f94fb3fa5a3861e187e8a348f5f64358a4ca55f9b8e39c8d543835fec1f6247f"
+  },
+  "inputs": {
+    "location_links": {
+      "path": "D14_B/data/spatial/location_links.csv",
+      "bytes": 776814,
+      "sha256": "1814bc187f60a5b33ac1cfd7e35bf66ef287e8d894bbde666a506098ca4d2723"
+    },
+    "sites": {
+      "path": "D14_B/data/spatial/sites.csv",
+      "bytes": 29537,
+      "sha256": "20e9674394da735f86b0460f5d0bb5596a7fb8d5161a040d6a32370ad20b9b5a"
+    },
+    "hotspots": {
+      "path": "D14_B/data/spatial/layers/hotspots.geojson",
+      "bytes": 24933,
+      "sha256": "c958c06b158081938e235464ec9b013b10f4baac358f804800d5133b9645b093"
+    },
+    "hotspot_sites": {
+      "path": "D14_B/data/spatial/layers/hotspot_sites.csv",
+      "bytes": 6219,
+      "sha256": "192be287314459e75ade9b4268495101582e77f6bf066c313fc35303c031e4f0"
+    },
+    "location_reliability": {
+      "path": "D14_B/data/spatial/layers/location_reliability.geojson",
+      "bytes": 65958,
+      "sha256": "012ea9f54496bf10df331d68a632f875e37476ffb7254cb27448b7bad5044fda"
+    },
+    "period_dictionary": {
+      "path": "D14_B/data/spatial/crossfilter/inputs/period_dictionary.json",
+      "bytes": 972402,
+      "sha256": "d488ca9ab74e60497e75b1fb62e4a19948a81086d8a00a4c97c950892a99a5c1"
+    },
+    "themes": {
+      "path": "D14_B/data/spatial/crossfilter/inputs/inscription_themes.csv",
+      "bytes": 101624,
+      "sha256": "56912893a76f2e7334302f67105a087162738729c1da0372a7afc4e1f19e721e"
+    }
+  },
+  "summary": {
+    "total": 1690,
+    "pass": 1690,
+    "fail": 0,
+    "by_category": {
+      "inputs": {
+        "total": 15,
+        "PASS": 15,
+        "FAIL": 0
+      },
+      "model_records": {
+        "total": 34,
+        "PASS": 34,
+        "FAIL": 0
+      },
+      "model_sites": {
+        "total": 19,
+        "PASS": 19,
+        "FAIL": 0
+      },
+      "model_hotspots": {
+        "total": 11,
+        "PASS": 11,
+        "FAIL": 0
+      },
+      "model_summary": {
+        "total": 13,
+        "PASS": 13,
+        "FAIL": 0
+      },
+      "canonical_scope": {
+        "total": 27,
+        "PASS": 27,
+        "FAIL": 0
+      },
+      "canonical_reliability": {
+        "total": 1,
+        "PASS": 1,
+        "FAIL": 0
+      },
+      "scope_baseline": {
+        "total": 54,
+        "PASS": 54,
+        "FAIL": 0
+      },
+      "filter_options": {
+        "total": 30,
+        "PASS": 30,
+        "FAIL": 0
+      },
+      "theme_production": {
+        "total": 5,
+        "PASS": 5,
+        "FAIL": 0
+      },
+      "filter_case": {
+        "total": 462,
+        "PASS": 462,
+        "FAIL": 0
+      },
+      "canonical_filter": {
+        "total": 110,
+        "PASS": 110,
+        "FAIL": 0
+      },
+      "selection": {
+        "total": 91,
+        "PASS": 91,
+        "FAIL": 0
+      },
+      "view_mode": {
+        "total": 17,
+        "PASS": 17,
+        "FAIL": 0
+      },
+      "display_vs_reliable": {
+        "total": 6,
+        "PASS": 6,
+        "FAIL": 0
+      },
+      "canonical_display_vs_reliable": {
+        "total": 17,
+        "PASS": 17,
+        "FAIL": 0
+      },
+      "hotspot_baseline": {
+        "total": 138,
+        "PASS": 138,
+        "FAIL": 0
+      },
+      "canonical_full_hotspot": {
+        "total": 13,
+        "PASS": 13,
+        "FAIL": 0
+      },
+      "site_breakdown": {
+        "total": 168,
+        "PASS": 168,
+        "FAIL": 0
+      },
+      "reliability_point": {
+        "total": 444,
+        "PASS": 444,
+        "FAIL": 0
+      },
+      "unlocated_site": {
+        "total": 5,
+        "PASS": 5,
+        "FAIL": 0
+      },
+      "theme_fixture": {
+        "total": 10,
+        "PASS": 10,
+        "FAIL": 0
+      }
+    },
+    "fixture_rows": 10
+  },
+  "canonical_scopes": {
+    "central": {
+      "matched_records": 913,
+      "display_records": 890,
+      "reliable_elevation_records": 671,
+      "sites": 63,
+      "hotspot_total_records": 890
+    },
+    "full": {
+      "matched_records": 1214,
+      "display_records": 1167,
+      "reliable_elevation_records": 882,
+      "sites": 103,
+      "hotspot_total_records": 950
+    },
+    "extant_candidates": {
+      "matched_records": 859,
+      "display_records": 838,
+      "reliable_elevation_records": 632,
+      "sites": 62,
+      "hotspot_total_records": 838
+    }
+  },
+  "outputs": {
+    "csv": "D14_B/tests/B_D14_crossfilter.csv",
+    "csv_rows": 1690,
+    "evidence": "D14_B/evidence/B_D14_crossfilter.json"
+  },
+  "limitations": [
+    "主题标签：生产数据 612 条候选全部 pending（approved=0），主题筛选正例仅能通过内存 fixture 验证（CSV 中标注 fixture=true），未写入模型。",
+    "空间计数只反映 location_links.csv / sites.csv 的站点参照坐标口径，不代表碑刻单体实测位置。",
+    "热点分组仅覆盖有 hotspot_id 的站点：full 范围 1167 条展示记录中 217 条（可靠 197 条）位于 46 组热点之外；sites_breakdown 覆盖全部展示记录。",
+    "yearRange 仅对 A 端已映射分期记录生效（913 条映射 / 301 条未映射）；唐 7 条与 [618,907] 6 条的差异来自 timeline_years / timeline_range 边界语义。",
+    "前端 2D/3D 切换与图层写回行为由模块测试与浏览器验证覆盖；本脚本只核验模型与计数快照的数值一致性。"
+  ],
+  "failures": []
+}

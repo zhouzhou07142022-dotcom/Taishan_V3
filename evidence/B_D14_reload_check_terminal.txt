@@ -1,0 +1,84 @@
+B_D14 reload / subpath deploy browser check  (B_D14_reload_check_v1.0)
+date: 2026-12-19  generated: 2026-12-19T09:07:17.264Z
+serve root: D14_B  mounted at http://127.0.0.1:58306/public/taishan/
+page: http://127.0.0.1:58306/public/taishan/modules/spatial/layers/integration.html
+chrome: Chrome/159.0.8154.59  node: v24.18.0
+method: node:http static server (prefix /public/taishan/) + Chrome headless SwiftShader; DOM-driven scope/filter/selection/2D-3D/reload
+
+PASS boot.ready
+PASS boot.moduleLayers
+PASS boot.counts.deepEqualCanonicalCentral
+PASS boot.counts.slimCanonicalCentral
+PASS boot.counts.dom913_890_671
+PASS boot.versions
+PASS boot.legendCounts
+PASS boot.legendRendered
+PASS boot.themePendingOnly
+PASS boot.cssAndTerrainSource
+PASS boot.2dDefault
+PASS attribution.attribution.manifestValues
+PASS attribution.license.manifestValues
+PASS attribution.visible
+PASS attribution.noAutoControlDuplicate
+PASS disclaimer.viewshedTheoreticalOnly
+PASS fullScope.counts.canonical
+PASS fullScope.counts.dom1214_1167_882
+PASS fullScope.outside.values217_197
+PASS fullScope.outside.text
+PASS fullScope.scopeUi
+PASS dynamicOutside.textMatchesOwnCounts
+PASS dynamicOutside.differsFromFullBaseline
+PASS dynamicOutside.domMatchesCounts
+PASS filter.F01.counts
+PASS filter.F01.dom7_7_7
+PASS filter.F01.uiState
+PASS filter.clear.restoresBaseline
+PASS selection.A2429.canonical
+PASS selection.A2429.dom
+PASS view3d.terrainEnabled
+PASS view3d.tileUrl.localSubpath
+PASS view3d.tiles.requested200
+PASS view3d.tiles.bytesMatchDisk
+PASS view3d.tiles.noLegacyPackagePath
+PASS view3d.counts.invariant
+PASS view3d.selection.invariant
+PASS view3d.dom.invariant
+PASS view3d.selectedHaloKept
+PASS back2d.terrainOff
+PASS back2d.counts.invariant
+PASS back2d.selection.invariant
+PASS reload.navigationType
+PASS reload.ready
+PASS reload.layers
+PASS reload.counts.deepEqualCanonicalCentral
+PASS reload.counts.dom913_890_671
+PASS reload.selection.reset
+PASS reload.sharedStateDefaults
+PASS reload.legendCounts
+PASS reload.rendered
+PASS reload.attribution.attribution.manifestValues
+PASS reload.attribution.license.manifestValues
+PASS reload.disclaimer
+PASS reload.requestsServed
+PASS browser.noConsoleErrors
+PASS browser.noPageErrors
+PASS browser.noNonAbortRequestFailures
+PASS browser.noNonOkResponses
+PASS browser.allRequestsUnderPrefix
+PASS browser.noLegacyOrAbsPathRefs
+PASS browser.faviconHandled
+PASS server.onlyPrefixReadOnly200
+PASS server.terrainServedUnderPrefix
+
+checks total=64 PASS=64 FAIL=0
+server: requests=223 served200=223 bytes200=8604332 status={"200":223} outside=0 traversal=0 notFound=0
+server: byCategory={"page":2,"modules":8,"data":195,"assets_terrain_rgb":18,"assets_other":0,"other":0} terrainTilesServed200=18 terrainBytes=900298
+browser: requests=223 responses=223 consoleErrors=0 pageErrors=0 failedTotal=0 aborted=0 failedNonAbort=0 nonOk=0 external=0 legacyRefs=0
+terrain 3D: responses=18 requests=18 distinct=18 all200=true bytes=900298 sample=["/public/taishan/assets/terrain/web_terrain_rgb/13/6760/3210.png","/public/taishan/assets/terrain/web_terrain_rgb/13/6761/3210.png","/public/taishan/assets/terrain/web_terrain_rgb/13/6760/3211.png","/public/taishan/assets/terrain/web_terrain_rgb/12/3379/1604.png","/public/taishan/assets/terrain/web_terrain_rgb/12/3380/1604.png","/public/taishan/assets/terrain/web_terrain_rgb/13/6759/3210.png"]
+terrain by phase: requests={"view3d":18} responses={"view3d":18}
+reload: nav=reload counts={"matched":913,"display":890,"reliable":671} layers=13 responses=86
+full scope: outside={"outside":217,"relOutside":197} text="热点外 217 条（其中可靠高程 197 条）"
+full+唐 dynamic: counts=7/7 outside={"outside":0,"relOutside":0}
+screenshots: 6 (B_D14_01_overview.png, B_D14_02_attribution.png, B_D14_03_full_dynamic_outside.png, B_D14_04_filter_tang.png, B_D14_05_3d_terrain.png, B_D14_06_reloaded.png)
+FAILURES: none
+json 60467 bytes D14_B/evidence/B_D14_reload_check.json

@@ -1,0 +1,40 @@
+check_d14_deploy.py  2026-12-19
+package  D14_B  (public dirs: 688 files / 13435906 bytes; whole package: 772 files / 46579368 bytes)
+layers   B_D12_layers_v1.1 / B_D12_v1.0   resources=23
+terrain  B_D10_terrain_v1.0 / B_D10_v1.0   resources=4
+checks   total=27 PASS=26 FAIL=0 SKIP=1
+  freeze    total=6  PASS=6  FAIL=0  SKIP=0 
+  deploy    total=5  PASS=4  FAIL=0  SKIP=1 
+  license   total=5  PASS=5  FAIL=0  SKIP=0 
+  nodata    total=6  PASS=6  FAIL=0  SKIP=0 
+  boundary  total=5  PASS=5  FAIL=0  SKIP=0 
+[PASS] FRZ-01 图层清单版本与 23 项资源（567 瓦片 + 16 文件）字节/SHA-256/包摘要
+[PASS] FRZ-02 地形清单与 4 项资源（DEM×2 + 81 地形瓦片 + sites.geojson）字节/SHA-256/包摘要
+[PASS] FRZ-03 冻结核心文件哈希（D10 空间表/地形清单、D13 模型/计数、模块 1.0.0-d13/1.2.0-d13、vendor 5.24.2）
+[PASS] FRZ-04 模块版本未变（crossfilter 1.0.0-d13 / layers 1.2.0-d13 / terrain 1.0.0-d10）
+[PASS] FRZ-05 生成与校验脚本全部保留；原始 Copernicus DEM 不再分发（仅记录来源/大小/SHA-256）
+[PASS] FRZ-06 相对 D13_B：D10–D13 数据/模块/测试/证据逐文件一致，仅 integration.html（+README/package.json）为 D14 变更
+[PASS] DEP-01 URL 模板全部为包内相对路径（data/、assets/），无 scheme/绝对路径/上跳，展开 648 瓦片均存在
+[PASS] DEP-02 集成页/模块引用相对解析到包内且存在；无 D1x_B / localhost / file:// / 盘符绝对路径
+[PASS] DEP-03 本地子路径公开部署模拟（/public/taishan/ → 包根）：data/ assets/ modules/ 全量 HTTP 200、字节/SHA-256/Content-Type 一致；越界 404
+[SKIP] DEP-04 远端公开部署 URL 复检（--base-url）
+[PASS] DEP-05 运行时零外部网络依赖：MapLibre 5.24.2 由 ./vendor 本地加载，无远程样式/字形/字体；页面关闭默认 attributionControl 改显式署名卡
+[PASS] LIC-01 图层清单顶层 attribution/license 与 23 项资源 credit/license/rights_status/owner/source 完整
+[PASS] LIC-02 地形清单 attribution/license/source/source_url 完整；4 项资源署名完整；原始 DEM 记录 SHA-256 且不再分发
+[PASS] LIC-03 集成页公开可见「许可与署名」卡片（动态取 manifest.attribution/license）；图层源 attribution 写入；vendor 许可随包
+[PASS] LIC-04 限制/免责文案：可视域为 30 m DEM 径向视线理论分析，不含植被/建筑遮挡，不替代现场勘测、不构成真实观景保证
+[PASS] LIC-05 图层 23 + 地形 4 = 27 项资源全部具备 credit/license/rights_status/owner
+[PASS] ND-01 NoData 规则声明：图层瓦片 alpha=0/RGB=0；坡度 -9999/255；可视域未分析 cell=255→alpha=0 不计入不可见；地形 alpha=0 nodata
+[PASS] ND-02 648 张瓦片 PNG 头全部为 256×256、8-bit RGBA（color type 6）、非隔行
+[PASS] ND-03 全部 648 张瓦片：alpha=0 像元 RGB 恒为 (0,0,0)；图层 alpha∈{0,255}、可视域 alpha∈{0,150,255}、地形 alpha∈{0,255}
+[PASS] ND-04 7 个专题瓦片包：非透明像元 RGBA 全部落在清单 legend 调色板内；逐瓦片有效像元数 == manifest tiles[].valid_pixels；合计 7 包一致
+[PASS] ND-05 可视域 5 视点核算：total=analyzed+not_analyzed、analyzed=visible+invisible；未分析 alpha=0 从不计为不可见；可见比例/面积与清单一致
+[PASS] ND-06 地形 81 张 terrain-RGB 瓦片：alpha=0 nodata(RGB=0)；逐瓦片有效像元与 min/max 高程吻合清单；全域 121.7–1531.9 m
+[PASS] BND-01 研究区边界 [117.06, 36.165, 117.16, 36.285] 在清单/地形/6 图层/全部带 bounds 资源中一致（UTM/3857 为同范围换算）
+[PASS] BND-02 z11–z14 XYZ 瓦片范围与边界复算一致：4/9/20/48=81 键；8 个瓦片包（7 图层 + 地形）键集合完全相同，共 648 张
+[PASS] BND-03 GeoJSON 与站点/热点/模型坐标均为 [经度, 纬度]（未交换）且落在研究区内；要素数 410/46/111/111 与清单一致
+[PASS] BND-04 GeoTIFF 元数据（8 图层栅格 + 2 DEM）：CRS/尺寸/类型/NoData/取值范围正确，范围覆盖研究区且不越界；DEM 有效像元与极值吻合地形清单
+[PASS] BND-05 运行时边界常量一致：TERRAIN_BOUNDS / STUDY_BOUNDS = 研究区；地形源 bounds/minzoom 11/maxzoom 14；模块优先读 manifest.study_area
+http_simulation  prefix=/public/taishan/ files=688 status200=688 bytes=13435906 sha_mismatch=0 ctype_mismatch=0 negatives_ok=True
+FAILURES: none
+json  49821 bytes  D14_B/evidence/B_D14_deploy_check.json

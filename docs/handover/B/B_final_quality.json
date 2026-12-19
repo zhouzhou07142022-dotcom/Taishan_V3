@@ -1,0 +1,1680 @@
+{
+  "version": "B_D14_final_quality_v1.0",
+  "release": {
+    "version": "B_D14_v1.0",
+    "branch": "dev-b-spatial",
+    "status": "PENDING（交付提交后由补记提交回填）"
+  },
+  "date": "2026-12-19",
+  "owner": "member B (spatial & terrain)",
+  "package": "D14_B",
+  "stage": "D14",
+  "contract_version": "1.0.0-draft",
+  "crossfilter_version": "1.0.0-d13",
+  "layers_version": "1.2.0-d13",
+  "terrain_module_version": "1.0.0-d10",
+  "model_version": "B_D13_spatial_model_v1.0",
+  "layers_manifest_version": "B_D12_layers_v1.1",
+  "terrain_manifest_version": "B_D10_terrain_v1.0",
+  "frozen_versions": {
+    "layers_manifest": {
+      "version": "B_D12_layers_v1.1",
+      "release": "B_D12_v1.0",
+      "package": "D12_B",
+      "sha256": "c50935dd3d6789fb5a74e5a491b636780e1176551bb5a1d59da174fb974d26d4",
+      "bytes": 282431
+    },
+    "terrain_manifest": {
+      "version": "B_D10_terrain_v1.0",
+      "release": "B_D10_v1.0",
+      "package": "D10_B",
+      "sha256": "2322ff158540e6c7b0dc01aaca3c40bb126676e7b2b7878e239e467359ddfe39",
+      "bytes": 48331
+    },
+    "spatial_model": {
+      "version": "B_D13_spatial_model_v1.0",
+      "sha256": "9815da7d1b45f586033a48163524af354a2ef0f25a38c26d6e6105ad369443b0",
+      "bytes": 1485352
+    },
+    "spatial_counts": {
+      "version": "B_D13_spatial_counts_v1.0",
+      "sha256": "f94fb3fa5a3861e187e8a348f5f64358a4ca55f9b8e39c8d543835fec1f6247f",
+      "bytes": 361649
+    },
+    "crossfilter_module": {
+      "version": "1.0.0-d13",
+      "sha256": "732fc215f50097d38332c058bfa93959a55722b880a579c48b8fa8948e354445",
+      "bytes": 35854
+    },
+    "layers_module": {
+      "version": "1.2.0-d13",
+      "sha256": "098fa64bc2df613d7191b885af6bd33b28621e3702a0f0a5b8c7f36de8d731e1",
+      "bytes": 73892
+    },
+    "terrain_module": {
+      "version": "1.0.0-d10",
+      "sha256": "dcfabe3efe0c502d2031986000ad132702c754ae2c1a812e22e8bab0551496d4",
+      "bytes": 23962
+    },
+    "integration_page": {
+      "version": "D14",
+      "sha256": "ca3db6d99ebe8d1fd793d8fc4760f598224219017d5d40ee9256d04d53eff6a3",
+      "bytes": 79799
+    },
+    "vendor_maplibre": {
+      "version": "5.24.2",
+      "license": "BSD-3-Clause",
+      "sha256": "e9981d3455ab05bc493f11b7ec16148d4445335722dc1f48effb8abccf896db9"
+    }
+  },
+  "frozen_files_checked": {
+    "data/spatial/location_links.csv": {
+      "bytes": 776814,
+      "sha256": "1814bc187f60a5b33ac1cfd7e35bf66ef287e8d894bbde666a506098ca4d2723"
+    },
+    "data/spatial/sites.csv": {
+      "bytes": 29537,
+      "sha256": "20e9674394da735f86b0460f5d0bb5596a7fb8d5161a040d6a32370ad20b9b5a"
+    },
+    "data/spatial/sites.geojson": {
+      "bytes": 130201,
+      "sha256": "750d9d6866d30fa3732bb81f7ec630eaeeaa018c25ccee5f6f472575d14a5ee6"
+    },
+    "data/spatial/location_quality.csv": {
+      "bytes": 440240,
+      "sha256": "e183d4f57aebc343b8ed9e8e892dbacac323f3a3cefc4e797dedbb8b0acb212c"
+    },
+    "data/spatial/viewshed_parameters.csv": {
+      "bytes": 3407,
+      "sha256": "e73a3e610d40e214b35e293a36a730e68fe7bd900862b1c09b31d7c8e073e6ff"
+    },
+    "data/spatial/terrain/manifest.json": {
+      "bytes": 48331,
+      "sha256": "2322ff158540e6c7b0dc01aaca3c40bb126676e7b2b7878e239e467359ddfe39"
+    },
+    "data/spatial/crossfilter/spatial_model.json": {
+      "bytes": 1485352,
+      "sha256": "9815da7d1b45f586033a48163524af354a2ef0f25a38c26d6e6105ad369443b0"
+    },
+    "data/spatial/crossfilter/inputs/period_dictionary.json": {
+      "bytes": 972402,
+      "sha256": "d488ca9ab74e60497e75b1fb62e4a19948a81086d8a00a4c97c950892a99a5c1"
+    },
+    "data/spatial/crossfilter/inputs/inscription_themes.csv": {
+      "bytes": 101624,
+      "sha256": "56912893a76f2e7334302f67105a087162738729c1da0372a7afc4e1f19e721e"
+    },
+    "docs/B_D13_spatial_counts.json": {
+      "bytes": 361649,
+      "sha256": "f94fb3fa5a3861e187e8a348f5f64358a4ca55f9b8e39c8d543835fec1f6247f"
+    },
+    "modules/spatial/crossfilter/index.js": {
+      "bytes": 35854,
+      "sha256": "732fc215f50097d38332c058bfa93959a55722b880a579c48b8fa8948e354445"
+    },
+    "modules/spatial/layers/index.js": {
+      "bytes": 73892,
+      "sha256": "098fa64bc2df613d7191b885af6bd33b28621e3702a0f0a5b8c7f36de8d731e1"
+    },
+    "modules/spatial/terrain/index.js": {
+      "bytes": 23962,
+      "sha256": "dcfabe3efe0c502d2031986000ad132702c754ae2c1a812e22e8bab0551496d4"
+    },
+    "modules/spatial/layers/vendor/maplibre-gl.js": {
+      "bytes": 1060736,
+      "sha256": "e9981d3455ab05bc493f11b7ec16148d4445335722dc1f48effb8abccf896db9"
+    },
+    "modules/spatial/layers/vendor/maplibre-gl.css": {
+      "bytes": 70024,
+      "sha256": "ab1e70d59ec40465bae7e7030da2f3ccf28133fd502e62bd598eefbadfd7a732"
+    },
+    "modules/spatial/layers/vendor/maplibre-gl.LICENSE.txt": {
+      "bytes": 5984,
+      "sha256": "ee5fc05a0677eaf69601d2c7db0d9ecd6cc27c3abc1d0733bc9ed34707cf8ef2"
+    }
+  },
+  "package_summary": {
+    "files_total": 789,
+    "bytes_total": 53266604,
+    "public_dirs": [
+      "data/",
+      "assets/",
+      "modules/"
+    ],
+    "public_files": 688,
+    "public_bytes": 13435906,
+    "binary_rasters": {
+      "total": 693,
+      "layer_tile_png": 567,
+      "terrain_tile_png": 81,
+      "screenshot_png": 35,
+      "layer_geotiff": 8,
+      "dem_geotiff": 2
+    },
+    "hashed_files_count": 94,
+    "hash_policy": "hashed_files 仅列非二进制文件（排除 .png/.tif/.tiff、本质量报告自身与 resources/B_SHA256SUMS.txt 自身）；二进制栅格与全包逐文件哈希以 resources/B_SHA256SUMS.txt 为准（788 行）",
+    "diff_vs_d13_B": {
+      "base": "D13_B",
+      "added": 124,
+      "missing": 0,
+      "common": 665,
+      "changed_paths": [
+        "README.md",
+        "modules/spatial/layers/integration.html",
+        "package.json"
+      ],
+      "unchanged_common": 662,
+      "added_by_dir": [
+        {
+          "group": "assets/terrain",
+          "files": 83
+        },
+        {
+          "group": "data/spatial",
+          "files": 7
+        },
+        {
+          "group": "docs",
+          "files": 7
+        },
+        {
+          "group": "evidence",
+          "files": 7
+        },
+        {
+          "group": "evidence/screenshots",
+          "files": 6
+        },
+        {
+          "group": "modules/spatial/terrain",
+          "files": 6
+        },
+        {
+          "group": "scripts/spatial",
+          "files": 6
+        },
+        {
+          "group": "resources",
+          "files": 1
+        },
+        {
+          "group": "tests",
+          "files": 1
+        }
+      ]
+    }
+  },
+  "outputs": {
+    "layers_manifest": {
+      "path": "data/spatial/layers/manifest.json",
+      "bytes": 282431,
+      "sha256": "c50935dd3d6789fb5a74e5a491b636780e1176551bb5a1d59da174fb974d26d4"
+    },
+    "terrain_manifest": {
+      "path": "data/spatial/terrain/manifest.json",
+      "bytes": 48331,
+      "sha256": "2322ff158540e6c7b0dc01aaca3c40bb126676e7b2b7878e239e467359ddfe39"
+    },
+    "spatial_model": {
+      "path": "data/spatial/crossfilter/spatial_model.json",
+      "bytes": 1485352,
+      "sha256": "9815da7d1b45f586033a48163524af354a2ef0f25a38c26d6e6105ad369443b0"
+    },
+    "spatial_counts": {
+      "path": "docs/B_D13_spatial_counts.json",
+      "bytes": 361649,
+      "sha256": "f94fb3fa5a3861e187e8a348f5f64358a4ca55f9b8e39c8d543835fec1f6247f"
+    },
+    "crossfilter_module": {
+      "path": "modules/spatial/crossfilter/index.js",
+      "bytes": 35854,
+      "sha256": "732fc215f50097d38332c058bfa93959a55722b880a579c48b8fa8948e354445"
+    },
+    "layers_module": {
+      "path": "modules/spatial/layers/index.js",
+      "bytes": 73892,
+      "sha256": "098fa64bc2df613d7191b885af6bd33b28621e3702a0f0a5b8c7f36de8d731e1"
+    },
+    "terrain_module": {
+      "path": "modules/spatial/terrain/index.js",
+      "bytes": 23962,
+      "sha256": "dcfabe3efe0c502d2031986000ad132702c754ae2c1a812e22e8bab0551496d4"
+    },
+    "integration_page": {
+      "path": "modules/spatial/layers/integration.html",
+      "bytes": 79799,
+      "sha256": "ca3db6d99ebe8d1fd793d8fc4760f598224219017d5d40ee9256d04d53eff6a3"
+    },
+    "demo_page": {
+      "path": "modules/spatial/layers/demo.html",
+      "bytes": 25878,
+      "sha256": "fbea34188aa0fccf859a9fb0146c99c1d15786d7d4ec5e633df9043e3f19d7bb"
+    },
+    "final_acceptance": {
+      "path": "docs/B_final_acceptance.csv",
+      "bytes": 13178,
+      "sha256": "cf5c896906bde94653829f1f3803d252a114ea774edcfae3b386b9e3c65eeabe"
+    },
+    "final_limitations": {
+      "path": "docs/B_final_limitations.md",
+      "bytes": 24197,
+      "sha256": "1c8973de7d538ef33fdddb9f703e9133fd90d971c69a63ee4b96ceb2eecaaf8f"
+    },
+    "readme_for_c": {
+      "path": "docs/B_README.md",
+      "bytes": 17165,
+      "sha256": "75fe02d526a6b1c5eb9f96e0c3bad3f35d9d498515c5904c7a3a6cff90c2459d"
+    },
+    "changelog": {
+      "path": "docs/B_CHANGELOG.md",
+      "bytes": 6580,
+      "sha256": "6433b0a01a9261d92f1bbcc5d738f7608fa38cec37d435442afc107bea6cb8b5"
+    },
+    "handover": {
+      "path": "docs/B_D14_handover.md",
+      "bytes": 50830,
+      "sha256": "cf1447984b5d2606d234e97fbb66abe1a3f7e64c4c11f4afa090cbb25c4b7581"
+    },
+    "issues_csv": {
+      "path": "docs/B_D14_issues.csv",
+      "bytes": 21743,
+      "sha256": "aa9d25005130063c76fb588541dd4ae3abe9d21fef84e7b467cc28620a5f4326"
+    },
+    "crossfilter_csv": {
+      "path": "tests/B_D14_crossfilter.csv",
+      "bytes": 791714,
+      "sha256": "f2264bc89b3ffbe0bc3184ead9b67799b473a73a254f0897f4c2f71d14a4b64f"
+    },
+    "crossfilter_evidence": {
+      "path": "evidence/B_D14_crossfilter.json",
+      "bytes": 6141,
+      "sha256": "b915ad9cb8fad1ff4b0cc5b1427a33f9229db1bcc257fcc8cc7da6b890680380"
+    },
+    "crossfilter_terminal": {
+      "path": "evidence/B_D14_crossfilter_terminal.txt",
+      "bytes": 2309,
+      "sha256": "86e0c985eb6e4b29894131e11471e6bef3e697d850d16eb1e9fbc3366ffcdd59"
+    },
+    "module_test_log": {
+      "path": "evidence/B_D14_module_test_terminal.txt",
+      "bytes": 3894,
+      "sha256": "278b32801aa5da0dcbfdcf197c39958d0e96690ad9086cad4567ef2dd9e3d7e1"
+    },
+    "module_test_cases": {
+      "path": "tests/B_D13_module_check.mjs",
+      "bytes": 129881,
+      "sha256": "8df4f6f421635c2246ede3e68afece15baeb3fbeb9afb4eb51c675f6f1b2c134"
+    },
+    "deploy_check_script": {
+      "path": "scripts/spatial/check_d14_deploy.py",
+      "bytes": 90924,
+      "sha256": "4f587ebb35dafad2fb469e1ada87c671bf51d5be319017bf2ed615ecf48bb818"
+    },
+    "deploy_check_evidence": {
+      "path": "evidence/B_D14_deploy_check.json",
+      "bytes": 49821,
+      "sha256": "c52b289de20051e0b017d8e174c934972a277a2b3af4a8277f1bdb66de6e129f"
+    },
+    "deploy_check_terminal": {
+      "path": "evidence/B_D14_deploy_check_terminal.txt",
+      "bytes": 4550,
+      "sha256": "283a85affac32b11378f9e287ca3099618eaf528f0a6126624417647855d7f71"
+    },
+    "reload_check_evidence": {
+      "path": "evidence/B_D14_reload_check.json",
+      "bytes": 60467,
+      "sha256": "0e4f4f5573683f4b80190b3801467db0d90753b0bf4aa10682f4ed9b0c6a3e68"
+    },
+    "reload_check_terminal": {
+      "path": "evidence/B_D14_reload_check_terminal.txt",
+      "bytes": 3924,
+      "sha256": "92e12c3ffa2da72c357330c1ce40fa3d95f15e40d9a8acf1aaa4dcbcb91f4a73"
+    },
+    "final_validation_script": {
+      "path": "scripts/spatial/validate_d14_final.py",
+      "bytes": 82031,
+      "sha256": "bedf53a1956ef1a2beb7a0e8e10388e0d9b674895f94f0687ca95bf1d8694f2c"
+    },
+    "integration_report": {
+      "path": "docs/B_D13_integration.md",
+      "bytes": 43627,
+      "sha256": "80332c885b58e49ded92e08688e9e89e547361f3d27036fc16196ac97ae5291a"
+    },
+    "sha256sums": {
+      "path": "resources/B_SHA256SUMS.txt",
+      "lines": 788,
+      "format": "<sha256>  <path>",
+      "self_excluded": true,
+      "covers": "D14_B 内除 resources/B_SHA256SUMS.txt 自身外的全部 788 个文件（含 PNG/TIF 与 docs/B_final_quality.json）",
+      "note": "行数由 verify_zip.py K03 复核；SHA 清单自身不列入 quality 的 outputs/hashed_files 哈希，避免自引用"
+    }
+  },
+  "hashed_files": [
+    {
+      "path": "README.md",
+      "bytes": 5446,
+      "sha256": "36858ae313a60cabdf4d6ffceba07b605cd4d08a1e85e1bdabbd1f229f5e855b"
+    },
+    {
+      "path": "data/spatial/crossfilter/inputs/inscription_themes.csv",
+      "bytes": 101624,
+      "sha256": "56912893a76f2e7334302f67105a087162738729c1da0372a7afc4e1f19e721e"
+    },
+    {
+      "path": "data/spatial/crossfilter/inputs/period_dictionary.json",
+      "bytes": 972402,
+      "sha256": "d488ca9ab74e60497e75b1fb62e4a19948a81086d8a00a4c97c950892a99a5c1"
+    },
+    {
+      "path": "data/spatial/crossfilter/spatial_model.json",
+      "bytes": 1485352,
+      "sha256": "9815da7d1b45f586033a48163524af354a2ef0f25a38c26d6e6105ad369443b0"
+    },
+    {
+      "path": "data/spatial/layers/contours.geojson",
+      "bytes": 506239,
+      "sha256": "ed4ab0232ef28638142c25eade62e5846f7efbe3cbcec7f1a9bfd893d61a442c"
+    },
+    {
+      "path": "data/spatial/layers/hotspot_sites.csv",
+      "bytes": 6219,
+      "sha256": "192be287314459e75ade9b4268495101582e77f6bf066c313fc35303c031e4f0"
+    },
+    {
+      "path": "data/spatial/layers/hotspot_summary.json",
+      "bytes": 6239,
+      "sha256": "bf0a5e140b4dad0e8245515b621905c36757e923cb7683b6a7ad4da12b6f0075"
+    },
+    {
+      "path": "data/spatial/layers/hotspots.geojson",
+      "bytes": 24933,
+      "sha256": "c958c06b158081938e235464ec9b013b10f4baac358f804800d5133b9645b093"
+    },
+    {
+      "path": "data/spatial/layers/location_reliability.geojson",
+      "bytes": 65958,
+      "sha256": "012ea9f54496bf10df331d68a632f875e37476ffb7254cb27448b7bad5044fda"
+    },
+    {
+      "path": "data/spatial/layers/location_reliability_unlocated.csv",
+      "bytes": 1067,
+      "sha256": "c523e1889a085e3d9c4c6cbace22d7b89d92737a5a1b2b7922ed2f38857d7b63"
+    },
+    {
+      "path": "data/spatial/layers/location_reliability_unmapped_records.csv",
+      "bytes": 6126,
+      "sha256": "4b14918cfcce1bd283f220420af70515e73c4a2209ec69f441083364c6ae6fd1"
+    },
+    {
+      "path": "data/spatial/layers/manifest.json",
+      "bytes": 282431,
+      "sha256": "c50935dd3d6789fb5a74e5a491b636780e1176551bb5a1d59da174fb974d26d4"
+    },
+    {
+      "path": "data/spatial/location_links.csv",
+      "bytes": 776814,
+      "sha256": "1814bc187f60a5b33ac1cfd7e35bf66ef287e8d894bbde666a506098ca4d2723"
+    },
+    {
+      "path": "data/spatial/location_quality.csv",
+      "bytes": 440240,
+      "sha256": "e183d4f57aebc343b8ed9e8e892dbacac323f3a3cefc4e797dedbb8b0acb212c"
+    },
+    {
+      "path": "data/spatial/sites.csv",
+      "bytes": 29537,
+      "sha256": "20e9674394da735f86b0460f5d0bb5596a7fb8d5161a040d6a32370ad20b9b5a"
+    },
+    {
+      "path": "data/spatial/sites.geojson",
+      "bytes": 130201,
+      "sha256": "750d9d6866d30fa3732bb81f7ec630eaeeaa018c25ccee5f6f472575d14a5ee6"
+    },
+    {
+      "path": "data/spatial/terrain/manifest.json",
+      "bytes": 48331,
+      "sha256": "2322ff158540e6c7b0dc01aaca3c40bb126676e7b2b7878e239e467359ddfe39"
+    },
+    {
+      "path": "data/spatial/viewshed_parameters.csv",
+      "bytes": 3407,
+      "sha256": "e73a3e610d40e214b35e293a36a730e68fe7bd900862b1c09b31d7c8e073e6ff"
+    },
+    {
+      "path": "docs/B_CHANGELOG.md",
+      "bytes": 6580,
+      "sha256": "6433b0a01a9261d92f1bbcc5d738f7608fa38cec37d435442afc107bea6cb8b5"
+    },
+    {
+      "path": "docs/B_D12_handover.md",
+      "bytes": 23341,
+      "sha256": "3ec065ed8ff31e0712964cad5241e355bc8dc0d3c9f62fd72749d74a2bcf637e"
+    },
+    {
+      "path": "docs/B_D12_integration.md",
+      "bytes": 20000,
+      "sha256": "4c0b47af74add7a7d61d2df9aa1c7d66a3f11811b4cedcb6fb733041111361fc"
+    },
+    {
+      "path": "docs/B_D12_issues.csv",
+      "bytes": 8854,
+      "sha256": "7c737c7ce0e9c1663c8e9d6343ab5a77fc9901e56c780f5255affabe89fd5b3a"
+    },
+    {
+      "path": "docs/B_D12_layer_validation.csv",
+      "bytes": 73283,
+      "sha256": "647c645781c54f50c46f8f87c712119b5d457bf206d4740b4c4d8189e4558c78"
+    },
+    {
+      "path": "docs/B_D12_performance.md",
+      "bytes": 17829,
+      "sha256": "7f5fb8bf98f458fed1f29f44c547ae4f5c2376c65673dd245af6db47f423ef2c"
+    },
+    {
+      "path": "docs/B_D12_quality.json",
+      "bytes": 25194,
+      "sha256": "94dec293b55fbbb12f5ecb9f9057a9f82af0269a145a22cf2c2b25ff05855b74"
+    },
+    {
+      "path": "docs/B_D13_handover.md",
+      "bytes": 38889,
+      "sha256": "85ff3bd234045e91fc45d132473dbae83cba109fbad5482353e27b14944d2203"
+    },
+    {
+      "path": "docs/B_D13_integration.md",
+      "bytes": 43627,
+      "sha256": "80332c885b58e49ded92e08688e9e89e547361f3d27036fc16196ac97ae5291a"
+    },
+    {
+      "path": "docs/B_D13_issues.csv",
+      "bytes": 18537,
+      "sha256": "7b40db731e734187e56f0751a6c864f371c9a63ad726fd6eb174ef0e90430cd5"
+    },
+    {
+      "path": "docs/B_D13_quality.json",
+      "bytes": 50578,
+      "sha256": "0ca02105f80af39ee35619fafa97579127e7fc65c9a75aa83f55f9e0e267367d"
+    },
+    {
+      "path": "docs/B_D13_spatial_counts.json",
+      "bytes": 361649,
+      "sha256": "f94fb3fa5a3861e187e8a348f5f64358a4ca55f9b8e39c8d543835fec1f6247f"
+    },
+    {
+      "path": "docs/B_D14_handover.md",
+      "bytes": 50830,
+      "sha256": "cf1447984b5d2606d234e97fbb66abe1a3f7e64c4c11f4afa090cbb25c4b7581"
+    },
+    {
+      "path": "docs/B_D14_issues.csv",
+      "bytes": 21743,
+      "sha256": "aa9d25005130063c76fb588541dd4ae3abe9d21fef84e7b467cc28620a5f4326"
+    },
+    {
+      "path": "docs/B_README.md",
+      "bytes": 17165,
+      "sha256": "75fe02d526a6b1c5eb9f96e0c3bad3f35d9d498515c5904c7a3a6cff90c2459d"
+    },
+    {
+      "path": "docs/B_final_acceptance.csv",
+      "bytes": 13178,
+      "sha256": "cf5c896906bde94653829f1f3803d252a114ea774edcfae3b386b9e3c65eeabe"
+    },
+    {
+      "path": "docs/B_final_limitations.md",
+      "bytes": 24197,
+      "sha256": "1c8973de7d538ef33fdddb9f703e9133fd90d971c69a63ee4b96ceb2eecaaf8f"
+    },
+    {
+      "path": "evidence/B_D12_integration_browser.json",
+      "bytes": 19495,
+      "sha256": "4310563d1331bf191243d8ada129e3b2dcaac0eb7c6c13800ec51567502cdaba"
+    },
+    {
+      "path": "evidence/B_D12_integration_terminal.txt",
+      "bytes": 7486,
+      "sha256": "b67897d76fc7a90d6ea4b9c4ab6bbfec60f36733dc536751602c4601dd19b4e0"
+    },
+    {
+      "path": "evidence/B_D12_layer_validation.json",
+      "bytes": 15105,
+      "sha256": "068ae1889405f7c3b41c2ce0317d8c5062544664fe132c6fa31caa29636fbc47"
+    },
+    {
+      "path": "evidence/B_D12_layer_validation_terminal.txt",
+      "bytes": 412,
+      "sha256": "5c696abf688a35556d2265a96a6d75d48f658c952b72e1b6e79d41241b094d38"
+    },
+    {
+      "path": "evidence/B_D12_module_test_terminal.txt",
+      "bytes": 2574,
+      "sha256": "0a77a81c9d6d45ba7e4a148960f020126b8a7f0a138dc3d07590c18d1d232b70"
+    },
+    {
+      "path": "evidence/B_D12_perf_browser.json",
+      "bytes": 7115,
+      "sha256": "5dc1953c10d869bca18e9830112a9ea4416d8bfc4e70dad6e9bd50a2fd69fdb8"
+    },
+    {
+      "path": "evidence/B_D12_perf_browser_d11_baseline.json",
+      "bytes": 7140,
+      "sha256": "0b25e6f9048d0b152d3a76e0322fd43cd28ee6a35b26f24c60202ffa94182890"
+    },
+    {
+      "path": "evidence/B_D12_perf_browser_run2.json",
+      "bytes": 7119,
+      "sha256": "e47f23bbe3802d8fe58e9de723571630c9964a7fc2bb82aa9d91960e9d6071c8"
+    },
+    {
+      "path": "evidence/B_D12_perf_static.json",
+      "bytes": 8017,
+      "sha256": "9701c9f2e11523ae0655edb97a61a29be98c953361765c7904e2d2c31498f539"
+    },
+    {
+      "path": "evidence/B_D12_perf_static_terminal.txt",
+      "bytes": 1162,
+      "sha256": "3de8c6c6b4ad59ac8b11758befb93ea7de2efd065a310f63a6f6c1f46f95a041"
+    },
+    {
+      "path": "evidence/B_D12_tile_zoom_probe.json",
+      "bytes": 945,
+      "sha256": "2c15696c803842a403309f84be8d1078d88f61acfd9ddbacef111865039a1167"
+    },
+    {
+      "path": "evidence/B_D13_crossfilter.json",
+      "bytes": 6157,
+      "sha256": "718a91061945941d787a307be69e62b5e07df79e3b29361387ff2aa73f9ab883"
+    },
+    {
+      "path": "evidence/B_D13_crossfilter_terminal.txt",
+      "bytes": 2315,
+      "sha256": "d87e3bcfa300b4c36071ea56b9f8c31002961543cf91468f1cbf5ddd1c1e48a1"
+    },
+    {
+      "path": "evidence/B_D13_integration_browser.json",
+      "bytes": 148744,
+      "sha256": "1c0459d5f92fc4ed83068d41ae4c9516c179a3933605bb64d2b5736ee9d6b783"
+    },
+    {
+      "path": "evidence/B_D13_integration_terminal.txt",
+      "bytes": 2057,
+      "sha256": "0f32554116702f02e4193a8773625b2f2afaea2b8a1e4b486c10a252c9d70d51"
+    },
+    {
+      "path": "evidence/B_D13_module_test_terminal.txt",
+      "bytes": 3884,
+      "sha256": "be7813c8d768219b11edbc0a428dbc5a9998fe2bfec34e1de799829e3ba016f6"
+    },
+    {
+      "path": "evidence/B_D14_crossfilter.json",
+      "bytes": 6141,
+      "sha256": "b915ad9cb8fad1ff4b0cc5b1427a33f9229db1bcc257fcc8cc7da6b890680380"
+    },
+    {
+      "path": "evidence/B_D14_crossfilter_terminal.txt",
+      "bytes": 2309,
+      "sha256": "86e0c985eb6e4b29894131e11471e6bef3e697d850d16eb1e9fbc3366ffcdd59"
+    },
+    {
+      "path": "evidence/B_D14_deploy_check.json",
+      "bytes": 49821,
+      "sha256": "c52b289de20051e0b017d8e174c934972a277a2b3af4a8277f1bdb66de6e129f"
+    },
+    {
+      "path": "evidence/B_D14_deploy_check_terminal.txt",
+      "bytes": 4550,
+      "sha256": "283a85affac32b11378f9e287ca3099618eaf528f0a6126624417647855d7f71"
+    },
+    {
+      "path": "evidence/B_D14_module_test_terminal.txt",
+      "bytes": 3894,
+      "sha256": "278b32801aa5da0dcbfdcf197c39958d0e96690ad9086cad4567ef2dd9e3d7e1"
+    },
+    {
+      "path": "evidence/B_D14_reload_check.json",
+      "bytes": 60467,
+      "sha256": "0e4f4f5573683f4b80190b3801467db0d90753b0bf4aa10682f4ed9b0c6a3e68"
+    },
+    {
+      "path": "evidence/B_D14_reload_check_terminal.txt",
+      "bytes": 3924,
+      "sha256": "92e12c3ffa2da72c357330c1ce40fa3d95f15e40d9a8acf1aaa4dcbcb91f4a73"
+    },
+    {
+      "path": "modules/spatial/crossfilter/index.js",
+      "bytes": 35854,
+      "sha256": "732fc215f50097d38332c058bfa93959a55722b880a579c48b8fa8948e354445"
+    },
+    {
+      "path": "modules/spatial/layers/demo.html",
+      "bytes": 25878,
+      "sha256": "fbea34188aa0fccf859a9fb0146c99c1d15786d7d4ec5e633df9043e3f19d7bb"
+    },
+    {
+      "path": "modules/spatial/layers/index.js",
+      "bytes": 73892,
+      "sha256": "098fa64bc2df613d7191b885af6bd33b28621e3702a0f0a5b8c7f36de8d731e1"
+    },
+    {
+      "path": "modules/spatial/layers/integration.html",
+      "bytes": 79799,
+      "sha256": "ca3db6d99ebe8d1fd793d8fc4760f598224219017d5d40ee9256d04d53eff6a3"
+    },
+    {
+      "path": "modules/spatial/layers/vendor/maplibre-gl.LICENSE.txt",
+      "bytes": 5984,
+      "sha256": "ee5fc05a0677eaf69601d2c7db0d9ecd6cc27c3abc1d0733bc9ed34707cf8ef2"
+    },
+    {
+      "path": "modules/spatial/layers/vendor/maplibre-gl.css",
+      "bytes": 70024,
+      "sha256": "ab1e70d59ec40465bae7e7030da2f3ccf28133fd502e62bd598eefbadfd7a732"
+    },
+    {
+      "path": "modules/spatial/layers/vendor/maplibre-gl.js",
+      "bytes": 1060736,
+      "sha256": "e9981d3455ab05bc493f11b7ec16148d4445335722dc1f48effb8abccf896db9"
+    },
+    {
+      "path": "modules/spatial/terrain/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "modules/spatial/terrain/demo.html",
+      "bytes": 27027,
+      "sha256": "2d96b5d6d945822179477ad76443281d21fd29820652f044fd413c40ede0c7c3"
+    },
+    {
+      "path": "modules/spatial/terrain/index.js",
+      "bytes": 23962,
+      "sha256": "dcfabe3efe0c502d2031986000ad132702c754ae2c1a812e22e8bab0551496d4"
+    },
+    {
+      "path": "modules/spatial/terrain/vendor/maplibre-gl.LICENSE.txt",
+      "bytes": 5984,
+      "sha256": "ee5fc05a0677eaf69601d2c7db0d9ecd6cc27c3abc1d0733bc9ed34707cf8ef2"
+    },
+    {
+      "path": "modules/spatial/terrain/vendor/maplibre-gl.css",
+      "bytes": 70024,
+      "sha256": "ab1e70d59ec40465bae7e7030da2f3ccf28133fd502e62bd598eefbadfd7a732"
+    },
+    {
+      "path": "modules/spatial/terrain/vendor/maplibre-gl.js",
+      "bytes": 1060736,
+      "sha256": "e9981d3455ab05bc493f11b7ec16148d4445335722dc1f48effb8abccf896db9"
+    },
+    {
+      "path": "package.json",
+      "bytes": 466,
+      "sha256": "128da091e6ee391a2879dea55f201c27b3d8e29b1a460f7560437dcef89297a8"
+    },
+    {
+      "path": "scripts/spatial/benchmark_d12_layers.py",
+      "bytes": 8938,
+      "sha256": "e7ddbb2830c10ff8c2384e73c735471fd2ddf9893dab7f9b91e91213fa96f53e"
+    },
+    {
+      "path": "scripts/spatial/build_d10_spatial.py",
+      "bytes": 62074,
+      "sha256": "0cd9e48ffbf50ec5e90962f6dd0f03d155b4ecdc0b5a47aa1a94ee3d24cd7ff9"
+    },
+    {
+      "path": "scripts/spatial/build_d13_model.py",
+      "bytes": 16509,
+      "sha256": "c5aa7c068edf99db97722b88050addd50a4601136ddaf317a2a3b53e91caef94"
+    },
+    {
+      "path": "scripts/spatial/build_layers.py",
+      "bytes": 126394,
+      "sha256": "e112aed2bf7598df121dfc62cd46bbd22305b8d2ab06787a85a952423d2eca3d"
+    },
+    {
+      "path": "scripts/spatial/build_terrain.py",
+      "bytes": 33614,
+      "sha256": "ee0582331d0391336805ac7f12c766ae4d335a3321fb3530e1f7bd53bcb89680"
+    },
+    {
+      "path": "scripts/spatial/check_d14_deploy.py",
+      "bytes": 90924,
+      "sha256": "4f587ebb35dafad2fb469e1ada87c671bf51d5be319017bf2ed615ecf48bb818"
+    },
+    {
+      "path": "scripts/spatial/check_terrain_fit.py",
+      "bytes": 36167,
+      "sha256": "ec116629d2891d5ca2123123cb1284faacfe4c9a288d4a3f9c2cc8796c13aadc"
+    },
+    {
+      "path": "scripts/spatial/gen_d13_spatial_counts.mjs",
+      "bytes": 19646,
+      "sha256": "430be03c3aeeb933dfcb18e1c885952b350cf606c7242f47732d3493e03d6563"
+    },
+    {
+      "path": "scripts/spatial/probe_d12_tile_zoom.mjs",
+      "bytes": 3020,
+      "sha256": "558a539adc1e4df257da24bec1f9d668235e167d673e15a09b24f769b3d949bf"
+    },
+    {
+      "path": "scripts/spatial/validate_d10_spatial.py",
+      "bytes": 41937,
+      "sha256": "968f8f5b351edc30300c8f3b5e8c75c33abba09ef9a60b2b431e2c3a1c09e8e3"
+    },
+    {
+      "path": "scripts/spatial/validate_d12_layers.py",
+      "bytes": 44892,
+      "sha256": "4d595893aab3b6bdb786acfc8791b615f44b669eb1677a25b5919e0ccd959d92"
+    },
+    {
+      "path": "scripts/spatial/validate_d13_crossfilter.py",
+      "bytes": 81863,
+      "sha256": "b5aa1ddb297788ec5059d1ee81437655043f684cd7b4448bada2ebb76cbbbf4d"
+    },
+    {
+      "path": "scripts/spatial/validate_d14_final.py",
+      "bytes": 82031,
+      "sha256": "bedf53a1956ef1a2beb7a0e8e10388e0d9b674895f94f0687ca95bf1d8694f2c"
+    },
+    {
+      "path": "scripts/spatial/validate_layers.py",
+      "bytes": 87113,
+      "sha256": "f96bbab85ecd21fe9341f382a3111cb581affc0ce4988388664a0065a9d623ad"
+    },
+    {
+      "path": "tests/B_D12_cases.csv",
+      "bytes": 28972,
+      "sha256": "61b44571f104df035b1fbc7eb2d9795af29f2381013ab57f798c19e03aa9eee1"
+    },
+    {
+      "path": "tests/B_D12_module_check.mjs",
+      "bytes": 62846,
+      "sha256": "af4faaa5d0645f020a30192fc8cd78eb26162d2bfed6c0573118c659c8c3daf6"
+    },
+    {
+      "path": "tests/B_D12_results.csv",
+      "bytes": 28645,
+      "sha256": "e99fbd9279da0aa39095727a0e34201e5b34e6886efc22504aa06918dabb635b"
+    },
+    {
+      "path": "tests/B_D13_cases.csv",
+      "bytes": 56469,
+      "sha256": "f73914ffeeccbd6e48b802e3221a17887de62b48b9a875159f9e20aea3d11e3a"
+    },
+    {
+      "path": "tests/B_D13_crossfilter.csv",
+      "bytes": 791650,
+      "sha256": "02e423e1698269a96c6c2f14a4baab4ba0f5da3066c1f00c56cfa04306d929a3"
+    },
+    {
+      "path": "tests/B_D13_module_check.mjs",
+      "bytes": 129881,
+      "sha256": "8df4f6f421635c2246ede3e68afece15baeb3fbeb9afb4eb51c675f6f1b2c134"
+    },
+    {
+      "path": "tests/B_D13_results.csv",
+      "bytes": 59993,
+      "sha256": "d6a1837a62c8de31a91440b544965802344b575d9a4eeb28f5dcd2bab0f69478"
+    },
+    {
+      "path": "tests/B_D14_crossfilter.csv",
+      "bytes": 791714,
+      "sha256": "f2264bc89b3ffbe0bc3184ead9b67799b473a73a254f0897f4c2f71d14a4b64f"
+    }
+  ],
+  "model_summary": {
+    "links": 1214,
+    "period_mapped": 913,
+    "period_unmapped": 301,
+    "theme_approved_tags": 0,
+    "theme_source_ids": 0,
+    "theme_pending_tags": 612,
+    "records_with_hotspot": 954,
+    "records_without_site": 12,
+    "stone_map_eligible_without_coords": 0,
+    "reliable_elevation_field_true": 882,
+    "reliable_elevation_derived_true": 882,
+    "reliable_elevation_mismatch": 0
+  },
+  "canonical_counts": {
+    "version": "B_D13_spatial_counts_v1.0",
+    "release": "B_D13_v1.0",
+    "date": "2026-12-18",
+    "path": "docs/B_D13_spatial_counts.json",
+    "bytes": 361649,
+    "sha256": "f94fb3fa5a3861e187e8a348f5f64358a4ca55f9b8e39c8d543835fec1f6247f",
+    "scopes": [
+      {
+        "scope": "central",
+        "matched_records": 913,
+        "display_records": 890,
+        "reliable_elevation_records": 671,
+        "unreliable_elevation_records": 219,
+        "excluded_not_display": 23,
+        "sites": 63,
+        "hotspot_groups_active": 46,
+        "hotspot_groups_total": 46,
+        "hotspot_total_records": 890,
+        "hotspot_class_counts": {
+          "1": 25,
+          "2": 6,
+          "3": 6,
+          "4": 5,
+          "5": 4
+        },
+        "reliability_points": {
+          "total": 111,
+          "with_matches": 63,
+          "zero_match": 48,
+          "b_solid": {
+            "total": 68,
+            "with_matches": 42
+          },
+          "c_hollow": {
+            "total": 43,
+            "with_matches": 21
+          },
+          "unlocated_sites": 5
+        }
+      },
+      {
+        "scope": "full",
+        "matched_records": 1214,
+        "display_records": 1167,
+        "reliable_elevation_records": 882,
+        "unreliable_elevation_records": 285,
+        "excluded_not_display": 47,
+        "sites": 103,
+        "hotspot_groups_active": 46,
+        "hotspot_groups_total": 46,
+        "hotspot_total_records": 950,
+        "hotspot_class_counts": {
+          "1": 24,
+          "2": 5,
+          "3": 8,
+          "4": 5,
+          "5": 4
+        },
+        "reliability_points": {
+          "total": 111,
+          "with_matches": 103,
+          "zero_match": 8,
+          "b_solid": {
+            "total": 68,
+            "with_matches": 62
+          },
+          "c_hollow": {
+            "total": 43,
+            "with_matches": 41
+          },
+          "unlocated_sites": 5
+        }
+      },
+      {
+        "scope": "extant_candidates",
+        "matched_records": 859,
+        "display_records": 838,
+        "reliable_elevation_records": 632,
+        "unreliable_elevation_records": 206,
+        "excluded_not_display": 21,
+        "sites": 62,
+        "hotspot_groups_active": 45,
+        "hotspot_groups_total": 46,
+        "hotspot_total_records": 838,
+        "hotspot_class_counts": {
+          "1": 25,
+          "2": 6,
+          "3": 6,
+          "4": 4,
+          "5": 4
+        },
+        "reliability_points": {
+          "total": 111,
+          "with_matches": 62,
+          "zero_match": 49,
+          "b_solid": {
+            "total": 68,
+            "with_matches": 41
+          },
+          "c_hollow": {
+            "total": 43,
+            "with_matches": 21
+          },
+          "unlocated_sites": 5
+        }
+      }
+    ],
+    "display_vs_reliable": [
+      {
+        "scope": "central",
+        "scope_records": 913,
+        "display_records": 890,
+        "reliable_elevation_records": 671,
+        "unreliable_elevation_records": 219,
+        "excluded_not_display": 23,
+        "hotspot_total_records": 890,
+        "display_records_outside_hotspots": 0,
+        "reliable_elevation_records_in_hotspots": 671,
+        "reliable_elevation_records_outside_hotspots": 0,
+        "sites_breakdown_total_records": 890,
+        "sites_breakdown_total_reliable": 671
+      },
+      {
+        "scope": "full",
+        "scope_records": 1214,
+        "display_records": 1167,
+        "reliable_elevation_records": 882,
+        "unreliable_elevation_records": 285,
+        "excluded_not_display": 47,
+        "hotspot_total_records": 950,
+        "display_records_outside_hotspots": 217,
+        "reliable_elevation_records_in_hotspots": 685,
+        "reliable_elevation_records_outside_hotspots": 197,
+        "sites_breakdown_total_records": 1167,
+        "sites_breakdown_total_reliable": 882
+      },
+      {
+        "scope": "extant_candidates",
+        "scope_records": 859,
+        "display_records": 838,
+        "reliable_elevation_records": 632,
+        "unreliable_elevation_records": 206,
+        "excluded_not_display": 21,
+        "hotspot_total_records": 838,
+        "display_records_outside_hotspots": 0,
+        "reliable_elevation_records_in_hotspots": 632,
+        "reliable_elevation_records_outside_hotspots": 0,
+        "sites_breakdown_total_records": 838,
+        "sites_breakdown_total_reliable": 632
+      }
+    ],
+    "reliability_points": {
+      "total": 111,
+      "b_solid": 68,
+      "c_hollow": 43,
+      "unlocated_sites": 5,
+      "unlocated_site_ids": [
+        "G013",
+        "G077",
+        "G086",
+        "G087",
+        "G096"
+      ],
+      "unlocated_records": 22
+    },
+    "hotspots": {
+      "groups": 46,
+      "sites": 74,
+      "class_thresholds": {
+        "5": 60,
+        "4": 35,
+        "3": 20,
+        "2": 10
+      },
+      "full_total_records": 950,
+      "full_display_inside": 950,
+      "full_display_outside": 217,
+      "full_reliable_outside": 197,
+      "full_class_counts": {
+        "1": 24,
+        "2": 5,
+        "3": 8,
+        "4": 5,
+        "5": 4
+      },
+      "note": "按相同参照坐标合并的关联集中度展示分级，不代表碑刻实际间距或密度（I16）"
+    },
+    "themes": {
+      "approved_count": 0,
+      "pending_count": 612,
+      "source_ids": 0,
+      "production_themes_filter_result": 0,
+      "fixture_verified": true,
+      "note": "A 端未审标签不展示；当前生产数据非空 themes 筛选结果为 0，待 A 交付已审主题/兴趣组件后按同一接口联调。"
+    },
+    "viewshed": [
+      {
+        "viewpoint_id": "S018",
+        "site_id": "S018",
+        "site_name": "玉皇顶",
+        "lon": 117.103265,
+        "lat": 36.257004,
+        "visible_cells": 6894,
+        "analyzed_cells": 70738,
+        "not_analyzed_cells": 63207,
+        "visible_fraction_of_analyzed": 0.0975,
+        "visible_area_km2": 6.2046,
+        "invisible_area_km2": 57.4596,
+        "not_analyzed_area_km2": 56.8863
+      },
+      {
+        "viewpoint_id": "G046",
+        "site_id": "G046",
+        "site_name": "瞻鲁台",
+        "lon": 117.1059727,
+        "lat": 36.2543417,
+        "visible_cells": 8788,
+        "analyzed_cells": 74577,
+        "not_analyzed_cells": 59368,
+        "visible_fraction_of_analyzed": 0.1178,
+        "visible_area_km2": 7.9092,
+        "invisible_area_km2": 59.2101,
+        "not_analyzed_area_km2": 53.4312
+      },
+      {
+        "viewpoint_id": "S014",
+        "site_id": "S014",
+        "site_name": "南天门",
+        "lon": 117.098369,
+        "lat": 36.255489,
+        "visible_cells": 537,
+        "analyzed_cells": 68924,
+        "not_analyzed_cells": 65021,
+        "visible_fraction_of_analyzed": 0.0078,
+        "visible_area_km2": 0.4833,
+        "invisible_area_km2": 61.5483,
+        "not_analyzed_area_km2": 58.5189
+      },
+      {
+        "viewpoint_id": "S010",
+        "site_id": "S010",
+        "site_name": "中天门",
+        "lon": 117.108326,
+        "lat": 36.241042,
+        "visible_cells": 1989,
+        "analyzed_cells": 83763,
+        "not_analyzed_cells": 50182,
+        "visible_fraction_of_analyzed": 0.0237,
+        "visible_area_km2": 1.7901,
+        "invisible_area_km2": 73.5966,
+        "not_analyzed_area_km2": 45.1638
+      },
+      {
+        "viewpoint_id": "S001",
+        "site_id": "S001",
+        "site_name": "岱庙",
+        "lon": 117.125082,
+        "lat": 36.194706,
+        "visible_cells": 6095,
+        "analyzed_cells": 66651,
+        "not_analyzed_cells": 67294,
+        "visible_fraction_of_analyzed": 0.0914,
+        "visible_area_km2": 5.4855,
+        "invisible_area_km2": 54.5004,
+        "not_analyzed_area_km2": 60.5646
+      }
+    ],
+    "viewshed_disclaimer": "30 m DEM 径向视线理论模型，不含植被/建筑遮挡，仅作地形通视理论示意，不替代现场勘测，不构成真实观景保证"
+  },
+  "validation": {
+    "crossfilter": {
+      "script": "D14_B/scripts/spatial/validate_d14_final.py",
+      "method": "独立 Python 复算：直接读取原始关联表、站点表、静态图层、A 端分期字典与主题候选表，不导入 build_d13_model.py 或 JS 模块",
+      "total": 1690,
+      "pass": 1690,
+      "fail": 0,
+      "by_category": {
+        "inputs": {
+          "total": 15,
+          "PASS": 15,
+          "FAIL": 0
+        },
+        "model_records": {
+          "total": 34,
+          "PASS": 34,
+          "FAIL": 0
+        },
+        "model_sites": {
+          "total": 19,
+          "PASS": 19,
+          "FAIL": 0
+        },
+        "model_hotspots": {
+          "total": 11,
+          "PASS": 11,
+          "FAIL": 0
+        },
+        "model_summary": {
+          "total": 13,
+          "PASS": 13,
+          "FAIL": 0
+        },
+        "canonical_scope": {
+          "total": 27,
+          "PASS": 27,
+          "FAIL": 0
+        },
+        "canonical_reliability": {
+          "total": 1,
+          "PASS": 1,
+          "FAIL": 0
+        },
+        "scope_baseline": {
+          "total": 54,
+          "PASS": 54,
+          "FAIL": 0
+        },
+        "filter_options": {
+          "total": 30,
+          "PASS": 30,
+          "FAIL": 0
+        },
+        "theme_production": {
+          "total": 5,
+          "PASS": 5,
+          "FAIL": 0
+        },
+        "filter_case": {
+          "total": 462,
+          "PASS": 462,
+          "FAIL": 0
+        },
+        "canonical_filter": {
+          "total": 110,
+          "PASS": 110,
+          "FAIL": 0
+        },
+        "selection": {
+          "total": 91,
+          "PASS": 91,
+          "FAIL": 0
+        },
+        "view_mode": {
+          "total": 17,
+          "PASS": 17,
+          "FAIL": 0
+        },
+        "display_vs_reliable": {
+          "total": 6,
+          "PASS": 6,
+          "FAIL": 0
+        },
+        "canonical_display_vs_reliable": {
+          "total": 17,
+          "PASS": 17,
+          "FAIL": 0
+        },
+        "hotspot_baseline": {
+          "total": 138,
+          "PASS": 138,
+          "FAIL": 0
+        },
+        "canonical_full_hotspot": {
+          "total": 13,
+          "PASS": 13,
+          "FAIL": 0
+        },
+        "site_breakdown": {
+          "total": 168,
+          "PASS": 168,
+          "FAIL": 0
+        },
+        "reliability_point": {
+          "total": 444,
+          "PASS": 444,
+          "FAIL": 0
+        },
+        "unlocated_site": {
+          "total": 5,
+          "PASS": 5,
+          "FAIL": 0
+        },
+        "theme_fixture": {
+          "total": 10,
+          "PASS": 10,
+          "FAIL": 0
+        }
+      },
+      "fixture_rows": 10,
+      "evidence": "evidence/B_D14_crossfilter.json",
+      "csv": "tests/B_D14_crossfilter.csv"
+    },
+    "module_tests": {
+      "command": "node --test D14_B/tests/B_D13_module_check.mjs",
+      "node": "v24.18.0",
+      "tests": 31,
+      "pass": 31,
+      "fail": 0,
+      "duration_ms": 679.0925,
+      "evidence": "evidence/B_D14_module_test_terminal.txt"
+    },
+    "deploy_check": {
+      "script": "D14_B/scripts/spatial/check_d14_deploy.py",
+      "method": "独立 Python 检查：不 import 任何生成脚本/JS 模块；直接解析两份 manifest、全部 648 张 PNG 像素、10 个 GeoTIFF（GDAL）、4 个 GeoJSON、CSV/模型；以本地 HTTP 服务把包内容挂到 /public/taishan/ 子路径逐文件请求核对；可选 --base-url 复检远端公开部署",
+      "total": 27,
+      "pass": 26,
+      "fail": 0,
+      "skip": 1,
+      "by_group": {
+        "freeze": {
+          "total": 6,
+          "PASS": 6,
+          "FAIL": 0,
+          "SKIP": 0
+        },
+        "deploy": {
+          "total": 5,
+          "PASS": 4,
+          "FAIL": 0,
+          "SKIP": 1
+        },
+        "license": {
+          "total": 5,
+          "PASS": 5,
+          "FAIL": 0,
+          "SKIP": 0
+        },
+        "nodata": {
+          "total": 6,
+          "PASS": 6,
+          "FAIL": 0,
+          "SKIP": 0
+        },
+        "boundary": {
+          "total": 5,
+          "PASS": 5,
+          "FAIL": 0,
+          "SKIP": 0
+        }
+      },
+      "http_simulation": {
+        "prefix": "/public/taishan/",
+        "files_requested": 688,
+        "status_200": 688,
+        "status_200_all": true,
+        "bytes_served": 13435906,
+        "sha256_mismatch": 0,
+        "content_type_mismatch": 0,
+        "template_expanded_urls_checked": 16,
+        "negative_cases_ok": true
+      },
+      "remote_check": {
+        "executed": false,
+        "base_url": null
+      },
+      "checks": [
+        {
+          "check_id": "FRZ-01",
+          "group": "freeze",
+          "status": "PASS"
+        },
+        {
+          "check_id": "FRZ-02",
+          "group": "freeze",
+          "status": "PASS"
+        },
+        {
+          "check_id": "FRZ-03",
+          "group": "freeze",
+          "status": "PASS"
+        },
+        {
+          "check_id": "FRZ-04",
+          "group": "freeze",
+          "status": "PASS"
+        },
+        {
+          "check_id": "FRZ-05",
+          "group": "freeze",
+          "status": "PASS"
+        },
+        {
+          "check_id": "FRZ-06",
+          "group": "freeze",
+          "status": "PASS"
+        },
+        {
+          "check_id": "DEP-01",
+          "group": "deploy",
+          "status": "PASS"
+        },
+        {
+          "check_id": "DEP-02",
+          "group": "deploy",
+          "status": "PASS"
+        },
+        {
+          "check_id": "DEP-03",
+          "group": "deploy",
+          "status": "PASS"
+        },
+        {
+          "check_id": "DEP-04",
+          "group": "deploy",
+          "status": "SKIP"
+        },
+        {
+          "check_id": "DEP-05",
+          "group": "deploy",
+          "status": "PASS"
+        },
+        {
+          "check_id": "LIC-01",
+          "group": "license",
+          "status": "PASS"
+        },
+        {
+          "check_id": "LIC-02",
+          "group": "license",
+          "status": "PASS"
+        },
+        {
+          "check_id": "LIC-03",
+          "group": "license",
+          "status": "PASS"
+        },
+        {
+          "check_id": "LIC-04",
+          "group": "license",
+          "status": "PASS"
+        },
+        {
+          "check_id": "LIC-05",
+          "group": "license",
+          "status": "PASS"
+        },
+        {
+          "check_id": "ND-01",
+          "group": "nodata",
+          "status": "PASS"
+        },
+        {
+          "check_id": "ND-02",
+          "group": "nodata",
+          "status": "PASS"
+        },
+        {
+          "check_id": "ND-03",
+          "group": "nodata",
+          "status": "PASS"
+        },
+        {
+          "check_id": "ND-04",
+          "group": "nodata",
+          "status": "PASS"
+        },
+        {
+          "check_id": "ND-05",
+          "group": "nodata",
+          "status": "PASS"
+        },
+        {
+          "check_id": "ND-06",
+          "group": "nodata",
+          "status": "PASS"
+        },
+        {
+          "check_id": "BND-01",
+          "group": "boundary",
+          "status": "PASS"
+        },
+        {
+          "check_id": "BND-02",
+          "group": "boundary",
+          "status": "PASS"
+        },
+        {
+          "check_id": "BND-03",
+          "group": "boundary",
+          "status": "PASS"
+        },
+        {
+          "check_id": "BND-04",
+          "group": "boundary",
+          "status": "PASS"
+        },
+        {
+          "check_id": "BND-05",
+          "group": "boundary",
+          "status": "PASS"
+        }
+      ],
+      "evidence": "evidence/B_D14_deploy_check.json"
+    },
+    "reload_check": {
+      "script": "_d14_work/browser_check/reload_check.mjs",
+      "chrome": "Chrome/159.0.8154.59",
+      "node": "v24.18.0",
+      "serve_root": "D14_B",
+      "prefix": "/public/taishan/",
+      "page_url": "http://127.0.0.1:58306/public/taishan/modules/spatial/layers/integration.html",
+      "total": 64,
+      "pass": 64,
+      "fail": 0,
+      "server": {
+        "requests": 223,
+        "served200": 223,
+        "bytes200": 8604332,
+        "statusCodes": {
+          "200": 223
+        },
+        "byCategory": {
+          "page": 2,
+          "modules": 8,
+          "data": 195,
+          "assets_terrain_rgb": 18,
+          "assets_other": 0,
+          "other": 0
+        },
+        "faviconRequests": 0,
+        "outsidePrefix": 0,
+        "traversalRejected": 0,
+        "notFound": 0,
+        "terrainTilesServed200": 18,
+        "terrainBytesServed200": 900298,
+        "errors": []
+      },
+      "browser": {
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "requestCount": 223,
+        "failedNonAbort": 0,
+        "nonOkResponses": 0,
+        "externalRequests": 0,
+        "allRequestsUnderPrefix": true
+      },
+      "screenshots": [
+        "screenshots/B_D14_01_overview.png",
+        "screenshots/B_D14_02_attribution.png",
+        "screenshots/B_D14_03_full_dynamic_outside.png",
+        "screenshots/B_D14_04_filter_tang.png",
+        "screenshots/B_D14_05_3d_terrain.png",
+        "screenshots/B_D14_06_reloaded.png"
+      ],
+      "evidence": "evidence/B_D14_reload_check.json"
+    },
+    "zip_verify": {
+      "zip_name": "泰山V3_D14_B端最终验收与资源交付_v1.0.zip",
+      "top_level_dirs": [
+        "D14_B"
+      ],
+      "entries": 789,
+      "folder_files": 789,
+      "zip_equals_folder": true,
+      "sidecar_match": true,
+      "testzip_ok": true,
+      "extracted_mismatches": 0,
+      "resources_checked": 27,
+      "layer_resources_checked": 23,
+      "terrain_resources_checked": 4,
+      "tiles_checked": 648,
+      "tile_digests_ok": 8,
+      "tiles_bytes": 4704817,
+      "sha256sums_lines": 788,
+      "sha256sums_verified": 788,
+      "sha256sums_bad": 0,
+      "sha256sums_missing": 0,
+      "quality_files_checked": 94,
+      "quality_files_expected": 94,
+      "quality_outputs_checked": 28,
+      "errors": [],
+      "K01": true,
+      "K02": true,
+      "K03": true,
+      "note": "zip 字节数与 SHA-256 仅记录在工作区 _d14_work/zip_verify.json 与 .zip.sha256 旁文件，不写入包内以避免自引用"
+    }
+  },
+  "acceptance": {
+    "csv": "docs/B_final_acceptance.csv",
+    "total": 27,
+    "by_type": {
+      "task": 8,
+      "gate": 12,
+      "cross_acceptance": 7
+    },
+    "by_status": {
+      "PASS": 17,
+      "PENDING": 10
+    },
+    "pass_ids": [
+      "B01",
+      "B02",
+      "B03",
+      "B04",
+      "B05",
+      "B06",
+      "B07",
+      "B08",
+      "GATE-01",
+      "GATE-02",
+      "GATE-04",
+      "GATE-05",
+      "GATE-06",
+      "GATE-07",
+      "GATE-09",
+      "GATE-10",
+      "GATE-11"
+    ],
+    "pending_ids": [
+      "GATE-03",
+      "GATE-08",
+      "GATE-12",
+      "XB-01",
+      "XB-02",
+      "XC-01",
+      "XC-02",
+      "XC-03",
+      "XC-04",
+      "XABC-01"
+    ],
+    "fail_ids": []
+  },
+  "issues": {
+    "csv": "docs/B_D14_issues.csv",
+    "total": 21,
+    "by_status": {
+      "OPEN": 18,
+      "FIXED": 3
+    },
+    "by_severity": {
+      "LOW": 18,
+      "MEDIUM": 3
+    },
+    "open_by_severity": {
+      "LOW": 16,
+      "MEDIUM": 2
+    },
+    "open_ids": [
+      "I16",
+      "I17",
+      "I18",
+      "I19",
+      "I20",
+      "I21",
+      "I23",
+      "I24",
+      "I25",
+      "I26",
+      "I27",
+      "I28",
+      "I29",
+      "I30",
+      "I31",
+      "I32",
+      "I33",
+      "I36"
+    ],
+    "fixed_ids": [
+      "I22",
+      "I34",
+      "I35"
+    ],
+    "fixed_in_d14": [
+      "I34",
+      "I35"
+    ],
+    "fixed_previously": [
+      "I22"
+    ],
+    "carried_from_d13": 21,
+    "new_in_d14": []
+  },
+  "deliverables": [
+    {
+      "path": "docs/B_final_acceptance.csv",
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "path": "docs/B_final_quality.json",
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "path": "docs/B_final_limitations.md",
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "path": "docs/B_README.md",
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "path": "docs/B_CHANGELOG.md",
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "path": "resources/B_SHA256SUMS.txt",
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "path": "docs/B_D14_handover.md",
+      "required": false,
+      "status": "PASS"
+    },
+    {
+      "path": "docs/B_D14_issues.csv",
+      "required": false,
+      "status": "PASS"
+    },
+    {
+      "path": "泰山V3_D14_B端最终验收与资源交付_v1.0.zip",
+      "required": true,
+      "status": "PASS",
+      "location": "workspace root (outside D14_B)",
+      "sidecar": "泰山V3_D14_B端最终验收与资源交付_v1.0.zip.sha256"
+    }
+  ],
+  "limitations": [
+    "主题标签：生产数据 approved=0 / pending=612，themes 非空筛选结果恒为 0；同维 OR / 跨维 AND 仅通过内存 fixture（T01/P02）验证，未写回模型（I27，待 A 审校，XB-01）。",
+    "C 真实主网页 E2E 尚未联调：D14 重载验证在 B 端 integration.html 模拟宿主完成（64/64 PASS），C 按 docs/B_README.md §3–§4 接入后回传截图与失败记录（I28、XC-01）。",
+    "D14 未重测移动端：移动端地形加载与降级结论沿用 D13 证据（约 390×456 视口、能力信号注入、SwiftShader 软件渲染）；真机 terrainLoadMs 与 fps 待 C 实测（I29、XC-04）。",
+    "定位坐标为站点参照点，不是碑刻单体实测坐标；C_hollow 43 点为近似/示意定位（部分为代理点）；5 站未落图、22 条记录未落图仅以清单交付（I17、XB-02）。",
+    "记录级 coord_grade 与站点级可靠性符号（B_solid / C_hollow）是两套不同维度，图例/浮窗须分别标注（I30）。",
+    "full 范围热点内展示 950 条，热点外 217 条（可靠高程 197 条）无 hotspot_id；热点图层只覆盖有 hotspot_id 的记录，HUD/说明面板须用 display/reliable 计数与 sites_breakdown（I16、I32）。",
+    "periods（A 端分期映射 913 / 未映射 301）与 yearRange（仅对已映射记录生效）语义不同，不能互相替代（I33）。",
+    "公开部署远端复检 DEP-04 未执行（离线 SKIP）：本地 /public/taishan/ 子路径模拟 688/688 文件 200（13,435,906 B）；真实公网 URL 待 C 上线后由 B 运行 check_d14_deploy.py --base-url 复检（GATE-03、XC-02）。",
+    "瓦片为 256×256（z11–z14），DPR=1 时 2× 放大；z11–z12 仅显示 100 m 计曲线（首曲线 minzoom=13）属显示分级；地形为 Copernicus GLO-30 30 m DSM 非实测 DTM，可视域为理论通视模型，不含植被/建筑遮挡，不构成真实观景保证（I18、I19、I24、I26）。重载与 lastTerrainLoadMs=2698 ms 在无头 Chrome + SwiftShader 下测得，不代表真机 GPU/网络（I25）。"
+  ],
+  "generator": {
+    "script": "_d14_work/gen_d14_meta.py",
+    "docs_module": "_d14_work/d14_docs.py",
+    "zip_maker": "_d14_work/make_zip.py",
+    "zip_verifier": "_d14_work/verify_zip.py",
+    "run_order": "gen -> make_zip -> verify_zip -> gen -> make_zip -> verify_zip",
+    "deterministic": true,
+    "zip_timestamp": "2026-12-19 00:00:00"
+  }
+}

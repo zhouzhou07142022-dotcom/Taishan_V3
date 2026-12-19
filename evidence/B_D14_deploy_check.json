@@ -1,0 +1,1662 @@
+{
+  "version": "B_D14_deploy_check_v1.0",
+  "date": "2026-12-19",
+  "generated_at": "2026-12-19 16:36:14",
+  "owner": "B",
+  "stage": "D14",
+  "script": "D14_B/scripts/spatial/check_d14_deploy.py",
+  "method": "独立 Python 检查：不 import 任何生成脚本/JS 模块；直接解析两份 manifest、全部 648 张 PNG 像素、10 个 GeoTIFF（GDAL）、4 个 GeoJSON、CSV/模型；以本地 HTTP 服务把包内容挂到 /public/taishan/ 子路径逐文件请求核对；可选 --base-url 复检远端公开部署",
+  "frozen_versions": {
+    "layers_manifest": {
+      "version": "B_D12_layers_v1.1",
+      "release": "B_D12_v1.0",
+      "package": "D12_B",
+      "sha256": "c50935dd3d6789fb5a74e5a491b636780e1176551bb5a1d59da174fb974d26d4",
+      "bytes": 282431
+    },
+    "terrain_manifest": {
+      "version": "B_D10_terrain_v1.0",
+      "release": "B_D10_v1.0",
+      "package": "D10_B",
+      "sha256": "2322ff158540e6c7b0dc01aaca3c40bb126676e7b2b7878e239e467359ddfe39",
+      "bytes": 48331
+    },
+    "spatial_model": {
+      "version": "B_D13_spatial_model_v1.0",
+      "sha256": "9815da7d1b45f586033a48163524af354a2ef0f25a38c26d6e6105ad369443b0",
+      "bytes": 1485352
+    },
+    "spatial_counts": {
+      "version": "B_D13_spatial_counts_v1.0",
+      "sha256": "f94fb3fa5a3861e187e8a348f5f64358a4ca55f9b8e39c8d543835fec1f6247f",
+      "bytes": 361649
+    },
+    "crossfilter_module": {
+      "version": "1.0.0-d13",
+      "sha256": "732fc215f50097d38332c058bfa93959a55722b880a579c48b8fa8948e354445",
+      "bytes": 35854
+    },
+    "layers_module": {
+      "version": "1.2.0-d13",
+      "sha256": "098fa64bc2df613d7191b885af6bd33b28621e3702a0f0a5b8c7f36de8d731e1",
+      "bytes": 73892
+    },
+    "terrain_module": {
+      "version": "1.0.0-d10",
+      "sha256": "dcfabe3efe0c502d2031986000ad132702c754ae2c1a812e22e8bab0551496d4",
+      "bytes": 23962
+    },
+    "integration_page": {
+      "version": "D14",
+      "sha256": "ca3db6d99ebe8d1fd793d8fc4760f598224219017d5d40ee9256d04d53eff6a3",
+      "bytes": 79799
+    },
+    "vendor_maplibre": {
+      "version": "5.24.2",
+      "license": "BSD-3-Clause",
+      "sha256": "e9981d3455ab05bc493f11b7ec16148d4445335722dc1f48effb8abccf896db9"
+    }
+  },
+  "frozen_files_checked": {
+    "data/spatial/location_links.csv": {
+      "bytes": 776814,
+      "sha256": "1814bc187f60a5b33ac1cfd7e35bf66ef287e8d894bbde666a506098ca4d2723"
+    },
+    "data/spatial/sites.csv": {
+      "bytes": 29537,
+      "sha256": "20e9674394da735f86b0460f5d0bb5596a7fb8d5161a040d6a32370ad20b9b5a"
+    },
+    "data/spatial/sites.geojson": {
+      "bytes": 130201,
+      "sha256": "750d9d6866d30fa3732bb81f7ec630eaeeaa018c25ccee5f6f472575d14a5ee6"
+    },
+    "data/spatial/location_quality.csv": {
+      "bytes": 440240,
+      "sha256": "e183d4f57aebc343b8ed9e8e892dbacac323f3a3cefc4e797dedbb8b0acb212c"
+    },
+    "data/spatial/viewshed_parameters.csv": {
+      "bytes": 3407,
+      "sha256": "e73a3e610d40e214b35e293a36a730e68fe7bd900862b1c09b31d7c8e073e6ff"
+    },
+    "data/spatial/terrain/manifest.json": {
+      "bytes": 48331,
+      "sha256": "2322ff158540e6c7b0dc01aaca3c40bb126676e7b2b7878e239e467359ddfe39"
+    },
+    "data/spatial/crossfilter/spatial_model.json": {
+      "bytes": 1485352,
+      "sha256": "9815da7d1b45f586033a48163524af354a2ef0f25a38c26d6e6105ad369443b0"
+    },
+    "data/spatial/crossfilter/inputs/period_dictionary.json": {
+      "bytes": 972402,
+      "sha256": "d488ca9ab74e60497e75b1fb62e4a19948a81086d8a00a4c97c950892a99a5c1"
+    },
+    "data/spatial/crossfilter/inputs/inscription_themes.csv": {
+      "bytes": 101624,
+      "sha256": "56912893a76f2e7334302f67105a087162738729c1da0372a7afc4e1f19e721e"
+    },
+    "docs/B_D13_spatial_counts.json": {
+      "bytes": 361649,
+      "sha256": "f94fb3fa5a3861e187e8a348f5f64358a4ca55f9b8e39c8d543835fec1f6247f"
+    },
+    "modules/spatial/crossfilter/index.js": {
+      "bytes": 35854,
+      "sha256": "732fc215f50097d38332c058bfa93959a55722b880a579c48b8fa8948e354445"
+    },
+    "modules/spatial/layers/index.js": {
+      "bytes": 73892,
+      "sha256": "098fa64bc2df613d7191b885af6bd33b28621e3702a0f0a5b8c7f36de8d731e1"
+    },
+    "modules/spatial/terrain/index.js": {
+      "bytes": 23962,
+      "sha256": "dcfabe3efe0c502d2031986000ad132702c754ae2c1a812e22e8bab0551496d4"
+    },
+    "modules/spatial/layers/vendor/maplibre-gl.js": {
+      "bytes": 1060736,
+      "sha256": "e9981d3455ab05bc493f11b7ec16148d4445335722dc1f48effb8abccf896db9"
+    },
+    "modules/spatial/layers/vendor/maplibre-gl.css": {
+      "bytes": 70024,
+      "sha256": "ab1e70d59ec40465bae7e7030da2f3ccf28133fd502e62bd598eefbadfd7a732"
+    },
+    "modules/spatial/layers/vendor/maplibre-gl.LICENSE.txt": {
+      "bytes": 5984,
+      "sha256": "ee5fc05a0677eaf69601d2c7db0d9ecd6cc27c3abc1d0733bc9ed34707cf8ef2"
+    }
+  },
+  "package_public_dirs": {
+    "dirs": [
+      "data/",
+      "assets/",
+      "modules/"
+    ],
+    "files": 688,
+    "bytes": 13435906,
+    "files_total_in_package": 772,
+    "bytes_total_in_package": 46579368
+  },
+  "summary": {
+    "total": 27,
+    "pass": 26,
+    "fail": 0,
+    "skip": 1,
+    "by_group": {
+      "freeze": {
+        "total": 6,
+        "PASS": 6,
+        "FAIL": 0,
+        "SKIP": 0
+      },
+      "deploy": {
+        "total": 5,
+        "PASS": 4,
+        "FAIL": 0,
+        "SKIP": 1
+      },
+      "license": {
+        "total": 5,
+        "PASS": 5,
+        "FAIL": 0,
+        "SKIP": 0
+      },
+      "nodata": {
+        "total": 6,
+        "PASS": 6,
+        "FAIL": 0,
+        "SKIP": 0
+      },
+      "boundary": {
+        "total": 5,
+        "PASS": 5,
+        "FAIL": 0,
+        "SKIP": 0
+      }
+    }
+  },
+  "http_simulation": {
+    "prefix": "/public/taishan/",
+    "files_requested": 688,
+    "status_200": 688,
+    "status_200_all": true,
+    "bytes_served": 13435906,
+    "sha256_mismatch": [],
+    "content_type_mismatch": [],
+    "status_bad": [],
+    "by_dir": {
+      "assets/terrain": 83,
+      "data/spatial/crossfilter": 3,
+      "data/spatial/layers": 583,
+      "data/spatial/location_links.csv": 1,
+      "data/spatial/location_quality.csv": 1,
+      "data/spatial/sites.csv": 1,
+      "data/spatial/sites.geojson": 1,
+      "data/spatial/terrain": 1,
+      "data/spatial/viewshed_parameters.csv": 1,
+      "modules/spatial": 13
+    },
+    "by_ext": {
+      "": 1,
+      ".css": 2,
+      ".csv": 8,
+      ".geojson": 4,
+      ".html": 3,
+      ".js": 5,
+      ".json": 5,
+      ".png": 648,
+      ".tif": 10,
+      ".txt": 2
+    },
+    "negative_cases": [
+      {
+        "case": "missing_tile",
+        "status": 404,
+        "expected": [
+          404
+        ]
+      },
+      {
+        "case": "outside_prefix",
+        "status": 404,
+        "expected": [
+          403,
+          404
+        ]
+      },
+      {
+        "case": "traversal",
+        "status": 404,
+        "expected": [
+          400,
+          403,
+          404
+        ]
+      }
+    ],
+    "negative_cases_ok": true,
+    "template_expanded_urls_checked": 16,
+    "template_expanded_urls_bad": []
+  },
+  "remote_check": {
+    "executed": false,
+    "base_url": null
+  },
+  "tile_scan": {
+    "d11b-elevation-tiles": {
+      "kind": "elevation",
+      "tiles": 81,
+      "bytes": 84656,
+      "valid_pixels_actual": 2700173,
+      "valid_pixels_manifest": 2700173,
+      "alpha_values": {
+        "0": 2608243,
+        "255": 2700173
+      },
+      "alpha0_rgb_bad": 0,
+      "color_bad_pixels": 0,
+      "distinct_colors": [
+        [
+          61,
+          143,
+          99,
+          255
+        ],
+        [
+          90,
+          168,
+          106,
+          255
+        ],
+        [
+          134,
+          191,
+          116,
+          255
+        ],
+        [
+          166,
+          75,
+          60,
+          255
+        ],
+        [
+          183,
+          214,
+          127,
+          255
+        ],
+        [
+          197,
+          109,
+          72,
+          255
+        ],
+        [
+          227,
+          154,
+          85,
+          255
+        ],
+        [
+          230,
+          224,
+          138,
+          255
+        ],
+        [
+          242,
+          198,
+          109,
+          255
+        ]
+      ],
+      "terrain_min_m": null,
+      "terrain_max_m": null
+    },
+    "d11b-slope-tiles": {
+      "kind": "slope",
+      "tiles": 81,
+      "bytes": 249346,
+      "valid_pixels_actual": 2672322,
+      "valid_pixels_manifest": 2672322,
+      "alpha_values": {
+        "0": 2636094,
+        "255": 2672322
+      },
+      "alpha0_rgb_bad": 0,
+      "color_bad_pixels": 0,
+      "distinct_colors": [
+        [
+          109,
+          36,
+          82,
+          255
+        ],
+        [
+          180,
+          58,
+          82,
+          255
+        ],
+        [
+          217,
+          240,
+          199,
+          255
+        ],
+        [
+          223,
+          95,
+          76,
+          255
+        ],
+        [
+          240,
+          138,
+          87,
+          255
+        ],
+        [
+          243,
+          240,
+          182,
+          255
+        ],
+        [
+          249,
+          181,
+          107,
+          255
+        ],
+        [
+          251,
+          217,
+          138,
+          255
+        ]
+      ],
+      "terrain_min_m": null,
+      "terrain_max_m": null
+    },
+    "d11b-viewshed-S018-tiles": {
+      "kind": "viewshed",
+      "tiles": 81,
+      "bytes": 48711,
+      "valid_pixels_actual": 1428314,
+      "valid_pixels_manifest": 1428314,
+      "alpha_values": {
+        "0": 3880102,
+        "150": 1289102,
+        "255": 139212
+      },
+      "alpha0_rgb_bad": 0,
+      "color_bad_pixels": 0,
+      "distinct_colors": [
+        [
+          100,
+          116,
+          139,
+          150
+        ],
+        [
+          255,
+          209,
+          102,
+          255
+        ]
+      ],
+      "terrain_min_m": null,
+      "terrain_max_m": null
+    },
+    "d11b-viewshed-G046-tiles": {
+      "kind": "viewshed",
+      "tiles": 81,
+      "bytes": 54273,
+      "valid_pixels_actual": 1505846,
+      "valid_pixels_manifest": 1505846,
+      "alpha_values": {
+        "0": 3802570,
+        "150": 1328591,
+        "255": 177255
+      },
+      "alpha0_rgb_bad": 0,
+      "color_bad_pixels": 0,
+      "distinct_colors": [
+        [
+          100,
+          116,
+          139,
+          150
+        ],
+        [
+          255,
+          209,
+          102,
+          255
+        ]
+      ],
+      "terrain_min_m": null,
+      "terrain_max_m": null
+    },
+    "d11b-viewshed-S014-tiles": {
+      "kind": "viewshed",
+      "tiles": 81,
+      "bytes": 43651,
+      "valid_pixels_actual": 1391761,
+      "valid_pixels_manifest": 1391761,
+      "alpha_values": {
+        "0": 3916655,
+        "150": 1380895,
+        "255": 10866
+      },
+      "alpha0_rgb_bad": 0,
+      "color_bad_pixels": 0,
+      "distinct_colors": [
+        [
+          100,
+          116,
+          139,
+          150
+        ],
+        [
+          255,
+          209,
+          102,
+          255
+        ]
+      ],
+      "terrain_min_m": null,
+      "terrain_max_m": null
+    },
+    "d11b-viewshed-S010-tiles": {
+      "kind": "viewshed",
+      "tiles": 81,
+      "bytes": 48615,
+      "valid_pixels_actual": 1691077,
+      "valid_pixels_manifest": 1691077,
+      "alpha_values": {
+        "0": 3617339,
+        "150": 1650959,
+        "255": 40118
+      },
+      "alpha0_rgb_bad": 0,
+      "color_bad_pixels": 0,
+      "distinct_colors": [
+        [
+          100,
+          116,
+          139,
+          150
+        ],
+        [
+          255,
+          209,
+          102,
+          255
+        ]
+      ],
+      "terrain_min_m": null,
+      "terrain_max_m": null
+    },
+    "d11b-viewshed-S001-tiles": {
+      "kind": "viewshed",
+      "tiles": 81,
+      "bytes": 49144,
+      "valid_pixels_actual": 1343919,
+      "valid_pixels_manifest": 1343919,
+      "alpha_values": {
+        "0": 3964497,
+        "150": 1220945,
+        "255": 122974
+      },
+      "alpha0_rgb_bad": 0,
+      "color_bad_pixels": 0,
+      "distinct_colors": [
+        [
+          100,
+          116,
+          139,
+          150
+        ],
+        [
+          255,
+          209,
+          102,
+          255
+        ]
+      ],
+      "terrain_min_m": null,
+      "terrain_max_m": null
+    },
+    "d10b-terrain-rgb-tiles-v1": {
+      "kind": "terrain",
+      "tiles": 81,
+      "bytes": 4126421,
+      "valid_pixels_actual": 2697336,
+      "valid_pixels_manifest": 2697336,
+      "alpha_values": {
+        "0": 2611080,
+        "255": 2697336
+      },
+      "alpha0_rgb_bad": 0,
+      "color_bad_pixels": 0,
+      "distinct_colors": [],
+      "terrain_min_m": 122.20000000000073,
+      "terrain_max_m": 1531.300000000001
+    }
+  },
+  "checks": [
+    {
+      "check_id": "FRZ-01",
+      "group": "freeze",
+      "title": "图层清单版本与 23 项资源（567 瓦片 + 16 文件）字节/SHA-256/包摘要",
+      "status": "PASS",
+      "expected": {
+        "version": "B_D12_layers_v1.1",
+        "release": "B_D12_v1.0",
+        "package": "D12_B",
+        "resources": 23,
+        "tile_packages": 7,
+        "tiles": 567,
+        "all_resources_verified": true
+      },
+      "actual": {
+        "version": "B_D12_layers_v1.1",
+        "release": "B_D12_v1.0",
+        "package": "D12_B",
+        "resources": 23,
+        "tile_packages": 7,
+        "tiles": 567,
+        "all_resources_verified": true,
+        "problems": []
+      },
+      "detail": "逐资源核对 manifest.resources：tile 包按 '%d/%d/%d.png <sha256> <bytes>\\n' 排序复算包摘要"
+    },
+    {
+      "check_id": "FRZ-02",
+      "group": "freeze",
+      "title": "地形清单与 4 项资源（DEM×2 + 81 地形瓦片 + sites.geojson）字节/SHA-256/包摘要",
+      "status": "PASS",
+      "expected": {
+        "version": "B_D10_terrain_v1.0",
+        "release": "B_D10_v1.0",
+        "package": "D10_B",
+        "resources": 4,
+        "tiles": 81,
+        "bytes": 4126421,
+        "digest": "44c320208b0dd6bf8492974a53b9f8a90ac9737f9b2b0dfcd5e28ee5c870d6fc",
+        "zoom_tile_counts": {
+          "11": 4,
+          "12": 9,
+          "13": 20,
+          "14": 48
+        },
+        "all_resources_verified": true
+      },
+      "actual": {
+        "version": "B_D10_terrain_v1.0",
+        "release": "B_D10_v1.0",
+        "package": "D10_B",
+        "resources": 4,
+        "tiles": 81,
+        "bytes": 4126421,
+        "digest": "44c320208b0dd6bf8492974a53b9f8a90ac9737f9b2b0dfcd5e28ee5c870d6fc",
+        "zoom_tile_counts": {
+          "11": 4,
+          "12": 9,
+          "13": 20,
+          "14": 48
+        },
+        "all_resources_verified": true,
+        "problems": []
+      },
+      "detail": "D10_B 冻结地形资源随 D14 包分发：assets/terrain/**、data/spatial/sites.geojson、data/spatial/terrain/manifest.json"
+    },
+    {
+      "check_id": "FRZ-03",
+      "group": "freeze",
+      "title": "冻结核心文件哈希（D10 空间表/地形清单、D13 模型/计数、模块 1.0.0-d13/1.2.0-d13、vendor 5.24.2）",
+      "status": "PASS",
+      "expected": {
+        "files": 16,
+        "matched": 16
+      },
+      "actual": {
+        "files": 16,
+        "matched": 16,
+        "mismatches": []
+      },
+      "detail": "sites.csv / location_links.csv / location_quality.csv / sites.geojson / spatial_model.json / B_D13_spatial_counts.json / inputs 等"
+    },
+    {
+      "check_id": "FRZ-04",
+      "group": "freeze",
+      "title": "模块版本未变（crossfilter 1.0.0-d13 / layers 1.2.0-d13 / terrain 1.0.0-d10）",
+      "status": "PASS",
+      "expected": {
+        "modules/spatial/crossfilter/index.js": "1.0.0-d13",
+        "modules/spatial/layers/index.js": "1.2.0-d13",
+        "modules/spatial/terrain/index.js": "1.0.0-d10"
+      },
+      "actual": {
+        "modules/spatial/crossfilter/index.js": "1.0.0-d13",
+        "modules/spatial/layers/index.js": "1.2.0-d13",
+        "modules/spatial/terrain/index.js": "1.0.0-d10"
+      },
+      "detail": "D14 未升级模块版本；仅集成验证页 integration.html 有 D14 变更（见 FRZ-06）"
+    },
+    {
+      "check_id": "FRZ-05",
+      "group": "freeze",
+      "title": "生成与校验脚本全部保留；原始 Copernicus DEM 不再分发（仅记录来源/大小/SHA-256）",
+      "status": "PASS",
+      "expected": {
+        "scripts": 14,
+        "missing": [],
+        "raw_dem_files": 0,
+        "raw_source_note_ok": true
+      },
+      "actual": {
+        "scripts": 14,
+        "missing": [],
+        "script_bytes": 735122,
+        "raw_dem_files": 0,
+        "raw_hits": [],
+        "raw_source_note_ok": true
+      },
+      "detail": "scripts/spatial/ 覆盖 D10 地形/空间表、D11 六图层、D12 复核、D13 模型/计数、D14 冻结验收全部生成/校验脚本"
+    },
+    {
+      "check_id": "FRZ-06",
+      "group": "freeze",
+      "title": "相对 D13_B：D10–D13 数据/模块/测试/证据逐文件一致，仅 integration.html（+README/package.json）为 D14 变更",
+      "status": "PASS",
+      "expected": {
+        "d13_files_compared": 665,
+        "missing": [],
+        "changed_allowed": [
+          "modules/spatial/layers/integration.html"
+        ],
+        "changed_unexpected": []
+      },
+      "actual": {
+        "d13_files_compared": 665,
+        "missing": [],
+        "changed": [
+          "modules/spatial/layers/integration.html"
+        ],
+        "changed_unexpected": []
+      },
+      "detail": "D14 新增（assets/terrain、D10 空间表、inputs、modules/spatial/terrain、D14 文档/证据/清单）不在 D13_B 中，不参与差异比较"
+    },
+    {
+      "check_id": "DEP-01",
+      "group": "deploy",
+      "title": "URL 模板全部为包内相对路径（data/、assets/），无 scheme/绝对路径/上跳，展开 648 瓦片均存在",
+      "status": "PASS",
+      "expected": {
+        "templates": 8,
+        "expanded_tiles_exist": 648,
+        "bad": []
+      },
+      "actual": {
+        "templates": 8,
+        "expanded_tiles_exist": 648,
+        "expanded_missing": [],
+        "bad": []
+      },
+      "detail": "7 个图层瓦片包 + 1 个地形瓦片包；relative_path 全部以 data/ 或 assets/ 开头"
+    },
+    {
+      "check_id": "DEP-02",
+      "group": "deploy",
+      "title": "集成页/模块引用相对解析到包内且存在；无 D1x_B / localhost / file:// / 盘符绝对路径",
+      "status": "PASS",
+      "expected": {
+        "refs_missing": [],
+        "forbidden_hits": 0,
+        "page_refs_checked": 6
+      },
+      "actual": {
+        "refs_missing": [],
+        "forbidden_hits": 0,
+        "forbidden_sample": [],
+        "page_refs_checked": 6,
+        "resolved_refs": [
+          {
+            "ref": "../../../",
+            "exists": true,
+            "resolves_inside_pkg": true
+          },
+          {
+            "ref": "../../../assets/terrain/web_terrain_rgb/",
+            "exists": true,
+            "resolves_inside_pkg": true
+          },
+          {
+            "ref": "../../../data/spatial/crossfilter/spatial_model.json",
+            "exists": true,
+            "resolves_inside_pkg": true
+          },
+          {
+            "ref": "../../../data/spatial/layers/manifest.json",
+            "exists": true,
+            "resolves_inside_pkg": true
+          },
+          {
+            "ref": "./vendor/maplibre-gl.css",
+            "exists": true,
+            "resolves_inside_pkg": true
+          },
+          {
+            "ref": "./vendor/maplibre-gl.js",
+            "exists": true,
+            "resolves_inside_pkg": true
+          }
+        ]
+      },
+      "detail": "引用包括 ./vendor/*、../../../data/**、../../../assets/terrain/web_terrain_rgb/、new URL('../../../', import.meta.url)"
+    },
+    {
+      "check_id": "DEP-03",
+      "group": "deploy",
+      "title": "本地子路径公开部署模拟（/public/taishan/ → 包根）：data/ assets/ modules/ 全量 HTTP 200、字节/SHA-256/Content-Type 一致；越界 404",
+      "status": "PASS",
+      "expected": {
+        "files_requested": 688,
+        "status_200": 688,
+        "sha256_mismatch": 0,
+        "negative_cases_ok": true
+      },
+      "actual": {
+        "files_requested": 688,
+        "status_200": 688,
+        "bytes_served": 13435906,
+        "sha256_mismatch": 0,
+        "content_type_mismatch": 0,
+        "negative_cases_ok": true,
+        "template_expanded_urls_checked": 16,
+        "template_expanded_urls_bad": 0,
+        "by_dir": {
+          "assets/terrain": 83,
+          "data/spatial/crossfilter": 3,
+          "data/spatial/layers": 583,
+          "data/spatial/location_links.csv": 1,
+          "data/spatial/location_quality.csv": 1,
+          "data/spatial/sites.csv": 1,
+          "data/spatial/sites.geojson": 1,
+          "data/spatial/terrain": 1,
+          "data/spatial/viewshed_parameters.csv": 1,
+          "modules/spatial": 13
+        },
+        "by_ext": {
+          "": 1,
+          ".css": 2,
+          ".csv": 8,
+          ".geojson": 4,
+          ".html": 3,
+          ".js": 5,
+          ".json": 5,
+          ".png": 648,
+          ".tif": 10,
+          ".txt": 2
+        }
+      },
+      "detail": "数据与模块全部按 manifest/页面实际使用的相对路径挂载在子路径下请求，等价于把 D14_B 内容部署到 https://host/public/taishan/"
+    },
+    {
+      "check_id": "DEP-04",
+      "group": "deploy",
+      "title": "远端公开部署 URL 复检（--base-url）",
+      "status": "SKIP",
+      "expected": "提供公开部署 base URL 后逐项复检",
+      "actual": "未提供公开 URL（当前交付环境离线；公开部署由 C 端上线后执行，见 docs/B_final_limitations.md）",
+      "detail": "复检方法：python scripts/spatial/check_d14_deploy.py --base-url https://<host>/<path>/；本地子路径模拟结果见 DEP-03 与浏览器重载验证 B_D14_reload_check.json"
+    },
+    {
+      "check_id": "DEP-05",
+      "group": "deploy",
+      "title": "运行时零外部网络依赖：MapLibre 5.24.2 由 ./vendor 本地加载，无远程样式/字形/字体；页面关闭默认 attributionControl 改显式署名卡",
+      "status": "PASS",
+      "expected": {
+        "external_refs": 0,
+        "vendor_bad": [],
+        "terrain_vendor_diff": [],
+        "local_vendor_refs": true
+      },
+      "actual": {
+        "external_refs": 0,
+        "external_sample": [],
+        "vendor_bad": [],
+        "terrain_vendor_diff": [],
+        "local_vendor_refs": true
+      },
+      "detail": "demo.html 同源离线；宿主 C 端样式中的远程底图由其自行提供，不属 B 端图层包"
+    },
+    {
+      "check_id": "LIC-01",
+      "group": "license",
+      "title": "图层清单顶层 attribution/license 与 23 项资源 credit/license/rights_status/owner/source 完整",
+      "status": "PASS",
+      "expected": {
+        "attribution_ok": true,
+        "license_ok": true,
+        "resource_issues": 0
+      },
+      "actual": {
+        "attribution": "© ESA / Airbus — Copernicus DEM GLO-30; © OpenStreetMap contributors (ODbL); D10-B spatial tables (member B)",
+        "license": "Copernicus DEM free licence (ESA/Airbus), attribution required; ODbL for OpenStreetMap-derived reference coordinates",
+        "attribution_ok": true,
+        "license_ok": true,
+        "rights_status": {
+          "verified": 23
+        },
+        "resource_issues": []
+      },
+      "detail": "许可：Copernicus DEM free licence (ESA/Airbus), attribution required; ODbL for OpenStreetMap-derived reference coordinates"
+    },
+    {
+      "check_id": "LIC-02",
+      "group": "license",
+      "title": "地形清单 attribution/license/source/source_url 完整；4 项资源署名完整；原始 DEM 记录 SHA-256 且不再分发",
+      "status": "PASS",
+      "expected": {
+        "attribution_ok": true,
+        "license_ok": true,
+        "resource_issues": 0,
+        "raw_source_recorded": true
+      },
+      "actual": {
+        "attribution": "© ESA / Airbus — Copernicus DEM GLO-30; © OpenStreetMap contributors (ODbL) for site reference coordinates",
+        "license": "Copernicus DEM free licence (ESA/Airbus), attribution required",
+        "source": "Copernicus DEM GLO-30 (COP30), European Space Agency / Airbus",
+        "resource_issues": [],
+        "raw_source_recorded": true,
+        "raw_bytes": 46546418,
+        "raw_sha256": "33bed0881c0f065a"
+      },
+      "detail": "原始 Copernicus_DSM_COG_10_N36_00_E117_00_DEM.tif 46,546,418 B 仅记录来源/大小/SHA-256"
+    },
+    {
+      "check_id": "LIC-03",
+      "group": "license",
+      "title": "集成页公开可见「许可与署名」卡片（动态取 manifest.attribution/license）；图层源 attribution 写入；vendor 许可随包",
+      "status": "PASS",
+      "expected": {
+        "attribution_card": true,
+        "static_text": true,
+        "dynamic_from_manifest": true,
+        "module_source_attribution": true,
+        "vendor_license": true,
+        "vendor_version": true
+      },
+      "actual": {
+        "attribution_card": true,
+        "static_text": true,
+        "dynamic_from_manifest": true,
+        "module_source_attribution": true,
+        "vendor_license": true,
+        "vendor_version": true
+      },
+      "detail": "integration.html #attribution-card / #attribution-note / #license-note；layers/index.js buildRasterSource 写入 attribution: manifest.attribution || ''"
+    },
+    {
+      "check_id": "LIC-04",
+      "group": "license",
+      "title": "限制/免责文案：可视域为 30 m DEM 径向视线理论分析，不含植被/建筑遮挡，不替代现场勘测、不构成真实观景保证",
+      "status": "PASS",
+      "expected": {
+        "viewshed_30m_dem": true,
+        "viewshed_no_veg_buildings": true,
+        "viewshed_thematic_only": true,
+        "viewshed_not_replace_survey": true,
+        "hotspots_not_actual_spacing": true,
+        "reliability_not_measured": true,
+        "page_viewshed_theory": true,
+        "page_viewshed_legend": true,
+        "terrain_dsm_note": true
+      },
+      "actual": {
+        "viewshed_30m_dem": true,
+        "viewshed_no_veg_buildings": true,
+        "viewshed_thematic_only": true,
+        "viewshed_not_replace_survey": true,
+        "hotspots_not_actual_spacing": true,
+        "reliability_not_measured": true,
+        "page_viewshed_theory": true,
+        "page_viewshed_legend": true,
+        "terrain_dsm_note": true
+      },
+      "detail": "manifest layers[viewshed].limitations + 集成页「缺值、边界与精度说明」与可视域图例；热点/可靠性/地形 DSM 限制同查"
+    },
+    {
+      "check_id": "LIC-05",
+      "group": "license",
+      "title": "图层 23 + 地形 4 = 27 项资源全部具备 credit/license/rights_status/owner",
+      "status": "PASS",
+      "expected": {
+        "resources": 27,
+        "covered": 27
+      },
+      "actual": {
+        "resources": 27,
+        "covered": 27
+      },
+      "detail": "rights_status: thematic/derived=verified；d10b-sites-geojson=restricted（内部数据，含 OSM 派生参照坐标）"
+    },
+    {
+      "check_id": "ND-01",
+      "group": "nodata",
+      "title": "NoData 规则声明：图层瓦片 alpha=0/RGB=0；坡度 -9999/255；可视域未分析 cell=255→alpha=0 不计入不可见；地形 alpha=0 nodata",
+      "status": "PASS",
+      "expected": {
+        "elevation_nodata_255": true,
+        "slope_class_nodata_255": true,
+        "slope_float_nodata_-9999": true,
+        "elevation_tile_alpha0": true,
+        "viewshed_not_analyzed_class255_alpha0": true,
+        "manifest_nodata_rules": true,
+        "terrain_encoding_alpha0": true,
+        "terrain_nodata_handling": true
+      },
+      "actual": {
+        "elevation_nodata_255": true,
+        "slope_class_nodata_255": true,
+        "slope_float_nodata_-9999": true,
+        "elevation_tile_alpha0": true,
+        "viewshed_not_analyzed_class255_alpha0": true,
+        "manifest_nodata_rules": true,
+        "terrain_encoding_alpha0": true,
+        "terrain_nodata_handling": true
+      },
+      "detail": "manifest.validation.nodata_rules = {\"raster_nodata_class\": 255, \"float_nodata\": -9999.0, \"tile_nodata\": \"alpha=0, RGB=(0,0,0)\", \"viewshed_not_analyzed\": \"cell=255 in Byte raster; alpha=0 in tiles; never counted as invisible\", \"slope_invalid\": \"cells with any invalid 8-neighbour stay NoData (never 0)\"}"
+    },
+    {
+      "check_id": "ND-02",
+      "group": "nodata",
+      "title": "648 张瓦片 PNG 头全部为 256×256、8-bit RGBA（color type 6）、非隔行",
+      "status": "PASS",
+      "expected": {
+        "png_tiles": 648,
+        "header_bad": 0
+      },
+      "actual": {
+        "png_tiles": 648,
+        "header_bad": 0,
+        "bad_sample": []
+      },
+      "detail": "567 张专题图层瓦片（7 包×81）+ 81 张地形 terrain-RGB 瓦片"
+    },
+    {
+      "check_id": "ND-03",
+      "group": "nodata",
+      "title": "全部 648 张瓦片：alpha=0 像元 RGB 恒为 (0,0,0)；图层 alpha∈{0,255}、可视域 alpha∈{0,150,255}、地形 alpha∈{0,255}",
+      "status": "PASS",
+      "expected": {
+        "alpha0_rgb_nonzero_pixels": 0,
+        "alpha_other_than_expected_pixels": 0
+      },
+      "actual": {
+        "alpha0_rgb_nonzero_pixels": 0,
+        "alpha_other_than_expected_pixels": 0,
+        "alpha_sets": {
+          "d11b-elevation-tiles": [
+            0,
+            255
+          ],
+          "d11b-slope-tiles": [
+            0,
+            255
+          ],
+          "d11b-viewshed-S018-tiles": [
+            0,
+            150,
+            255
+          ],
+          "d11b-viewshed-G046-tiles": [
+            0,
+            150,
+            255
+          ],
+          "d11b-viewshed-S014-tiles": [
+            0,
+            150,
+            255
+          ],
+          "d11b-viewshed-S010-tiles": [
+            0,
+            150,
+            255
+          ],
+          "d11b-viewshed-S001-tiles": [
+            0,
+            150,
+            255
+          ],
+          "d10b-terrain-rgb-tiles-v1": [
+            0,
+            255
+          ]
+        }
+      },
+      "detail": "逐像素解码统计；NoData 不填 0 值、不渲染伪值"
+    },
+    {
+      "check_id": "ND-04",
+      "group": "nodata",
+      "title": "7 个专题瓦片包：非透明像元 RGBA 全部落在清单 legend 调色板内；逐瓦片有效像元数 == manifest tiles[].valid_pixels；合计 7 包一致",
+      "status": "PASS",
+      "expected": {
+        "color_bad_pixels": 0,
+        "valid_pixels_mismatch": 0
+      },
+      "actual": {
+        "color_bad_pixels": {
+          "d11b-elevation-tiles": 0,
+          "d11b-slope-tiles": 0,
+          "d11b-viewshed-S018-tiles": 0,
+          "d11b-viewshed-G046-tiles": 0,
+          "d11b-viewshed-S014-tiles": 0,
+          "d11b-viewshed-S010-tiles": 0,
+          "d11b-viewshed-S001-tiles": 0
+        },
+        "valid_mismatch_sample": {
+          "d11b-elevation-tiles": [],
+          "d11b-slope-tiles": [],
+          "d11b-viewshed-S018-tiles": [],
+          "d11b-viewshed-G046-tiles": [],
+          "d11b-viewshed-S014-tiles": [],
+          "d11b-viewshed-S010-tiles": [],
+          "d11b-viewshed-S001-tiles": []
+        },
+        "valid_actual_vs_manifest": {
+          "d11b-elevation-tiles": [
+            2700173,
+            2700173
+          ],
+          "d11b-slope-tiles": [
+            2672322,
+            2672322
+          ],
+          "d11b-viewshed-S018-tiles": [
+            1428314,
+            1428314
+          ],
+          "d11b-viewshed-G046-tiles": [
+            1505846,
+            1505846
+          ],
+          "d11b-viewshed-S014-tiles": [
+            1391761,
+            1391761
+          ],
+          "d11b-viewshed-S010-tiles": [
+            1691077,
+            1691077
+          ],
+          "d11b-viewshed-S001-tiles": [
+            1343919,
+            1343919
+          ]
+        },
+        "decode_errors": {
+          "d11b-elevation-tiles": [],
+          "d11b-slope-tiles": [],
+          "d11b-viewshed-S018-tiles": [],
+          "d11b-viewshed-G046-tiles": [],
+          "d11b-viewshed-S014-tiles": [],
+          "d11b-viewshed-S010-tiles": [],
+          "d11b-viewshed-S001-tiles": []
+        }
+      },
+      "detail": "调色板：高程 9 级 (#3d8f63…#a64b3c)、坡度 8 级 (#d9f0c7…#6d2452)、可视域 可见 #ffd166 α255 / 不可见 #64748b α150 / 未分析 α0"
+    },
+    {
+      "check_id": "ND-05",
+      "group": "nodata",
+      "title": "可视域 5 视点核算：total=analyzed+not_analyzed、analyzed=visible+invisible；未分析 alpha=0 从不计为不可见；可见比例/面积与清单一致",
+      "status": "PASS",
+      "expected": {
+        "viewpoints": 5,
+        "accounting_mismatch": 0,
+        "not_analyzed_alpha": 0,
+        "rule_mentions_cell255_alpha0": true
+      },
+      "actual": {
+        "viewpoints": 5,
+        "accounting_mismatch": [],
+        "not_analyzed_alpha": 0,
+        "not_analyzed_rule": "outside 5000 m radius or DEM nodata -> cell=255; raster tile alpha=0 (not rendered, no pseudo value)",
+        "accounting": {
+          "S018": {
+            "total": 133945,
+            "analyzed": 70738,
+            "visible": 6894,
+            "invisible": 63844,
+            "not_analyzed": 63207
+          },
+          "G046": {
+            "total": 133945,
+            "analyzed": 74577,
+            "visible": 8788,
+            "invisible": 65789,
+            "not_analyzed": 59368
+          },
+          "S014": {
+            "total": 133945,
+            "analyzed": 68924,
+            "visible": 537,
+            "invisible": 68387,
+            "not_analyzed": 65021
+          },
+          "S010": {
+            "total": 133945,
+            "analyzed": 83763,
+            "visible": 1989,
+            "invisible": 81774,
+            "not_analyzed": 50182
+          },
+          "S001": {
+            "total": 133945,
+            "analyzed": 66651,
+            "visible": 6095,
+            "invisible": 60556,
+            "not_analyzed": 67294
+          }
+        }
+      },
+      "detail": "not_analyzed_rule：outside 5000 m radius or DEM nodata -> cell=255; raster tile alpha=0 (not rendered, no pseudo value)"
+    },
+    {
+      "check_id": "ND-06",
+      "group": "nodata",
+      "title": "地形 81 张 terrain-RGB 瓦片：alpha=0 nodata(RGB=0)；逐瓦片有效像元与 min/max 高程吻合清单；全域 121.7–1531.9 m",
+      "status": "PASS",
+      "expected": {
+        "tiles": 81,
+        "alpha0_rgb_bad": 0,
+        "valid_mismatch": [],
+        "terrain_range_bad": []
+      },
+      "actual": {
+        "tiles": 81,
+        "alpha0_rgb_bad": 0,
+        "alpha_values": {
+          "0": 2611080,
+          "255": 2697336
+        },
+        "valid_actual": 2697336,
+        "valid_manifest": 2697336,
+        "valid_mismatch": [],
+        "terrain_min_m": 122.20000000000073,
+        "terrain_max_m": 1531.300000000001,
+        "manifest_min_max": [
+          122.22,
+          1531.29
+        ],
+        "terrain_range_bad": []
+      },
+      "detail": "height_m = -10000 + (R*65536 + G*256 + B)*0.1，EGM2008；逐瓦片解码 min/max 与清单 tiles[].min_m/max_m 容差 0.1 m（0.1 m 量化）"
+    },
+    {
+      "check_id": "BND-01",
+      "group": "boundary",
+      "title": "研究区边界 [117.06, 36.165, 117.16, 36.285] 在清单/地形/6 图层/全部带 bounds 资源中一致（UTM/3857 为同范围换算）",
+      "status": "PASS",
+      "expected": {
+        "study_area_refs": 9,
+        "mismatch": 0,
+        "resource_bounds_checked": 27,
+        "resource_bounds_bad": 0
+      },
+      "actual": {
+        "study_area_refs": 9,
+        "mismatch": [],
+        "resource_bounds_checked": 27,
+        "resource_bounds_bad": []
+      },
+      "detail": "WGS84 EPSG:4326 [lon,lat] 顺序 west,south,east,north；EGM2008 垂直基准；EPSG:3857 [13031059.592,4323348.934,13042191.541,4339908.128]；UTM50N [505380,4002240,514410,4015590]"
+    },
+    {
+      "check_id": "BND-02",
+      "group": "boundary",
+      "title": "z11–z14 XYZ 瓦片范围与边界复算一致：4/9/20/48=81 键；8 个瓦片包（7 图层 + 地形）键集合完全相同，共 648 张",
+      "status": "PASS",
+      "expected": {
+        "keys": 81,
+        "per_zoom": {
+          "11": 4,
+          "12": 9,
+          "13": 20,
+          "14": 48
+        },
+        "packages_mismatch": [],
+        "tiles_total": 648
+      },
+      "actual": {
+        "keys": 81,
+        "per_zoom": {
+          "11": 4,
+          "12": 9,
+          "13": 20,
+          "14": 48
+        },
+        "ranges": {
+          "11": {
+            "x": [
+              1689,
+              1690
+            ],
+            "y": [
+              802,
+              803
+            ],
+            "count": 4
+          },
+          "12": {
+            "x": [
+              3379,
+              3381
+            ],
+            "y": [
+              1604,
+              1606
+            ],
+            "count": 9
+          },
+          "13": {
+            "x": [
+              6759,
+              6762
+            ],
+            "y": [
+              3208,
+              3212
+            ],
+            "count": 20
+          },
+          "14": {
+            "x": [
+              13519,
+              13524
+            ],
+            "y": [
+              6417,
+              6424
+            ],
+            "count": 48
+          }
+        },
+        "zoom_summary_mismatch": [],
+        "packages_mismatch": [],
+        "tiles_total": 648
+      },
+      "detail": "xyz 键由 lon2x/lat2y 按研究区四至 floor 复算；z11 x1689–1690 y802–803；z12 3379–3381/1604–1606；z13 6759–6762/3208–3212；z14 13519–13524/6417–6428"
+    },
+    {
+      "check_id": "BND-03",
+      "group": "boundary",
+      "title": "GeoJSON 与站点/热点/模型坐标均为 [经度, 纬度]（未交换）且落在研究区内；要素数 410/46/111/111 与清单一致",
+      "status": "PASS",
+      "expected": {
+        "feature_counts": {
+          "contours": 410,
+          "hotspots": 46,
+          "reliability": 111,
+          "sites": 111
+        },
+        "issues": []
+      },
+      "actual": {
+        "feature_counts": {
+          "data/spatial/layers/contours.geojson": 410,
+          "data/spatial/layers/hotspots.geojson": 46,
+          "data/spatial/layers/location_reliability.geojson": 111,
+          "data/spatial/sites.geojson": 111
+        },
+        "issues": [],
+        "csv_positioned_sites": 111,
+        "hotspot_sites_rows": 74,
+        "model_sites_positioned": 111,
+        "contour_geo_window": [
+          117.058861,
+          36.163861,
+          117.161139,
+          36.286139
+        ],
+        "geo": {
+          "data/spatial/layers/contours.geojson": {
+            "features": 410,
+            "coordinates": 19348,
+            "lon_range": [
+              117.059828,
+              117.160127
+            ],
+            "lat_range": [
+              36.165399,
+              36.285256
+            ]
+          },
+          "data/spatial/layers/hotspots.geojson": {
+            "features": 46,
+            "coordinates": 46,
+            "lon_range": [
+              117.098369,
+              117.1275933
+            ],
+            "lat_range": [
+              36.1932775,
+              36.2581064
+            ]
+          },
+          "data/spatial/layers/location_reliability.geojson": {
+            "features": 111,
+            "coordinates": 111,
+            "lon_range": [
+              117.073533,
+              117.1275933
+            ],
+            "lat_range": [
+              36.1826051,
+              36.275453
+            ]
+          },
+          "data/spatial/sites.geojson": {
+            "features": 111,
+            "coordinates": 111,
+            "lon_range": [
+              117.073533,
+              117.1275933
+            ],
+            "lat_range": [
+              36.1826051,
+              36.275453
+            ]
+          }
+        }
+      },
+      "detail": "经度范围 117.06–117.16、纬度范围 36.165–36.285；等高线覆盖 DEM 整像元裁剪窗口（117.059861–117.160139 / 36.164861–36.285139，外扩容差 0.001° 含 10 m 简化）；未落图 5 站（G013/G077/G086/G087/G096）无坐标，未填 0"
+    },
+    {
+      "check_id": "BND-04",
+      "group": "boundary",
+      "title": "GeoTIFF 元数据（8 图层栅格 + 2 DEM）：CRS/尺寸/类型/NoData/取值范围正确，范围覆盖研究区且不越界；DEM 有效像元与极值吻合地形清单",
+      "status": "PASS",
+      "expected": {
+        "layer_rasters": 8,
+        "dems": 2,
+        "issues": []
+      },
+      "actual": {
+        "layer_rasters": 8,
+        "dems": 2,
+        "raster_issues": [],
+        "dem_issues": [],
+        "rasters": [
+          {
+            "resource_id": "d11b-elevation-bands-raster",
+            "epsg": "4326",
+            "dtype": "Byte",
+            "size": [
+              361,
+              433
+            ],
+            "nodata": 255.0,
+            "extent_4326": [
+              117.0598611,
+              36.1648611,
+              117.1601389,
+              36.2851389
+            ],
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          {
+            "resource_id": "d11b-slope-degrees-raster",
+            "epsg": "32650",
+            "dtype": "Float32",
+            "size": [
+              301,
+              445
+            ],
+            "nodata": -9999.0,
+            "extent_4326": [
+              117.0598179,
+              36.1648061,
+              117.160464,
+              36.2852566
+            ],
+            "valid_range": [
+              0.0,
+              57.8995
+            ]
+          },
+          {
+            "resource_id": "d11b-slope-classes-raster",
+            "epsg": "32650",
+            "dtype": "Byte",
+            "size": [
+              301,
+              445
+            ],
+            "nodata": 255.0,
+            "extent_4326": [
+              117.0598179,
+              36.1648061,
+              117.160464,
+              36.2852566
+            ],
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              255
+            ]
+          },
+          {
+            "resource_id": "d11b-viewshed-S018-raster",
+            "epsg": "32650",
+            "dtype": "Byte",
+            "size": [
+              301,
+              445
+            ],
+            "nodata": 255.0,
+            "extent_4326": [
+              117.0598179,
+              36.1648061,
+              117.160464,
+              36.2852566
+            ],
+            "values": [
+              0,
+              1,
+              255
+            ]
+          },
+          {
+            "resource_id": "d11b-viewshed-G046-raster",
+            "epsg": "32650",
+            "dtype": "Byte",
+            "size": [
+              301,
+              445
+            ],
+            "nodata": 255.0,
+            "extent_4326": [
+              117.0598179,
+              36.1648061,
+              117.160464,
+              36.2852566
+            ],
+            "values": [
+              0,
+              1,
+              255
+            ]
+          },
+          {
+            "resource_id": "d11b-viewshed-S014-raster",
+            "epsg": "32650",
+            "dtype": "Byte",
+            "size": [
+              301,
+              445
+            ],
+            "nodata": 255.0,
+            "extent_4326": [
+              117.0598179,
+              36.1648061,
+              117.160464,
+              36.2852566
+            ],
+            "values": [
+              0,
+              1,
+              255
+            ]
+          },
+          {
+            "resource_id": "d11b-viewshed-S010-raster",
+            "epsg": "32650",
+            "dtype": "Byte",
+            "size": [
+              301,
+              445
+            ],
+            "nodata": 255.0,
+            "extent_4326": [
+              117.0598179,
+              36.1648061,
+              117.160464,
+              36.2852566
+            ],
+            "values": [
+              0,
+              1,
+              255
+            ]
+          },
+          {
+            "resource_id": "d11b-viewshed-S001-raster",
+            "epsg": "32650",
+            "dtype": "Byte",
+            "size": [
+              301,
+              445
+            ],
+            "nodata": 255.0,
+            "extent_4326": [
+              117.0598179,
+              36.1648061,
+              117.160464,
+              36.2852566
+            ],
+            "values": [
+              0,
+              1,
+              255
+            ]
+          }
+        ],
+        "dem": [
+          {
+            "file": "dem_wgs84",
+            "epsg": "4326",
+            "dtype": "Float32",
+            "size": [
+              361,
+              433
+            ],
+            "nodata": -9999.0,
+            "valid_pixels": 156313,
+            "nodata_pixels": 0,
+            "min_m": 121.759,
+            "max_m": 1531.931,
+            "extent_4326": [
+              117.0598611,
+              36.1648611,
+              117.1601389,
+              36.2851389
+            ]
+          },
+          {
+            "file": "dem_utm50n",
+            "epsg": "32650",
+            "dtype": "Float32",
+            "size": [
+              301,
+              445
+            ],
+            "nodata": -9999.0,
+            "valid_pixels": 133659,
+            "nodata_pixels": 286,
+            "min_m": 124.382,
+            "max_m": 1529.274,
+            "extent_4326": [
+              117.0598179,
+              36.1648061,
+              117.160464,
+              36.2852566
+            ]
+          }
+        ]
+      },
+      "detail": "elevation_bands 1..9；slope_classes 1..8+255；slope_degrees 0–57.9°；viewshed 0/1/255；DEM Float32 nodata=-9999；WGS84 裁剪窗口向外取整到整像元（117.059861–117.160139）"
+    },
+    {
+      "check_id": "BND-05",
+      "group": "boundary",
+      "title": "运行时边界常量一致：TERRAIN_BOUNDS / STUDY_BOUNDS = 研究区；地形源 bounds/minzoom 11/maxzoom 14；模块优先读 manifest.study_area",
+      "status": "PASS",
+      "expected": {
+        "page_TERRAIN_BOUNDS_eq_study": true,
+        "module_STUDY_BOUNDS_eq_study": true,
+        "terrain_source_uses_bounds": true,
+        "terrain_source_minmaxzoom": true,
+        "module_bounds_from_manifest": true,
+        "terrain_manifest_bounds_eq_study": true
+      },
+      "actual": {
+        "page_TERRAIN_BOUNDS_eq_study": true,
+        "module_STUDY_BOUNDS_eq_study": true,
+        "terrain_source_uses_bounds": true,
+        "terrain_source_minmaxzoom": true,
+        "module_bounds_from_manifest": true,
+        "terrain_manifest_bounds_eq_study": true,
+        "TERRAIN_BOUNDS": [
+          117.06,
+          36.165,
+          117.16,
+          36.285
+        ],
+        "STUDY_BOUNDS": [
+          117.06,
+          36.165,
+          117.16,
+          36.285
+        ]
+      },
+      "detail": "研究区 [117.06, 36.165, 117.16, 36.285] 在页面/模块/两份清单/瓦片范围/栅格范围之间闭合"
+    }
+  ],
+  "failures": [],
+  "limitations": [
+    "DEP-04 远端公开部署复检在本交付环境离线，未执行（SKIP）；DEP-03 为本地 HTTP 子路径 /public/taishan/ 模拟，等价于把 D14_B 内容部署到同源子路径。C 端上线后可用 --base-url 复检；跨源加载需服务端开启 CORS 或同源部署。",
+    "SVG/GeoJSON 等矢量数据未在浏览器中由本脚本渲染；浏览器重载验证见 evidence/B_D14_reload_check.json（独立浏览器 harness）。",
+    "高程/坡度像素以 PNG 调色板与 alpha 校验为主，DEM 数值精度沿用 D10 站点拟合证据（111/111 站 within 3 m，见 data/spatial/terrain/manifest.json validation.site_fit）。",
+    "z11–z12 首曲线隐藏（minzoom=13）与热点半径缩放为显示策略，不改变冻结数据（D12 复核结论）。"
+  ]
+}

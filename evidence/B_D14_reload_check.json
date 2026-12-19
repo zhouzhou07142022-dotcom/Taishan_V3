@@ -1,0 +1,2182 @@
+{
+  "version": "B_D14_reload_check_v1.0",
+  "label": "B_D14",
+  "date": "2026-12-19",
+  "generatedAt": "2026-12-19T09:07:17.264Z",
+  "script": "_d14_work/browser_check/reload_check.mjs",
+  "serve_root": "D14_B",
+  "prefix": "/public/taishan/",
+  "page_url": "http://127.0.0.1:58306/public/taishan/modules/spatial/layers/integration.html",
+  "canonical": "docs/B_D13_spatial_counts.json (package-relative)",
+  "method": "只读 node:http 静态服务器把包根挂到 /public/taishan/ 子路径 → Chrome headless(SwiftShader) 按 DOM 控件驱动接入页（改 #f-scope、填筛选、点“应用筛选”、点快捷选中按钮、点 2D/3D 按钮、整页 reload），逐项核对计数/选中/地形瓦片/署名/免责声明/请求范围。",
+  "node": "v24.18.0",
+  "chrome": "Chrome/159.0.8154.59",
+  "summary": {
+    "total": 64,
+    "pass": 64,
+    "fail": 0
+  },
+  "checks": [
+    {
+      "id": "boot.ready",
+      "ok": true,
+      "expected": {
+        "ready": true,
+        "error": null,
+        "hasMap": true
+      },
+      "actual": {
+        "ready": true,
+        "error": null,
+        "hasMap": true
+      }
+    },
+    {
+      "id": "boot.moduleLayers",
+      "ok": true,
+      "expected": {
+        "moduleLayerCount": 13,
+        "attached": true
+      },
+      "actual": {
+        "moduleLayerCount": 13,
+        "attached": true
+      }
+    },
+    {
+      "id": "boot.counts.deepEqualCanonicalCentral",
+      "ok": true,
+      "expected": "deep-equal docs/B_D13_spatial_counts.json scopes.central",
+      "actual": {
+        "matched_records": 913,
+        "display_records": 890,
+        "reliable_elevation_records": 671,
+        "unreliable_elevation_records": 219,
+        "excluded_not_display": 23,
+        "excluded_no_reliable_elevation": 0,
+        "excluded_out_of_elevation_range": 0,
+        "sites": 63,
+        "hotspot_groups_active": 46,
+        "hotspot_groups_total": 46,
+        "hotspot_total_records": 890,
+        "hotspot_class_counts": {
+          "1": 25,
+          "2": 6,
+          "3": 6,
+          "4": 5,
+          "5": 4
+        },
+        "reliability_points": {
+          "total": 111,
+          "with_matches": 63,
+          "zero_match": 48,
+          "b_solid": {
+            "total": 68,
+            "with_matches": 42
+          },
+          "c_hollow": {
+            "total": 43,
+            "with_matches": 21
+          },
+          "unlocated_sites": 5
+        }
+      }
+    },
+    {
+      "id": "boot.counts.slimCanonicalCentral",
+      "ok": true,
+      "expected": {
+        "matched_records": 913,
+        "display_records": 890,
+        "reliable_elevation_records": 671,
+        "unreliable_elevation_records": 219,
+        "excluded_not_display": 23,
+        "excluded_no_reliable_elevation": 0,
+        "excluded_out_of_elevation_range": 0,
+        "sites": 63,
+        "hotspot_groups_active": 46,
+        "hotspot_groups_total": 46,
+        "hotspot_total_records": 890,
+        "hotspot_class_counts": {
+          "1": 25,
+          "2": 6,
+          "3": 6,
+          "4": 5,
+          "5": 4
+        },
+        "reliability_points": {
+          "total": 111,
+          "with_matches": 63,
+          "zero_match": 48,
+          "b_solid": {
+            "total": 68,
+            "with_matches": 42
+          },
+          "c_hollow": {
+            "total": 43,
+            "with_matches": 21
+          },
+          "unlocated_sites": 5
+        }
+      },
+      "actual": {
+        "matched_records": 913,
+        "display_records": 890,
+        "reliable_elevation_records": 671,
+        "unreliable_elevation_records": 219,
+        "excluded_not_display": 23,
+        "excluded_no_reliable_elevation": 0,
+        "excluded_out_of_elevation_range": 0,
+        "sites": 63,
+        "hotspot_groups_active": 46,
+        "hotspot_groups_total": 46,
+        "hotspot_total_records": 890,
+        "hotspot_class_counts": {
+          "1": 25,
+          "2": 6,
+          "3": 6,
+          "4": 5,
+          "5": 4
+        },
+        "reliability_points": {
+          "total": 111,
+          "with_matches": 63,
+          "zero_match": 48,
+          "b_solid": {
+            "total": 68,
+            "with_matches": 42
+          },
+          "c_hollow": {
+            "total": 43,
+            "with_matches": 21
+          },
+          "unlocated_sites": 5
+        }
+      }
+    },
+    {
+      "id": "boot.counts.dom913_890_671",
+      "ok": true,
+      "expected": [
+        "913",
+        "890",
+        "671"
+      ],
+      "actual": [
+        "913",
+        "890",
+        "671"
+      ]
+    },
+    {
+      "id": "boot.versions",
+      "ok": true,
+      "expected": {
+        "moduleVersion": "1.2.0-d13",
+        "crossfilterVersion": "1.0.0-d13",
+        "modelVersion": "B_D13_spatial_model_v1.0",
+        "records": 1214,
+        "sites": 116,
+        "hotspots": 46
+      },
+      "actual": {
+        "moduleVersion": "1.2.0-d13",
+        "crossfilterVersion": "1.0.0-d13",
+        "modelVersion": "B_D13_spatial_model_v1.0",
+        "records": 1214,
+        "sites": 116,
+        "hotspots": 46
+      }
+    },
+    {
+      "id": "boot.legendCounts",
+      "ok": true,
+      "expected": {
+        "elevation": 9,
+        "slope": 8,
+        "contours": 2,
+        "hotspots": 5,
+        "viewshed": 3,
+        "reliability": 2
+      },
+      "actual": {
+        "elevation": 9,
+        "slope": 8,
+        "contours": 2,
+        "hotspots": 5,
+        "viewshed": 3,
+        "reliability": 2
+      }
+    },
+    {
+      "id": "boot.legendRendered",
+      "ok": true,
+      "expected": {
+        "renderedNonEmpty": true,
+        "reliabilityFeatures": 111,
+        "hotspotFeatures": 46
+      },
+      "actual": {
+        "rendered": {
+          "contours_index": 78,
+          "contours_intermediate": 242,
+          "hotspots": 42,
+          "reliability": 99
+        },
+        "dataCounts": {
+          "hotspotFeatures": 46,
+          "hotspotNonZero": 46,
+          "reliabilityFeatures": 111
+        }
+      }
+    },
+    {
+      "id": "boot.themePendingOnly",
+      "ok": true,
+      "expected": {
+        "approved": 0,
+        "pending": 612,
+        "themesOptions": []
+      },
+      "actual": {
+        "approved": 0,
+        "pending": 612,
+        "themesOptions": []
+      }
+    },
+    {
+      "id": "boot.cssAndTerrainSource",
+      "ok": true,
+      "expected": {
+        "cssLoaded": true,
+        "cssLinks": 1,
+        "navCtrlPositioned": true,
+        "terrainSourcePresent": true
+      },
+      "actual": {
+        "cssLoaded": true,
+        "cssLinks": 1,
+        "navCtrlPositioned": true,
+        "terrainSourcePresent": true
+      }
+    },
+    {
+      "id": "boot.2dDefault",
+      "ok": true,
+      "expected": {
+        "terrainEnabled": false,
+        "mapTerrain": null,
+        "pitch": 0,
+        "viewMode": "2d"
+      },
+      "actual": {
+        "terrainEnabled": false,
+        "mapTerrain": null,
+        "pitch": 0,
+        "viewMode": "2d"
+      }
+    },
+    {
+      "id": "attribution.attribution.manifestValues",
+      "ok": true,
+      "expected": {
+        "includes": "© ESA / Airbus — Copernicus DEM GLO-30; © OpenStreetMap contributors (ODbL); D10-B spatial tables (member B)",
+        "mapLibre": "MapLibre GL JS 5.24.2（BSD-3-Clause，…vendor/maplibre-gl.LICENSE.txt）"
+      },
+      "actual": "© ESA / Airbus — Copernicus DEM GLO-30; © OpenStreetMap contributors (ODbL); D10-B spatial tables (member B)；MapLibre GL JS 5.24.2（BSD-3-Clause，许可随 vendor/maplibre-gl.LICENSE.txt）。"
+    },
+    {
+      "id": "attribution.license.manifestValues",
+      "ok": true,
+      "expected": "Copernicus DEM free licence (ESA/Airbus), attribution required; ODbL for OpenStreetMap-derived reference coordinates。",
+      "actual": "Copernicus DEM free licence (ESA/Airbus), attribution required; ODbL for OpenStreetMap-derived reference coordinates。"
+    },
+    {
+      "id": "attribution.visible",
+      "ok": true,
+      "expected": {
+        "cardVisible": true,
+        "noteVisible": true,
+        "licenseVisible": true
+      },
+      "actual": {
+        "card": {
+          "x": 14,
+          "y": 3873,
+          "w": 411,
+          "h": 103,
+          "display": "block",
+          "visibility": "visible"
+        },
+        "note": {
+          "w": 389,
+          "h": 49
+        },
+        "license": {
+          "w": 389,
+          "h": 33
+        },
+        "attrControls": 0,
+        "mapAttributionControl": false
+      }
+    },
+    {
+      "id": "attribution.noAutoControlDuplicate",
+      "ok": true,
+      "expected": {
+        "maplibreCtrlAttrib": 0,
+        "mapAttributionControl": false
+      },
+      "actual": {
+        "maplibreCtrlAttrib": 0,
+        "mapAttributionControl": false
+      }
+    },
+    {
+      "id": "disclaimer.viewshedTheoreticalOnly",
+      "ok": true,
+      "expected": [
+        {
+          "理论分析": true
+        },
+        {
+          "不含植被/建筑遮挡": true
+        },
+        {
+          "仅作地形通视理论示意": true
+        },
+        {
+          "不替代现场勘测": true
+        },
+        {
+          "不构成真实观景保证": true
+        }
+      ],
+      "actual": {
+        "理论分析": true,
+        "不含植被/建筑遮挡": true,
+        "仅作地形通视理论示意": true,
+        "不替代现场勘测": true,
+        "不构成真实观景保证": true
+      }
+    },
+    {
+      "id": "fullScope.counts.canonical",
+      "ok": true,
+      "expected": {
+        "matched_records": 1214,
+        "display_records": 1167,
+        "reliable_elevation_records": 882,
+        "unreliable_elevation_records": 285,
+        "excluded_not_display": 47,
+        "excluded_no_reliable_elevation": 0,
+        "excluded_out_of_elevation_range": 0,
+        "sites": 103,
+        "hotspot_groups_active": 46,
+        "hotspot_groups_total": 46,
+        "hotspot_total_records": 950,
+        "hotspot_class_counts": {
+          "1": 24,
+          "2": 5,
+          "3": 8,
+          "4": 5,
+          "5": 4
+        },
+        "reliability_points": {
+          "total": 111,
+          "with_matches": 103,
+          "zero_match": 8,
+          "b_solid": {
+            "total": 68,
+            "with_matches": 62
+          },
+          "c_hollow": {
+            "total": 43,
+            "with_matches": 41
+          },
+          "unlocated_sites": 5
+        }
+      },
+      "actual": {
+        "matched_records": 1214,
+        "display_records": 1167,
+        "reliable_elevation_records": 882,
+        "unreliable_elevation_records": 285,
+        "excluded_not_display": 47,
+        "excluded_no_reliable_elevation": 0,
+        "excluded_out_of_elevation_range": 0,
+        "sites": 103,
+        "hotspot_groups_active": 46,
+        "hotspot_groups_total": 46,
+        "hotspot_total_records": 950,
+        "hotspot_class_counts": {
+          "1": 24,
+          "2": 5,
+          "3": 8,
+          "4": 5,
+          "5": 4
+        },
+        "reliability_points": {
+          "total": 111,
+          "with_matches": 103,
+          "zero_match": 8,
+          "b_solid": {
+            "total": 68,
+            "with_matches": 62
+          },
+          "c_hollow": {
+            "total": 43,
+            "with_matches": 41
+          },
+          "unlocated_sites": 5
+        }
+      }
+    },
+    {
+      "id": "fullScope.counts.dom1214_1167_882",
+      "ok": true,
+      "expected": [
+        "1214",
+        "1167",
+        "882"
+      ],
+      "actual": [
+        "1214",
+        "1167",
+        "882"
+      ]
+    },
+    {
+      "id": "fullScope.outside.values217_197",
+      "ok": true,
+      "expected": {
+        "outside": 217,
+        "relOutside": 197
+      },
+      "actual": {
+        "outside": 217,
+        "relOutside": 197
+      }
+    },
+    {
+      "id": "fullScope.outside.text",
+      "ok": true,
+      "expected": "热点外 217 条（其中可靠高程 197 条）",
+      "actual": "热点覆盖：46 组热点仅统计有 hotspot_id 的展示记录；本范围热点内 950 条，热点外 217 条（其中可靠高程 197 条）；站点明细覆盖全部展示记录（合计 1167）。 主题：仅 approved 标签参与；当前生产 approved=0 / pending=612。"
+    },
+    {
+      "id": "fullScope.scopeUi",
+      "ok": true,
+      "expected": "full",
+      "actual": {
+        "ui": "full",
+        "state": "full"
+      }
+    },
+    {
+      "id": "dynamicOutside.textMatchesOwnCounts",
+      "ok": true,
+      "expected": "热点外 0 条（其中可靠高程 0 条）",
+      "actual": "热点覆盖：46 组热点仅统计有 hotspot_id 的展示记录；本范围热点内 7 条，热点外 0 条（其中可靠高程 0 条）；站点明细覆盖全部展示记录（合计 7）。 主题：仅 approved 标签参与；当前生产 approved=0 / pending=612。"
+    },
+    {
+      "id": "dynamicOutside.differsFromFullBaseline",
+      "ok": true,
+      "expected": "not (217, 197) — I35 不再写死 full 范围常量",
+      "actual": {
+        "outside": 0,
+        "relOutside": 0,
+        "fullBaseline": {
+          "outside": 217,
+          "relOutside": 197
+        }
+      }
+    },
+    {
+      "id": "dynamicOutside.domMatchesCounts",
+      "ok": true,
+      "expected": {
+        "matched": "7",
+        "display": "7",
+        "reliable": "7"
+      },
+      "actual": {
+        "matched": "7",
+        "display": "7",
+        "reliable": "7"
+      }
+    },
+    {
+      "id": "filter.F01.counts",
+      "ok": true,
+      "expected": {
+        "matched_records": 7,
+        "display_records": 7,
+        "reliable_elevation_records": 7,
+        "unreliable_elevation_records": 0,
+        "excluded_not_display": 0,
+        "excluded_no_reliable_elevation": 0,
+        "excluded_out_of_elevation_range": 0,
+        "sites": 4,
+        "hotspot_groups_active": 4,
+        "hotspot_groups_total": 46,
+        "hotspot_total_records": 7,
+        "hotspot_class_counts": {
+          "1": 4,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "reliability_points": {
+          "total": 111,
+          "with_matches": 4,
+          "zero_match": 107,
+          "b_solid": {
+            "total": 68,
+            "with_matches": 4
+          },
+          "c_hollow": {
+            "total": 43,
+            "with_matches": 0
+          },
+          "unlocated_sites": 5
+        }
+      },
+      "actual": {
+        "slim": {
+          "matched_records": 7,
+          "display_records": 7,
+          "reliable_elevation_records": 7,
+          "unreliable_elevation_records": 0,
+          "excluded_not_display": 0,
+          "excluded_no_reliable_elevation": 0,
+          "excluded_out_of_elevation_range": 0,
+          "sites": 4,
+          "hotspot_groups_active": 4,
+          "hotspot_groups_total": 46,
+          "hotspot_total_records": 7,
+          "hotspot_class_counts": {
+            "1": 4,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0
+          },
+          "reliability_points": {
+            "total": 111,
+            "with_matches": 4,
+            "zero_match": 107,
+            "b_solid": {
+              "total": 68,
+              "with_matches": 4
+            },
+            "c_hollow": {
+              "total": 43,
+              "with_matches": 0
+            },
+            "unlocated_sites": 5
+          }
+        },
+        "filter_active": true
+      }
+    },
+    {
+      "id": "filter.F01.dom7_7_7",
+      "ok": true,
+      "expected": [
+        "7",
+        "7",
+        "7"
+      ],
+      "actual": [
+        "7",
+        "7",
+        "7"
+      ]
+    },
+    {
+      "id": "filter.F01.uiState",
+      "ok": true,
+      "expected": {
+        "summaryIncludes": "唐",
+        "active": "已启用"
+      },
+      "actual": {
+        "summary": "datasetScope=central（central · 中路范围）· filters: periods=[唐]",
+        "active": "已启用（同维 OR、跨维 AND，2D/3D 无关）"
+      }
+    },
+    {
+      "id": "filter.clear.restoresBaseline",
+      "ok": true,
+      "expected": {
+        "slim": {
+          "matched_records": 913,
+          "display_records": 890,
+          "reliable_elevation_records": 671,
+          "unreliable_elevation_records": 219,
+          "excluded_not_display": 23,
+          "excluded_no_reliable_elevation": 0,
+          "excluded_out_of_elevation_range": 0,
+          "sites": 63,
+          "hotspot_groups_active": 46,
+          "hotspot_groups_total": 46,
+          "hotspot_total_records": 890,
+          "hotspot_class_counts": {
+            "1": 25,
+            "2": 6,
+            "3": 6,
+            "4": 5,
+            "5": 4
+          },
+          "reliability_points": {
+            "total": 111,
+            "with_matches": 63,
+            "zero_match": 48,
+            "b_solid": {
+              "total": 68,
+              "with_matches": 42
+            },
+            "c_hollow": {
+              "total": 43,
+              "with_matches": 21
+            },
+            "unlocated_sites": 5
+          }
+        },
+        "dom": [
+          "913",
+          "890",
+          "671"
+        ]
+      },
+      "actual": {
+        "slim": {
+          "matched_records": 913,
+          "display_records": 890,
+          "reliable_elevation_records": 671,
+          "unreliable_elevation_records": 219,
+          "excluded_not_display": 23,
+          "excluded_no_reliable_elevation": 0,
+          "excluded_out_of_elevation_range": 0,
+          "sites": 63,
+          "hotspot_groups_active": 46,
+          "hotspot_groups_total": 46,
+          "hotspot_total_records": 890,
+          "hotspot_class_counts": {
+            "1": 25,
+            "2": 6,
+            "3": 6,
+            "4": 5,
+            "5": 4
+          },
+          "reliability_points": {
+            "total": 111,
+            "with_matches": 63,
+            "zero_match": 48,
+            "b_solid": {
+              "total": 68,
+              "with_matches": 42
+            },
+            "c_hollow": {
+              "total": 43,
+              "with_matches": 21
+            },
+            "unlocated_sites": 5
+          }
+        },
+        "dom": [
+          "913",
+          "890",
+          "671"
+        ]
+      }
+    },
+    {
+      "id": "selection.A2429.canonical",
+      "ok": true,
+      "expected": {
+        "source": "source",
+        "valid_source": true,
+        "selected": {
+          "source_id": "TSGW_322517_A2429",
+          "inscription_id": null,
+          "site_id": "G057",
+          "hotspot_id": "HS09"
+        },
+        "matches_scope": true,
+        "matches_filters": true,
+        "displayed": true,
+        "coordinates": {
+          "lon": 117.1109933,
+          "lat": 36.2068066,
+          "source": "site_reference"
+        },
+        "reliability": {
+          "reliability_class": "C_hollow",
+          "symbol": "hollow_ring",
+          "coord_grade": "C",
+          "label": "C 级 · 空心圆（近似/示意定位点）",
+          "coord_quality": "osm_adjacent",
+          "coord_accuracy_m": 50,
+          "proxy_point": true
+        },
+        "hotspot": {
+          "hotspot_id": "HS09",
+          "source": "record",
+          "count": 35,
+          "class": 4,
+          "reliable_elevation_count": 0,
+          "static_count": 35,
+          "static_class": 4,
+          "primary_site_id": "G057",
+          "primary_site_name": "烈士祠",
+          "site_ids": [
+            "G057"
+          ]
+        },
+        "site_matched": {
+          "site_id": "G057",
+          "count": 35,
+          "reliable_elevation_count": 0
+        }
+      },
+      "actual": {
+        "source": "source",
+        "valid_source": true,
+        "selected": {
+          "source_id": "TSGW_322517_A2429",
+          "inscription_id": null,
+          "site_id": "G057",
+          "hotspot_id": "HS09"
+        },
+        "matches_scope": true,
+        "matches_filters": true,
+        "displayed": true,
+        "coordinates": {
+          "lon": 117.1109933,
+          "lat": 36.2068066,
+          "source": "site_reference"
+        },
+        "reliability": {
+          "reliability_class": "C_hollow",
+          "symbol": "hollow_ring",
+          "coord_grade": "C",
+          "label": "C 级 · 空心圆（近似/示意定位点）",
+          "coord_quality": "osm_adjacent",
+          "coord_accuracy_m": 50,
+          "proxy_point": true
+        },
+        "hotspot": {
+          "hotspot_id": "HS09",
+          "source": "record",
+          "count": 35,
+          "class": 4,
+          "reliable_elevation_count": 0,
+          "static_count": 35,
+          "static_class": 4,
+          "primary_site_id": "G057",
+          "primary_site_name": "烈士祠",
+          "site_ids": [
+            "G057"
+          ]
+        },
+        "site_matched": {
+          "site_id": "G057",
+          "count": 35,
+          "reliable_elevation_count": 0
+        }
+      }
+    },
+    {
+      "id": "selection.A2429.dom",
+      "ok": true,
+      "expected": {
+        "lonlat": "经度 117.1109933 · 纬度 36.2068066",
+        "reliability": "C_hollow · 空心圆 · ±50 m",
+        "hotspot": "HS09 当前 35（等级 4）/ 静态 35（等级 4）",
+        "siteMatched": "G057：展示 35 条 / 可靠高程 0 条"
+      },
+      "actual": {
+        "lonlat": "经度 117.1109933 · 纬度 36.2068066",
+        "reliability": "C_hollow · hollow_ring · C 级 · 空心圆（近似/示意定位点）（站点坐标等级 C） · osm_adjacent · ±50 m · 代理点",
+        "hotspot": "HS09（烈士祠）· 当前计数 35 条（等级 4）· 可靠高程 0 · 静态基线 35 条（等级 4）· 来源 record",
+        "siteMatched": "G057：展示 35 条 / 可靠高程 0 条",
+        "sourceId": "TSGW_322517_A2429",
+        "bodySelectedSourceId": "TSGW_322517_A2429"
+      }
+    },
+    {
+      "id": "view3d.terrainEnabled",
+      "ok": true,
+      "expected": {
+        "enabled": true,
+        "viewMode": "3d",
+        "source": "d13b-terrain",
+        "exaggeration": 1.25,
+        "pitch": 60
+      },
+      "actual": {
+        "enabled": true,
+        "viewMode": "3d",
+        "mapTerrain": {
+          "source": "d13b-terrain",
+          "exaggeration": 1.25
+        },
+        "pitch": 60,
+        "bearing": -17,
+        "zoom": 13.1
+      }
+    },
+    {
+      "id": "view3d.tileUrl.localSubpath",
+      "ok": true,
+      "expected": "http://127.0.0.1:58306/public/taishan/assets/terrain/web_terrain_rgb/{z}/{x}/{y}.png",
+      "actual": "http://127.0.0.1:58306/public/taishan/assets/terrain/web_terrain_rgb/{z}/{x}/{y}.png"
+    },
+    {
+      "id": "view3d.tiles.requested200",
+      "ok": true,
+      "expected": {
+        "minTiles": 4,
+        "minDistinct": 4,
+        "allStatus200": true,
+        "pattern": "/public/taishan/assets/terrain/web_terrain_rgb/1[1-4]/x/y.png"
+      },
+      "actual": {
+        "responses": 18,
+        "requests": 18,
+        "distinct": 18,
+        "bad": [],
+        "sample": [
+          {
+            "path": "/public/taishan/assets/terrain/web_terrain_rgb/13/6760/3210.png",
+            "status": 200,
+            "bytes": 119812,
+            "phase": "view3d"
+          },
+          {
+            "path": "/public/taishan/assets/terrain/web_terrain_rgb/13/6761/3210.png",
+            "status": 200,
+            "bytes": 118911,
+            "phase": "view3d"
+          },
+          {
+            "path": "/public/taishan/assets/terrain/web_terrain_rgb/13/6760/3211.png",
+            "status": 200,
+            "bytes": 81799,
+            "phase": "view3d"
+          },
+          {
+            "path": "/public/taishan/assets/terrain/web_terrain_rgb/12/3379/1604.png",
+            "status": 200,
+            "bytes": 11489,
+            "phase": "view3d"
+          }
+        ]
+      }
+    },
+    {
+      "id": "view3d.tiles.bytesMatchDisk",
+      "ok": true,
+      "expected": {
+        "mismatches": 0,
+        "distinct": ">0"
+      },
+      "actual": {
+        "distinct": 18,
+        "mismatches": []
+      }
+    },
+    {
+      "id": "view3d.tiles.noLegacyPackagePath",
+      "ok": true,
+      "expected": {
+        "prefix": "/public/taishan/assets/terrain/web_terrain_rgb/",
+        "legacyRefs": 0
+      },
+      "actual": {
+        "legacy": [],
+        "sample": [
+          "/public/taishan/assets/terrain/web_terrain_rgb/13/6760/3210.png",
+          "/public/taishan/assets/terrain/web_terrain_rgb/13/6761/3210.png",
+          "/public/taishan/assets/terrain/web_terrain_rgb/13/6760/3211.png",
+          "/public/taishan/assets/terrain/web_terrain_rgb/12/3379/1604.png"
+        ]
+      }
+    },
+    {
+      "id": "view3d.counts.invariant",
+      "ok": true,
+      "expected": {
+        "equalIgnoringViewMode": true,
+        "view_mode_before": "2d",
+        "view_mode_after": "3d"
+      },
+      "actual": {
+        "equal": true,
+        "diffs": [],
+        "view_mode_after": "3d"
+      }
+    },
+    {
+      "id": "view3d.selection.invariant",
+      "ok": true,
+      "expected": {
+        "equalIgnoringViewMode": true
+      },
+      "actual": {
+        "equal": true,
+        "diffs": []
+      }
+    },
+    {
+      "id": "view3d.dom.invariant",
+      "ok": true,
+      "expected": {
+        "matched": "913",
+        "display": "890",
+        "reliable": "671",
+        "lonlat": "经度 117.1109933 · 纬度 36.2068066",
+        "hotspot": "HS09（烈士祠）· 当前计数 35 条（等级 4）· 可靠高程 0 · 静态基线 35 条（等级 4）· 来源 record"
+      },
+      "actual": {
+        "matched": "913",
+        "display": "890",
+        "reliable": "671",
+        "lonlat": "经度 117.1109933 · 纬度 36.2068066",
+        "hotspot": "HS09（烈士祠）· 当前计数 35 条（等级 4）· 可靠高程 0 · 静态基线 35 条（等级 4）· 来源 record"
+      }
+    },
+    {
+      "id": "view3d.selectedHaloKept",
+      "ok": true,
+      "expected": [
+        "==",
+        [
+          "get",
+          "site_id"
+        ],
+        "G057"
+      ],
+      "actual": [
+        "==",
+        [
+          "get",
+          "site_id"
+        ],
+        "G057"
+      ]
+    },
+    {
+      "id": "back2d.terrainOff",
+      "ok": true,
+      "expected": {
+        "enabled": false,
+        "mapTerrain": null,
+        "pitch": 0
+      },
+      "actual": {
+        "enabled": false,
+        "mapTerrain": null,
+        "mapGetTerrain": null,
+        "pitch": 0
+      }
+    },
+    {
+      "id": "back2d.counts.invariant",
+      "ok": true,
+      "expected": {
+        "equalIgnoringViewMode": true
+      },
+      "actual": {
+        "equal": true,
+        "view_mode": "2d"
+      }
+    },
+    {
+      "id": "back2d.selection.invariant",
+      "ok": true,
+      "expected": {
+        "equalIgnoringViewMode": true
+      },
+      "actual": {
+        "equal": true
+      }
+    },
+    {
+      "id": "reload.navigationType",
+      "ok": true,
+      "expected": {
+        "type": "reload",
+        "href": "http://127.0.0.1:58306/public/taishan/modules/spatial/layers/integration.html"
+      },
+      "actual": {
+        "type": "reload",
+        "href": "http://127.0.0.1:58306/public/taishan/modules/spatial/layers/integration.html",
+        "domContentLoadedEventEnd": 189,
+        "loadEventEnd": 190
+      }
+    },
+    {
+      "id": "reload.ready",
+      "ok": true,
+      "expected": {
+        "ready": true,
+        "error": null
+      },
+      "actual": {
+        "ready": true,
+        "error": null
+      }
+    },
+    {
+      "id": "reload.layers",
+      "ok": true,
+      "expected": {
+        "moduleLayerCount": 13,
+        "attached": true,
+        "styleName": "host-v1"
+      },
+      "actual": {
+        "moduleLayerCount": 13,
+        "attached": true,
+        "styleName": "host-v1"
+      }
+    },
+    {
+      "id": "reload.counts.deepEqualCanonicalCentral",
+      "ok": true,
+      "expected": "deep-equal scopes.central",
+      "actual": {
+        "matched_records": 913,
+        "display_records": 890,
+        "reliable_elevation_records": 671,
+        "unreliable_elevation_records": 219,
+        "excluded_not_display": 23,
+        "excluded_no_reliable_elevation": 0,
+        "excluded_out_of_elevation_range": 0,
+        "sites": 63,
+        "hotspot_groups_active": 46,
+        "hotspot_groups_total": 46,
+        "hotspot_total_records": 890,
+        "hotspot_class_counts": {
+          "1": 25,
+          "2": 6,
+          "3": 6,
+          "4": 5,
+          "5": 4
+        },
+        "reliability_points": {
+          "total": 111,
+          "with_matches": 63,
+          "zero_match": 48,
+          "b_solid": {
+            "total": 68,
+            "with_matches": 42
+          },
+          "c_hollow": {
+            "total": 43,
+            "with_matches": 21
+          },
+          "unlocated_sites": 5
+        }
+      }
+    },
+    {
+      "id": "reload.counts.dom913_890_671",
+      "ok": true,
+      "expected": [
+        "913",
+        "890",
+        "671"
+      ],
+      "actual": [
+        "913",
+        "890",
+        "671"
+      ]
+    },
+    {
+      "id": "reload.selection.reset",
+      "ok": true,
+      "expected": {
+        "source": "none",
+        "selected": {
+          "source_id": null,
+          "site_id": null,
+          "hotspot_id": null
+        }
+      },
+      "actual": {
+        "source": "none",
+        "selected": {
+          "source_id": null,
+          "inscription_id": null,
+          "site_id": null,
+          "hotspot_id": null
+        }
+      }
+    },
+    {
+      "id": "reload.sharedStateDefaults",
+      "ok": true,
+      "expected": {
+        "datasetScope": "central",
+        "viewMode": "2d"
+      },
+      "actual": {
+        "datasetScope": "central",
+        "viewMode": "2d"
+      }
+    },
+    {
+      "id": "reload.legendCounts",
+      "ok": true,
+      "expected": {
+        "elevation": 9,
+        "slope": 8,
+        "contours": 2,
+        "hotspots": 5,
+        "viewshed": 3,
+        "reliability": 2
+      },
+      "actual": {
+        "elevation": 9,
+        "slope": 8,
+        "contours": 2,
+        "hotspots": 5,
+        "viewshed": 3,
+        "reliability": 2
+      }
+    },
+    {
+      "id": "reload.rendered",
+      "ok": true,
+      "expected": ">0",
+      "actual": {
+        "contours_index": 78,
+        "contours_intermediate": 242,
+        "hotspots": 42,
+        "reliability": 99
+      }
+    },
+    {
+      "id": "reload.attribution.attribution.manifestValues",
+      "ok": true,
+      "expected": {
+        "includes": "© ESA / Airbus — Copernicus DEM GLO-30; © OpenStreetMap contributors (ODbL); D10-B spatial tables (member B)",
+        "mapLibre": "MapLibre GL JS 5.24.2（BSD-3-Clause，…vendor/maplibre-gl.LICENSE.txt）"
+      },
+      "actual": "© ESA / Airbus — Copernicus DEM GLO-30; © OpenStreetMap contributors (ODbL); D10-B spatial tables (member B)；MapLibre GL JS 5.24.2（BSD-3-Clause，许可随 vendor/maplibre-gl.LICENSE.txt）。"
+    },
+    {
+      "id": "reload.attribution.license.manifestValues",
+      "ok": true,
+      "expected": "Copernicus DEM free licence (ESA/Airbus), attribution required; ODbL for OpenStreetMap-derived reference coordinates。",
+      "actual": "Copernicus DEM free licence (ESA/Airbus), attribution required; ODbL for OpenStreetMap-derived reference coordinates。"
+    },
+    {
+      "id": "reload.disclaimer",
+      "ok": true,
+      "expected": [
+        "理论分析",
+        "不含植被/建筑遮挡",
+        "仅作地形通视理论示意",
+        "不替代现场勘测",
+        "不构成真实观景保证"
+      ],
+      "actual": {
+        "理论分析": true,
+        "不含植被/建筑遮挡": true,
+        "仅作地形通视理论示意": true,
+        "不替代现场勘测": true,
+        "不构成真实观景保证": true
+      }
+    },
+    {
+      "id": "reload.requestsServed",
+      "ok": true,
+      "expected": {
+        "minResponses": 10,
+        "allOk": true
+      },
+      "actual": {
+        "responses": 86,
+        "nonOk": [],
+        "sample": [
+          "/public/taishan/modules/spatial/layers/integration.html",
+          "/public/taishan/modules/spatial/layers/vendor/maplibre-gl.css",
+          "/public/taishan/modules/spatial/layers/vendor/maplibre-gl.js",
+          "/public/taishan/modules/spatial/crossfilter/index.js",
+          "/public/taishan/modules/spatial/layers/index.js",
+          "/public/taishan/data/spatial/crossfilter/spatial_model.json"
+        ]
+      }
+    },
+    {
+      "id": "browser.noConsoleErrors",
+      "ok": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "browser.noPageErrors",
+      "ok": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "browser.noNonAbortRequestFailures",
+      "ok": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "browser.noNonOkResponses",
+      "ok": true,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "id": "browser.allRequestsUnderPrefix",
+      "ok": true,
+      "expected": {
+        "requestCount": ">0",
+        "external": 0,
+        "prefix": "/public/taishan/"
+      },
+      "actual": {
+        "requestCount": 223,
+        "external": [],
+        "nonPrefixed": []
+      }
+    },
+    {
+      "id": "browser.noLegacyOrAbsPathRefs",
+      "ok": true,
+      "expected": {
+        "legacyPackageRefs": 0
+      },
+      "actual": []
+    },
+    {
+      "id": "browser.faviconHandled",
+      "ok": true,
+      "expected": "favicon requests allowed (204)",
+      "actual": 0
+    },
+    {
+      "id": "server.onlyPrefixReadOnly200",
+      "ok": true,
+      "expected": {
+        "outsidePrefix": 0,
+        "traversalRejected": 0,
+        "notFound": 0
+      },
+      "actual": {
+        "outsidePrefix": 0,
+        "traversalRejected": 0,
+        "notFound": 0
+      }
+    },
+    {
+      "id": "server.terrainServedUnderPrefix",
+      "ok": true,
+      "expected": {
+        "terrainServed200": ">0",
+        "prefix": "/public/taishan/assets/terrain/web_terrain_rgb/"
+      },
+      "actual": {
+        "terrainServed200": 18,
+        "bytes": 900298,
+        "sample": [
+          "/public/taishan/assets/terrain/web_terrain_rgb/13/6760/3210.png",
+          "/public/taishan/assets/terrain/web_terrain_rgb/13/6761/3210.png",
+          "/public/taishan/assets/terrain/web_terrain_rgb/13/6760/3211.png",
+          "/public/taishan/assets/terrain/web_terrain_rgb/13/6759/3210.png"
+        ]
+      }
+    }
+  ],
+  "failures": [],
+  "server": {
+    "requests": 223,
+    "served200": 223,
+    "bytes200": 8604332,
+    "statusCodes": {
+      "200": 223
+    },
+    "byCategory": {
+      "page": 2,
+      "modules": 8,
+      "data": 195,
+      "assets_terrain_rgb": 18,
+      "assets_other": 0,
+      "other": 0
+    },
+    "faviconRequests": 0,
+    "outsidePrefix": 0,
+    "traversalRejected": 0,
+    "notFound": 0,
+    "terrainTilesServed200": 18,
+    "terrainBytesServed200": 900298,
+    "errors": []
+  },
+  "browser": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "requestCount": 223,
+    "responseCount": 223,
+    "failedRequestsTotal": 0,
+    "abortedRequests": 0,
+    "failedNonAbort": [],
+    "nonOkResponses": [],
+    "externalRequests": [],
+    "allRequestsUnderPrefix": true,
+    "legacyRefs": [],
+    "terrainRequestsByPhase": {
+      "view3d": 18
+    },
+    "terrainTilesByPhase": {
+      "view3d": 18
+    },
+    "distinctPathsSample": [
+      "/public/taishan/modules/spatial/layers/integration.html",
+      "/public/taishan/modules/spatial/layers/vendor/maplibre-gl.css",
+      "/public/taishan/modules/spatial/layers/vendor/maplibre-gl.js",
+      "/public/taishan/modules/spatial/layers/index.js",
+      "/public/taishan/modules/spatial/crossfilter/index.js",
+      "/public/taishan/data/spatial/layers/manifest.json",
+      "/public/taishan/data/spatial/crossfilter/spatial_model.json",
+      "/public/taishan/data/spatial/layers/contours.geojson",
+      "/public/taishan/data/spatial/layers/hotspots.geojson",
+      "/public/taishan/data/spatial/layers/hotspot_summary.json",
+      "/public/taishan/data/spatial/layers/location_reliability.geojson",
+      "/public/taishan/data/spatial/layers/elevation/14/13521/6420.png",
+      "/public/taishan/data/spatial/layers/elevation/14/13521/6421.png",
+      "/public/taishan/data/spatial/layers/elevation/14/13522/6420.png",
+      "/public/taishan/data/spatial/layers/elevation/14/13520/6420.png",
+      "/public/taishan/data/spatial/layers/elevation/14/13521/6419.png",
+      "/public/taishan/data/spatial/layers/elevation/14/13522/6421.png",
+      "/public/taishan/data/spatial/layers/elevation/14/13520/6421.png",
+      "/public/taishan/data/spatial/layers/elevation/14/13522/6419.png",
+      "/public/taishan/data/spatial/layers/elevation/14/13520/6419.png",
+      "/public/taishan/data/spatial/layers/elevation/14/13521/6422.png",
+      "/public/taishan/data/spatial/layers/elevation/14/13523/6420.png",
+      "/public/taishan/data/spatial/layers/elevation/14/13519/6420.png",
+      "/public/taishan/data/spatial/layers/elevation/14/13521/6418.png"
+    ],
+    "reloadPhaseRequests": 223
+  },
+  "stages": {
+    "boot": {
+      "ready": true,
+      "error": null,
+      "hasMap": true
+    },
+    "baseline": {
+      "counts": {
+        "matched_records": 913,
+        "display_records": 890,
+        "reliable_elevation_records": 671,
+        "unreliable_elevation_records": 219,
+        "excluded_not_display": 23,
+        "excluded_no_reliable_elevation": 0,
+        "excluded_out_of_elevation_range": 0,
+        "sites": 63,
+        "hotspot_groups_active": 46,
+        "hotspot_groups_total": 46,
+        "hotspot_total_records": 890,
+        "hotspot_class_counts": {
+          "1": 25,
+          "2": 6,
+          "3": 6,
+          "4": 5,
+          "5": 4
+        },
+        "reliability_points": {
+          "total": 111,
+          "with_matches": 63,
+          "zero_match": 48,
+          "b_solid": {
+            "total": 68,
+            "with_matches": 42
+          },
+          "c_hollow": {
+            "total": 43,
+            "with_matches": 21
+          },
+          "unlocated_sites": 5
+        }
+      },
+      "dom": {
+        "matched": "913",
+        "display": "890",
+        "reliable": "671",
+        "sites": "63",
+        "hotspotTotal": "890",
+        "hotspotActive": "46 / 46"
+      },
+      "legendCounts": {
+        "elevation": 9,
+        "slope": 8,
+        "contours": 2,
+        "hotspots": 5,
+        "viewshed": 3,
+        "reliability": 2
+      },
+      "rendered": {
+        "contours_index": 78,
+        "contours_intermediate": 242,
+        "hotspots": 42,
+        "reliability": 99
+      },
+      "terrain": {
+        "enabled": false,
+        "mapTerrain": null,
+        "sourcePresent": true,
+        "sourceId": "d13b-terrain",
+        "exaggeration": 1.25,
+        "tileUrl": "http://127.0.0.1:58306/public/taishan/assets/terrain/web_terrain_rgb/{z}/{x}/{y}.png",
+        "pitch": 0,
+        "bearing": 0,
+        "lastTerrainLoadMs": null,
+        "pendingMeasure": false,
+        "capabilityLevel": "ok"
+      },
+      "capability": {
+        "version": "1.0.0-d13",
+        "level": "ok",
+        "supported": true,
+        "recommend2d": false,
+        "force2d": false,
+        "message": "",
+        "advice": "当前设备可正常加载 3D 地形。",
+        "reasons": [],
+        "signals": {
+          "webgl": true,
+          "deviceMemory": 16,
+          "hardwareConcurrency": 16,
+          "isMobile": false,
+          "saveData": false,
+          "terrainLoadMs": null,
+          "fps": null
+        }
+      },
+      "banner": {
+        "visible": false,
+        "level": "",
+        "text": "",
+        "dismissed": false,
+        "dismissedBy": null
+      },
+      "sharedState": {
+        "datasetScope": "central",
+        "filters": {
+          "search": "",
+          "periods": [],
+          "yearRange": null,
+          "scripts": [],
+          "objectTypes": [],
+          "contentTypes": [],
+          "regions": [],
+          "themes": [],
+          "coordGrades": [],
+          "elevationRange": null
+        },
+        "selectedSourceId": null,
+        "selectedInscriptionId": null,
+        "selectedSiteId": null,
+        "selectedHotspotId": null,
+        "viewMode": "2d"
+      },
+      "moduleVersion": "1.2.0-d13",
+      "crossfilterVersion": "1.0.0-d13",
+      "modelVersion": "B_D13_spatial_model_v1.0",
+      "model": {
+        "records": 1214,
+        "sites": 116,
+        "hotspots": 46
+      }
+    },
+    "screenshots": {
+      "overview": {
+        "file": "screenshots/B_D14_01_overview.png",
+        "ok": true
+      },
+      "attribution": {
+        "file": "screenshots/B_D14_02_attribution.png",
+        "ok": true
+      },
+      "fullDynamicOutside": {
+        "file": "screenshots/B_D14_03_full_dynamic_outside.png",
+        "ok": true
+      },
+      "filterTang": {
+        "file": "screenshots/B_D14_04_filter_tang.png",
+        "ok": true
+      },
+      "terrain3d": {
+        "file": "screenshots/B_D14_05_3d_terrain.png",
+        "ok": true
+      },
+      "reloaded": {
+        "file": "screenshots/B_D14_06_reloaded.png",
+        "ok": true
+      }
+    },
+    "attribution": {
+      "attrVis": {
+        "card": {
+          "x": 14,
+          "y": 3873,
+          "w": 411,
+          "h": 103,
+          "display": "block",
+          "visibility": "visible"
+        },
+        "note": {
+          "w": 389,
+          "h": 49
+        },
+        "license": {
+          "w": 389,
+          "h": 33
+        },
+        "attrControls": 0,
+        "mapAttributionControl": false
+      },
+      "disclaimerFound": {
+        "理论分析": true,
+        "不含植被/建筑遮挡": true,
+        "仅作地形通视理论示意": true,
+        "不替代现场勘测": true,
+        "不构成真实观景保证": true
+      }
+    },
+    "fullScope": {
+      "counts": {
+        "matched_records": 1214,
+        "display_records": 1167,
+        "reliable_elevation_records": 882,
+        "unreliable_elevation_records": 285,
+        "excluded_not_display": 47,
+        "excluded_no_reliable_elevation": 0,
+        "excluded_out_of_elevation_range": 0,
+        "sites": 103,
+        "hotspot_groups_active": 46,
+        "hotspot_groups_total": 46,
+        "hotspot_total_records": 950,
+        "hotspot_class_counts": {
+          "1": 24,
+          "2": 5,
+          "3": 8,
+          "4": 5,
+          "5": 4
+        },
+        "reliability_points": {
+          "total": 111,
+          "with_matches": 103,
+          "zero_match": 8,
+          "b_solid": {
+            "total": 68,
+            "with_matches": 62
+          },
+          "c_hollow": {
+            "total": 43,
+            "with_matches": 41
+          },
+          "unlocated_sites": 5
+        }
+      },
+      "outside": {
+        "outside": 217,
+        "relOutside": 197
+      },
+      "domOutsideText": "热点外 217 条（其中可靠高程 197 条）"
+    },
+    "fullTangDynamic": {
+      "counts": {
+        "matched_records": 7,
+        "display_records": 7,
+        "reliable_elevation_records": 7,
+        "unreliable_elevation_records": 0,
+        "excluded_not_display": 0,
+        "excluded_no_reliable_elevation": 0,
+        "excluded_out_of_elevation_range": 0,
+        "sites": 4,
+        "hotspot_groups_active": 4,
+        "hotspot_groups_total": 46,
+        "hotspot_total_records": 7,
+        "hotspot_class_counts": {
+          "1": 4,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "reliability_points": {
+          "total": 111,
+          "with_matches": 4,
+          "zero_match": 107,
+          "b_solid": {
+            "total": 68,
+            "with_matches": 4
+          },
+          "c_hollow": {
+            "total": 43,
+            "with_matches": 0
+          },
+          "unlocated_sites": 5
+        }
+      },
+      "outside": {
+        "outside": 0,
+        "relOutside": 0
+      },
+      "domOutsideText": "热点外 0 条（其中可靠高程 0 条）"
+    },
+    "filterF01": {
+      "counts": {
+        "matched_records": 7,
+        "display_records": 7,
+        "reliable_elevation_records": 7,
+        "unreliable_elevation_records": 0,
+        "excluded_not_display": 0,
+        "excluded_no_reliable_elevation": 0,
+        "excluded_out_of_elevation_range": 0,
+        "sites": 4,
+        "hotspot_groups_active": 4,
+        "hotspot_groups_total": 46,
+        "hotspot_total_records": 7,
+        "hotspot_class_counts": {
+          "1": 4,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0
+        },
+        "reliability_points": {
+          "total": 111,
+          "with_matches": 4,
+          "zero_match": 107,
+          "b_solid": {
+            "total": 68,
+            "with_matches": 4
+          },
+          "c_hollow": {
+            "total": 43,
+            "with_matches": 0
+          },
+          "unlocated_sites": 5
+        }
+      },
+      "dom": {
+        "matched": "7",
+        "display": "7",
+        "reliable": "7"
+      },
+      "filterSummary": "datasetScope=central（central · 中路范围）· filters: periods=[唐]",
+      "filterActive": "已启用（同维 OR、跨维 AND，2D/3D 无关）"
+    },
+    "selectionA2429": {
+      "selection": {
+        "source": "source",
+        "valid_source": true,
+        "selected": {
+          "source_id": "TSGW_322517_A2429",
+          "inscription_id": null,
+          "site_id": "G057",
+          "hotspot_id": "HS09"
+        },
+        "matches_scope": true,
+        "matches_filters": true,
+        "displayed": true,
+        "coordinates": {
+          "lon": 117.1109933,
+          "lat": 36.2068066,
+          "source": "site_reference"
+        },
+        "reliability": {
+          "reliability_class": "C_hollow",
+          "symbol": "hollow_ring",
+          "coord_grade": "C",
+          "label": "C 级 · 空心圆（近似/示意定位点）",
+          "coord_quality": "osm_adjacent",
+          "coord_accuracy_m": 50,
+          "proxy_point": true
+        },
+        "hotspot": {
+          "hotspot_id": "HS09",
+          "source": "record",
+          "count": 35,
+          "class": 4,
+          "reliable_elevation_count": 0,
+          "static_count": 35,
+          "static_class": 4,
+          "primary_site_id": "G057",
+          "primary_site_name": "烈士祠",
+          "site_ids": [
+            "G057"
+          ]
+        },
+        "site_matched": {
+          "site_id": "G057",
+          "count": 35,
+          "reliable_elevation_count": 0
+        }
+      },
+      "dom": {
+        "selSourceKind": "source",
+        "selSourceId": "TSGW_322517_A2429",
+        "selName": "冯玉祥、赵望云诗画碑四十八首",
+        "selLonLat": "经度 117.1109933 · 纬度 36.2068066",
+        "selReliability": "C_hollow · hollow_ring · C 级 · 空心圆（近似/示意定位点）（站点坐标等级 C） · osm_adjacent · ±50 m · 代理点",
+        "selCoordGrade": "C（coord_available=true，proxy=true）",
+        "selHotspot": "HS09（烈士祠）· 当前计数 35 条（等级 4）· 可靠高程 0 · 静态基线 35 条（等级 4）· 来源 record",
+        "selSiteMatched": "G057：展示 35 条 / 可靠高程 0 条",
+        "selFlags": "在范围内 true · 匹配筛选 true · 地图展示 true"
+      }
+    },
+    "view3d": {
+      "before": {
+        "counts": {
+          "matched_records": 913,
+          "display_records": 890,
+          "reliable_elevation_records": 671,
+          "unreliable_elevation_records": 219,
+          "excluded_not_display": 23,
+          "excluded_no_reliable_elevation": 0,
+          "excluded_out_of_elevation_range": 0,
+          "sites": 63,
+          "hotspot_groups_active": 46,
+          "hotspot_groups_total": 46,
+          "hotspot_total_records": 890,
+          "hotspot_class_counts": {
+            "1": 25,
+            "2": 6,
+            "3": 6,
+            "4": 5,
+            "5": 4
+          },
+          "reliability_points": {
+            "total": 111,
+            "with_matches": 63,
+            "zero_match": 48,
+            "b_solid": {
+              "total": 68,
+              "with_matches": 42
+            },
+            "c_hollow": {
+              "total": 43,
+              "with_matches": 21
+            },
+            "unlocated_sites": 5
+          }
+        },
+        "selection": {
+          "source": "source",
+          "valid_source": true,
+          "selected": {
+            "source_id": "TSGW_322517_A2429",
+            "inscription_id": null,
+            "site_id": "G057",
+            "hotspot_id": "HS09"
+          },
+          "matches_scope": true,
+          "matches_filters": true,
+          "displayed": true,
+          "coordinates": {
+            "lon": 117.1109933,
+            "lat": 36.2068066,
+            "source": "site_reference"
+          },
+          "reliability": {
+            "reliability_class": "C_hollow",
+            "symbol": "hollow_ring",
+            "coord_grade": "C",
+            "label": "C 级 · 空心圆（近似/示意定位点）",
+            "coord_quality": "osm_adjacent",
+            "coord_accuracy_m": 50,
+            "proxy_point": true
+          },
+          "hotspot": {
+            "hotspot_id": "HS09",
+            "source": "record",
+            "count": 35,
+            "class": 4,
+            "reliable_elevation_count": 0,
+            "static_count": 35,
+            "static_class": 4,
+            "primary_site_id": "G057",
+            "primary_site_name": "烈士祠",
+            "site_ids": [
+              "G057"
+            ]
+          },
+          "site_matched": {
+            "site_id": "G057",
+            "count": 35,
+            "reliable_elevation_count": 0
+          }
+        }
+      },
+      "after": {
+        "counts": {
+          "matched_records": 913,
+          "display_records": 890,
+          "reliable_elevation_records": 671,
+          "unreliable_elevation_records": 219,
+          "excluded_not_display": 23,
+          "excluded_no_reliable_elevation": 0,
+          "excluded_out_of_elevation_range": 0,
+          "sites": 63,
+          "hotspot_groups_active": 46,
+          "hotspot_groups_total": 46,
+          "hotspot_total_records": 890,
+          "hotspot_class_counts": {
+            "1": 25,
+            "2": 6,
+            "3": 6,
+            "4": 5,
+            "5": 4
+          },
+          "reliability_points": {
+            "total": 111,
+            "with_matches": 63,
+            "zero_match": 48,
+            "b_solid": {
+              "total": 68,
+              "with_matches": 42
+            },
+            "c_hollow": {
+              "total": 43,
+              "with_matches": 21
+            },
+            "unlocated_sites": 5
+          }
+        },
+        "selection": {
+          "source": "source",
+          "valid_source": true,
+          "selected": {
+            "source_id": "TSGW_322517_A2429",
+            "inscription_id": null,
+            "site_id": "G057",
+            "hotspot_id": "HS09"
+          },
+          "matches_scope": true,
+          "matches_filters": true,
+          "displayed": true,
+          "coordinates": {
+            "lon": 117.1109933,
+            "lat": 36.2068066,
+            "source": "site_reference"
+          },
+          "reliability": {
+            "reliability_class": "C_hollow",
+            "symbol": "hollow_ring",
+            "coord_grade": "C",
+            "label": "C 级 · 空心圆（近似/示意定位点）",
+            "coord_quality": "osm_adjacent",
+            "coord_accuracy_m": 50,
+            "proxy_point": true
+          },
+          "hotspot": {
+            "hotspot_id": "HS09",
+            "source": "record",
+            "count": 35,
+            "class": 4,
+            "reliable_elevation_count": 0,
+            "static_count": 35,
+            "static_class": 4,
+            "primary_site_id": "G057",
+            "primary_site_name": "烈士祠",
+            "site_ids": [
+              "G057"
+            ]
+          },
+          "site_matched": {
+            "site_id": "G057",
+            "count": 35,
+            "reliable_elevation_count": 0
+          }
+        },
+        "terrain": {
+          "enabled": true,
+          "mapTerrain": {
+            "source": "d13b-terrain",
+            "exaggeration": 1.25
+          },
+          "sourcePresent": true,
+          "sourceId": "d13b-terrain",
+          "exaggeration": 1.25,
+          "tileUrl": "http://127.0.0.1:58306/public/taishan/assets/terrain/web_terrain_rgb/{z}/{x}/{y}.png",
+          "pitch": 60,
+          "bearing": -17,
+          "lastTerrainLoadMs": 2698,
+          "pendingMeasure": false,
+          "capabilityLevel": "ok"
+        },
+        "capability": {
+          "version": "1.0.0-d13",
+          "level": "ok",
+          "supported": true,
+          "recommend2d": false,
+          "force2d": false,
+          "message": "",
+          "advice": "当前设备可正常加载 3D 地形。",
+          "reasons": [],
+          "signals": {
+            "webgl": true,
+            "deviceMemory": 16,
+            "hardwareConcurrency": 16,
+            "isMobile": false,
+            "saveData": false,
+            "terrainLoadMs": 2698,
+            "fps": null
+          }
+        },
+        "banner": {
+          "visible": false,
+          "level": ""
+        }
+      },
+      "map": {
+        "pitch": 60,
+        "bearing": -17,
+        "zoom": 13.1,
+        "terrain": {
+          "source": "d13b-terrain",
+          "exaggeration": 1.25
+        },
+        "haloFilter": [
+          "==",
+          [
+            "get",
+            "site_id"
+          ],
+          "G057"
+        ],
+        "mapSize": [
+          1000,
+          900
+        ],
+        "terrainStatus": {
+          "enabled": true,
+          "mapTerrain": {
+            "source": "d13b-terrain",
+            "exaggeration": 1.25
+          },
+          "sourcePresent": true,
+          "sourceId": "d13b-terrain",
+          "exaggeration": 1.25,
+          "tileUrl": "http://127.0.0.1:58306/public/taishan/assets/terrain/web_terrain_rgb/{z}/{x}/{y}.png",
+          "pitch": 60,
+          "bearing": -17,
+          "lastTerrainLoadMs": 2698,
+          "pendingMeasure": false,
+          "capabilityLevel": "ok"
+        }
+      },
+      "tiles": {
+        "responses": 18,
+        "requests": 18,
+        "distinct": 18,
+        "all200": true,
+        "bytes": 900298,
+        "sample": [
+          "/public/taishan/assets/terrain/web_terrain_rgb/13/6760/3210.png",
+          "/public/taishan/assets/terrain/web_terrain_rgb/13/6761/3210.png",
+          "/public/taishan/assets/terrain/web_terrain_rgb/13/6760/3211.png",
+          "/public/taishan/assets/terrain/web_terrain_rgb/12/3379/1604.png",
+          "/public/taishan/assets/terrain/web_terrain_rgb/12/3380/1604.png",
+          "/public/taishan/assets/terrain/web_terrain_rgb/13/6759/3210.png"
+        ]
+      }
+    },
+    "back2d": {
+      "counts": {
+        "matched_records": 913,
+        "display_records": 890,
+        "reliable_elevation_records": 671,
+        "unreliable_elevation_records": 219,
+        "excluded_not_display": 23,
+        "excluded_no_reliable_elevation": 0,
+        "excluded_out_of_elevation_range": 0,
+        "sites": 63,
+        "hotspot_groups_active": 46,
+        "hotspot_groups_total": 46,
+        "hotspot_total_records": 890,
+        "hotspot_class_counts": {
+          "1": 25,
+          "2": 6,
+          "3": 6,
+          "4": 5,
+          "5": 4
+        },
+        "reliability_points": {
+          "total": 111,
+          "with_matches": 63,
+          "zero_match": 48,
+          "b_solid": {
+            "total": 68,
+            "with_matches": 42
+          },
+          "c_hollow": {
+            "total": 43,
+            "with_matches": 21
+          },
+          "unlocated_sites": 5
+        }
+      },
+      "selection": {
+        "source": "source",
+        "valid_source": true,
+        "selected": {
+          "source_id": "TSGW_322517_A2429",
+          "inscription_id": null,
+          "site_id": "G057",
+          "hotspot_id": "HS09"
+        },
+        "matches_scope": true,
+        "matches_filters": true,
+        "displayed": true,
+        "coordinates": {
+          "lon": 117.1109933,
+          "lat": 36.2068066,
+          "source": "site_reference"
+        },
+        "reliability": {
+          "reliability_class": "C_hollow",
+          "symbol": "hollow_ring",
+          "coord_grade": "C",
+          "label": "C 级 · 空心圆（近似/示意定位点）",
+          "coord_quality": "osm_adjacent",
+          "coord_accuracy_m": 50,
+          "proxy_point": true
+        },
+        "hotspot": {
+          "hotspot_id": "HS09",
+          "source": "record",
+          "count": 35,
+          "class": 4,
+          "reliable_elevation_count": 0,
+          "static_count": 35,
+          "static_class": 4,
+          "primary_site_id": "G057",
+          "primary_site_name": "烈士祠",
+          "site_ids": [
+            "G057"
+          ]
+        },
+        "site_matched": {
+          "site_id": "G057",
+          "count": 35,
+          "reliable_elevation_count": 0
+        }
+      },
+      "terrain": {
+        "enabled": false,
+        "mapTerrain": null,
+        "sourcePresent": true,
+        "sourceId": "d13b-terrain",
+        "exaggeration": 1.25,
+        "tileUrl": "http://127.0.0.1:58306/public/taishan/assets/terrain/web_terrain_rgb/{z}/{x}/{y}.png",
+        "pitch": 0,
+        "bearing": 0,
+        "lastTerrainLoadMs": 2698,
+        "pendingMeasure": false,
+        "capabilityLevel": "ok"
+      },
+      "map": {
+        "pitch": 0,
+        "terrain": null,
+        "zoom": 13.1
+      }
+    },
+    "reload": {
+      "navigation": {
+        "type": "reload",
+        "href": "http://127.0.0.1:58306/public/taishan/modules/spatial/layers/integration.html",
+        "domContentLoadedEventEnd": 189,
+        "loadEventEnd": 190
+      },
+      "counts": {
+        "matched_records": 913,
+        "display_records": 890,
+        "reliable_elevation_records": 671,
+        "unreliable_elevation_records": 219,
+        "excluded_not_display": 23,
+        "excluded_no_reliable_elevation": 0,
+        "excluded_out_of_elevation_range": 0,
+        "sites": 63,
+        "hotspot_groups_active": 46,
+        "hotspot_groups_total": 46,
+        "hotspot_total_records": 890,
+        "hotspot_class_counts": {
+          "1": 25,
+          "2": 6,
+          "3": 6,
+          "4": 5,
+          "5": 4
+        },
+        "reliability_points": {
+          "total": 111,
+          "with_matches": 63,
+          "zero_match": 48,
+          "b_solid": {
+            "total": 68,
+            "with_matches": 42
+          },
+          "c_hollow": {
+            "total": 43,
+            "with_matches": 21
+          },
+          "unlocated_sites": 5
+        }
+      },
+      "dom": {
+        "matched": "913",
+        "display": "890",
+        "reliable": "671"
+      },
+      "selection": {
+        "source": "none",
+        "selected": {
+          "source_id": null,
+          "inscription_id": null,
+          "site_id": null,
+          "hotspot_id": null
+        }
+      },
+      "moduleLayerCount": 13,
+      "attached": true,
+      "legendCounts": {
+        "elevation": 9,
+        "slope": 8,
+        "contours": 2,
+        "hotspots": 5,
+        "viewshed": 3,
+        "reliability": 2
+      },
+      "responses": 86
+    }
+  },
+  "screenshots": [
+    "screenshots/B_D14_01_overview.png",
+    "screenshots/B_D14_02_attribution.png",
+    "screenshots/B_D14_03_full_dynamic_outside.png",
+    "screenshots/B_D14_04_filter_tang.png",
+    "screenshots/B_D14_05_3d_terrain.png",
+    "screenshots/B_D14_06_reloaded.png"
+  ],
+  "limitations": [
+    "本验证用本机 node:http 静态服务器在 /public/taishan/ 子路径重放部署，等价于同源静态托管；真实公网域名/HTTPS/CDN 的远程可达性需联网后用 check_d14_deploy.py --base-url 复验（当前离线环境 SKIP）。",
+    "headless Chrome 使用 SwiftShader 软件 WebGL，地形加载耗时偏长（可能触发“性能偏弱/建议 2D”提示条）；提示条不改变计数与选中对象，3D 地形瓦片仍全部 200。",
+    "本页是 B 端集成/自检页（modules/spatial/layers/integration.html），不等同于 C 端主网页；C 端主网页重载需在 C 仓库按 docs/B_README.md 接入后由其自测。",
+    "筛选仅驱动了 F01（朝代=唐）与 full 范围 + 朝代=唐 两组代表用例；全量 22 组筛选用例与选择用例的逐条一致性见 tests/B_D14_crossfilter.csv（1690/1690 PASS）。"
+  ]
+}
