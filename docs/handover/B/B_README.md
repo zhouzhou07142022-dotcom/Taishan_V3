@@ -16,7 +16,7 @@
 | `evidence/` | D12–D14 证据 JSON 与终端日志（`B_D14_crossfilter.*`、`B_D14_deploy_check.*`、`B_D14_module_test_terminal.txt`、`B_D14_reload_check.*`、`B_D14_theme_bridge_rerun.*`、`B_D14_g013_verification.json`）与 36 张截图（D14 为 `B_D14_01…07_*.png`，含 `B_D14_05_filter_theme_t01.png`） |
 | `resources/B_SHA256SUMS.txt` | 全包 794 个文件的 SHA-256 清单（不含自身） |
 
-包统计：795 个文件、55,107,791 B；公开部署目录 `data/`、`assets/`、`modules/` 共 688 个文件、13,801,480 B（其中 648 张 PNG 瓦片）。
+包统计：795 个文件、55,110,761 B；公开部署目录 `data/`、`assets/`、`modules/` 共 688 个文件、13,801,480 B（其中 648 张 PNG 瓦片）。
 
 与 D13_B 的差异：新增 130 个文件、删除 0 个；共同文件 665 个中仅 13 个变更（FRZ-06 允许：integration.html、README.md、package.json 与 D14 RC2 重生成的空间模型、计数快照、主题输入、crossfilter 常量、复算脚本/测试/交叉筛选证据，共 13 个文件）。
 
@@ -81,7 +81,7 @@ python -m http.server 8080 --bind 127.0.0.1
 7. 3D 地形：`applyViewMode('3d')` 或 `map.setTerrain`（source=`d13b-terrain`）；默认瓦片来自包内 `assets/terrain/web_terrain_rgb/`，无需 `terrainBase`；如迁移地形目录再传 `terrainBase`。宿主 `map.setStyle` 切换底图后模块自动重挂（≥1.2.0-d13），无需手工重注册。
 8. 文案与署名：保留「许可与署名」卡片（读取 manifest.attribution / license）与可视域免责声明 5 关键词（理论分析、不含植被/建筑遮挡、仅作地形通视理论示意、不替代现场勘测、不构成真实观景保证）；图例注明热点为“相同参照坐标合并的展示分级”、可靠性为“坐标为站点参照点，不是碑刻单体实测坐标；B 级实心=可靠定位点（68 个），C 级空心=近似/示意定位（43 个，含代理点）；空坐标 5 站（含 G013 候选）不落图”、等高线“z11–z12 仅 100 m 计曲线，z13 起 25 m 首曲线”、可视域“未分析区域不渲染”、主题“仅收录 review_status=approved 标签（approved 1,047 / 772 目录，pending 98、rejected 2 不参与）”，并区分展示全集与可靠高程子集。
 
-自检与回传：接入后把 `integration.html` 按同一部署前缀放置并比对 §3.2 的 8 项观测；在 C 主网页重复 §3.2 的初始/reload/3D 三项，回传真实页面截图与失败记录给 B 归档（I28、XC-01）；公开上线后把 URL 提供给 B 运行 `check_d14_deploy.py --base-url` 复检（GATE-03、XC-02）。
+自检与回传：接入后把 `integration.html` 按同一部署前缀放置并比对 §3.2 的 9 项观测；在 C 主网页重复 §3.2 的初始/reload/3D 三项，回传真实页面截图与失败记录给 B 归档（I28、XC-01）；公开上线后把 URL 提供给 B 运行 `check_d14_deploy.py --base-url` 复检（GATE-03、XC-02）。
 
 ## 5 必须保留的署名与许可
 
@@ -109,7 +109,7 @@ python -m http.server 8080 --bind 127.0.0.1
 | 瓦片 | 8 套 × 81 = 648 张 256×256 RGBA PNG（z11–z14：4/9/20/48）；图层 567 + 地形 81；瓦片合计 4,704,817 B |
 | 冻结版本 | 图层清单 `B_D12_layers_v1.1`；地形清单 `B_D10_terrain_v1.0`；模型 `B_D13_spatial_model_v1.1`；计数 `B_D13_spatial_counts_v1.1`；模块 crossfilter `1.0.0-d13` / layers `1.2.0-d13` / terrain `1.0.0-d10`；MapLibre `5.24.2` |
 | 验证 | 独立复算 1777/1777 PASS；模块测试 31/31 PASS（595.037 ms）；部署检查 26/27 PASS + 1 SKIP；重载 67/67 PASS |
-| 验收与问题 | 验收清单 27 项（PASS 17 / PENDING 10 / FAIL 0）；问题台账 21 条（OPEN 17 / FIXED 4） |
+| 验收与问题 | 验收清单 27 项（PASS 19 / PENDING 8 / FAIL 0）；问题台账 21 条（OPEN 17 / FIXED 4） |
 
 ## 7 复跑校验（包内脚本）
 

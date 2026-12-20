@@ -3,7 +3,19 @@
   "release": {
     "version": "B_D14_v1.1",
     "branch": "dev-b-spatial",
-    "status": "PENDING（交付提交后由补记提交回填）"
+    "repo": "Taishan_V3_D14_test",
+    "base_commit": "2d0ff7a7da82a4b8860e131d940ac0f2bb5165d1",
+    "base_commit_short": "2d0ff7a",
+    "delivery_commit": "b4d1dc960c5aa98507612d95907cf07f25e84be7",
+    "delivery_commit_short": "b4d1dc9",
+    "delivery_commit_subject": "D14-B RC2: reviewed themes update, spatial model v1.1 and G013 review",
+    "addendum_commit": null,
+    "addendum_commit_short": null,
+    "push": {
+      "attempted": false,
+      "ok": false,
+      "detail": "v1.1 仅在本地仓库提交（b4d1dc9），未推送到远端；用户可在需要时于 Taishan_V3_D14_test 执行 git push origin dev-b-spatial"
+    }
   },
   "date": "2026-12-20",
   "owner": "member B (spatial & terrain)",
@@ -135,7 +147,7 @@
   },
   "package_summary": {
     "files_total": 795,
-    "bytes_total": 55107791,
+    "bytes_total": 55110761,
     "public_dirs": [
       "data/",
       "assets/",
@@ -262,28 +274,28 @@
     },
     "final_acceptance": {
       "path": "docs/B_final_acceptance.csv",
-      "bytes": 15355,
-      "sha256": "abb9c8552ba926c6abc2178e29c8eca5275b430d34093dbe9ecba6fe13ddb964"
+      "bytes": 15637,
+      "sha256": "57eda2bc6b770aec17f84a4386b92956e16d3dec7219e9d2fc823d18f2f64f72"
     },
     "final_limitations": {
       "path": "docs/B_final_limitations.md",
-      "bytes": 27495,
-      "sha256": "08188af5d1da2051bb538568f22314ad6f54bfe0be30b7977a2f9849b4f5f8c2"
+      "bytes": 27587,
+      "sha256": "f25f7d33ea88306c29a37c1b4328e9a6b39a9f53e7aa3d97972dd6b99258660b"
     },
     "readme_for_c": {
       "path": "docs/B_README.md",
-      "bytes": 19656,
-      "sha256": "d2df708a431e76993d326a94db112b9647d1c1620fe4596e79e6c0a9bdc4a800"
+      "bytes": 19655,
+      "sha256": "9b839597da321d6db4687a9365fe5996e8a0cd93c1a94a53d60d62e1771139ef"
     },
     "changelog": {
       "path": "docs/B_CHANGELOG.md",
-      "bytes": 10727,
-      "sha256": "37756c25130f49fe2c9c2650b405b86b10def85c48f63d0719fd7b86315bd4c3"
+      "bytes": 10726,
+      "sha256": "1aac2b3c5419fcf5528ea2e67c6e74cffa671344fbef40f992b314996a9b22d3"
     },
     "handover": {
       "path": "docs/B_D14_handover.md",
-      "bytes": 57258,
-      "sha256": "9bdd3dc09e7ab70c0384f850d75b50fba3c1c79a36233260413e8589262e66fd"
+      "bytes": 58337,
+      "sha256": "7e25307cd3251b8e4e78f69e18e29de9808a2729d231e100af7a3234cdfe6aeb"
     },
     "issues_csv": {
       "path": "docs/B_D14_issues.csv",
@@ -362,8 +374,8 @@
   "hashed_files": [
     {
       "path": "README.md",
-      "bytes": 6634,
-      "sha256": "e4a922dc3ffc44271c7f78d7ab8d52803c24f9141eeb5d91287d817368048fdc"
+      "bytes": 6633,
+      "sha256": "6b0df9e15bf09161d6a31f2434273f0eeb49a000c7ecab16537040ff67cd02a6"
     },
     {
       "path": "data/spatial/crossfilter/inputs/inscription_themes.csv",
@@ -452,8 +464,8 @@
     },
     {
       "path": "docs/B_CHANGELOG.md",
-      "bytes": 10727,
-      "sha256": "37756c25130f49fe2c9c2650b405b86b10def85c48f63d0719fd7b86315bd4c3"
+      "bytes": 10726,
+      "sha256": "1aac2b3c5419fcf5528ea2e67c6e74cffa671344fbef40f992b314996a9b22d3"
     },
     {
       "path": "docs/B_D12_handover.md",
@@ -517,8 +529,8 @@
     },
     {
       "path": "docs/B_D14_handover.md",
-      "bytes": 57258,
-      "sha256": "9bdd3dc09e7ab70c0384f850d75b50fba3c1c79a36233260413e8589262e66fd"
+      "bytes": 58337,
+      "sha256": "7e25307cd3251b8e4e78f69e18e29de9808a2729d231e100af7a3234cdfe6aeb"
     },
     {
       "path": "docs/B_D14_issues.csv",
@@ -527,18 +539,18 @@
     },
     {
       "path": "docs/B_README.md",
-      "bytes": 19656,
-      "sha256": "d2df708a431e76993d326a94db112b9647d1c1620fe4596e79e6c0a9bdc4a800"
+      "bytes": 19655,
+      "sha256": "9b839597da321d6db4687a9365fe5996e8a0cd93c1a94a53d60d62e1771139ef"
     },
     {
       "path": "docs/B_final_acceptance.csv",
-      "bytes": 15355,
-      "sha256": "abb9c8552ba926c6abc2178e29c8eca5275b430d34093dbe9ecba6fe13ddb964"
+      "bytes": 15637,
+      "sha256": "57eda2bc6b770aec17f84a4386b92956e16d3dec7219e9d2fc823d18f2f64f72"
     },
     {
       "path": "docs/B_final_limitations.md",
-      "bytes": 27495,
-      "sha256": "08188af5d1da2051bb538568f22314ad6f54bfe0be30b7977a2f9849b4f5f8c2"
+      "bytes": 27587,
+      "sha256": "f25f7d33ea88306c29a37c1b4328e9a6b39a9f53e7aa3d97972dd6b99258660b"
     },
     {
       "path": "evidence/B_D12_integration_browser.json",
@@ -1544,7 +1556,36 @@
       ],
       "evidence": "evidence/B_D14_reload_check.json"
     },
-    "zip_verify": null
+    "zip_verify": {
+      "zip_name": "泰山V3_D14_B端最终验收与资源交付_v1.1.zip",
+      "top_level_dirs": [
+        "D14_B"
+      ],
+      "entries": 795,
+      "folder_files": 795,
+      "zip_equals_folder": true,
+      "sidecar_match": true,
+      "testzip_ok": true,
+      "extracted_mismatches": 0,
+      "resources_checked": 27,
+      "layer_resources_checked": 23,
+      "terrain_resources_checked": 4,
+      "tiles_checked": 648,
+      "tile_digests_ok": 8,
+      "tiles_bytes": 4704817,
+      "sha256sums_lines": 794,
+      "sha256sums_verified": 794,
+      "sha256sums_bad": 0,
+      "sha256sums_missing": 0,
+      "quality_files_checked": 99,
+      "quality_files_expected": 99,
+      "quality_outputs_checked": 28,
+      "errors": [],
+      "K01": true,
+      "K02": true,
+      "K03": true,
+      "note": "zip 字节数与 SHA-256 仅记录在工作区 _d14_work/zip_verify.json 与 .zip.sha256 旁文件，不写入包内以避免自引用"
+    }
   },
   "acceptance": {
     "csv": "docs/B_final_acceptance.csv",
@@ -1555,8 +1596,8 @@
       "cross_acceptance": 7
     },
     "by_status": {
-      "PASS": 17,
-      "PENDING": 10
+      "PASS": 19,
+      "PENDING": 8
     },
     "pass_ids": [
       "B01",
@@ -1575,13 +1616,13 @@
       "GATE-07",
       "GATE-09",
       "GATE-10",
+      "GATE-11",
+      "GATE-12",
       "XB-01"
     ],
     "pending_ids": [
       "GATE-03",
       "GATE-08",
-      "GATE-11",
-      "GATE-12",
       "XB-02",
       "XC-01",
       "XC-02",
@@ -1686,7 +1727,7 @@
     {
       "path": "泰山V3_D14_B端最终验收与资源交付_v1.1.zip",
       "required": true,
-      "status": "PENDING",
+      "status": "PASS",
       "location": "workspace root (outside D14_B)",
       "sidecar": "泰山V3_D14_B端最终验收与资源交付_v1.1.zip.sha256"
     }

@@ -2,7 +2,7 @@
 
 - 版本：`B_D14_v1.1`（最终验收与资源交付 · D14 RC2 主题并入与 G013 复核）；日期：2026-12-20；归属：成员 B（空间与地形）
 - 对应工作包：`D14_B/`；质量报告：`docs/B_final_quality.json`；验收清单：`docs/B_final_acceptance.csv`；问题台账：`docs/B_D14_issues.csv`
-- 对应提交：待提交（交付提交后由补记提交回填）
+- 对应提交：`b4d1dc960c5aa98507612d95907cf07f25e84be7`（`b4d1dc9`）
 - 资源包：`泰山V3_D14_B端最终验收与资源交付_v1.1.zip`（含 `resources/B_SHA256SUMS.txt`）
 
 本文档对应 D14 指南步骤（3）“完成最终空间质量报告及 A/B/C 交叉验收，标记未解决问题”。所有结论以包内冻结数据与证据文件为准；未完成或依赖他方的事项一律标为 OPEN / PENDING，不以 PASS 代替。
@@ -20,7 +20,7 @@ D14 是 B 端最终验收与资源交付阶段：冻结空间表、图层清单�
 | 地形清单 | `B_D10_terrain_v1.0`（release `B_D10_v1.0`，4 项资源） |
 | 模块 | crossfilter `1.0.0-d13`、layers `1.2.0-d13`、terrain `1.0.0-d10`、MapLibre GL JS `5.24.2`（vendor 离线） |
 | 契约 | `1.0.0-draft` |
-| 验收范围 | B01–B08 任务项 8 项 + 门槛/交付检查 12 项 + A/B/C 交叉验收 7 项 = 27 项（PASS 17 / PENDING 10 / FAIL 0） |
+| 验收范围 | B01–B08 任务项 8 项 + 门槛/交付检查 12 项 + A/B/C 交叉验收 7 项 = 27 项（PASS 19 / PENDING 8 / FAIL 0） |
 
 ## 2 数据口径限制
 
@@ -74,7 +74,7 @@ D14 是 B 端最终验收与资源交付阶段：冻结空间表、图层清单�
 - 冻结/部署/许可/NoData/边界检查：27 项中 26 PASS / 0 FAIL / 1 SKIP（DEP-04）；分组 freeze 6/6、deploy 4 PASS + 1 SKIP、license 5/5、nodata 6/6、boundary 5/5。
 - 浏览器重新加载：reload_check 67/67 PASS（Chrome/159.0.8154.59，headless Chrome，SwiftShader 软件 WebGL；本机 node:http `/public/taishan/` 子路径；227 个请求全部 200、8,771,587 B；3D 地形瓦片 20 张、1,018,989 B；console error 0 / page error 0）。
 - 浏览器验证对象是 B 端集成/自检页 `modules/spatial/layers/integration.html`，不等同于 C 端主网页；C 主网页接入后需按 `docs/B_README.md` 自测并回传截图/失败记录（I28、XC-01）。D14 未重测移动端，移动端地形与降级结论沿用 D13 证据（I29、XC-04）。
-- 资源包校验：K01–K03 待打包校验后回填（见 docs/B_final_acceptance.csv GATE-11 与 _d14_work/zip_verify.json）。zip 的字节数与 SHA-256 记录在旁文件 `.sha256` 与工作区 `_d14_work/zip_verify.json`，不写入包内以避免自引用。
+- 资源包校验：K01–K03 全部 PASS（条目集合一致、旁文件/解压哈希一致、manifest 与 quality 复算一致）。zip 的字节数与 SHA-256 记录在旁文件 `.sha256` 与工作区 `_d14_work/zip_verify.json`，不写入包内以避免自引用。
 - 未执行的外部验证：DEP-04 远端复检（离线）、C 真实主网页 E2E、C 目标设备真机性能、A 端主题审校后的模型重跑、三方签认；均已在验收清单标为 PENDING。
 
 ## 7 未决问题台账（`docs/B_D14_issues.csv`）
@@ -117,4 +117,4 @@ D14 是 B 端最终验收与资源交付阶段：冻结空间表、图层清单�
 | XC-04 | 目标真机移动端地形性能实测（I25/I29） | C/B | PENDING | D13 evidence/B_D13_integration_browser.json mobile.*（D13 证据沿用）；evidence/B_D14_reload_check.json（仅桌面 headless） | C 在目标手机/真实网络实测 terrainLoadMs 与 fps 并回传 B；需要时调整 evaluateTerrainCapability 阈值参数；D14 未重测移动端；真机 terrainLoadMs 与 fps 未测（D14 桌面 headless lastTerrainLoadMs=2698 ms） |
 | XABC-01 | A/B/C 三方最终签认 | A/B/C | PENDING | docs/B_final_acceptance.csv；docs/B_final_limitations.md §8；docs/B_D14_handover.md | 三方在最终验收记录签认后关闭 GATE-08；B 端交付物与证据已完成；待 A/C 核对交叉项后三方签认 |
 
-验收清单共 27 项：PASS 17 项、PENDING 10 项、FAIL 0 项。PENDING 项（GATE-03、GATE-08、GATE-11、GATE-12、XB-02、XC-01、XC-02、XC-03、XC-04、XABC-01）需 A 端数据、C 端主网页/公开上线环境、真机、三方签认，或为尚未回填的资源包校验（GATE-11）/交付提交（GATE-12）。
+验收清单共 27 项：PASS 19 项、PENDING 8 项、FAIL 0 项。B 端可独立完成的任务项（B01–B08）与检查项（GATE-01、02、04–07、09–12）均为 PASS；PENDING 项（GATE-03、GATE-08、XB-02、XC-01、XC-02、XC-03、XC-04、XABC-01）均需 A 端数据、C 端主网页/公开上线环境、真机或三方签认，已在清单中逐项标注责任方与证据，不视为已完成。

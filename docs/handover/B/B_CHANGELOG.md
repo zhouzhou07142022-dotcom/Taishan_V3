@@ -42,7 +42,7 @@
 - 生成与校验脚本（6 个）：`scripts/spatial/build_d10_spatial.py`、`build_terrain.py`、`check_terrain_fit.py`、`validate_d10_spatial.py`（D10 原样并入，供复现源数据）；`check_d14_deploy.py`、`validate_d14_final.py`（D14 新增）。
 - 测试与证据（14 个）：`tests/B_D14_crossfilter.csv`（1,690 行）；`evidence/B_D14_crossfilter.{json,txt}`、`B_D14_deploy_check.{json,txt}`、`B_D14_module_test_terminal.txt`、`B_D14_reload_check.{json,txt}`；`evidence/screenshots/B_D14_01…06_*.png`（6 张）。
 - 文档与校验清单（8 个）：`docs/B_final_acceptance.csv`、`B_final_quality.json`、`B_final_limitations.md`、`B_README.md`、`B_CHANGELOG.md`、`B_D14_handover.md`、`B_D14_issues.csv`、`resources/B_SHA256SUMS.txt`。
-- 合计新增 130 个文件（相对 D13_B）；完整文件数 795、55,107,791 B。
+- 合计新增 130 个文件（相对 D13_B）；完整文件数 795、55,110,761 B。
 
 ### 修改
 
@@ -66,7 +66,7 @@
 - 冻结/部署/许可/NoData/边界：27 项中 26 PASS / 0 FAIL / 1 SKIP；本地 `/public/taishan/` 子路径模拟 688/688 文件 200（13,801,480 B），负例 404；远端 DEP-04 离线 SKIP。
 - 浏览器重载：67/67 PASS（Chrome/159.0.8154.59）；227 请求全部 200（8,771,587 B），3D 地形 20 张（1,018,989 B），console/page error 0。初始计数 913/890/671，full 1214/1167/882 且热点外提示 217/197，full+唐 7/7/7 且动态提示 0/0，主题 T01 344/337/263，选中 A2429 → G057/HS09（C_hollow ±50 m 代理点），整页 reload 后 13 图层 / 913/890/671。
 - 资源包：`泰山V3_D14_B端最终验收与资源交付_v1.1.zip`（顶层目录 `D14_B/`，确定性 zip：固定时间戳 2026-12-20 00:00:00、sorted、deflate 9、0644）；K01–K03 校验结果见 `docs/B_final_quality.json`（`validation.zip_verify`）与 `_d14_work/zip_verify.json`。
-- 验收清单 27 项：PASS 17 / PENDING 10 / FAIL 0；问题台账 21 条：OPEN 17 / FIXED 4。
+- 验收清单 27 项：PASS 19 / PENDING 8 / FAIL 0；问题台账 21 条：OPEN 17 / FIXED 4。
 
 ### 已修复与开放问题
 
