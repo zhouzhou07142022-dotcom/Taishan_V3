@@ -211,8 +211,8 @@
         <div class="note" style="margin-top:0">
           高程/坡度/可视域为原生 z11–z14 256×256 RGBA 瓦片，不降采样；<b>NoData 统一 alpha=0 透明</b>，不填 0、不渲染伪值。坡度度数栅格缺值为 -9999、类别为 255（不填 0°）；可视域“未分析/范围外”只表示超出 5000 m 或 DEM 缺值，<b>不计入不可见</b>。可视域为 30 m DEM 径向视线<b>理论分析</b>（不含植被/建筑遮挡），仅作地形通视示意，<b>不替代现场勘测，不构成真实观景保证</b>。<br />
           等高距 25 m、计曲线每 100 m；z11–z12 仅显示计曲线（首曲线 <code>minzoom=13</code>），z13 起恢复全部首曲线。地形为 Copernicus GLO-30 <b>30 m DSM</b>（含植被/建筑表面，EGM2008，D14 随包冻结于 <code>assets/terrain/</code>）；3D 地形按 1.25 倍夸张渲染，仅作地形起伏示意。<br />
-          热点按相同站点参照坐标合并为 46 组，等级为展示分级；定位可靠性 B 级实心圆为可靠定位点，C 级空心圆为近似/示意定位点；空坐标站点不落图。<br />
-          <b>D13 口径：</b>“展示集”= 范围与筛选内 <code>stone_map_eligible=true</code> 且站点参照坐标有效；“可靠高程子集”= 展示集内站点 <code>reliable_for_elevation=true</code> 且 <code>elevation_m</code> 有效，未可靠高程记录绝不混入可靠高程统计（启用 elevationRange 时单独计入 <code>excluded_no_reliable_elevation</code>）。热点只统计有 <code>hotspot_id</code> 的展示记录（热点外展示数与热点外可靠高程数由上方 <code>getSpatialCounts()</code> 动态计算），站点明细覆盖全部展示记录。主题仅收录 <code>review_status=approved</code> 标签（当前生产 0 条，候选 612 条均 pending）。记录级 <code>coord_grade</code>（C/D）与站点级可靠性符号（B_solid / C_hollow）为两套不同维度，不互相替代。
+          热点按相同站点参照坐标合并为 46 组，等级为展示分级；<b>站点符号表示站点参照位置及其近似程度</b>：定位可靠性 B 级实心圆（68 个）为可靠定位点，C 级空心圆（43 个，含代理点）为近似/示意定位点，不代表碑刻单体实测坐标；空坐标站点（5 个，含 G013 泰山烈士纪念碑候选点）不落图。<br />
+          <b>D13 口径：</b>“展示集”（可展示）= 范围与筛选内 <code>stone_map_eligible=true</code> 且站点参照坐标有效；“可靠高程子集”= 展示集内站点 <code>reliable_for_elevation=true</code> 且 <code>elevation_m</code> 有效，未可靠高程记录绝不混入可靠高程统计（启用 elevationRange 时单独计入 <code>excluded_no_reliable_elevation</code>）。热点只统计有 <code>hotspot_id</code> 的展示记录（热点外展示数与热点外可靠高程数由上方 <code>getSpatialCounts()</code> 动态计算），站点明细覆盖全部展示记录。主题仅收录 <code>review_status=approved</code> 标签（A 端 D14 RC2 人工审核版：approved 1047 条 / 772 个目录，pending 98 条与 rejected 2 条不参与筛选）。记录级 <code>coord_grade</code>（C/D）与站点级可靠性符号（B_solid / C_hollow）为两套不同维度，不互相替代。
         </div>
       </div>
     </div>
@@ -610,7 +610,7 @@ function refreshFilterOptions() {
   el('f-search').placeholder = '如 TSGW_322517_A2429 或 岱庙';
   const themeSel = el('f-themes');
   themeSel.disabled = (filterOptions.themes || []).length === 0;
-  themeNoteEl.textContent = `主题标签仅收录 review_status=approved：当前生产 approved=${ts.approved_count ?? 0}，pending=${ts.pending_count ?? 0}；非空 themes 筛选在生产数据上结果为 0（fixture 通路见模块测试 T21）。`;
+  themeNoteEl.textContent = `主题标签仅收录 review_status=approved（A 端 D14 RC2 人工审核版）：当前生产 approved=${ts.approved_count ?? 0} 条 / ${ts.source_ids_with_approved ?? 0} 个目录，pending=${ts.pending_count ?? 0} 条、rejected=${ts.rejected_count ?? 0} 条不参与筛选；同维多选 OR、跨维 AND。`;
 }
 
 function syncControlsFromState() {
@@ -925,7 +925,7 @@ function renderCounts() {
     <div class="note" style="margin-top:5px">
       <b>展示集 ≠ 可靠高程子集：</b>展示 ${c.display_records} 条中仅 ${c.reliable_elevation_records} 条站点高程可靠，另 ${c.unreliable_elevation_records} 条不可靠高程记录不进入可靠高程统计；启用 elevationRange 时无可靠高程记录计入“无可靠高程”排除数。<br />
       <b>热点覆盖：</b>46 组热点仅统计有 <code>hotspot_id</code> 的展示记录；本范围热点内 ${c.hotspot_total_records} 条，热点外 ${outsideHotspot} 条${scope === 'full' ? `（其中可靠高程 ${relOutside} 条）` : ''}；站点明细覆盖全部展示记录（合计 ${c.display_records}）。<br />
-      <b>主题：</b>仅 approved 标签参与；当前生产 approved=${(model.theme_status || {}).approved_count ?? 0} / pending=${(model.theme_status || {}).pending_count ?? 0}。
+      <b>主题：</b>仅 approved 标签参与（同维 OR、跨维 AND）；当前生产 approved=${(model.theme_status || {}).approved_count ?? 0} 条 / ${(model.theme_status || {}).source_ids_with_approved ?? 0} 个目录，pending=${(model.theme_status || {}).pending_count ?? 0}、rejected=${(model.theme_status || {}).rejected_count ?? 0} 不参与筛选。
     </div>`;
   countsEl.dataset.matched = String(c.matched_records);
   countsEl.dataset.display = String(c.display_records);
@@ -1119,6 +1119,8 @@ function summary() {
     filterOptionsThemes: filterOptions ? filterOptions.themes : null,
     themeApproved: model && model.theme_status ? model.theme_status.approved_count : null,
     themePending: model && model.theme_status ? model.theme_status.pending_count : null,
+    themeRejected: model && model.theme_status ? model.theme_status.rejected_count : null,
+    themeSourceIds: model && model.theme_status ? model.theme_status.source_ids_with_approved : null,
     terrain: terrainStatus(),
     capability: capability ? clone(capability) : null,
     banner: {

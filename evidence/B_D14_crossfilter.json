@@ -1,19 +1,19 @@
 {
-  "version": "B_D14_crossfilter_evidence_v1.0",
-  "date": "2026-12-19",
+  "version": "B_D14_crossfilter_evidence_v1.1",
+  "date": "2026-12-20",
   "owner": "B",
   "stage": "D14",
   "script": "D14_B/scripts/spatial/validate_d14_final.py",
-  "method": "独立 Python 复算：直接读取原始关联表、站点表、静态图层、A 端分期字典与主题候选表，不导入 build_d13_model.py 或 JS 模块",
+  "method": "独立 Python 复算：直接读取原始关联表、站点表、静态图层、A 端分期字典与 D14 RC2 已审主题表，不导入 build_d13_model.py 或 JS 模块",
   "model": {
     "path": "D14_B/data/spatial/crossfilter/spatial_model.json",
-    "bytes": 1485352,
-    "sha256": "9815da7d1b45f586033a48163524af354a2ef0f25a38c26d6e6105ad369443b0"
+    "bytes": 1508178,
+    "sha256": "b6b64359e38331d6a36e1ad2bafde578a2af662a5c58e6c389f20929485bbc67"
   },
   "spatial_counts": {
     "path": "D14_B/docs/B_D13_spatial_counts.json",
-    "bytes": 361649,
-    "sha256": "f94fb3fa5a3861e187e8a348f5f64358a4ca55f9b8e39c8d543835fec1f6247f"
+    "bytes": 373619,
+    "sha256": "119775b0032e9656b91b2eb2767c8f5ba26a1f88ef28b8d4d81dcff723d0c750"
   },
   "inputs": {
     "location_links": {
@@ -48,13 +48,13 @@
     },
     "themes": {
       "path": "D14_B/data/spatial/crossfilter/inputs/inscription_themes.csv",
-      "bytes": 101624,
-      "sha256": "56912893a76f2e7334302f67105a087162738729c1da0372a7afc4e1f19e721e"
+      "bytes": 443582,
+      "sha256": "e8f4d13f9fddcbfc5e41775a4f02b43c522a8c7fde98cb2d8bc4d9c907135fb4"
     }
   },
   "summary": {
-    "total": 1690,
-    "pass": 1690,
+    "total": 1777,
+    "pass": 1777,
     "fail": 0,
     "by_category": {
       "inputs": {
@@ -78,8 +78,8 @@
         "FAIL": 0
       },
       "model_summary": {
-        "total": 13,
-        "PASS": 13,
+        "total": 16,
+        "PASS": 16,
         "FAIL": 0
       },
       "canonical_scope": {
@@ -103,8 +103,18 @@
         "FAIL": 0
       },
       "theme_production": {
-        "total": 5,
-        "PASS": 5,
+        "total": 17,
+        "PASS": 17,
+        "FAIL": 0
+      },
+      "theme_negative": {
+        "total": 6,
+        "PASS": 6,
+        "FAIL": 0
+      },
+      "theme_canonical": {
+        "total": 61,
+        "PASS": 61,
         "FAIL": 0
       },
       "filter_case": {
@@ -163,12 +173,12 @@
         "FAIL": 0
       },
       "theme_fixture": {
-        "total": 10,
-        "PASS": 10,
+        "total": 15,
+        "PASS": 15,
         "FAIL": 0
       }
     },
-    "fixture_rows": 10
+    "fixture_rows": 15
   },
   "canonical_scopes": {
     "central": {
@@ -195,11 +205,11 @@
   },
   "outputs": {
     "csv": "D14_B/tests/B_D14_crossfilter.csv",
-    "csv_rows": 1690,
+    "csv_rows": 1777,
     "evidence": "D14_B/evidence/B_D14_crossfilter.json"
   },
   "limitations": [
-    "主题标签：生产数据 612 条候选全部 pending（approved=0），主题筛选正例仅能通过内存 fixture 验证（CSV 中标注 fixture=true），未写入模型。",
+    "主题标签：生产输入为 A 端 D14 RC2 人工审核版（approved 1047 / pending 98 / rejected 2；772 个目录）。仅 review_status == \"approved\" 的标签进入模型；pending 与 rejected 不参与筛选。fixture 行（CSV 标注 fixture=true）仅对清空 theme_ids 后的内存克隆注入标签验证通路，不写回模型。__unconfirmed__（141 条无 approved 标签的 central 记录）由 C 端 queryView 在调用 B 过滤前处理，B 模型不生成该标签。",
     "空间计数只反映 location_links.csv / sites.csv 的站点参照坐标口径，不代表碑刻单体实测位置。",
     "热点分组仅覆盖有 hotspot_id 的站点：full 范围 1167 条展示记录中 217 条（可靠 197 条）位于 46 组热点之外；sites_breakdown 覆盖全部展示记录。",
     "yearRange 仅对 A 端已映射分期记录生效（913 条映射 / 301 条未映射）；唐 7 条与 [618,907] 6 条的差异来自 timeline_years / timeline_range 边界语义。",

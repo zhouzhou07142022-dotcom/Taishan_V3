@@ -1,14 +1,14 @@
 /**
- * D13-B 空间计数快照生成器（gen_d13_spatial_counts.mjs）
+ * D13-B 空间计数快照生成器（gen_d13_spatial_counts.mjs，D14 RC2 主题数据更新版）
  *
- * 读取 D13_B/data/spatial/crossfilter/spatial_model.json，调用 modules/spatial/crossfilter/index.js
+ * 读取 D14_B/data/spatial/crossfilter/spatial_model.json，调用 modules/spatial/crossfilter/index.js
  * 的纯函数生成 docs/B_D13_spatial_counts.json：
  *   - 三种 datasetScope 基线计数（含逐热点 46 组、逐站点明细、可靠性点分布）
- *   - 规范化筛选 case（单维/复合/年份/高程区间/主题未审=0）与关键热点/站点抽查
+ *   - 规范化筛选 case（单维/复合/年份/高程区间/主题 F22 T01）与关键热点/站点抽查
  *   - 选中对象派生样例（source / site / hotspot / 未知 / 未落图 / 无选择）
  *   - 2D/3D 视角不变性（counts 与 selection 去掉 view_mode 后深度相等）
  *   - 地图展示集 vs 可靠高程子集的口径与差值（含 full 范围热点覆盖缺口）
- *   - 主题标签 fixture（仅内存克隆，不写回模型文件）
+ *   - 主题标签 fixture（内存克隆中先清空生产标签再注入 3 条，仅验证 OR/fixture 通路，不写回模型文件）
  * 输出为确定性 JSON（固定日期，无随机/时间戳），不修改任何输入文件。
  */
 import crypto from 'node:crypto';
@@ -24,9 +24,9 @@ const PKG = path.resolve(__dirname, '../..');
 const MODEL_PATH = path.join(PKG, 'data', 'spatial', 'crossfilter', 'spatial_model.json');
 const OUT_PATH = path.join(PKG, 'docs', 'B_D13_spatial_counts.json');
 
-const DATE = '2026-12-18';
-const COUNTS_VERSION = 'B_D13_spatial_counts_v1.0';
-const RELEASE = 'B_D13_v1.0';
+const DATE = '2026-12-20';
+const COUNTS_VERSION = 'B_D13_spatial_counts_v1.1';
+const RELEASE = 'B_D14_v1.1';
 
 const sha256 = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
 const clone = (v) => JSON.parse(JSON.stringify(v));
@@ -88,7 +88,7 @@ const FILTER_CASES = [
   { case_id: 'F19', title: 'full · periods=["唐"]', datasetScope: 'full', filters: { periods: ['唐'] } },
   { case_id: 'F20', title: 'extant_candidates · periods=["唐"]', datasetScope: 'extant_candidates', filters: { periods: ['唐'] } },
   { case_id: 'F21', title: 'full · periods=["唐"] + regions=["岱顶及南天门"]', datasetScope: 'full', filters: { periods: ['唐'], regions: ['岱顶及南天门'] } },
-  { case_id: 'F22', title: 'central · themes=["T01"]（生产模型 approved=0，应为 0）', datasetScope: 'central', filters: { themes: ['T01'] } },
+  { case_id: 'F22', title: 'central · themes=["T01"]（生产模型 1047 条 approved 标签中的 T01，应为非零）', datasetScope: 'central', filters: { themes: ['T01'] } },
 ];
 
 const HOTSPOT_HIGHLIGHTS = ['HS01', 'HS03', 'HS09'];
@@ -252,9 +252,10 @@ const displayVsReliable = SCOPES.map((scope) => {
 });
 
 /* ------------------------------------------------------------------ */
-/* 6. 主题标签：生产 0 + 内存 fixture                                    */
+/* 6. 主题标签：生产 1047 approved + 内存 fixture（清空后仅注入 3 条）    */
 /* ------------------------------------------------------------------ */
 const fixture = clone(model);
+for (const r of fixture.records) r.theme_ids = [];
 const centralDisplay = fixture.records.filter((r) => cf.isDisplayRecord(r) && cf.inScope(r, 'central'));
 const fixturePlan = [
   { tags: ['T01'], index: 0 },
@@ -292,17 +293,17 @@ const out = {
   release: RELEASE,
   date: DATE,
   owner: 'B',
-  stage: 'D13',
+  stage: 'D14',
   contract_version: cf.CONTRACT_VERSION,
   crossfilter_version: cf.CROSSFILTER_VERSION,
   model_version: model.version,
   model: {
-    path: 'D13_B/data/spatial/crossfilter/spatial_model.json',
+    path: 'D14_B/data/spatial/crossfilter/spatial_model.json',
     bytes: modelBuf.length,
     sha256: modelSha,
     validation,
   },
-  generated_by: 'D13_B/scripts/spatial/gen_d13_spatial_counts.mjs（调用 modules/spatial/crossfilter/index.js 纯函数；不修改任何输入文件）',
+  generated_by: 'D14_B/scripts/spatial/gen_d13_spatial_counts.mjs（调用 modules/spatial/crossfilter/index.js 纯函数；不修改任何输入文件）',
   rules: {
     scope: model.rules.scope,
     map_display: model.rules.map_display,
@@ -344,11 +345,12 @@ const out = {
   theme_fixture: {
     production_approved_count: model.theme_status.approved_count,
     production_pending_count: model.theme_status.pending_count,
+    production_rejected_count: model.theme_status.rejected_count,
     production_themes_filter_result: filterCases.find((c) => c.case_id === 'F22').counts.matched_records,
     fixture_targets: fixtureTargets,
     fixture_cases: fixtureCases,
     fixture_filter_options_themes: fixtureOptions.themes,
-    note: '仅在内存克隆模型上注入 3 条已审主题用于验证筛选/选项通路；不写回 spatial_model.json，生产仍为 approved=0。',
+    note: '仅在内存克隆模型上先清空全部 theme_ids、再向 3 条 central 展示记录注入 T01/P02 用于验证 OR/fixture 通路；不写回 spatial_model.json，生产模型仍为 1047 条 approved（772 个目录）、pending 98、rejected 2。',
   },
 };
 

@@ -1,7 +1,7 @@
 {
-  "version": "B_D14_deploy_check_v1.0",
-  "date": "2026-12-19",
-  "generated_at": "2026-12-19 16:36:14",
+  "version": "B_D14_deploy_check_v1.1",
+  "date": "2026-12-20",
+  "generated_at": "2026-12-20 22:52:34",
   "owner": "B",
   "stage": "D14",
   "script": "D14_B/scripts/spatial/check_d14_deploy.py",
@@ -22,19 +22,19 @@
       "bytes": 48331
     },
     "spatial_model": {
-      "version": "B_D13_spatial_model_v1.0",
-      "sha256": "9815da7d1b45f586033a48163524af354a2ef0f25a38c26d6e6105ad369443b0",
-      "bytes": 1485352
+      "version": "B_D13_spatial_model_v1.1",
+      "sha256": "b6b64359e38331d6a36e1ad2bafde578a2af662a5c58e6c389f20929485bbc67",
+      "bytes": 1508178
     },
     "spatial_counts": {
-      "version": "B_D13_spatial_counts_v1.0",
-      "sha256": "f94fb3fa5a3861e187e8a348f5f64358a4ca55f9b8e39c8d543835fec1f6247f",
-      "bytes": 361649
+      "version": "B_D13_spatial_counts_v1.1",
+      "sha256": "119775b0032e9656b91b2eb2767c8f5ba26a1f88ef28b8d4d81dcff723d0c750",
+      "bytes": 373619
     },
     "crossfilter_module": {
       "version": "1.0.0-d13",
-      "sha256": "732fc215f50097d38332c058bfa93959a55722b880a579c48b8fa8948e354445",
-      "bytes": 35854
+      "sha256": "8e4d2e45b01be08d14cc3391a0df7dc54d47f9d48069967d328c46f69782cb2f",
+      "bytes": 35905
     },
     "layers_module": {
       "version": "1.2.0-d13",
@@ -47,9 +47,9 @@
       "bytes": 23962
     },
     "integration_page": {
-      "version": "D14",
-      "sha256": "ca3db6d99ebe8d1fd793d8fc4760f598224219017d5d40ee9256d04d53eff6a3",
-      "bytes": 79799
+      "version": "D14_v1.1",
+      "sha256": "00c6eab12ecc8fc5bd35c205195d975300e5265527337cedae927453329e7b1c",
+      "bytes": 80538
     },
     "vendor_maplibre": {
       "version": "5.24.2",
@@ -83,24 +83,24 @@
       "sha256": "2322ff158540e6c7b0dc01aaca3c40bb126676e7b2b7878e239e467359ddfe39"
     },
     "data/spatial/crossfilter/spatial_model.json": {
-      "bytes": 1485352,
-      "sha256": "9815da7d1b45f586033a48163524af354a2ef0f25a38c26d6e6105ad369443b0"
+      "bytes": 1508178,
+      "sha256": "b6b64359e38331d6a36e1ad2bafde578a2af662a5c58e6c389f20929485bbc67"
     },
     "data/spatial/crossfilter/inputs/period_dictionary.json": {
       "bytes": 972402,
       "sha256": "d488ca9ab74e60497e75b1fb62e4a19948a81086d8a00a4c97c950892a99a5c1"
     },
     "data/spatial/crossfilter/inputs/inscription_themes.csv": {
-      "bytes": 101624,
-      "sha256": "56912893a76f2e7334302f67105a087162738729c1da0372a7afc4e1f19e721e"
+      "bytes": 443582,
+      "sha256": "e8f4d13f9fddcbfc5e41775a4f02b43c522a8c7fde98cb2d8bc4d9c907135fb4"
     },
     "docs/B_D13_spatial_counts.json": {
-      "bytes": 361649,
-      "sha256": "f94fb3fa5a3861e187e8a348f5f64358a4ca55f9b8e39c8d543835fec1f6247f"
+      "bytes": 373619,
+      "sha256": "119775b0032e9656b91b2eb2767c8f5ba26a1f88ef28b8d4d81dcff723d0c750"
     },
     "modules/spatial/crossfilter/index.js": {
-      "bytes": 35854,
-      "sha256": "732fc215f50097d38332c058bfa93959a55722b880a579c48b8fa8948e354445"
+      "bytes": 35905,
+      "sha256": "8e4d2e45b01be08d14cc3391a0df7dc54d47f9d48069967d328c46f69782cb2f"
     },
     "modules/spatial/layers/index.js": {
       "bytes": 73892,
@@ -130,9 +130,9 @@
       "modules/"
     ],
     "files": 688,
-    "bytes": 13435906,
-    "files_total_in_package": 772,
-    "bytes_total_in_package": 46579368
+    "bytes": 13801480,
+    "files_total_in_package": 795,
+    "bytes_total_in_package": 55083064
   },
   "summary": {
     "total": 27,
@@ -177,7 +177,7 @@
     "files_requested": 688,
     "status_200": 688,
     "status_200_all": true,
-    "bytes_served": 13435906,
+    "bytes_served": 13801480,
     "sha256_mismatch": [],
     "content_type_mismatch": [],
     "status_bad": [],
@@ -641,7 +641,7 @@
         "modules/spatial/layers/index.js": "1.2.0-d13",
         "modules/spatial/terrain/index.js": "1.0.0-d10"
       },
-      "detail": "D14 未升级模块版本；仅集成验证页 integration.html 有 D14 变更（见 FRZ-06）"
+      "detail": "D14 RC2 未升级模块版本：crossfilter/index.js 仅模型版本常量升级为 B_D13_spatial_model_v1.1（CROSSFILTER_VERSION 仍 1.0.0-d13）；变更清单见 FRZ-06"
     },
     {
       "check_id": "FRZ-05",
@@ -657,7 +657,7 @@
       "actual": {
         "scripts": 14,
         "missing": [],
-        "script_bytes": 735122,
+        "script_bytes": 758754,
         "raw_dem_files": 0,
         "raw_hits": [],
         "raw_source_note_ok": true
@@ -667,13 +667,25 @@
     {
       "check_id": "FRZ-06",
       "group": "freeze",
-      "title": "相对 D13_B：D10–D13 数据/模块/测试/证据逐文件一致，仅 integration.html（+README/package.json）为 D14 变更",
+      "title": "相对 D13_B：D10–D12 数据/图层/模块逐文件一致，仅 D13 模型/计数/主题输入/复算脚本与证据、integration.html、README/package.json 为 D14 允许变更",
       "status": "PASS",
       "expected": {
         "d13_files_compared": 665,
         "missing": [],
         "changed_allowed": [
-          "modules/spatial/layers/integration.html"
+          "README.md",
+          "data/spatial/crossfilter/spatial_model.json",
+          "docs/B_D13_spatial_counts.json",
+          "evidence/B_D13_crossfilter.json",
+          "evidence/B_D13_crossfilter_terminal.txt",
+          "modules/spatial/crossfilter/index.js",
+          "modules/spatial/layers/integration.html",
+          "package.json",
+          "scripts/spatial/build_d13_model.py",
+          "scripts/spatial/gen_d13_spatial_counts.mjs",
+          "scripts/spatial/validate_d13_crossfilter.py",
+          "tests/B_D13_crossfilter.csv",
+          "tests/B_D13_module_check.mjs"
         ],
         "changed_unexpected": []
       },
@@ -681,7 +693,19 @@
         "d13_files_compared": 665,
         "missing": [],
         "changed": [
-          "modules/spatial/layers/integration.html"
+          "data/spatial/crossfilter/spatial_model.json",
+          "docs/B_D13_spatial_counts.json",
+          "evidence/B_D13_crossfilter.json",
+          "evidence/B_D13_crossfilter_terminal.txt",
+          "modules/spatial/crossfilter/index.js",
+          "modules/spatial/layers/integration.html",
+          "package.json",
+          "README.md",
+          "scripts/spatial/build_d13_model.py",
+          "scripts/spatial/gen_d13_spatial_counts.mjs",
+          "scripts/spatial/validate_d13_crossfilter.py",
+          "tests/B_D13_crossfilter.csv",
+          "tests/B_D13_module_check.mjs"
         ],
         "changed_unexpected": []
       },
@@ -769,7 +793,7 @@
       "actual": {
         "files_requested": 688,
         "status_200": 688,
-        "bytes_served": 13435906,
+        "bytes_served": 13801480,
         "sha256_mismatch": 0,
         "content_type_mismatch": 0,
         "negative_cases_ok": true,

@@ -1230,31 +1230,49 @@ function makeHostMap() {
 test('T21 空间模型校验（真实模型通过、篡改被拒）与主题状态/夹具匹配', () => {
   const v = cf.validateSpatialModel(model);
   assert.equal(v.ok, true, JSON.stringify(v.errors));
-  assert.equal(v.version, 'B_D13_spatial_model_v1.0');
+  assert.equal(v.version, 'B_D13_spatial_model_v1.1');
   assert.equal(v.recordCount, 1214);
   assert.equal(v.siteCount, 116);
   assert.equal(v.hotspotCount, 46);
-  assert.equal(v.themeApproved, 0);
-  assert.equal(v.themePending, 612);
+  assert.equal(v.themeApproved, 1047);
+  assert.equal(v.themePending, 98);
   assert.equal(model.summary.links, 1214);
   assert.equal(model.summary.period_mapped, 913);
   assert.equal(model.summary.period_unmapped, 301);
   assert.equal(model.summary.reliable_elevation_field_true, 882);
   assert.equal(model.summary.reliable_elevation_derived_true, 882);
   assert.equal(model.summary.reliable_elevation_mismatch, 0);
-  assert.equal(model.summary.theme_approved_tags, 0);
-  assert.equal(model.summary.theme_pending_tags, 612);
+  // D14 RC2：A 端人工审核版主题（1147 行 = 1047 approved / 98 pending / 2 rejected；approved 覆盖 772 个目录）
+  assert.equal(model.summary.theme_approved_tags, 1047);
+  assert.equal(model.summary.theme_source_ids, 772);
+  assert.equal(model.summary.theme_pending_tags, 98);
+  assert.equal(model.summary.theme_rejected_tags, 2);
+  assert.equal(model.summary.theme_total_tags, 1147);
   assert.equal(model.records.length, 1214);
   assert.equal(new Set(model.records.map((r) => r.source_id)).size, 1214);
+  assert.equal(model.records.filter((r) => (r.theme_ids || []).length > 0).length, 772);
+  assert.ok(model.records.every((r) => Array.isArray(r.theme_ids)));
+  assert.ok(model.records.every((r) => r.theme_ids.every((t) => /^T(0[1-9]|1[0-2])$/.test(t))));
 
-  // 主题生产状态：612 候选全部 pending → 生产 themes 筛选结果恒为 0
-  assert.equal(model.theme_status.approved_count, 0);
-  assert.equal(model.theme_status.pending_count, 612);
-  assert.equal(cf.computeSpatialCounts(model, { filters: { themes: ['T01'] } }).matched_records, 0);
-  assert.equal(cf.computeSpatialCounts(model, { filters: { themes: ['T01', 'P02'] } }).display_records, 0);
+  // 主题生产状态（D14 RC2）：仅 approved 标签进入模型；pending/rejected 不参与
+  assert.equal(model.theme_status.approved_count, 1047);
+  assert.equal(model.theme_status.pending_count, 98);
+  assert.equal(model.theme_status.rejected_count, 2);
+  const t01 = cf.computeSpatialCounts(model, { datasetScope: 'central', filters: { themes: ['T01'] } });
+  assert.equal(t01.matched_records, 344);
+  assert.equal(t01.display_records, 337);
+  assert.equal(t01.reliable_elevation_records, 263);
+  const t01or05 = cf.computeSpatialCounts(model, { datasetScope: 'central', filters: { themes: ['T01', 'T05'] } });
+  assert.equal(t01or05.matched_records, 409);
+  assert.equal(t01or05.display_records, 401);
+  assert.equal(t01or05.reliable_elevation_records, 317);
+  // 负例：未知标签与 __unconfirmed__（应由 C 端 queryView 先行处理）在 B 筛选器中结果为 0
+  assert.equal(cf.computeSpatialCounts(model, { datasetScope: 'central', filters: { themes: ['T99'] } }).matched_records, 0);
+  assert.equal(cf.computeSpatialCounts(model, { datasetScope: 'central', filters: { themes: ['__unconfirmed__'] } }).matched_records, 0);
   assert.equal(cf.isFilterActive({ themes: ['T01'] }), true);
-  assert.deepEqual(cf.getFilterOptions(model, 'central').themes, []);
-  assert.equal(cf.getFilterOptions(model, 'central').themeStatus.approved_count, 0);
+  assert.deepEqual(cf.getFilterOptions(model, 'central').themes, ['T01', 'T02', 'T03', 'T04', 'T05', 'T06', 'T07', 'T08', 'T09', 'T10', 'T11', 'T12']);
+  assert.equal(cf.getFilterOptions(model, 'central').themeStatus.approved_count, 1047);
+  assert.equal(cf.getFilterOptions(model, 'central').themeStatus.rejected_count, 2);
 
   // 篡改检测
   const badDup = clone(model);
@@ -1287,8 +1305,9 @@ test('T21 空间模型校验（真实模型通过、篡改被拒）与主题状�
   assert.equal(cf.validateSpatialModel(null).ok, false);
   assert.equal(cf.validateSpatialModel({}).ok, false);
 
-  // 夹具：在结构化克隆上注入已审主题标签，验证匹配/OR 逻辑（不改生产模型文件）
+  // 夹具：在结构化克隆上先清空生产主题标签、再注入 3 条，验证匹配/OR 逻辑（不改生产模型文件）
   const fx = clone(model);
+  for (const r of fx.records) r.theme_ids = [];
   const centralDisplay = fx.records.filter((x) => cf.inScope(x, 'central') && cf.isDisplayRecord(x));
   assert.ok(centralDisplay.length >= 3);
   centralDisplay[0].theme_ids = ['T01'];

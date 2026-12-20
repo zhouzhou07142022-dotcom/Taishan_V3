@@ -1,19 +1,19 @@
 {
-  "version": "B_D14_reload_check_v1.0",
+  "version": "B_D14_reload_check_v1.1",
   "label": "B_D14",
-  "date": "2026-12-19",
-  "generatedAt": "2026-12-19T09:07:17.264Z",
+  "date": "2026-12-20",
+  "generatedAt": "2026-12-20T14:50:29.605Z",
   "script": "_d14_work/browser_check/reload_check.mjs",
   "serve_root": "D14_B",
   "prefix": "/public/taishan/",
-  "page_url": "http://127.0.0.1:58306/public/taishan/modules/spatial/layers/integration.html",
+  "page_url": "http://127.0.0.1:60428/public/taishan/modules/spatial/layers/integration.html",
   "canonical": "docs/B_D13_spatial_counts.json (package-relative)",
   "method": "只读 node:http 静态服务器把包根挂到 /public/taishan/ 子路径 → Chrome headless(SwiftShader) 按 DOM 控件驱动接入页（改 #f-scope、填筛选、点“应用筛选”、点快捷选中按钮、点 2D/3D 按钮、整页 reload），逐项核对计数/选中/地形瓦片/署名/免责声明/请求范围。",
   "node": "v24.18.0",
   "chrome": "Chrome/159.0.8154.59",
   "summary": {
-    "total": 64,
-    "pass": 64,
+    "total": 67,
+    "pass": 67,
     "fail": 0
   },
   "checks": [
@@ -174,7 +174,7 @@
       "expected": {
         "moduleVersion": "1.2.0-d13",
         "crossfilterVersion": "1.0.0-d13",
-        "modelVersion": "B_D13_spatial_model_v1.0",
+        "modelVersion": "B_D13_spatial_model_v1.1",
         "records": 1214,
         "sites": 116,
         "hotspots": 46
@@ -182,7 +182,7 @@
       "actual": {
         "moduleVersion": "1.2.0-d13",
         "crossfilterVersion": "1.0.0-d13",
-        "modelVersion": "B_D13_spatial_model_v1.0",
+        "modelVersion": "B_D13_spatial_model_v1.1",
         "records": 1214,
         "sites": 116,
         "hotspots": 46
@@ -231,17 +231,47 @@
       }
     },
     {
-      "id": "boot.themePendingOnly",
+      "id": "boot.themeReviewed",
       "ok": true,
       "expected": {
-        "approved": 0,
-        "pending": 612,
-        "themesOptions": []
+        "approved": 1047,
+        "pending": 98,
+        "rejected": 2,
+        "sourceIds": 772,
+        "themesOptions": [
+          "T01",
+          "T02",
+          "T03",
+          "T04",
+          "T05",
+          "T06",
+          "T07",
+          "T08",
+          "T09",
+          "T10",
+          "T11",
+          "T12"
+        ]
       },
       "actual": {
-        "approved": 0,
-        "pending": 612,
-        "themesOptions": []
+        "approved": 1047,
+        "pending": 98,
+        "rejected": 2,
+        "sourceIds": 772,
+        "themesOptions": [
+          "T01",
+          "T02",
+          "T03",
+          "T04",
+          "T05",
+          "T06",
+          "T07",
+          "T08",
+          "T09",
+          "T10",
+          "T11",
+          "T12"
+        ]
       }
     },
     {
@@ -302,7 +332,7 @@
       "actual": {
         "card": {
           "x": 14,
-          "y": 3873,
+          "y": 3954,
           "w": 411,
           "h": 103,
           "display": "block",
@@ -462,7 +492,7 @@
       "id": "fullScope.outside.text",
       "ok": true,
       "expected": "热点外 217 条（其中可靠高程 197 条）",
-      "actual": "热点覆盖：46 组热点仅统计有 hotspot_id 的展示记录；本范围热点内 950 条，热点外 217 条（其中可靠高程 197 条）；站点明细覆盖全部展示记录（合计 1167）。 主题：仅 approved 标签参与；当前生产 approved=0 / pending=612。"
+      "actual": "热点覆盖：46 组热点仅统计有 hotspot_id 的展示记录；本范围热点内 950 条，热点外 217 条（其中可靠高程 197 条）；站点明细覆盖全部展示记录（合计 1167）。 主题：仅 approved 标签参与（同维 OR、跨维 AND）；当前生产 approved=1047 条 / 772 个目录，pen"
     },
     {
       "id": "fullScope.scopeUi",
@@ -477,7 +507,7 @@
       "id": "dynamicOutside.textMatchesOwnCounts",
       "ok": true,
       "expected": "热点外 0 条（其中可靠高程 0 条）",
-      "actual": "热点覆盖：46 组热点仅统计有 hotspot_id 的展示记录；本范围热点内 7 条，热点外 0 条（其中可靠高程 0 条）；站点明细覆盖全部展示记录（合计 7）。 主题：仅 approved 标签参与；当前生产 approved=0 / pending=612。"
+      "actual": "热点覆盖：46 组热点仅统计有 hotspot_id 的展示记录；本范围热点内 7 条，热点外 0 条（其中可靠高程 0 条）；站点明细覆盖全部展示记录（合计 7）。 主题：仅 approved 标签参与（同维 OR、跨维 AND）；当前生产 approved=1047 条 / 772 个目录，pending=98、r"
     },
     {
       "id": "dynamicOutside.differsFromFullBaseline",
@@ -605,6 +635,50 @@
       "actual": {
         "summary": "datasetScope=central（central · 中路范围）· filters: periods=[唐]",
         "active": "已启用（同维 OR、跨维 AND，2D/3D 无关）"
+      }
+    },
+    {
+      "id": "filter.themeT01.counts",
+      "ok": true,
+      "expected": {
+        "matched": 344,
+        "display": 337,
+        "reliable": 263,
+        "filter_active": true
+      },
+      "actual": {
+        "matched": 344,
+        "display": 337,
+        "reliable": 263,
+        "filter_active": true
+      }
+    },
+    {
+      "id": "filter.themeT01.dom344_337_263",
+      "ok": true,
+      "expected": [
+        "344",
+        "337",
+        "263"
+      ],
+      "actual": [
+        "344",
+        "337",
+        "263"
+      ]
+    },
+    {
+      "id": "filter.themeT01.uiState",
+      "ok": true,
+      "expected": {
+        "summaryIncludes": "T01",
+        "active": "已启用",
+        "countsCardIncludes": "approved=1047"
+      },
+      "actual": {
+        "summary": "datasetScope=central（central · 中路范围）· filters: themes=[T01]",
+        "active": "已启用（同维 OR、跨维 AND，2D/3D 无关）",
+        "countsCard": "靠高程子集：展示 337 条中仅 263 条站点高程可靠，另 74 条不可靠高程记录不进入可靠高程统计；启用 elevationRange 时无可靠高程记录计入“无可靠高程”排除数。 热点覆盖：46 组热点仅统计有 hotspot_id 的展示记录；本范围热点内 337 条，热点外 0 条；站点明细覆盖全部展示记录（合计 337）。 主题：仅 approved 标签参与（同维 OR、跨维 AND）；当前生产 approved=1047 条 / 772 个目录，pending=98、rejected=2 不参与筛选。"
       }
     },
     {
@@ -832,8 +906,8 @@
     {
       "id": "view3d.tileUrl.localSubpath",
       "ok": true,
-      "expected": "http://127.0.0.1:58306/public/taishan/assets/terrain/web_terrain_rgb/{z}/{x}/{y}.png",
-      "actual": "http://127.0.0.1:58306/public/taishan/assets/terrain/web_terrain_rgb/{z}/{x}/{y}.png"
+      "expected": "http://127.0.0.1:60428/public/taishan/assets/terrain/web_terrain_rgb/{z}/{x}/{y}.png",
+      "actual": "http://127.0.0.1:60428/public/taishan/assets/terrain/web_terrain_rgb/{z}/{x}/{y}.png"
     },
     {
       "id": "view3d.tiles.requested200",
@@ -846,7 +920,7 @@
       },
       "actual": {
         "responses": 18,
-        "requests": 18,
+        "requests": 20,
         "distinct": 18,
         "bad": [],
         "sample": [
@@ -869,9 +943,9 @@
             "phase": "view3d"
           },
           {
-            "path": "/public/taishan/assets/terrain/web_terrain_rgb/12/3379/1604.png",
+            "path": "/public/taishan/assets/terrain/web_terrain_rgb/12/3380/1604.png",
             "status": 200,
-            "bytes": 11489,
+            "bytes": 83336,
             "phase": "view3d"
           }
         ]
@@ -902,7 +976,7 @@
           "/public/taishan/assets/terrain/web_terrain_rgb/13/6760/3210.png",
           "/public/taishan/assets/terrain/web_terrain_rgb/13/6761/3210.png",
           "/public/taishan/assets/terrain/web_terrain_rgb/13/6760/3211.png",
-          "/public/taishan/assets/terrain/web_terrain_rgb/12/3379/1604.png"
+          "/public/taishan/assets/terrain/web_terrain_rgb/12/3380/1604.png"
         ]
       }
     },
@@ -1010,13 +1084,13 @@
       "ok": true,
       "expected": {
         "type": "reload",
-        "href": "http://127.0.0.1:58306/public/taishan/modules/spatial/layers/integration.html"
+        "href": "http://127.0.0.1:60428/public/taishan/modules/spatial/layers/integration.html"
       },
       "actual": {
         "type": "reload",
-        "href": "http://127.0.0.1:58306/public/taishan/modules/spatial/layers/integration.html",
-        "domContentLoadedEventEnd": 189,
-        "loadEventEnd": 190
+        "href": "http://127.0.0.1:60428/public/taishan/modules/spatial/layers/integration.html",
+        "domContentLoadedEventEnd": 567,
+        "loadEventEnd": 568
       }
     },
     {
@@ -1211,7 +1285,7 @@
           "/public/taishan/modules/spatial/layers/vendor/maplibre-gl.js",
           "/public/taishan/modules/spatial/crossfilter/index.js",
           "/public/taishan/modules/spatial/layers/index.js",
-          "/public/taishan/data/spatial/crossfilter/spatial_model.json"
+          "/public/taishan/data/spatial/layers/manifest.json"
         ]
       }
     },
@@ -1248,7 +1322,7 @@
         "prefix": "/public/taishan/"
       },
       "actual": {
-        "requestCount": 223,
+        "requestCount": 227,
         "external": [],
         "nonPrefixed": []
       }
@@ -1289,8 +1363,8 @@
         "prefix": "/public/taishan/assets/terrain/web_terrain_rgb/"
       },
       "actual": {
-        "terrainServed200": 18,
-        "bytes": 900298,
+        "terrainServed200": 20,
+        "bytes": 1018989,
         "sample": [
           "/public/taishan/assets/terrain/web_terrain_rgb/13/6760/3210.png",
           "/public/taishan/assets/terrain/web_terrain_rgb/13/6761/3210.png",
@@ -1302,17 +1376,17 @@
   ],
   "failures": [],
   "server": {
-    "requests": 223,
-    "served200": 223,
-    "bytes200": 8604332,
+    "requests": 227,
+    "served200": 227,
+    "bytes200": 8771587,
     "statusCodes": {
-      "200": 223
+      "200": 227
     },
     "byCategory": {
       "page": 2,
       "modules": 8,
-      "data": 195,
-      "assets_terrain_rgb": 18,
+      "data": 197,
+      "assets_terrain_rgb": 20,
       "assets_other": 0,
       "other": 0
     },
@@ -1320,24 +1394,24 @@
     "outsidePrefix": 0,
     "traversalRejected": 0,
     "notFound": 0,
-    "terrainTilesServed200": 18,
-    "terrainBytesServed200": 900298,
+    "terrainTilesServed200": 20,
+    "terrainBytesServed200": 1018989,
     "errors": []
   },
   "browser": {
     "consoleErrors": [],
     "pageErrors": [],
-    "requestCount": 223,
+    "requestCount": 227,
     "responseCount": 223,
-    "failedRequestsTotal": 0,
-    "abortedRequests": 0,
+    "failedRequestsTotal": 4,
+    "abortedRequests": 4,
     "failedNonAbort": [],
     "nonOkResponses": [],
     "externalRequests": [],
     "allRequestsUnderPrefix": true,
     "legacyRefs": [],
     "terrainRequestsByPhase": {
-      "view3d": 18
+      "view3d": 20
     },
     "terrainTilesByPhase": {
       "view3d": 18
@@ -1368,7 +1442,7 @@
       "/public/taishan/data/spatial/layers/elevation/14/13519/6420.png",
       "/public/taishan/data/spatial/layers/elevation/14/13521/6418.png"
     ],
-    "reloadPhaseRequests": 223
+    "reloadPhaseRequests": 227
   },
   "stages": {
     "boot": {
@@ -1439,7 +1513,7 @@
         "sourcePresent": true,
         "sourceId": "d13b-terrain",
         "exaggeration": 1.25,
-        "tileUrl": "http://127.0.0.1:58306/public/taishan/assets/terrain/web_terrain_rgb/{z}/{x}/{y}.png",
+        "tileUrl": "http://127.0.0.1:60428/public/taishan/assets/terrain/web_terrain_rgb/{z}/{x}/{y}.png",
         "pitch": 0,
         "bearing": 0,
         "lastTerrainLoadMs": null,
@@ -1494,7 +1568,7 @@
       },
       "moduleVersion": "1.2.0-d13",
       "crossfilterVersion": "1.0.0-d13",
-      "modelVersion": "B_D13_spatial_model_v1.0",
+      "modelVersion": "B_D13_spatial_model_v1.1",
       "model": {
         "records": 1214,
         "sites": 116,
@@ -1518,12 +1592,16 @@
         "file": "screenshots/B_D14_04_filter_tang.png",
         "ok": true
       },
+      "filterThemeT01": {
+        "file": "screenshots/B_D14_05_filter_theme_t01.png",
+        "ok": true
+      },
       "terrain3d": {
-        "file": "screenshots/B_D14_05_3d_terrain.png",
+        "file": "screenshots/B_D14_06_3d_terrain.png",
         "ok": true
       },
       "reloaded": {
-        "file": "screenshots/B_D14_06_reloaded.png",
+        "file": "screenshots/B_D14_07_reloaded.png",
         "ok": true
       }
     },
@@ -1531,7 +1609,7 @@
       "attrVis": {
         "card": {
           "x": 14,
-          "y": 3873,
+          "y": 3954,
           "w": 411,
           "h": 103,
           "display": "block",
@@ -1679,6 +1757,60 @@
         "reliable": "7"
       },
       "filterSummary": "datasetScope=central（central · 中路范围）· filters: periods=[唐]",
+      "filterActive": "已启用（同维 OR、跨维 AND，2D/3D 无关）"
+    },
+    "filterThemeT01": {
+      "picked": {
+        "periods": [],
+        "regions": [],
+        "objectTypes": [],
+        "scripts": [],
+        "contentTypes": [],
+        "coordGrades": [],
+        "themes": [
+          "T01"
+        ]
+      },
+      "counts": {
+        "matched_records": 344,
+        "display_records": 337,
+        "reliable_elevation_records": 263,
+        "unreliable_elevation_records": 74,
+        "excluded_not_display": 7,
+        "excluded_no_reliable_elevation": 0,
+        "excluded_out_of_elevation_range": 0,
+        "sites": 50,
+        "hotspot_groups_active": 41,
+        "hotspot_groups_total": 46,
+        "hotspot_total_records": 337,
+        "hotspot_class_counts": {
+          "1": 33,
+          "2": 1,
+          "3": 5,
+          "4": 2,
+          "5": 0
+        },
+        "reliability_points": {
+          "total": 111,
+          "with_matches": 50,
+          "zero_match": 61,
+          "b_solid": {
+            "total": 68,
+            "with_matches": 37
+          },
+          "c_hollow": {
+            "total": 43,
+            "with_matches": 13
+          },
+          "unlocated_sites": 5
+        }
+      },
+      "dom": {
+        "matched": "344",
+        "display": "337",
+        "reliable": "263"
+      },
+      "filterSummary": "datasetScope=central（central · 中路范围）· filters: themes=[T01]",
       "filterActive": "已启用（同维 OR、跨维 AND，2D/3D 无关）"
     },
     "selectionA2429": {
@@ -1913,35 +2045,41 @@
           "sourcePresent": true,
           "sourceId": "d13b-terrain",
           "exaggeration": 1.25,
-          "tileUrl": "http://127.0.0.1:58306/public/taishan/assets/terrain/web_terrain_rgb/{z}/{x}/{y}.png",
+          "tileUrl": "http://127.0.0.1:60428/public/taishan/assets/terrain/web_terrain_rgb/{z}/{x}/{y}.png",
           "pitch": 60,
           "bearing": -17,
-          "lastTerrainLoadMs": 2698,
+          "lastTerrainLoadMs": 6822,
           "pendingMeasure": false,
-          "capabilityLevel": "ok"
+          "capabilityLevel": "caution"
         },
         "capability": {
           "version": "1.0.0-d13",
-          "level": "ok",
+          "level": "caution",
           "supported": true,
-          "recommend2d": false,
+          "recommend2d": true,
           "force2d": false,
-          "message": "",
-          "advice": "当前设备可正常加载 3D 地形。",
-          "reasons": [],
+          "message": "检测到设备性能或网络条件偏弱，建议优先使用 2D 地形；可随时切回 2D，筛选计数与选中对象不受影响。",
+          "advice": "可继续使用 3D，但建议在移动端或弱网环境优先 2D。",
+          "reasons": [
+            {
+              "code": "slow-terrain-load",
+              "level": "caution",
+              "message": "地形瓦片加载约 6822 ms，网络或设备响应偏慢，建议使用 2D。"
+            }
+          ],
           "signals": {
             "webgl": true,
             "deviceMemory": 16,
             "hardwareConcurrency": 16,
             "isMobile": false,
             "saveData": false,
-            "terrainLoadMs": 2698,
+            "terrainLoadMs": 6822,
             "fps": null
           }
         },
         "banner": {
-          "visible": false,
-          "level": ""
+          "visible": true,
+          "level": "caution"
         }
       },
       "map": {
@@ -1973,17 +2111,17 @@
           "sourcePresent": true,
           "sourceId": "d13b-terrain",
           "exaggeration": 1.25,
-          "tileUrl": "http://127.0.0.1:58306/public/taishan/assets/terrain/web_terrain_rgb/{z}/{x}/{y}.png",
+          "tileUrl": "http://127.0.0.1:60428/public/taishan/assets/terrain/web_terrain_rgb/{z}/{x}/{y}.png",
           "pitch": 60,
           "bearing": -17,
-          "lastTerrainLoadMs": 2698,
+          "lastTerrainLoadMs": 6822,
           "pendingMeasure": false,
-          "capabilityLevel": "ok"
+          "capabilityLevel": "caution"
         }
       },
       "tiles": {
         "responses": 18,
-        "requests": 18,
+        "requests": 20,
         "distinct": 18,
         "all200": true,
         "bytes": 900298,
@@ -1991,8 +2129,8 @@
           "/public/taishan/assets/terrain/web_terrain_rgb/13/6760/3210.png",
           "/public/taishan/assets/terrain/web_terrain_rgb/13/6761/3210.png",
           "/public/taishan/assets/terrain/web_terrain_rgb/13/6760/3211.png",
-          "/public/taishan/assets/terrain/web_terrain_rgb/12/3379/1604.png",
           "/public/taishan/assets/terrain/web_terrain_rgb/12/3380/1604.png",
+          "/public/taishan/assets/terrain/web_terrain_rgb/12/3379/1604.png",
           "/public/taishan/assets/terrain/web_terrain_rgb/13/6759/3210.png"
         ]
       }
@@ -2084,12 +2222,12 @@
         "sourcePresent": true,
         "sourceId": "d13b-terrain",
         "exaggeration": 1.25,
-        "tileUrl": "http://127.0.0.1:58306/public/taishan/assets/terrain/web_terrain_rgb/{z}/{x}/{y}.png",
+        "tileUrl": "http://127.0.0.1:60428/public/taishan/assets/terrain/web_terrain_rgb/{z}/{x}/{y}.png",
         "pitch": 0,
         "bearing": 0,
-        "lastTerrainLoadMs": 2698,
+        "lastTerrainLoadMs": 6822,
         "pendingMeasure": false,
-        "capabilityLevel": "ok"
+        "capabilityLevel": "caution"
       },
       "map": {
         "pitch": 0,
@@ -2100,9 +2238,9 @@
     "reload": {
       "navigation": {
         "type": "reload",
-        "href": "http://127.0.0.1:58306/public/taishan/modules/spatial/layers/integration.html",
-        "domContentLoadedEventEnd": 189,
-        "loadEventEnd": 190
+        "href": "http://127.0.0.1:60428/public/taishan/modules/spatial/layers/integration.html",
+        "domContentLoadedEventEnd": 567,
+        "loadEventEnd": 568
       },
       "counts": {
         "matched_records": 913,
@@ -2170,8 +2308,9 @@
     "screenshots/B_D14_02_attribution.png",
     "screenshots/B_D14_03_full_dynamic_outside.png",
     "screenshots/B_D14_04_filter_tang.png",
-    "screenshots/B_D14_05_3d_terrain.png",
-    "screenshots/B_D14_06_reloaded.png"
+    "screenshots/B_D14_05_filter_theme_t01.png",
+    "screenshots/B_D14_06_3d_terrain.png",
+    "screenshots/B_D14_07_reloaded.png"
   ],
   "limitations": [
     "本验证用本机 node:http 静态服务器在 /public/taishan/ 子路径重放部署，等价于同源静态托管；真实公网域名/HTTPS/CDN 的远程可达性需联网后用 check_d14_deploy.py --base-url 复验（当前离线环境 SKIP）。",

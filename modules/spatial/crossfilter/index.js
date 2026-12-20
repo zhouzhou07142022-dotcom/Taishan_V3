@@ -9,13 +9,13 @@
  * - 不持有全局状态，不修改入参；筛选计算只依赖 datasetScope + filters，与 viewMode 无关。
  * - 未可靠高程记录（reliable_elevation=false 或 elevation_m 非有限值）绝不进入可靠高程统计；
  *   启用 elevationRange 时这类记录不满足条件并单独计数 excluded_no_reliable_elevation。
- * - 仅 review_status=approved 的主题标签进入模型（当前生产数据为 0 条，见 theme_status）。
+ * - 仅 review_status=approved 的主题标签进入模型（D14 RC2：1047 条 / 772 个目录；pending 98 条与 rejected 2 条不参与，见 theme_status）。
  */
 
 export const CROSSFILTER_ID = 'd13b-spatial-crossfilter';
 export const CROSSFILTER_VERSION = '1.0.0-d13';
 export const CONTRACT_VERSION = '1.0.0-draft';
-export const SPATIAL_MODEL_VERSION = 'B_D13_spatial_model_v1.0';
+export const SPATIAL_MODEL_VERSION = 'B_D13_spatial_model_v1.1';
 
 export const DATASET_SCOPES = Object.freeze({
   FULL: 'full',

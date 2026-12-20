@@ -1,0 +1,328 @@
+{
+  "version": "B_D14_g013_verification_v1.0",
+  "date": "2026-12-20",
+  "owner": "B",
+  "stage": "D14",
+  "subject": "G013 泰山烈士纪念碑候选坐标复核（XB-02 / I17）",
+  "candidate": {
+    "site_id": "G013",
+    "name": "泰山烈士纪念碑",
+    "aliases": "泰山革命烈士纪念碑",
+    "lon": 117.119454,
+    "lat": 36.214851,
+    "source": "A 端 五站复核.csv；管委会《泰安市博物馆泰山博物院建设项目生态环境影响专项评价》（2024-04）表2.2-11第9项（PDF 第52页，印刷页码50）",
+    "primary_source_verification": {
+      "pdf": {
+        "path": "_d14_work/g013/eia.pdf (工作区下载，不随包)",
+        "bytes": 22199139,
+        "sha256": "cf3d5a76ad9eb242d4ffc9688a39325fb761f6ace8003b1f4532a0c0ba033311",
+        "pages": 157,
+        "url": "https://tsgw.taian.gov.cn/module/download/downfile.jsp?classid=0&filename=4c5cbcff277741f2a458ad6097e26b0e.pdf#page=52"
+      },
+      "table_2_2_11_item_9": "泰山革命烈士纪念碑 | 省级 | 117.119454°，36.214851° | NE/988 | 良好",
+      "table_2_2_8_item_8": "革命烈士纪念碑 | 人文景源 三级 | 117.119454°，36.214851° | NE/988",
+      "table_2_2_11_item_1": "万仙楼 | 国家级 | 117.120159°，36.214009° | NE/990 | 良好",
+      "observed_notes": [
+        "两处表格坐标逐位一致（117.119454, 36.214851）",
+        "PDF 未明示坐标系/高程基准；EIA 报告通常采用 CGCS2000（与 WGS84 本区差异为厘米级），属推断而非文件声明",
+        "正文将革命烈士纪念碑列入近现代重要史迹（一般文物保护单位），表2.2-11 标注“省级”，存在轻微内部不一致（不改变点位坐标）"
+      ]
+    }
+  },
+  "crs_and_position_check": {
+    "package_site_crs": "sites.csv / sites.geojson 为经纬度（WGS84/CGCS2000 兼容，EPSG:4326 口径）；底图/瓦片 Web 墨卡托（EPSG:3857），研究区 bounds [117.06, 36.165, 117.16, 36.285]",
+    "candidate_within_study_bounds": true,
+    "eia_wangxianlou_vs_S006_distance_m": 1.63,
+    "datum_judgement": "同一坐标系下 1.6 m 偏差不能排除 EIA 报告与 B 站点表各自的点位/取点精度差异，A 端已注明“仅作邻近参照，不能证明坐标系相同”；B 按未声明 CRS 的二手资料从紧处理，不把候选坐标写入站点层。"
+  },
+  "geometry": {
+    "from_S006_wangxianlou_m": 111.9,
+    "bearing_from_candidate_to_S006_deg": 146.6,
+    "from_S007_doumugong_m": 734.2,
+    "bearing_from_candidate_to_S007_deg": 338.6,
+    "bearing_S006_to_S007_deg": 337.0,
+    "distance_to_S006_S007_chord_m": 20.3,
+    "chord_projection_t": 0.131,
+    "eia_wangxianlou_vs_S006": {
+      "eia_lon": 117.120159,
+      "eia_lat": 36.214009,
+      "S006_lon": 117.120141,
+      "S006_lat": 36.214011,
+      "S006_minus_EIA_east_m": -1.62,
+      "S006_minus_EIA_north_m": 0.22,
+      "distance_m": 1.63,
+      "note": "EIA 万仙楼点位于 S006 以东约 1.62 m、以南约 0.22 m；1.63 m 为两点直线距离"
+    },
+    "other_sites": {
+      "S006": {
+        "name": "万仙楼",
+        "lon": 117.120141,
+        "lat": 36.214011,
+        "distance_m": 111.9,
+        "bearing_from_candidate_deg": 146.6
+      },
+      "S007": {
+        "name": "斗母宫",
+        "lon": 117.116472,
+        "lat": 36.221,
+        "distance_m": 734.2,
+        "bearing_from_candidate_deg": 338.6
+      },
+      "G011": {
+        "name": "孔子登临处",
+        "lon": 117.121842,
+        "lat": 36.2105243,
+        "distance_m": 526.7,
+        "bearing_from_candidate_deg": 156.0
+      },
+      "G010": {
+        "name": "一天门",
+        "lon": 117.1219964,
+        "lat": 36.2101984,
+        "distance_m": 565.4,
+        "bearing_from_candidate_deg": 156.2
+      },
+      "G024": {
+        "name": "罗汉崖",
+        "lon": 117.119865,
+        "lat": 36.2206472,
+        "distance_m": 645.6,
+        "bearing_from_candidate_deg": 3.3
+      },
+      "S004": {
+        "name": "关帝庙",
+        "lon": 117.122181,
+        "lat": 36.209237,
+        "distance_m": 670.5,
+        "bearing_from_candidate_deg": 158.6
+      },
+      "S005": {
+        "name": "红门",
+        "lon": 117.120237,
+        "lat": 36.207215,
+        "distance_m": 852.0,
+        "bearing_from_candidate_deg": 175.3
+      }
+    }
+  },
+  "terrain": {
+    "dem": "assets/terrain/taishan_dem_30m_wgs84.tif (Copernicus GLO-30 DSM, EGM2008)",
+    "candidate_elevation_bilinear_m": 300.9,
+    "fractional_pixel": [
+      214.534,
+      253.036
+    ],
+    "nearest_cell_elevation_m": 302.6,
+    "neighbor_3x3_min_m": 290.2,
+    "neighbor_3x3_max_m": 318.2,
+    "neighbor_3x3_mean_m": 304.0,
+    "probe_north_m": 296.9,
+    "probe_south_m": 307.1,
+    "probe_west_m": 313.5,
+    "probe_east_m": 291.2,
+    "probe_offsets": {
+      "ew_dlon": 0.0004,
+      "ew_distance_m": 35.9,
+      "ns_dlat": 0.0003,
+      "ns_distance_m": 33.2
+    },
+    "slope_ew_deg": -17.3,
+    "slope_ns_deg": -8.8,
+    "interpretation": "候选点位于万仙楼（S006）NNW 约 112 m、S006–S007 直连弦线约 20 m 处；西高东低（东坡向桃花涧河谷下降），与 22条位置复核中“纪念碑东侧/东南侧河道、桃花涧”和“北侧/西侧盘路石壁”等描述方向一致。"
+  },
+  "linked_records": {
+    "count": 18,
+    "coord_grade": [
+      "D"
+    ],
+    "site_lon_nonempty": 0,
+    "site_lat_nonempty": 0,
+    "stone_map_eligible_true": 0,
+    "map_eligible_true": 0,
+    "coord_available_true": 0,
+    "central_included": 18,
+    "source_ids": [
+      "TSGW_322517_A2271",
+      "TSGW_322517_A2269",
+      "TSGW_322517_A2268",
+      "TSGW_322517_A2267",
+      "TSGW_322517_A2266",
+      "TSGW_322517_A2265",
+      "TSGW_322517_A2264",
+      "TSGW_322517_A2263",
+      "TSGW_322517_A2262",
+      "TSGW_322517_A2261",
+      "TSGW_322517_A2259",
+      "TSGW_322517_A2258",
+      "TSGW_322517_A2257",
+      "TSGW_322517_A2256",
+      "TSGW_322517_A2255",
+      "TSGW_322517_A1220",
+      "TSGW_322517_A1219",
+      "TSGW_322517_A1218"
+    ],
+    "in_spatial_model_theme_ids_any": 10,
+    "model_site_lon_all_null": true,
+    "model_site_lat_all_null": true,
+    "model_reliable_elevation_true": 0
+  },
+  "site_layer_state": {
+    "model_site_entry": {
+      "site_id": "G013",
+      "name": "泰山烈士纪念碑",
+      "lon": null,
+      "lat": null,
+      "coord_grade": "D",
+      "plotted": false,
+      "reliability_class": null,
+      "hotspot_id": null,
+      "reliable_for_elevation": false
+    },
+    "sites_csv_lon_lat_empty": true,
+    "sites_csv_coord_grade": "D",
+    "sites_csv_d10_note": "未决问题 I11：待核坐标（pending）；不采用 OSM 金山公园 node/2897231762。",
+    "unlocated_sites": [
+      "G013",
+      "G077",
+      "G086",
+      "G087",
+      "G096"
+    ]
+  },
+  "a_review_tables": {
+    "五站复核.csv": {
+      "bytes": 720,
+      "sha256": "b215de0a00ccfc44a8302ce87bbc5b456805a429fbdd9ebaa62b0f973f29dd0e"
+    },
+    "22条位置复核.csv": {
+      "bytes": 10378,
+      "sha256": "362909c00751b3b2b7d6b7934bc5e80158d33ea5a0e4db2c4d7c0a887dda1cea"
+    }
+  },
+  "a_review_summary": {
+    "五站复核_csv": {
+      "站号": "G013",
+      "名称": "泰山烈士纪念碑",
+      "中路关联": "18",
+      "候选经度": "117.119454",
+      "候选纬度": "36.214851",
+      "建议": "核坐标基准、站点同一性后由B决定是否采用。不可批量赋给18处。",
+      "出处": "https://tsgw.taian.gov.cn/module/download/downfile.jsp?classid=0&filename=4c5cbcff277741f2a458ad6097e26b0e.pdf#page=52",
+      "正式回填": "否"
+    },
+    "22条位置复核_count": 22,
+    "22条位置复核_by_site": {
+      "G013": 18,
+      "G044": 3,
+      "G086": 1
+    },
+    "五站复核_rows": {
+      "G013": {
+        "站号": "G013",
+        "名称": "泰山烈士纪念碑",
+        "中路关联": "18",
+        "候选经度": "117.119454",
+        "候选纬度": "36.214851",
+        "建议": "核坐标基准、站点同一性后由B决定是否采用。不可批量赋给18处。",
+        "出处": "https://tsgw.taian.gov.cn/module/download/downfile.jsp?classid=0&filename=4c5cbcff277741f2a458ad6097e26b0e.pdf#page=52",
+        "正式回填": "否"
+      },
+      "G077": {
+        "站号": "G077",
+        "名称": "西溪",
+        "中路关联": "0",
+        "候选经度": "",
+        "候选纬度": "",
+        "建议": "保留区域属性，不取中心点。",
+        "出处": "B 站点表",
+        "正式回填": "否"
+      },
+      "G086": {
+        "站号": "G086",
+        "名称": "岱顶",
+        "中路关联": "1",
+        "候选经度": "",
+        "候选纬度": "",
+        "建议": "保留区域属性，不取中心点。复核象鼻峰。",
+        "出处": "https://shandong-chorography.org/database/c91/section/1/article/929/",
+        "正式回填": "否"
+      },
+      "G087": {
+        "站号": "G087",
+        "名称": "岱麓",
+        "中路关联": "0",
+        "候选经度": "",
+        "候选纬度": "",
+        "建议": "保留区域属性，不取中心点。",
+        "出处": "B 站点表",
+        "正式回填": "否"
+      },
+      "G096": {
+        "站号": "G096",
+        "名称": "泰山中路",
+        "中路关联": "0",
+        "候选经度": "",
+        "候选纬度": "",
+        "建议": "保留区域属性，不取中心点。",
+        "出处": "B 站点表",
+        "正式回填": "否"
+      }
+    }
+  },
+  "decision": {
+    "adopt_candidate_into_site_layer": false,
+    "conclusion": "候选坐标通过“来源—点位—地形—周边描述”四重一致性核验：与 EIA 报告两表一致、位于研究区内、万仙楼 EIA 点与 S006 相差 1.61 m（同量级误差）、处于万仙楼 NNW 112 m 的东坡（西高东低、朝桃花涧下降）、距 S006–S007 弦线 20 m，与 18 条记录的方位距离描述方向一致。但 EIA 报告未声明坐标系、坐标为保护单位级别标注（省级 vs 正文“一般”存在轻微不一致）、未给出点位实测精度，且 A 端明确“18 条不补坐标 / 不可批量赋给 18 处”。因此本版不修改已冻结的 D10–D12 站点层、可靠性图层与任何期望值：G013 保持未落图（112 个落图点口径不变，111 点/68+43/5 未落图/22 条未落图记录均不变），18 条记录保持 coord_grade=D、不进入地图展示与可靠高程统计，纪念碑坐标及偏移计算值不写入任何碑刻表或关联表。",
+    "why_not_adopt_now": [
+      "坐标系/高程基准未在源文件中声明，1.6 m 邻近比对不能证明基准一致（A 端复核意见同此）",
+      "源为 2024-04 环评报告表列值，无点位测量精度与标石/桩号信息；表内保护级别标注与正文轻微不一致",
+      "18 条碑刻记录为纪念碑周边 10–180 m 的分布（盘路、石壁、河道），并非纪念碑本体；站点参照点即使纳入也不能代表 18 条记录的单体位置，仍须逐条保持 D 级未落图",
+      "站点层/可靠性层为 D10–D12 冻结资产（manifest、地形 manifest 哈希、图层清单、数十项基线计数与模块断言）；无坐标系声明与实测依据的候选点上图会污染“站点参照位置”语义与全部冻结计数"
+    ],
+    "future_adoption_conditions": [
+      "A/C 提供坐标系声明（或实测 CGCS2000/WGS84 控制点）与点位精度，并确认保护单位级别口径",
+      "现场踏勘确认纪念碑本体相对万仙楼/斗母宫及盘路的位置，确定站点取点（基座中心或碑前参照点）",
+      "若纳入：需同步升级 D10–D12 站点层与可靠性图层（版本号、manifest、unlocated/unmapped 清单、地形 manifest 哈希），重算 112 点/68+43/4 未落图/21 条未落图等全部期望值，并保留 18 条记录不自动赋坐标"
+    ],
+    "records_handling": "18 条 G013 关联记录 site_lon/site_lat 仍为空、coord_grade=D、stone_map_eligible=false；未向 location_links.csv / sites.csv / spatial_model.json 写入纪念碑坐标或偏移值。",
+    "legend_wording": "地图图例/浮窗注明：符号为站点参照位置（B 实心=可靠定位点，C 空心=近似/示意定位点，非碑刻单体实测），并区分“可展示（展示集）”与“可靠高程子集”。"
+  },
+  "unchanged_expected_values": {
+    "sites_total": 116,
+    "plotted_sites": 111,
+    "b_solid": 68,
+    "c_hollow": 43,
+    "unlocated_sites": 5,
+    "unlocated_records": 22,
+    "g013_records": 18
+  },
+  "inputs": {
+    "sites_csv": {
+      "path": "D14_B/data/spatial/sites.csv",
+      "bytes": 29537,
+      "sha256": "20e9674394da735f86b0460f5d0bb5596a7fb8d5161a040d6a32370ad20b9b5a"
+    },
+    "location_links_csv": {
+      "path": "D14_B/data/spatial/location_links.csv",
+      "bytes": 776814,
+      "sha256": "1814bc187f60a5b33ac1cfd7e35bf66ef287e8d894bbde666a506098ca4d2723"
+    },
+    "spatial_model_json": {
+      "path": "D14_B/data/spatial/crossfilter/spatial_model.json",
+      "bytes": 1508178,
+      "sha256": "b6b64359e38331d6a36e1ad2bafde578a2af662a5c58e6c389f20929485bbc67"
+    },
+    "dem_wgs84": {
+      "path": "D14_B/assets/terrain/taishan_dem_30m_wgs84.tif",
+      "bytes": 423592,
+      "sha256": "6a943f310ad9fb9a3954d8303ef8d19c6bc730453ba292c18cc89e2b04e0fc3e"
+    },
+    "a_wuzhan_csv": {
+      "bytes": 720,
+      "sha256": "b215de0a00ccfc44a8302ce87bbc5b456805a429fbdd9ebaa62b0f973f29dd0e"
+    },
+    "a_22_records_csv": {
+      "bytes": 10378,
+      "sha256": "362909c00751b3b2b7d6b7934bc5e80158d33ea5a0e4db2c4d7c0a887dda1cea"
+    }
+  }
+}

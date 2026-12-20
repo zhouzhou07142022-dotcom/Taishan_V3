@@ -46,8 +46,8 @@ osr.UseExceptions()
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-DATE = "2026-12-19"
-VERSION = "B_D14_deploy_check_v1.0"
+DATE = "2026-12-20"
+VERSION = "B_D14_deploy_check_v1.1"
 SCRIPT_REL = "D14_B/scripts/spatial/check_d14_deploy.py"
 PKG = Path(__file__).resolve().parents[2]          # .../D14_B
 WS = PKG.parent
@@ -79,11 +79,11 @@ FROZEN_FILES = OrderedDict([
     ("data/spatial/location_quality.csv", (440240, "e183d4f57aebc343b8ed9e8e892dbacac323f3a3cefc4e797dedbb8b0acb212c")),
     ("data/spatial/viewshed_parameters.csv", (3407, "e73a3e610d40e214b35e293a36a730e68fe7bd900862b1c09b31d7c8e073e6ff")),
     ("data/spatial/terrain/manifest.json", (48331, "2322ff158540e6c7b0dc01aaca3c40bb126676e7b2b7878e239e467359ddfe39")),
-    ("data/spatial/crossfilter/spatial_model.json", (1485352, "9815da7d1b45f586033a48163524af354a2ef0f25a38c26d6e6105ad369443b0")),
+    ("data/spatial/crossfilter/spatial_model.json", (1508178, "b6b64359e38331d6a36e1ad2bafde578a2af662a5c58e6c389f20929485bbc67")),
     ("data/spatial/crossfilter/inputs/period_dictionary.json", (972402, "d488ca9ab74e60497e75b1fb62e4a19948a81086d8a00a4c97c950892a99a5c1")),
-    ("data/spatial/crossfilter/inputs/inscription_themes.csv", (101624, "56912893a76f2e7334302f67105a087162738729c1da0372a7afc4e1f19e721e")),
-    ("docs/B_D13_spatial_counts.json", (361649, "f94fb3fa5a3861e187e8a348f5f64358a4ca55f9b8e39c8d543835fec1f6247f")),
-    ("modules/spatial/crossfilter/index.js", (35854, "732fc215f50097d38332c058bfa93959a55722b880a579c48b8fa8948e354445")),
+    ("data/spatial/crossfilter/inputs/inscription_themes.csv", (443582, "e8f4d13f9fddcbfc5e41775a4f02b43c522a8c7fde98cb2d8bc4d9c907135fb4")),
+    ("docs/B_D13_spatial_counts.json", (373619, "119775b0032e9656b91b2eb2767c8f5ba26a1f88ef28b8d4d81dcff723d0c750")),
+    ("modules/spatial/crossfilter/index.js", (35905, "8e4d2e45b01be08d14cc3391a0df7dc54d47f9d48069967d328c46f69782cb2f")),
     ("modules/spatial/layers/index.js", (73892, "098fa64bc2df613d7191b885af6bd33b28621e3702a0f0a5b8c7f36de8d731e1")),
     ("modules/spatial/terrain/index.js", (23962, "dcfabe3efe0c502d2031986000ad132702c754ae2c1a812e22e8bab0551496d4")),
     ("modules/spatial/layers/vendor/maplibre-gl.js", (1060736, "e9981d3455ab05bc493f11b7ec16148d4445335722dc1f48effb8abccf896db9")),
@@ -462,7 +462,7 @@ def check_freeze(man: dict, ter: dict):
         actual_versions[rel] = m.group(1) if m else None
     ok4 = actual_versions == EXPECT_MODULE_VERSIONS
     add("FRZ-04", "freeze", "模块版本未变（crossfilter 1.0.0-d13 / layers 1.2.0-d13 / terrain 1.0.0-d10）", ok4,
-        EXPECT_MODULE_VERSIONS, actual_versions, "D14 未升级模块版本；仅集成验证页 integration.html 有 D14 变更（见 FRZ-06）")
+        EXPECT_MODULE_VERSIONS, actual_versions, "D14 RC2 未升级模块版本：crossfilter/index.js 仅模型版本常量升级为 B_D13_spatial_model_v1.1（CROSSFILTER_VERSION 仍 1.0.0-d13）；变更清单见 FRZ-06")
 
     # ---- FRZ-05 生成/校验脚本保留 + 原始 DEM 不再分发 ----
     missing_scripts = []
@@ -495,13 +495,27 @@ def check_freeze(man: dict, ter: dict):
                 missing.append(rel)
             elif sha256_file(q) != sha256_file(p):
                 diffs.append(rel)
-        allowed = {"modules/spatial/layers/integration.html", "README.md", "package.json"}
+        allowed = {
+            # D14 v1.0 既有允许项
+            "modules/spatial/layers/integration.html", "README.md", "package.json",
+            # D14 RC2（v1.1）：A 端已审主题表替换后模型/计数/复算/测试/交叉筛选证据同步重生成
+            "data/spatial/crossfilter/spatial_model.json",
+            "docs/B_D13_spatial_counts.json",
+            "modules/spatial/crossfilter/index.js",
+            "scripts/spatial/build_d13_model.py",
+            "scripts/spatial/gen_d13_spatial_counts.mjs",
+            "scripts/spatial/validate_d13_crossfilter.py",
+            "tests/B_D13_module_check.mjs",
+            "tests/B_D13_crossfilter.csv",
+            "evidence/B_D13_crossfilter.json",
+            "evidence/B_D13_crossfilter_terminal.txt",
+        }
         unexpected = [d for d in diffs if d not in allowed]
         ok6 = (not missing) and (not unexpected)
-        add("FRZ-06", "freeze", "相对 D13_B：D10–D13 数据/模块/测试/证据逐文件一致，仅 integration.html（+README/package.json）为 D14 变更",
+        add("FRZ-06", "freeze", "相对 D13_B：D10–D12 数据/图层/模块逐文件一致，仅 D13 模型/计数/主题输入/复算脚本与证据、integration.html、README/package.json 为 D14 允许变更",
             ok6,
             {"d13_files_compared": sum(1 for p in d13.rglob("*") if p.is_file()), "missing": [],
-             "changed_allowed": ["modules/spatial/layers/integration.html"], "changed_unexpected": []},
+             "changed_allowed": sorted(allowed), "changed_unexpected": []},
             {"d13_files_compared": sum(1 for p in d13.rglob("*") if p.is_file()), "missing": missing,
              "changed": diffs, "changed_unexpected": unexpected},
             "D14 新增（assets/terrain、D10 空间表、inputs、modules/spatial/terrain、D14 文档/证据/清单）不在 D13_B 中，不参与差异比较")
@@ -1530,12 +1544,12 @@ def main(argv=None):
                                  "sha256": sha256_file(PKG / "data/spatial/layers/manifest.json"), "bytes": (PKG / "data/spatial/layers/manifest.json").stat().st_size}),
             ("terrain_manifest", {"version": ter.get("version"), "release": ter.get("release"), "package": ter.get("package"),
                                   "sha256": sha256_file(PKG / "data/spatial/terrain/manifest.json"), "bytes": (PKG / "data/spatial/terrain/manifest.json").stat().st_size}),
-            ("spatial_model", {"version": "B_D13_spatial_model_v1.0", "sha256": sha256_file(PKG / "data/spatial/crossfilter/spatial_model.json"), "bytes": (PKG / "data/spatial/crossfilter/spatial_model.json").stat().st_size}),
-            ("spatial_counts", {"version": "B_D13_spatial_counts_v1.0", "sha256": sha256_file(PKG / "docs/B_D13_spatial_counts.json"), "bytes": (PKG / "docs/B_D13_spatial_counts.json").stat().st_size}),
+            ("spatial_model", {"version": "B_D13_spatial_model_v1.1", "sha256": sha256_file(PKG / "data/spatial/crossfilter/spatial_model.json"), "bytes": (PKG / "data/spatial/crossfilter/spatial_model.json").stat().st_size}),
+            ("spatial_counts", {"version": "B_D13_spatial_counts_v1.1", "sha256": sha256_file(PKG / "docs/B_D13_spatial_counts.json"), "bytes": (PKG / "docs/B_D13_spatial_counts.json").stat().st_size}),
             ("crossfilter_module", {"version": "1.0.0-d13", "sha256": sha256_file(PKG / "modules/spatial/crossfilter/index.js"), "bytes": (PKG / "modules/spatial/crossfilter/index.js").stat().st_size}),
             ("layers_module", {"version": "1.2.0-d13", "sha256": sha256_file(PKG / "modules/spatial/layers/index.js"), "bytes": (PKG / "modules/spatial/layers/index.js").stat().st_size}),
             ("terrain_module", {"version": "1.0.0-d10", "sha256": sha256_file(PKG / "modules/spatial/terrain/index.js"), "bytes": (PKG / "modules/spatial/terrain/index.js").stat().st_size}),
-            ("integration_page", {"version": "D14", "sha256": sha256_file(PKG / "modules/spatial/layers/integration.html"), "bytes": (PKG / "modules/spatial/layers/integration.html").stat().st_size}),
+            ("integration_page", {"version": "D14_v1.1", "sha256": sha256_file(PKG / "modules/spatial/layers/integration.html"), "bytes": (PKG / "modules/spatial/layers/integration.html").stat().st_size}),
             ("vendor_maplibre", {"version": "5.24.2", "license": "BSD-3-Clause", "sha256": sha256_file(PKG / "modules/spatial/layers/vendor/maplibre-gl.js")}),
         ])),
         ("frozen_files_checked", frozen_checked),

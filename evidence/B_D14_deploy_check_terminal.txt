@@ -1,5 +1,5 @@
-check_d14_deploy.py  2026-12-19
-package  D14_B  (public dirs: 688 files / 13435906 bytes; whole package: 772 files / 46579368 bytes)
+check_d14_deploy.py  2026-12-20
+package  D14_B  (public dirs: 688 files / 13801480 bytes; whole package: 795 files / 55083064 bytes)
 layers   B_D12_layers_v1.1 / B_D12_v1.0   resources=23
 terrain  B_D10_terrain_v1.0 / B_D10_v1.0   resources=4
 checks   total=27 PASS=26 FAIL=0 SKIP=1
@@ -13,7 +13,7 @@ checks   total=27 PASS=26 FAIL=0 SKIP=1
 [PASS] FRZ-03 冻结核心文件哈希（D10 空间表/地形清单、D13 模型/计数、模块 1.0.0-d13/1.2.0-d13、vendor 5.24.2）
 [PASS] FRZ-04 模块版本未变（crossfilter 1.0.0-d13 / layers 1.2.0-d13 / terrain 1.0.0-d10）
 [PASS] FRZ-05 生成与校验脚本全部保留；原始 Copernicus DEM 不再分发（仅记录来源/大小/SHA-256）
-[PASS] FRZ-06 相对 D13_B：D10–D13 数据/模块/测试/证据逐文件一致，仅 integration.html（+README/package.json）为 D14 变更
+[PASS] FRZ-06 相对 D13_B：D10–D12 数据/图层/模块逐文件一致，仅 D13 模型/计数/主题输入/复算脚本与证据、integration.html、README/package.json 为 D14 允许变更
 [PASS] DEP-01 URL 模板全部为包内相对路径（data/、assets/），无 scheme/绝对路径/上跳，展开 648 瓦片均存在
 [PASS] DEP-02 集成页/模块引用相对解析到包内且存在；无 D1x_B / localhost / file:// / 盘符绝对路径
 [PASS] DEP-03 本地子路径公开部署模拟（/public/taishan/ → 包根）：data/ assets/ modules/ 全量 HTTP 200、字节/SHA-256/Content-Type 一致；越界 404
@@ -35,6 +35,6 @@ checks   total=27 PASS=26 FAIL=0 SKIP=1
 [PASS] BND-03 GeoJSON 与站点/热点/模型坐标均为 [经度, 纬度]（未交换）且落在研究区内；要素数 410/46/111/111 与清单一致
 [PASS] BND-04 GeoTIFF 元数据（8 图层栅格 + 2 DEM）：CRS/尺寸/类型/NoData/取值范围正确，范围覆盖研究区且不越界；DEM 有效像元与极值吻合地形清单
 [PASS] BND-05 运行时边界常量一致：TERRAIN_BOUNDS / STUDY_BOUNDS = 研究区；地形源 bounds/minzoom 11/maxzoom 14；模块优先读 manifest.study_area
-http_simulation  prefix=/public/taishan/ files=688 status200=688 bytes=13435906 sha_mismatch=0 ctype_mismatch=0 negatives_ok=True
+http_simulation  prefix=/public/taishan/ files=688 status200=688 bytes=13801480 sha_mismatch=0 ctype_mismatch=0 negatives_ok=True
 FAILURES: none
-json  49821 bytes  D14_B/evidence/B_D14_deploy_check.json
+json  51063 bytes  D14_B/evidence/B_D14_deploy_check.json

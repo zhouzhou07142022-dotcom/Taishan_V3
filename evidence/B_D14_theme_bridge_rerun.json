@@ -1,0 +1,226 @@
+{
+  "version": "B_D14_theme_bridge_rerun_v1.1",
+  "date": "2026-12-20",
+  "generated_at": "2026-12-20 22:51:26",
+  "owner": "B",
+  "purpose": "B 端对 A 端 RC2 交付包 bridge.mjs + check.mjs 的正式重跑证据（A 的 联调实测.csv 为 A 端结果，此处为 B 在重建后的 D14_B 模型上的复现）",
+  "command": "node check.mjs \"C:/Users/12592/Desktop/泰山可视化/D14_B\"",
+  "cwd": "_d14_work/A_RC2/AB交接（A 端只读解包目录）",
+  "target": "D14_B（B 端 v1.1 重建模型：data/spatial/crossfilter/spatial_model.json B_D13_spatial_model_v1.1）",
+  "node": "v24.18.0",
+  "exit_code": 0,
+  "inputs": {
+    "check.mjs": {
+      "sha256": "423a11b308beb680a4a704057c933d129475c8d36cabf8a44b274083856dfa2e",
+      "bytes": 2250
+    },
+    "bridge.mjs": {
+      "sha256": "2f2025bf408fb9cfa110f3135206592079c943b285e18d904825b7e2ff374c98",
+      "bytes": 1571
+    },
+    "theme_index.json": {
+      "sha256": "677a14fa5992f8c44168bb0fd56cae9bea2cee1c15697666ee9619595d830d21",
+      "bytes": 345937
+    },
+    "A_联调实测.csv": {
+      "sha256": "3b9fd97c5636d1662d3b539707ce1a7fa4e38fbf0b24ca0d900e59a5caabf736",
+      "bytes": 860
+    },
+    "spatial_model.json": {
+      "sha256": "b6b64359e38331d6a36e1ad2bafde578a2af662a5c58e6c389f20929485bbc67",
+      "bytes": 1508178
+    }
+  },
+  "rerun_csv": {
+    "path": "evidence/B_D14_theme_bridge_rerun.csv",
+    "sha256": "3b9fd97c5636d1662d3b539707ce1a7fa4e38fbf0b24ca0d900e59a5caabf736",
+    "bytes": 860
+  },
+  "identical_to_A_result": true,
+  "checks": {
+    "groups": 24,
+    "expected_groups": 24,
+    "all_groups_match_A": true,
+    "exit_code_zero": true,
+    "summary_theme_approved_tags": 1047,
+    "summary_theme_source_ids": 772
+  },
+  "rows": [
+    {
+      "scope": "central",
+      "condition": "重置",
+      "matched": 913,
+      "display": 890,
+      "reliable": 671
+    },
+    {
+      "scope": "central",
+      "condition": "全选",
+      "matched": 772,
+      "display": 757,
+      "reliable": 557
+    },
+    {
+      "scope": "central",
+      "condition": "未确认",
+      "matched": 141,
+      "display": 133,
+      "reliable": 114
+    },
+    {
+      "scope": "full",
+      "condition": "未确认",
+      "matched": 141,
+      "display": 133,
+      "reliable": 114
+    },
+    {
+      "scope": "central",
+      "condition": "山水或游历",
+      "matched": 409,
+      "display": 401,
+      "reliable": 317
+    },
+    {
+      "scope": "central",
+      "condition": "T11或T12",
+      "matched": 62,
+      "display": 59,
+      "reliable": 36
+    },
+    {
+      "scope": "central",
+      "condition": "山水或游历且唐宋",
+      "matched": 9,
+      "display": 8,
+      "reliable": 7
+    },
+    {
+      "scope": "central",
+      "condition": "唐宋",
+      "matched": 27,
+      "display": 26,
+      "reliable": 23
+    },
+    {
+      "scope": "central",
+      "condition": "唐",
+      "matched": 7,
+      "display": 7,
+      "reliable": 7
+    },
+    {
+      "scope": "central",
+      "condition": "618—907",
+      "matched": 6,
+      "display": 6,
+      "reliable": 6
+    },
+    {
+      "scope": "central",
+      "condition": "空结果",
+      "matched": 0,
+      "display": 0,
+      "reliable": 0
+    },
+    {
+      "scope": "central",
+      "condition": "资料冲突",
+      "matched": 1,
+      "display": 1,
+      "reliable": 0
+    },
+    {
+      "scope": "central",
+      "condition": "T01山水与景观",
+      "matched": 344,
+      "display": 337,
+      "reliable": 263
+    },
+    {
+      "scope": "central",
+      "condition": "T02宗教与信仰",
+      "matched": 140,
+      "display": 139,
+      "reliable": 95
+    },
+    {
+      "scope": "central",
+      "condition": "T03建筑与营造",
+      "matched": 118,
+      "display": 118,
+      "reliable": 96
+    },
+    {
+      "scope": "central",
+      "condition": "T04祭祀与礼制",
+      "matched": 69,
+      "display": 69,
+      "reliable": 44
+    },
+    {
+      "scope": "central",
+      "condition": "T05文人游历",
+      "matched": 122,
+      "display": 120,
+      "reliable": 89
+    },
+    {
+      "scope": "central",
+      "condition": "T06历史人物",
+      "matched": 59,
+      "display": 58,
+      "reliable": 23
+    },
+    {
+      "scope": "central",
+      "condition": "T07书法与艺术",
+      "matched": 30,
+      "display": 29,
+      "reliable": 20
+    },
+    {
+      "scope": "central",
+      "condition": "T08帝王与皇家活动",
+      "matched": 69,
+      "display": 68,
+      "reliable": 42
+    },
+    {
+      "scope": "central",
+      "condition": "T09家国与民族",
+      "matched": 24,
+      "display": 23,
+      "reliable": 13
+    },
+    {
+      "scope": "central",
+      "condition": "T10社会治理",
+      "matched": 9,
+      "display": 9,
+      "reliable": 9
+    },
+    {
+      "scope": "central",
+      "condition": "T11道德修养与人生哲思",
+      "matched": 44,
+      "display": 43,
+      "reliable": 29
+    },
+    {
+      "scope": "central",
+      "condition": "T12社会关怀与时代思潮",
+      "matched": 19,
+      "display": 17,
+      "reliable": 8
+    }
+  ],
+  "tang_vs_year_only": [
+    "TSGW_322517_A2032唐经幢"
+  ],
+  "notes": [
+    "bridge.mjs 只在内存把 theme_index 索引加到模型副本，queryView 先处理 __unconfirmed__ 再交给 B 端的 filterSpatialRecords；不写回生产模型。",
+    "重建后的 D14_B 模型（spatial_model.json）由 build_d13_model.py 从 A 端 RC2 inscription_themes.csv 直接构建，生产模型 theme_ids 只含 approved 标签。",
+    "B 端重跑输出与 A 端 联调实测.csv 逐字节一致（sha256 相同）；24 组检查全部复现，exit=0。"
+  ]
+}

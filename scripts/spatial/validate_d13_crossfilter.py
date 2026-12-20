@@ -1,22 +1,25 @@
 # -*- coding: utf-8 -*-
-"""D13-B 空间交叉筛选独立复算与测试表生成（validate_d13_crossfilter.py）
+"""D13-B 空间交叉筛选独立复算与测试表生成（validate_d13_crossfilter.py，D14_B 包内保留的 D13 口径独立复算脚本）
 
-独立实现：直接读取原始关联表与静态图层/字典（不导入 build_d13_model.py、不调用前端 JS 模块），
+独立实现：直接读取本包内冻结的原始关联表与静态图层/字典（不导入 build_d13_model.py、不调用前端 JS 模块），
 用纯 Python 重建 1214 条记录的空间属性、范围/筛选/年份/高程/主题匹配、热点与站点聚合、
 定位可靠性点分布与选中派生，然后与以下交付物逐项对账：
-    - D13_B/data/spatial/crossfilter/spatial_model.json（派生模型）
-    - D13_B/docs/B_D13_spatial_counts.json（前端 crossfilter 模块生成的计数快照）
+    - D14_B/data/spatial/crossfilter/spatial_model.json（D14 v1.1 派生模型）
+    - D14_B/docs/B_D13_spatial_counts.json（D14 v1.1 重生成的计数快照）
 
 输出：
-    - D13_B/tests/B_D13_crossfilter.csv      （逐项 expected=独立复算 / actual=交付物 的 PASS/FAIL 测试表）
-    - D13_B/evidence/B_D13_crossfilter.json  （汇总与失败明细、输入哈希）
-    - D13_B/evidence/B_D13_crossfilter_terminal.txt（终端摘要）
+    - D14_B/tests/B_D13_crossfilter.csv      （逐项 expected=独立复算 / actual=交付物 的 PASS/FAIL 测试表）
+    - D14_B/evidence/B_D13_crossfilter.json  （汇总与失败明细、输入哈希）
+    - D14_B/evidence/B_D13_crossfilter_terminal.txt（终端摘要）
 
 说明：
     - expected 为独立复算值，actual 为交付物（模型/计数快照）中的值；另设 canonical 行把交付物与
       约定基准数值（913/890/671 等）直接比对。
-    - 主题标签：生产数据全部 pending（approved=0）；fixture 行只对内存克隆的前 3 条 central 展示记录
-      注入已审标签验证通路，CSV/JSON 中均标注 fixture=true，不代表生产数据。
+    - D14 RC2 起重跑（2026-12-20）：主题输入改为包内 A 端 D14 RC2 人工审核版 inscription_themes.csv
+      （1047 approved / 98 pending / 2 rejected，approved 覆盖 772 个目录）；只有 review_status == "approved"
+      的标签进入模型，pending 与 rejected 均不参与筛选。负例（未知标签 T99、bridge 占位 __unconfirmed__）
+      命中 0 条。fixture 行仅针对“清空 theme_ids 后的内存克隆”前 3 条 central 展示记录注入标签验证通路，
+      CSV/JSON 中均标注 fixture=true，不代表生产数据。
     - 退出码：全部 PASS 返回 0；存在 FAIL 返回 1。
 """
 from __future__ import annotations
@@ -32,13 +35,13 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-DATE = "2026-12-18"
-SCRIPT_REL = "D13_B/scripts/spatial/validate_d13_crossfilter.py"
-EVIDENCE_VERSION = "B_D13_crossfilter_evidence_v1.0"
+DATE = "2026-12-20"
+SCRIPT_REL = "D14_B/scripts/spatial/validate_d13_crossfilter.py"
+EVIDENCE_VERSION = "B_D13_crossfilter_evidence_v1.1"
 
-PKG = Path(__file__).resolve().parents[2]          # .../D13_B
+PKG = Path(__file__).resolve().parents[2]          # .../D14_B（D13 口径脚本随包保留）
 WS = PKG.parent                                    # workspace root
-REPO = WS / "Taishan_V3_D13_test"
+REPO = PKG  # D14：直接读取 D14_B 包内冻结的源数据（独立资源包自包含）
 
 PATHS = {
     "location_links": REPO / "data" / "spatial" / "location_links.csv",
@@ -46,8 +49,8 @@ PATHS = {
     "hotspots": PKG / "data" / "spatial" / "layers" / "hotspots.geojson",
     "hotspot_sites": PKG / "data" / "spatial" / "layers" / "hotspot_sites.csv",
     "location_reliability": PKG / "data" / "spatial" / "layers" / "location_reliability.geojson",
-    "period_dictionary": WS / "_d12_work" / "D12_A" / "data" / "culture" / "period_dictionary.json",
-    "themes": WS / "_d10_work" / "A_D10" / "data" / "culture" / "inscription_themes.csv",
+    "period_dictionary": PKG / "data" / "spatial" / "crossfilter" / "inputs" / "period_dictionary.json",
+    "themes": PKG / "data" / "spatial" / "crossfilter" / "inputs" / "inscription_themes.csv",
 }
 MODEL_PATH = PKG / "data" / "spatial" / "crossfilter" / "spatial_model.json"
 COUNTS_PATH = PKG / "docs" / "B_D13_spatial_counts.json"
@@ -329,6 +332,9 @@ def build_independent():
     period_index = {r["source_id"]: r for r in period_doc.get("records", [])}
 
     approved = [r for r in theme_rows if (r.get("review_status") or "").strip() == "approved"]
+    pending = [r for r in theme_rows if (r.get("review_status") or "").strip() == "pending"]
+    rejected = [r for r in theme_rows if (r.get("review_status") or "").strip() == "rejected"]
+    other_status = [r for r in theme_rows if (r.get("review_status") or "").strip() not in ("approved", "pending", "rejected")]
     themes_by_source: dict[str, list[str]] = {}
     for r in approved:
         sid = (r.get("source_id") or "").strip()
@@ -467,7 +473,10 @@ def build_independent():
         "rel_by_site": rel_by_site,
         "theme_rows": theme_rows,
         "approved_count": len(approved),
-        "pending_count": sum(1 for r in theme_rows if (r.get("review_status") or "").strip() != "approved"),
+        "pending_count": len(pending),
+        "rejected_count": len(rejected),
+        "other_status_count": len(other_status),
+        "total_tags": len(theme_rows),
         "themes_by_source": themes_by_source,
         "stats": stats,
         "records": records,
@@ -1018,6 +1027,9 @@ def main() -> int:
         "theme_approved_tags": ctx["approved_count"],
         "theme_source_ids": len(ctx["themes_by_source"]),
         "theme_pending_tags": ctx["pending_count"],
+        "theme_rejected_tags": ctx["rejected_count"],
+        "theme_total_tags": ctx["total_tags"],
+        "theme_other_status_tags": ctx["other_status_count"],
         "records_with_hotspot": st["records_with_hotspot"],
         "records_without_site": st["records_without_site"],
         "stone_map_eligible_without_coords": st["stone_map_eligible_without_coords"],
@@ -1029,10 +1041,15 @@ def main() -> int:
         add_eq("SUM", "model_summary", "full", "", k, exp, (model.get("summary") or {}).get(k),
                "spatial_model.json")
     add_eq("SUM", "model_summary", "full", "", "theme_status",
-           {"approved_count": ctx["approved_count"], "pending_count": ctx["pending_count"]},
+           {"approved_count": ctx["approved_count"], "pending_count": ctx["pending_count"],
+            "rejected_count": ctx["rejected_count"], "total_tags": ctx["total_tags"],
+            "source_ids_with_approved": len(ctx["themes_by_source"])},
            {"approved_count": (model.get("theme_status") or {}).get("approved_count"),
-            "pending_count": (model.get("theme_status") or {}).get("pending_count")},
-           "spatial_model.json", note="A 端 612 条候选均为 pending，approved=0")
+            "pending_count": (model.get("theme_status") or {}).get("pending_count"),
+            "rejected_count": (model.get("theme_status") or {}).get("rejected_count"),
+            "total_tags": (model.get("theme_status") or {}).get("total_tags"),
+            "source_ids_with_approved": (model.get("theme_status") or {}).get("source_ids_with_approved")},
+           "spatial_model.json", note="A 端 D14 RC2 人工审核版：approved 1047 / pending 98 / rejected 2")
 
     # ---------------- 约定基准（canonical）直接比对交付物 ----------------
     scopes_doc = counts_doc.get("scopes") or {}
@@ -1113,28 +1130,129 @@ def main() -> int:
                    "docs/B_D13_spatial_counts.json filter_options.%s" % scope,
                    note=("集合比较（排序按 Python 码点）" if k in ("scripts", "objectTypes", "contentTypes", "regions") else ""))
         add_eq("OPT", "filter_options", scope, st_str, "themeStatus",
-               {"approved_count": ctx["approved_count"], "pending_count": ctx["pending_count"]},
+               {"approved_count": ctx["approved_count"], "pending_count": ctx["pending_count"],
+                "rejected_count": ctx["rejected_count"]},
                {"approved_count": (act.get("themeStatus") or {}).get("approved_count"),
-                "pending_count": (act.get("themeStatus") or {}).get("pending_count")},
+                "pending_count": (act.get("themeStatus") or {}).get("pending_count"),
+                "rejected_count": (act.get("themeStatus") or {}).get("rejected_count")},
                "docs/B_D13_spatial_counts.json")
 
-    # ---------------- 主题生产状态 ----------------
-    add_eq("THM", "theme_production", "central", "", "approved_tags_in_csv", 0,
-           sum(1 for r in ctx["theme_rows"] if (r.get("review_status") or "").strip() == "approved"),
-           "_d10_work/A_D10/data/culture/inscription_themes.csv", note="生产无已审标签")
-    add_eq("THM", "theme_production", "central", "", "pending_tags_in_csv", 612,
-           sum(1 for r in ctx["theme_rows"] if (r.get("review_status") or "").strip() != "approved"),
-           "_d10_work/A_D10/data/culture/inscription_themes.csv")
+    # ---------------- 主题生产状态（A 端 D14 RC2 人工审核版，CSV 独立重算） ----------------
+    THM_SRC = "data/spatial/crossfilter/inputs/inscription_themes.csv（A 端 D14 RC2 人工审核版，2026-12-19）"
+    THM_CANON = {"approved": 1047, "pending": 98, "rejected": 2, "total": 1147, "source_ids": 772}
+    add_eq("THM", "theme_production", "central", "", "canonical:approved_tags_in_csv",
+           THM_CANON["approved"], ctx["approved_count"], THM_SRC,
+           note="review_status 精确等于 approved")
+    add_eq("THM", "theme_production", "central", "", "canonical:pending_tags_in_csv",
+           THM_CANON["pending"], ctx["pending_count"], THM_SRC, note="pending 单独计数")
+    add_eq("THM", "theme_production", "central", "", "canonical:rejected_tags_in_csv",
+           THM_CANON["rejected"], ctx["rejected_count"], THM_SRC, note="rejected 单独计数")
+    add_eq("THM", "theme_production", "central", "", "canonical:total_tags_in_csv",
+           THM_CANON["total"], ctx["total_tags"], THM_SRC)
+    add_eq("THM", "theme_production", "central", "", "other_status_tags_in_csv",
+           0, ctx["other_status_count"], THM_SRC, note="approved/pending/rejected 之外的状态应为 0")
+    approved_rows = [r for r in ctx["theme_rows"] if (r.get("review_status") or "").strip() == "approved"]
+    approved_pairs = {((r.get("source_id") or "").strip(), (r.get("theme_id") or "").strip()) for r in approved_rows}
+    add_eq("THM", "theme_production", "central", "", "approved_unique_pairs",
+           len(approved_rows), len(approved_pairs), THM_SRC, note="approved 行 (source_id, theme_id) 无重复")
+    add_eq("THM", "theme_production", "central", "", "canonical:source_ids_with_approved",
+           THM_CANON["source_ids"], len(ctx["themes_by_source"]), THM_SRC,
+           note="approved 标签覆盖的目录数，应为 772")
     add_eq("THM", "theme_production", "central", "", "model_theme_ids_nonempty",
-           0, sum(1 for r in model_records if r.get("theme_ids")),
-           "spatial_model.json", note="未审标签不进入模型")
+           len(ctx["themes_by_source"]), sum(1 for r in model_records if r.get("theme_ids")),
+           "spatial_model.json", note="仅 approved 标签进入模型")
+    approved_tag_set = {(r.get("theme_id") or "").strip() for r in approved_rows if (r.get("theme_id") or "").strip()}
+    model_tags = {t for r in model_records for t in (r.get("theme_ids") or [])}
+    add_eq("THM", "theme_production", "central", "", "model_tags_not_approved_count",
+           0, len(model_tags - approved_tag_set), "spatial_model.json",
+           note="模型中不得出现 pending/rejected 标签")
+    add_eq("THM", "theme_production", "central", "", "model_vocabulary",
+           sorted(approved_tag_set), sorted(model_tags), "spatial_model.json",
+           note="模型主题词表 == CSV approved 标签集合（T01–T12）")
+    per_source_mism = sum(
+        1 for sid, ind in ind_by_id.items()
+        if (mod_by_id.get(sid) or {}).get("theme_ids") != ind.get("theme_ids")
+    )
+    add_eq("THM", "theme_production", "central", "", "record_theme_ids_mismatch",
+           0, per_source_mism, "spatial_model.json", note="1214 条逐条比对 model.theme_ids 与 CSV approved 重算")
+
+    # 生产模型上的主题筛选：独立复算 vs 计数快照 F22
     f22 = next((c for c in counts_doc.get("filter_cases") or [] if c.get("case_id") == "F22"), {})
-    add_eq("THM", "theme_production", "central", compact_state_str({"datasetScope": "central", "filters": {"themes": ["T01"]}}),
-           "themes_filter_matched_records", 0, (f22.get("counts") or {}).get("matched_records"),
-           "docs/B_D13_spatial_counts.json filter_cases F22")
+    f22_state = {"datasetScope": "central", "filters": {"themes": ["T01"]}}
+    f22_exp = compute_counts(ctx, f22_state)
+    f22_act = f22.get("counts") or {}
+    for k in ("matched_records", "display_records", "reliable_elevation_records", "sites"):
+        add_eq("THM", "theme_production", "central", compact_state_str(f22_state),
+               f"themes:T01:{k}", f22_exp[k], f22_act.get(k),
+               "docs/B_D13_spatial_counts.json filter_cases F22")
+    add_eq("THM", "theme_production", "central", compact_state_str(f22_state),
+           "canonical:themes:T01", {"matched_records": 344, "display_records": 337,
+                                    "reliable_elevation_records": 263, "sites": 50},
+           {k: f22_act.get(k) for k in ("matched_records", "display_records", "reliable_elevation_records", "sites")},
+           "docs/B_D13_spatial_counts.json filter_cases F22", note="与 A 端联调实测 T01 344/337/263 一致")
     add_eq("THM", "theme_production", "central", "", "filter_options_themes",
-           [], (opts_doc.get("central") or {}).get("themes"),
+           sorted(approved_tag_set), (opts_doc.get("central") or {}).get("themes"),
            "docs/B_D13_spatial_counts.json filter_options.central")
+
+    # 负例：未知标签 / bridge 占位符均不命中（__unconfirmed__ 由 C 端 queryView 在 B 过滤前处理）
+    for neg_tag in ("T99", "__unconfirmed__"):
+        neg_state = {"datasetScope": "central", "filters": {"themes": [neg_tag]}}
+        neg_exp = compute_counts(ctx, neg_state)
+        add_eq("THM", "theme_negative", "central", compact_state_str(neg_state),
+               f"negative:{neg_tag}:matched_records", 0, neg_exp["matched_records"],
+               "独立复算（负例）", note="生产模型无此标签，不命中")
+        add_eq("THM", "theme_negative", "central", compact_state_str(neg_state),
+               f"negative:{neg_tag}:display_records", 0, neg_exp["display_records"],
+               "独立复算（负例）")
+        add_eq("THM", "theme_negative", "central", compact_state_str(neg_state),
+               f"negative:{neg_tag}:reliable_elevation_records", 0, neg_exp["reliable_elevation_records"],
+               "独立复算（负例）")
+
+    # 主题组合 canonical（A 端联调实测口径，以 CSV 独立复算核对）
+    ALL_THEMES = sorted(approved_tag_set)
+    THM_CASES = [
+        ("all_themes", {"themes": ALL_THEMES}, {"matched_records": 772, "display_records": 757, "reliable_elevation_records": 557},
+         "全选 12 个主题（有任一 approved 标签的目录）"),
+        ("T01|T05", {"themes": ["T01", "T05"]}, {"matched_records": 409, "display_records": 401, "reliable_elevation_records": 317},
+         "同维度多选 OR"),
+        ("T11|T12", {"themes": ["T11", "T12"]}, {"matched_records": 62, "display_records": 59, "reliable_elevation_records": 36},
+         "同维度多选 OR"),
+        ("T01|T05&唐宋", {"themes": ["T01", "T05"], "periods": ["唐", "宋"]},
+         {"matched_records": 9, "display_records": 8, "reliable_elevation_records": 7}, "跨维度 AND"),
+        ("唐宋", {"periods": ["唐", "宋"]}, {"matched_records": 27, "display_records": 26, "reliable_elevation_records": 23},
+         "分期多选并集"),
+        ("唐", {"periods": ["唐"]}, {"matched_records": 7, "display_records": 7, "reliable_elevation_records": 7},
+         "分期字典 filter_periods 口径"),
+        ("618—907", {"yearRange": [618, 907]}, {"matched_records": 6, "display_records": 6, "reliable_elevation_records": 6},
+         "年份区间口径（与唐 7 条的差异来自边界语义）"),
+        ("T10&search=TS0368", {"themes": ["T10"], "search": "TS0368"},
+         {"matched_records": 0, "display_records": 0, "reliable_elevation_records": 0}, "空结果（负例）"),
+    ]
+    for label, filt, canon, note in THM_CASES:
+        case_state = {"datasetScope": "central", "filters": filt}
+        cc = compute_counts(ctx, case_state)
+        for k in ("matched_records", "display_records", "reliable_elevation_records"):
+            add_eq("THC", "theme_canonical", "central", compact_state_str(case_state),
+                   f"{label}:{k}", canon[k], cc[k], "独立复算（CSV）", note=note)
+    # 每个 approved 主题的 canonical 计数（T01–T12，与 A 端联调实测逐项一致）
+    THM_PER_THEME_CANON = {
+        "T01": (344, 337, 263), "T02": (140, 139, 95), "T03": (118, 118, 96),
+        "T04": (69, 69, 44), "T05": (122, 120, 89), "T06": (59, 58, 23),
+        "T07": (30, 29, 20), "T08": (69, 68, 42), "T09": (24, 23, 13),
+        "T10": (9, 9, 9), "T11": (44, 43, 29), "T12": (19, 17, 8),
+    }
+    for tid, (cm, cd, cr) in sorted(THM_PER_THEME_CANON.items()):
+        case_state = {"datasetScope": "central", "filters": {"themes": [tid]}}
+        cc = compute_counts(ctx, case_state)
+        for k, exp_v in (("matched_records", cm), ("display_records", cd), ("reliable_elevation_records", cr)):
+            add_eq("THC", "theme_canonical", "central", compact_state_str(case_state),
+                   f"theme:{tid}:{k}", exp_v, cc[k], "独立复算（CSV）",
+                   note="与 A 端 联调实测.csv 逐项一致")
+    # 无任何 approved 标签的 central 记录（A 端 bridge 标为 __unconfirmed__，由 C 端 queryView 处理）
+    untagged_central = sum(1 for r in records if in_scope(r, "central") and not r.get("theme_ids"))
+    add_eq("THC", "theme_canonical", "central", "", "untagged_central_records",
+           141, untagged_central, "独立复算（CSV）",
+           note="913-772=141；B 模型不生成 __unconfirmed__ 标签，由 C 端在调用 B 过滤前判定")
 
     # ---------------- 筛选 case F01–F22 ----------------
     LATIN_FILTER_CANON = {
@@ -1176,7 +1294,7 @@ def main() -> int:
         "F19": {"matched_records": 7, "display_records": 7, "reliable_elevation_records": 7, "sites": 4},
         "F20": {"matched_records": 7, "display_records": 7, "reliable_elevation_records": 7, "sites": 4},
         "F21": {"matched_records": 1, "display_records": 1, "reliable_elevation_records": 1, "sites": 1},
-        "F22": {"matched_records": 0, "display_records": 0, "reliable_elevation_records": 0, "sites": 0},
+        "F22": {"matched_records": 344, "display_records": 337, "reliable_elevation_records": 263, "sites": 50},
     }
     CASE_KEYS = [
         "scope_counts", "matched_records", "display_records", "reliable_elevation_records",
@@ -1458,7 +1576,9 @@ def main() -> int:
     fx_records = []
     for r in records:
         nr = dict(r)
-        nr["theme_ids"] = list(r.get("theme_ids") or [])
+        # 与 gen_d13_spatial_counts.mjs 一致：先清空全部 theme_ids，再注入 3 条 fixture 标签，
+        # 确保 fixture 结果只反映注入标签而非生产 approved 标签。
+        nr["theme_ids"] = []
         fx_records.append(nr)
     display_ids = [r["source_id"] for r in central_display]
     fx_by_id = {r["source_id"]: r for r in fx_records}
@@ -1476,7 +1596,10 @@ def main() -> int:
         act_case = (fx.get("fixture_cases") or [])[i] if i < len(fx.get("fixture_cases") or []) else {}
         act_counts = act_case.get("counts") or {}
         add_eq("THF", "theme_fixture", "central", f"fixture;filters={json.dumps({'themes': tags}, ensure_ascii=False)}",
-               f"fixture:themes={'+'.join(tags)}:matched_records", exp_n, act_counts.get("matched_records"),
+               f"fixture:themes={'+'.join(tags)}:expected_matched", exp_n, exp_c["matched_records"],
+               "独立复算（fixture 克隆）", note="fixture", fixture=True)
+        add_eq("THF", "theme_fixture", "central", f"fixture;filters={json.dumps({'themes': tags}, ensure_ascii=False)}",
+               f"fixture:themes={'+'.join(tags)}:matched_records", exp_c["matched_records"], act_counts.get("matched_records"),
                "docs/B_D13_spatial_counts.json theme_fixture.fixture_cases", note="fixture", fixture=True)
         add_eq("THF", "theme_fixture", "central", f"fixture;filters={json.dumps({'themes': tags}, ensure_ascii=False)}",
                f"fixture:themes={'+'.join(tags)}:display_records", exp_c["display_records"],
@@ -1486,11 +1609,18 @@ def main() -> int:
            sorted(set(t for _, tags in fixture_plan for t in tags)),
            sorted(fx.get("fixture_filter_options_themes") or []),
            "docs/B_D13_spatial_counts.json theme_fixture", note="fixture", fixture=True)
-    add_eq("THF", "theme_fixture", "central", "fixture", "production_approved_count", 0,
+    add_eq("THF", "theme_fixture", "central", "fixture", "production_approved_count", 1047,
            fx.get("production_approved_count"), "docs/B_D13_spatial_counts.json theme_fixture",
-           note="生产仍为 0；fixture 仅验证通路", fixture=True)
-    add_eq("THF", "theme_fixture", "central", "fixture", "production_themes_filter_result", 0,
-           fx.get("production_themes_filter_result"), "docs/B_D13_spatial_counts.json theme_fixture", note="fixture", fixture=True)
+           note="生产模型 1047 条 approved；fixture 仅验证通路", fixture=True)
+    add_eq("THF", "theme_fixture", "central", "fixture", "production_pending_count", 98,
+           fx.get("production_pending_count"), "docs/B_D13_spatial_counts.json theme_fixture",
+           note="pending 单独计数，不参与筛选", fixture=True)
+    add_eq("THF", "theme_fixture", "central", "fixture", "production_rejected_count", 2,
+           fx.get("production_rejected_count"), "docs/B_D13_spatial_counts.json theme_fixture",
+           note="rejected 单独计数，不参与筛选", fixture=True)
+    add_eq("THF", "theme_fixture", "central", "fixture", "production_themes_filter_result", 344,
+           fx.get("production_themes_filter_result"), "docs/B_D13_spatial_counts.json theme_fixture",
+           note="生产模型 themes=[T01] 命中 344 条（fixture 不写回模型）", fixture=True)
 
     # ---------------- 输出 ----------------
     fieldnames = ["case_id", "category", "scope", "state", "metric", "expected", "actual", "status", "source", "note"]
@@ -1523,9 +1653,9 @@ def main() -> int:
         ("version", EVIDENCE_VERSION),
         ("date", DATE),
         ("owner", "B"),
-        ("stage", "D13"),
+        ("stage", "D14"),
         ("script", SCRIPT_REL),
-        ("method", "独立 Python 复算：直接读取原始关联表、站点表、静态图层、A 端分期字典与主题候选表，不导入 build_d13_model.py 或 JS 模块"),
+        ("method", "独立 Python 复算：直接读取原始关联表、站点表、静态图层、A 端分期字典与 D14 RC2 已审主题表，不导入 build_d13_model.py 或 JS 模块"),
         ("model", {"path": rel_ws(MODEL_PATH), "bytes": MODEL_PATH.stat().st_size, "sha256": sha256(MODEL_PATH)}),
         ("spatial_counts", {"path": rel_ws(COUNTS_PATH), "bytes": COUNTS_PATH.stat().st_size, "sha256": sha256(COUNTS_PATH)}),
         ("inputs", inputs_meta),
@@ -1545,7 +1675,7 @@ def main() -> int:
         }),
         ("outputs", {"csv": rel_ws(OUT_CSV), "csv_rows": len(ROWS), "evidence": rel_ws(OUT_EV)}),
         ("limitations", [
-            "主题标签：生产数据 612 条候选全部 pending（approved=0），主题筛选正例仅能通过内存 fixture 验证（CSV 中标注 fixture=true），未写入模型。",
+            "主题标签：生产输入为 A 端 D14 RC2 人工审核版（approved 1047 / pending 98 / rejected 2；772 个目录）。仅 review_status == \"approved\" 的标签进入模型；pending 与 rejected 不参与筛选。fixture 行（CSV 标注 fixture=true）仅对清空 theme_ids 后的内存克隆注入标签验证通路，不写回模型。__unconfirmed__（141 条无 approved 标签的 central 记录）由 C 端 queryView 在调用 B 过滤前处理，B 模型不生成该标签。",
             "空间计数只反映 location_links.csv / sites.csv 的站点参照坐标口径，不代表碑刻单体实测位置。",
             "热点分组仅覆盖有 hotspot_id 的站点：full 范围 1167 条展示记录中 217 条（可靠 197 条）位于 46 组热点之外；sites_breakdown 覆盖全部展示记录。",
             "yearRange 仅对 A 端已映射分期记录生效（913 条映射 / 301 条未映射）；唐 7 条与 [618,907] 6 条的差异来自 timeline_years / timeline_range 边界语义。",
@@ -1556,7 +1686,7 @@ def main() -> int:
     OUT_EV.write_text(json.dumps(evidence, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     lines = []
-    lines.append(f"validate_d13_crossfilter.py  {DATE}")
+    lines.append(f"{Path(__file__).stem}.py  {DATE}")
     lines.append(f"model  sha256 {sha256(MODEL_PATH)}  ({MODEL_PATH.stat().st_size} bytes)")
     lines.append(f"counts sha256 {sha256(COUNTS_PATH)}  ({COUNTS_PATH.stat().st_size} bytes)")
     lines.append(f"rows total={len(ROWS)} PASS={n_pass} FAIL={n_fail}  (fixture rows={evidence['summary']['fixture_rows']})")

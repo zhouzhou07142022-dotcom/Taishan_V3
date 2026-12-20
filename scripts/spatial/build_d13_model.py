@@ -10,10 +10,13 @@ A 端分期字典（D12 period_dictionary.json）和经审核的文化主题标�
 
 说明：
 - 本文件是“派生联调索引”，不修改任何权威源表/图层数据；输入路径、字节数与 SHA-256 全部写入模型 inputs。
-- 文化主题只收录 review_status == "approved" 的标签（A 端规则：未审标签不展示）；当前 A 端 612 条候选均为 pending，故 approved=0。
+- 文化主题只收录 review_status == "approved" 的标签（A 端规则：未审/驳回标签不展示）；
+  D14 RC2 全量替换为 A 端 2026-12-19 人工审核版 inscription_themes.csv（1147 行：1047 approved / 98 pending / 2 rejected，
+  approved 覆盖 772 个目录），pending 与 rejected 分开统计，不参与筛选。
 - 分期优先使用 A 端 period_dictionary.records[source_id] 的 filter_periods / timeline_years / timeline_range；
   未映射记录回退为 [dynasty] 且不含年份区间（与 C 端 dataContext D12 补丁语义一致）。
-- 该脚本不导入图层构建或验证脚本，可独立复现。
+- 输入全部取自本包内副本（data/spatial/**、data/spatial/crossfilter/inputs/**），不依赖工作区其他目录；
+  该脚本不导入图层构建或验证脚本，可独立复现。
 """
 from __future__ import annotations
 
@@ -26,24 +29,23 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-DATE = "2026-12-18"
+DATE = "2026-12-20"
 CONTRACT_VERSION = "1.0.0-draft"
-MODEL_VERSION = "B_D13_spatial_model_v1.0"
-RELEASE = "B_D13_v1.0"
+MODEL_VERSION = "B_D13_spatial_model_v1.1"
+RELEASE = "B_D14_v1.1"
 
-PKG = Path(__file__).resolve().parents[2]          # .../D13_B
+PKG = Path(__file__).resolve().parents[2]          # .../D14_B
 WS = PKG.parent                                    # workspace root
-REPO = WS / "Taishan_V3_D13_test"
 OUT_PATH = PKG / "data" / "spatial" / "crossfilter" / "spatial_model.json"
 
 INPUTS = {
-    "location_links": REPO / "data" / "spatial" / "location_links.csv",
-    "sites": REPO / "data" / "spatial" / "sites.csv",
+    "location_links": PKG / "data" / "spatial" / "location_links.csv",
+    "sites": PKG / "data" / "spatial" / "sites.csv",
     "hotspots": PKG / "data" / "spatial" / "layers" / "hotspots.geojson",
     "hotspot_sites": PKG / "data" / "spatial" / "layers" / "hotspot_sites.csv",
     "location_reliability": PKG / "data" / "spatial" / "layers" / "location_reliability.geojson",
-    "period_dictionary": WS / "_d12_work" / "D12_A" / "data" / "culture" / "period_dictionary.json",
-    "themes": WS / "_d10_work" / "A_D10" / "data" / "culture" / "inscription_themes.csv",
+    "period_dictionary": PKG / "data" / "spatial" / "crossfilter" / "inputs" / "period_dictionary.json",
+    "themes": PKG / "data" / "spatial" / "crossfilter" / "inputs" / "inscription_themes.csv",
 }
 
 
@@ -116,8 +118,14 @@ def main() -> int:
                 "plotted": parse_bool(p.get("plotted", True)),
             }
 
-    # 仅收录审核通过的主题标签
-    approved = [r for r in theme_rows if (r.get("review_status") or "").strip() == "approved"]
+    # 仅收录审核通过（review_status 精确等于 approved）的主题标签；pending / rejected 分开统计，不进入模型
+    def status_of(row: dict) -> str:
+        return (row.get("review_status") or "").strip()
+
+    approved = [r for r in theme_rows if status_of(r) == "approved"]
+    pending_tags = [r for r in theme_rows if status_of(r) == "pending"]
+    rejected_tags = [r for r in theme_rows if status_of(r) == "rejected"]
+    other_status = [r for r in theme_rows if status_of(r) not in ("approved", "pending", "rejected")]
     themes_by_source: dict[str, list[str]] = {}
     for r in approved:
         sid = (r.get("source_id") or "").strip()
@@ -174,7 +182,10 @@ def main() -> int:
         "period_unmapped": 0,
         "theme_approved_tags": len(approved),
         "theme_source_ids": len(themes_by_source),
-        "theme_pending_tags": sum(1 for r in theme_rows if (r.get("review_status") or "").strip() != "approved"),
+        "theme_pending_tags": len(pending_tags),
+        "theme_rejected_tags": len(rejected_tags),
+        "theme_total_tags": len(theme_rows),
+        "theme_other_status_tags": len(other_status),
         "records_with_hotspot": 0,
         "records_without_site": 0,
         "stone_map_eligible_without_coords": 0,
@@ -292,9 +303,9 @@ def main() -> int:
         "release": RELEASE,
         "date": DATE,
         "owner": "B",
-        "stage": "D13",
+        "stage": "D14",
         "contract_version": CONTRACT_VERSION,
-        "purpose": "D13-B 空间交叉筛选/计数/图层联动派生索引（source_id 主键）；不替代权威表，不改动任何图层数据。",
+        "purpose": "D14-B 空间交叉筛选/计数/图层联动派生索引（source_id 主键）；不替代权威表，不改动任何图层数据。D14 RC2 更新：主题输入全量替换为 A 端人工审核版（1047 approved / 98 pending / 2 rejected）。",
         "inputs": {
             "location_links": input_meta(INPUTS["location_links"], {"records": len(links)}),
             "sites": input_meta(INPUTS["sites"], {"records": len(sites)}),
@@ -302,7 +313,7 @@ def main() -> int:
             "hotspot_sites": input_meta(INPUTS["hotspot_sites"], {"records": len(hotspot_sites)}),
             "location_reliability": input_meta(INPUTS["location_reliability"], {"features": len(reliability.get("features", []))}),
             "period_dictionary": input_meta(INPUTS["period_dictionary"], {"records": len(period_index), "version": period_doc.get("version")}),
-            "themes": input_meta(INPUTS["themes"], {"records": len(theme_rows), "review_status_rule": "only approved tags are included"}),
+            "themes": input_meta(INPUTS["themes"], {"records": len(theme_rows), "review_status_rule": "only review_status == 'approved' tags are included", "approved_tags": len(approved), "pending_tags": len(pending_tags), "rejected_tags": len(rejected_tags)}),
         },
         "rules": {
             "primary_key": "source_id",
@@ -315,7 +326,7 @@ def main() -> int:
             "reliable_elevation": "地图展示集内，站点 reliable_for_elevation == true 且 elevation_m 为有限数值；未可靠高程记录绝不混入可靠高程统计",
             "periods": "period_dictionary 已映射记录按 filter_periods 匹配；未映射记录回退为 [dynasty]；同维度多选取并集",
             "yearRange": "已映射记录按 A 端 matchesTime：timeline_years 命中任一或 timeline_range 与 [a,b] 相交（含端点）；未映射记录不落入年份区间",
-            "themes": "仅 review_status == 'approved' 的标签参与；同维度 themes 多选取 OR",
+            "themes": "仅 review_status == 'approved' 的标签参与（1047 条，覆盖 772 个目录）；pending 98 条与 rejected 2 条不参与；同维度 themes 多选取 OR；__unconfirmed__ 由 C 端 queryView 在进入本筛选器前处理",
             "regions": "a_study_region（runtime catalog study_region）精确匹配；多选取 OR",
             "coordGrades": "记录级 B.coord_grade（C/D）；与站点级坐标等级/可靠性符号（B_solid/C_hollow）区分，站点级可靠性另计",
             "elevationRange": "仅可靠高程记录可按 [min,max]（含端点）匹配；提供 elevationRange 时，无可靠高程的记录不满足该条件（计入 excluded_no_reliable_elevation）",
@@ -324,8 +335,12 @@ def main() -> int:
         "summary": stats,
         "theme_status": {
             "approved_count": len(approved),
-            "pending_count": stats["theme_pending_tags"],
-            "note": "A 端未审标签不展示；当前生产数据非空 themes 筛选结果为 0，待 A 交付已审主题/兴趣组件后按同一接口联调。",
+            "pending_count": len(pending_tags),
+            "rejected_count": len(rejected_tags),
+            "total_tags": len(theme_rows),
+            "source_ids_with_approved": len(themes_by_source),
+            "vocabulary": sorted({(r.get("vocabulary") or "").strip() for r in theme_rows if (r.get("vocabulary") or "").strip()}),
+            "note": "A 端 D14 RC2 人工审核版（2026-12-19）：仅 approved 标签进入模型（1047 条 / 772 个目录）；pending 98 条与 rejected 2 条不参与筛选，另查全表。原 612 条 pending 候选已整体替换。",
         },
         "sites": sites_out,
         "hotspot_groups": hotspot_groups,
