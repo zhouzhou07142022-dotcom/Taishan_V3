@@ -15,7 +15,7 @@
 ## 1 实际环境与输入
 
 - 环境：Windows（Git Bash）；QGIS Python 3.12（`C:/Users/12592/AppData/Local/Programs/QGIS 3.44.16/apps/Python312/python.exe`，含 numpy/GDAL）；Node v24.18.0；Chrome/159.0.8154.59（headless，SwiftShader 软件 WebGL）。
-- 工作包：`D14_B/`（795 个文件、55,110,761 B）；公开目录 `data/`、`assets/`、`modules/` 共 688 个文件、13,435,906 B；仓库副本 `Taishan_V3_D14_test`（分支 `dev-b-spatial`）。
+- 工作包：`D14_B/`（795 个文件、55,111,243 B）；公开目录 `data/`、`assets/`、`modules/` 共 688 个文件、13,435,906 B；仓库副本 `Taishan_V3_D14_test`（分支 `dev-b-spatial`）。
 - 冻结输入：图层资源 23 项（`B_D12_layers_v1.1`，567 张瓦片 + 16 个文件，包摘要 `c50935dd…`）；地形资源 4 项（`B_D10_terrain_v1.0`，2 DEM + 81 张 terrain-RGB 瓦片 + `sites.geojson`，包摘要 `2322ff15…`）；空间模型 `B_D13_spatial_model_v1.1`（1,508,178 B，sha256 `b6b64359…`）；计数 `B_D13_spatial_counts_v1.1`（373,619 B，sha256 `119775b0…`）；主题输入 `data/spatial/crossfilter/inputs/inscription_themes.csv`（A 端 D14 RC2 人工审核版，1,147 行，443,582 B，sha256 `e8f4d13f…`：approved 1,047 / pending 98 / rejected 2）。
 - 原始输入：Copernicus GLO-30 瓦片 `Copernicus_DSM_COG_10_N36_00_E117_00_DEM.tif`（46,546,418 B，sha256 `33bed088…`）仅记录不复分发；A 端分期字典与 D14 RC2 人工审核版主题表随包存入 `data/spatial/crossfilter/inputs/`。
 - 部署模拟前缀：`/public/taishan/`（本地 node:http / Python http.server，只读静态）；页面 `modules/spatial/layers/integration.html`。
@@ -251,14 +251,14 @@
 | `README.md` | 1 | 6,633 |
 | `assets` | 83 | 4,914,669 |
 | `data` | 592 | 6,346,121 |
-| `docs` | 19 | 911,432 |
+| `docs` | 19 | 911,914 |
 | `evidence` | 63 | 37,520,617 |
 | `modules` | 13 | 2,540,690 |
 | `package.json` | 1 | 600 |
 | `resources` | 1 | 90,652 |
 | `scripts` | 14 | 758,754 |
 | `tests` | 8 | 2,020,593 |
-| **合计** | **795** | **55,110,761** |
+| **合计** | **795** | **55,111,243** |
 
 - 公开部署目录 `data/`、`assets/`、`modules/`：688 个文件、13,801,480 B（data/, assets/, modules/）。
 - 二进制栅格 694 个（图层瓦片 567、地形瓦片 81、截图 36、图层 GeoTIFF 8、DEM 2）；`hashed_files` 99 个非二进制文件；`resources/B_SHA256SUMS.txt` 794 行。
@@ -295,8 +295,8 @@
 | demo_page（`modules/spatial/layers/demo.html`） | 25,878 | `fbea34188aa0fccf859a9fb0146c99c1d15786d7d4ec5e633df9043e3f19d7bb` |
 | final_acceptance（`docs/B_final_acceptance.csv`） | 15,637 | `57eda2bc6b770aec17f84a4386b92956e16d3dec7219e9d2fc823d18f2f64f72` |
 | final_limitations（`docs/B_final_limitations.md`） | 27,587 | `f25f7d33ea88306c29a37c1b4328e9a6b39a9f53e7aa3d97972dd6b99258660b` |
-| readme_for_c（`docs/B_README.md`） | 19,655 | `9b839597da321d6db4687a9365fe5996e8a0cd93c1a94a53d60d62e1771139ef` |
-| changelog（`docs/B_CHANGELOG.md`） | 10,726 | `1aac2b3c5419fcf5528ea2e67c6e74cffa671344fbef40f992b314996a9b22d3` |
+| readme_for_c（`docs/B_README.md`） | 19,655 | `4ab12eea91c9cf73646bc6993db365e37a6390a017b8923ba224e1775029a271` |
+| changelog（`docs/B_CHANGELOG.md`） | 10,726 | `78a67b355dd4ff6aa3ccc303a529e662c805c8c5a64994f80bb3f84f4b352427` |
 | handover（`docs/B_D14_handover.md`） | — | 见 `docs/B_final_quality.json` 的 `outputs.handover`（本回执不内嵌自身哈希） |
 | issues_csv（`docs/B_D14_issues.csv`） | 24,849 | `935a7ae93710d3c73e753d3c679da7ed1fa974cf11699a0872fd7ad0e32f4c5b` |
 | crossfilter_csv（`tests/B_D14_crossfilter.csv`） | 827,252 | `b7d6831e6e4a93413ae9b6512ef3980a3c43b64ff4cd7a39b3c926e6f3c5b8bc` |
@@ -318,7 +318,7 @@
 - 分支：`dev-b-spatial`（承接 D13 补记 `2d0ff7a`）；仓库副本 `Taishan_V3_D14_test`；作者沿用 `zhouzhou07142022-dotcom <zhouzhou07142022@gmail.com>`（仅仓库本地配置），`core.autocrlf=false`。
 - **交付提交**：`b4d1dc960c5aa98507612d95907cf07f25e84be7`（简写 `b4d1dc9`）— `D14-B RC2: reviewed themes update, spatial model v1.1 and G013 review`。
 - **文档补记提交**：`D14-B: record delivery commit sha in handover`（仅更新本回执与 `docs/handover/B/` 副本，不改代码/数据/证据），SHA 见仓库 `git log -1`。
-- **推送状态**：尚未尝试推送（`release_state.json` 中 `push.attempted=false`）；交付以本地提交与资源包为准。
+- **推送状态**：已执行推送并成功：To https://github.com/zhouzhou07142022-dotcom/Taishan_V3.git 2d0ff7a..82a7d63 dev-b-spatial -> dev-b-spatial（经本地代理 127.0.0.1:7890；本地提交 b4d1dc9 + 82a7d63）；`main` 未改动。推送命令：`git -C "C:/Users/12592/Desktop/泰山可视化/Taishan_V3_D14_test" -c http.version=HTTP/1.1 push origin dev-b-spatial`。
 
 ## 10 给 C 与 A 的说明
 

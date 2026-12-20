@@ -12,9 +12,10 @@
     "addendum_commit": null,
     "addendum_commit_short": null,
     "push": {
-      "attempted": false,
-      "ok": false,
-      "detail": "v1.1 仅在本地仓库提交（b4d1dc9），未推送到远端；用户可在需要时于 Taishan_V3_D14_test 执行 git push origin dev-b-spatial"
+      "attempted": true,
+      "ok": true,
+      "detail": "To https://github.com/zhouzhou07142022-dotcom/Taishan_V3.git 2d0ff7a..82a7d63 dev-b-spatial -> dev-b-spatial（经本地代理 127.0.0.1:7890；本地提交 b4d1dc9 + 82a7d63）",
+      "succeeded_with": "git -c http.version=HTTP/1.1 -c http.proxy=http://127.0.0.1:7890 -c https.proxy=http://127.0.0.1:7890 push origin dev-b-spatial -> 2d0ff7a..82a7d63 dev-b-spatial -> dev-b-spatial"
     }
   },
   "date": "2026-12-20",
@@ -147,7 +148,7 @@
   },
   "package_summary": {
     "files_total": 795,
-    "bytes_total": 55110761,
+    "bytes_total": 55111243,
     "public_dirs": [
       "data/",
       "assets/",
@@ -285,17 +286,17 @@
     "readme_for_c": {
       "path": "docs/B_README.md",
       "bytes": 19655,
-      "sha256": "9b839597da321d6db4687a9365fe5996e8a0cd93c1a94a53d60d62e1771139ef"
+      "sha256": "4ab12eea91c9cf73646bc6993db365e37a6390a017b8923ba224e1775029a271"
     },
     "changelog": {
       "path": "docs/B_CHANGELOG.md",
       "bytes": 10726,
-      "sha256": "1aac2b3c5419fcf5528ea2e67c6e74cffa671344fbef40f992b314996a9b22d3"
+      "sha256": "78a67b355dd4ff6aa3ccc303a529e662c805c8c5a64994f80bb3f84f4b352427"
     },
     "handover": {
       "path": "docs/B_D14_handover.md",
-      "bytes": 58337,
-      "sha256": "7e25307cd3251b8e4e78f69e18e29de9808a2729d231e100af7a3234cdfe6aeb"
+      "bytes": 58585,
+      "sha256": "4186b9979b92d07de57486ac852838331823f22b4143ef55dbfcea88763bdcb0"
     },
     "issues_csv": {
       "path": "docs/B_D14_issues.csv",
@@ -375,7 +376,7 @@
     {
       "path": "README.md",
       "bytes": 6633,
-      "sha256": "6b0df9e15bf09161d6a31f2434273f0eeb49a000c7ecab16537040ff67cd02a6"
+      "sha256": "6f69b5e0ed8ff12c43c14a27775e7f74239a54653ca889282b385d4d41df7f2a"
     },
     {
       "path": "data/spatial/crossfilter/inputs/inscription_themes.csv",
@@ -465,7 +466,7 @@
     {
       "path": "docs/B_CHANGELOG.md",
       "bytes": 10726,
-      "sha256": "1aac2b3c5419fcf5528ea2e67c6e74cffa671344fbef40f992b314996a9b22d3"
+      "sha256": "78a67b355dd4ff6aa3ccc303a529e662c805c8c5a64994f80bb3f84f4b352427"
     },
     {
       "path": "docs/B_D12_handover.md",
@@ -529,8 +530,8 @@
     },
     {
       "path": "docs/B_D14_handover.md",
-      "bytes": 58337,
-      "sha256": "7e25307cd3251b8e4e78f69e18e29de9808a2729d231e100af7a3234cdfe6aeb"
+      "bytes": 58585,
+      "sha256": "4186b9979b92d07de57486ac852838331823f22b4143ef55dbfcea88763bdcb0"
     },
     {
       "path": "docs/B_D14_issues.csv",
@@ -540,7 +541,7 @@
     {
       "path": "docs/B_README.md",
       "bytes": 19655,
-      "sha256": "9b839597da321d6db4687a9365fe5996e8a0cd93c1a94a53d60d62e1771139ef"
+      "sha256": "4ab12eea91c9cf73646bc6993db365e37a6390a017b8923ba224e1775029a271"
     },
     {
       "path": "docs/B_final_acceptance.csv",

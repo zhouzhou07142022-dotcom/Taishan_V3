@@ -42,7 +42,7 @@
 - 生成与校验脚本（6 个）：`scripts/spatial/build_d10_spatial.py`、`build_terrain.py`、`check_terrain_fit.py`、`validate_d10_spatial.py`（D10 原样并入，供复现源数据）；`check_d14_deploy.py`、`validate_d14_final.py`（D14 新增）。
 - 测试与证据（14 个）：`tests/B_D14_crossfilter.csv`（1,690 行）；`evidence/B_D14_crossfilter.{json,txt}`、`B_D14_deploy_check.{json,txt}`、`B_D14_module_test_terminal.txt`、`B_D14_reload_check.{json,txt}`；`evidence/screenshots/B_D14_01…06_*.png`（6 张）。
 - 文档与校验清单（8 个）：`docs/B_final_acceptance.csv`、`B_final_quality.json`、`B_final_limitations.md`、`B_README.md`、`B_CHANGELOG.md`、`B_D14_handover.md`、`B_D14_issues.csv`、`resources/B_SHA256SUMS.txt`。
-- 合计新增 130 个文件（相对 D13_B）；完整文件数 795、55,110,761 B。
+- 合计新增 130 个文件（相对 D13_B）；完整文件数 795、55,111,243 B。
 
 ### 修改
 
